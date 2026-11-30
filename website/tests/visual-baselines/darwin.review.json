@@ -1,142 +1,30 @@
 {
   "version": 1,
-  "manifestSha256": "b1442a9eb8a53a8814db67663c3a53b9b0bf3b281bd0fd328f9e25bb858dfda0",
+  "manifestSha256": "c6a6d12cbff802b5789d499e73aa8b6f6158479a63686f843390a2d95bca10d7",
   "reviewer": "Codex 根代理",
-  "notes": "当前 main 的三浏览器完整候选已通过 1204 项首次截图与 602 项既有移动条件跳过，零失败、零重试。抽查英文与中文首页、文档入口、展示长页，覆盖 Chromium、Firefox、WebKit 桌面及 Chromium 移动，确认导航、正文、卡片、图片、长图边界和移动布局正常。候选绑定当前 HEAD、锁文件、生产构建、截图合同及渲染环境。",
-  "reviewedAt": "2026-11-27T19:48:13.072Z",
+  "notes": "当前 main 提交 de9607a2d 的三浏览器完整候选已通过 1204 项截图与 602 项既有移动条件跳过，零失败、零重试。已实际查看 Chromium、Firefox、WebKit 英文展示页桌面截图，Chromium 中文展示页桌面截图和 Chromium 英文展示页移动截图，确认新增 Worth Calculating、Hanzi Pai、17 个案例、二维码、截图组、响应式单列布局及页面底部均正常。候选绑定当前 HEAD、锁文件、生产构建、截图合同及渲染环境。",
+  "reviewedAt": "2026-11-30T12:24:08.050Z",
   "evidence": [
     {
       "file": "review-1.png",
-      "bytes": 5984471,
-      "sha256": "5c8a54e4d1a06c1ebfd9623f9c431cbf7a4389f9f546fa133b509941de80765d",
+      "bytes": 3301401,
+      "sha256": "7bb6e33fdb554eb11ea06632145037d8d90cac7276dde0ab71a7fec0105fce5e",
       "width": 1280,
-      "height": 2522
+      "height": 6772
     },
     {
       "file": "review-2.png",
-      "bytes": 5609452,
-      "sha256": "a3ecbe2d95d845f050b1a938a7c2fe5f40d394791e7b91068762fba47db8fc7c",
+      "bytes": 3098234,
+      "sha256": "50d754aec7e5d5097a1b04de33d39a74ba0f30ceda2e126edd3ba4226df496a7",
       "width": 1280,
-      "height": 2522
+      "height": 6442
     },
     {
       "file": "review-3.png",
-      "bytes": 5361599,
-      "sha256": "82ea14d3782c391d5517bf6879e4ae804374a9d88b6d485056e9bb5d29f54ea4",
-      "width": 1280,
-      "height": 2522
-    },
-    {
-      "file": "review-4.png",
-      "bytes": 5667509,
-      "sha256": "f48e64ff945fc15b433c772d137b87feeb6ced15dfb44bd155aed5f4dfe9d534",
-      "width": 1280,
-      "height": 2397
-    },
-    {
-      "file": "review-5.png",
-      "bytes": 5309703,
-      "sha256": "17ff544d2e7dffe4bbbb0da3d88d6a1dc435cfc26a136d15629dfee81b03f368",
-      "width": 1280,
-      "height": 2397
-    },
-    {
-      "file": "review-6.png",
-      "bytes": 5066072,
-      "sha256": "8c3d2bd72fcd9800faa0e344adc2d7ceedad2dad6ebd803c9866a16984856a14",
-      "width": 1280,
-      "height": 2397
-    },
-    {
-      "file": "review-7.png",
-      "bytes": 2183358,
-      "sha256": "c799b64e407a1aed836fb683d0ff83d4bd29ae4773975a93102b166df5b4fd3f",
+      "bytes": 3619907,
+      "sha256": "6014defcbbcc04835f8d310cf3ce34dbcaa3b06e177b6b22d8bf24d34ccadda4",
       "width": 390,
-      "height": 2852
-    },
-    {
-      "file": "review-8.png",
-      "bytes": 1969047,
-      "sha256": "fd3ed3964d4e0f0c47572a4ed076922db6ff956fbfb7c48aa871cf658a0edb4e",
-      "width": 390,
-      "height": 2582
-    },
-    {
-      "file": "review-9.png",
-      "bytes": 414630,
-      "sha256": "05f13ef1696dcd917293efee5f7bb80d4212375daea19e0599c67e613012d084",
-      "width": 1280,
-      "height": 1816
-    },
-    {
-      "file": "review-10.png",
-      "bytes": 412404,
-      "sha256": "64bc47f6a94d01e135fd898bbc6337b14cb66563ae20fdcc24cbb359b1ddd99a",
-      "width": 1280,
-      "height": 1815
-    },
-    {
-      "file": "review-11.png",
-      "bytes": 416894,
-      "sha256": "aad6d12af238b950436cbdd4a617174ec3aad5dd996cd3be1538d8edd5fba829",
-      "width": 1280,
-      "height": 1815
-    },
-    {
-      "file": "review-12.png",
-      "bytes": 375366,
-      "sha256": "7733e1a0eb6cd0d1316700d264877f40e08a1df583b4c7d3d86fe13b7bc24af6",
-      "width": 1280,
-      "height": 1702
-    },
-    {
-      "file": "review-13.png",
-      "bytes": 374294,
-      "sha256": "feee6b62c0c0ebad1eca08027092e4ad94fb96591bd7bcae1e0636e03783309f",
-      "width": 1280,
-      "height": 1702
-    },
-    {
-      "file": "review-14.png",
-      "bytes": 373953,
-      "sha256": "145c686b3ec9e63a24b0267167d90307c6aea61434cfb15ec892499a60b89817",
-      "width": 1280,
-      "height": 1702
-    },
-    {
-      "file": "review-15.png",
-      "bytes": 304802,
-      "sha256": "317c440239be8ecbb43e9fd67e9382d4c2e42feb2ad70b872e0532e25b6c036a",
-      "width": 390,
-      "height": 2576
-    },
-    {
-      "file": "review-16.png",
-      "bytes": 266222,
-      "sha256": "64765f0f5f6599628f43f49ddec6879e91b927ef71a5140745e6236cfb9df99d",
-      "width": 390,
-      "height": 2378
-    },
-    {
-      "file": "review-17.png",
-      "bytes": 2918581,
-      "sha256": "c45c4d3bfa63e495296a961e36c437738a549f9a0f61fc0c83208e51bfe003d3",
-      "width": 1280,
-      "height": 6129
-    },
-    {
-      "file": "review-18.png",
-      "bytes": 1864982,
-      "sha256": "b423d3b9e39fbe3f1db763b9396539d87555af2c2900444ec3f95ae5cf5ff32c",
-      "width": 1280,
-      "height": 5866
-    },
-    {
-      "file": "review-19.png",
-      "bytes": 3161023,
-      "sha256": "f345b24870a1a288a27e15427a2dee6f2e65888cfdfe33d6f46b053f6d27669c",
-      "width": 390,
-      "height": 14877
+      "height": 17149
     }
   ]
 }

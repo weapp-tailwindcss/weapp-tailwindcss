@@ -6,7 +6,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { PNG } from 'pngjs'
 import { haveAndroidMarkerPixelsChanged, isSameAndroidMarker, readAndroidMarkerSample } from './android-runtime/marker-sample'
-import { findAndroidDeviceIdentificationPermissionButton, readAndroidUiDump } from './android-runtime/ui-hierarchy'
+import { findAndroidDeviceIdentificationPermissionButton, findAndroidRuntimePermissionAllowButton, readAndroidUiDump } from './android-runtime/ui-hierarchy'
 
 export interface AndroidRuntimeStyleExpectation {
   backgroundColor: string
@@ -203,6 +203,37 @@ export async function dismissAndroidDeviceIdentificationDialog(
   return true
 }
 
+/** 允许 HBuilder 调试基座首次运行所需的系统权限，保证基座保持前台。 */
+export async function dismissAndroidRuntimePermissionDialog(
+  env: Record<string, string | undefined>,
+  deviceId?: string,
+  uiHierarchy?: string,
+) {
+  const hierarchy = uiHierarchy ?? await readAndroidUiHierarchy(env, deviceId)
+  const bounds = findAndroidRuntimePermissionAllowButton(hierarchy)
+  if (!bounds) {
+    return false
+  }
+  const x = Math.round((bounds.left + bounds.right) / 2)
+  const y = Math.round((bounds.top + bounds.bottom) / 2)
+  const result = spawnSync(resolveAdbCommand(env), [
+    ...createAdbArgs(deviceId),
+    'shell',
+    'input',
+    'tap',
+    String(x),
+    String(y),
+  ], {
+    encoding: 'utf8',
+    env: { ...process.env, ...env },
+    timeout: screenshotTimeoutMs,
+  })
+  if (result.status !== 0 || result.error || result.signal) {
+    throw new Error(`Android 系统权限弹窗点击失败：${result.stderr || result.error?.message || `exit=${result.status} signal=${result.signal ?? 'none'}`}`)
+  }
+  return true
+}
+
 export function isAndroidDebugShell(uiHierarchy: string) {
   return /Connect to HBuilderX successfully|Failed to connect to \/127\.0\.0\.1|io\.dcloud\.uniappx:id\/pull_msg|io\.dcloud\.HBuilder\/io\.dcloud\.PandoraEntryActivity/.test(uiHierarchy)
 }
@@ -314,7 +345,8 @@ export async function waitForAndroidRuntimeEvidence(options: WaitForAndroidRunti
   while (Date.now() - startedAt < options.timeoutMs) {
     options.ensureRunning()
     const beforeUi = await readAndroidUiHierarchy(options.env, options.deviceId)
-    if (await dismissAndroidDeviceIdentificationDialog(options.env, options.deviceId, beforeUi)) {
+    if (await dismissAndroidRuntimePermissionDialog(options.env, options.deviceId, beforeUi)
+      || await dismissAndroidDeviceIdentificationDialog(options.env, options.deviceId, beforeUi)) {
       await delay(500)
       continue
     }

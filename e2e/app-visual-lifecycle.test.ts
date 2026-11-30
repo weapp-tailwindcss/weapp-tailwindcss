@@ -145,6 +145,8 @@ vi.mock('./hbuilderx-local/runtime-structure', async importOriginal => ({
 vi.mock('./hbuilderx-local/android-runtime', async importOriginal => ({
   ...await importOriginal<typeof import('./hbuilderx-local/android-runtime')>(),
   captureAndroidScreenshot: (file: string) => state.capture(file),
+  dismissAndroidDeviceIdentificationDialog: async () => false,
+  dismissAndroidRuntimePermissionDialog: async () => false,
   resolveAdbCommand: () => 'adb',
   readAndroidUiHierarchy: async () => '<node text="current page" />',
   isAndroidDebugShell: () => false,

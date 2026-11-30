@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { PNG } from 'pngjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { dismissAndroidDeviceIdentificationDialog, waitForAndroidRuntimeEvidence } from './hbuilderx-local/android-runtime'
+import { dismissAndroidDeviceIdentificationDialog, dismissAndroidRuntimePermissionDialog, waitForAndroidRuntimeEvidence } from './hbuilderx-local/android-runtime'
 import { readAndroidUiDump } from './hbuilderx-local/android-runtime/ui-hierarchy'
 
 const mocks = vi.hoisted(() => ({ spawn: vi.fn() }))
@@ -150,6 +150,13 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
 
     await expect(dismissAndroidDeviceIdentificationDialog({}, deviceId, prompt)).resolves.toBe(true)
     expect(events).toContain('tap:900,1340')
+    expect(dumpFiles).toHaveLength(0)
+  })
+
+  it('从 HBuilder 系统权限页点击允许按钮中心点', async () => {
+    const prompt = '<hierarchy><node package="com.google.android.permissioncontroller"><node text="Allow HBuilder to make and manage phone calls?" /><node text="Allow" resource-id="com.android.permissioncontroller:id/permission_allow_button" clickable="true" bounds="[137,1210][943,1364]" /></node></hierarchy>'
+    await expect(dismissAndroidRuntimePermissionDialog({}, deviceId, prompt)).resolves.toBe(true)
+    expect(events).toContain('tap:540,1287')
     expect(dumpFiles).toHaveLength(0)
   })
 

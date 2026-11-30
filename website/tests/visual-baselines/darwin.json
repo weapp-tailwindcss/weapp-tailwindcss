@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "capturedAt": "2026-11-27T19:43:45.094Z",
+  "capturedAt": "2026-11-30T12:19:11.494Z",
   "source": {
-    "head": "c7692c8a2056a2610d21d69e1b794abc82be9b95",
+    "head": "de9607a2d29e959a891256ff3b06b29f575a083c",
     "lock": "d267ecd89790045421fadf496f9dbfa95a3aa4520b1a838e81c1416f64eda32f",
     "contract": "947a48eaafddafbb59eacd6b3b1e201ec3ba8c0382596a038c24e7cb28d13227",
     "node": "v24.22.3",
-    "build": "2eabe2f5f0ce989b3b3839e2e13fce465db098c600cd53a360fdf78ee4c6ac76"
+    "build": "1013a66535e2d66071867666740df5b2e913034bae4146748c588671a763f328"
   },
   "environment": {
     "platform": "darwin",
@@ -23,8 +23,8 @@
       "vips": "8.18.7"
     }
   },
-  "reportSha256": "2bd62d0c5e1b330df29ba0c8a76b750c479601ed32efb2671f4bad884fef8439",
-  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/visual-candidate-main-20261128-rerun/snapshots",
+  "reportSha256": "688237249a8a0b94b54b7ced1825a9747581fbbd025136b3459fd1b1250e7afa",
+  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/visual-candidate-main-20261130/snapshots",
   "skipped": [
     "firefox:mobile / screenshot",
     "firefox:mobile /blog screenshot",
@@ -4813,10 +4813,10 @@
       "title": "desktop /docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 2918581,
-      "sha256": "c45c4d3bfa63e495296a961e36c437738a549f9a0f61fc0c83208e51bfe003d3",
+      "bytes": 3301401,
+      "sha256": "7bb6e33fdb554eb11ea06632145037d8d90cac7276dde0ab71a7fec0105fce5e",
       "width": 1280,
-      "height": 6129
+      "height": 6772
     },
     {
       "project": "firefox",
@@ -4825,10 +4825,10 @@
       "title": "desktop /docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-showcase-screenshot-1-firefox-darwin.png",
-      "bytes": 1861464,
-      "sha256": "c1bb0108eff2f0b12034c56f694b065955aa4e03df2a294869538746cd7c20f3",
+      "bytes": 2097443,
+      "sha256": "2adf00990855ab5342f1d283c1bcae43698540e47bb1c45730ef365a5e4d8e0c",
       "width": 1280,
-      "height": 6129
+      "height": 6772
     },
     {
       "project": "webkit",
@@ -4837,10 +4837,10 @@
       "title": "desktop /docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-showcase-screenshot-1-webkit-darwin.png",
-      "bytes": 2037361,
-      "sha256": "f771caf2536be10e4ec6ba7bab8448d6fcb7ec97d0bc6d7d68f7a56f064eea71",
+      "bytes": 2277010,
+      "sha256": "8ea61ea7a73be9130efbab9546ab8d2125193b9792b14a7cc07d3c5ab9a34824",
       "width": 1280,
-      "height": 6128
+      "height": 6771
     },
     {
       "project": "chromium",
@@ -10357,10 +10357,10 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 2739014,
-      "sha256": "ac27640a7b1aedd70becafcd21e32b9d645b84f645abef40a712633036ee1bf8",
+      "bytes": 3098234,
+      "sha256": "50d754aec7e5d5097a1b04de33d39a74ba0f30ceda2e126edd3ba4226df496a7",
       "width": 1280,
-      "height": 5867
+      "height": 6442
     },
     {
       "project": "firefox",
@@ -10369,10 +10369,10 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-firefox-darwin.png",
-      "bytes": 1727136,
-      "sha256": "49d5f5139ba7689b702ba4cdd2193752851a330807a92cb8b5f8c1871214a0ff",
+      "bytes": 1942830,
+      "sha256": "fcfce9bebf658e33cbc486ac4c64005c574f77147f624db3b3845c71136fe851",
       "width": 1280,
-      "height": 5867
+      "height": 6442
     },
     {
       "project": "webkit",
@@ -10381,10 +10381,10 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-webkit-darwin.png",
-      "bytes": 1864982,
-      "sha256": "b423d3b9e39fbe3f1db763b9396539d87555af2c2900444ec3f95ae5cf5ff32c",
+      "bytes": 2082866,
+      "sha256": "79c13751d505b6a624b62ad8dc5cf6c3b3e41c7c809836550b777be97b6980f4",
       "width": 1280,
-      "height": 5866
+      "height": 6441
     },
     {
       "project": "chromium",
@@ -12865,10 +12865,10 @@
       "title": "mobile /docs/showcase screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 3161023,
-      "sha256": "f345b24870a1a288a27e15427a2dee6f2e65888cfdfe33d6f46b053f6d27669c",
+      "bytes": 3619907,
+      "sha256": "6014defcbbcc04835f8d310cf3ce34dbcaa3b06e177b6b22d8bf24d34ccadda4",
       "width": 390,
-      "height": 14877
+      "height": 17149
     },
     {
       "project": "chromium",
@@ -14713,10 +14713,10 @@
       "title": "mobile /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 2987475,
-      "sha256": "95d7c1070b7fbaad98c4196b6655ab0b7886b9c0032396c3f94ce9865fda9081",
+      "bytes": 3431628,
+      "sha256": "0321f44fde3d3471251c26208bb2bc71595f99865930129a7b29a105ca3b41c6",
       "width": 390,
-      "height": 14155
+      "height": 16367
     },
     {
       "project": "chromium",

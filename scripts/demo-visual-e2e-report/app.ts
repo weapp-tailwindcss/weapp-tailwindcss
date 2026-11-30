@@ -15,6 +15,7 @@ import {
   analyzeScreenshotColorPresence,
   captureAndroidScreenshot,
   dismissAndroidDeviceIdentificationDialog,
+  dismissAndroidRuntimePermissionDialog,
   isAndroidDebugShell,
   parseHexColorFromClass,
   readAndroidUiHierarchy,
@@ -527,9 +528,16 @@ async function waitForAppScreenshotReady(
   let latest: Record<string, unknown> | undefined
   while (Date.now() - startedAt < timeoutMs) {
     ensureRunning()
-    if (item.platform === 'app-android' && await dismissAndroidDeviceIdentificationDialog(env, resolveAndroidScreenshotDeviceId(item))) {
-      await wait(500)
-      continue
+    if (item.platform === 'app-android') {
+      const deviceId = resolveAndroidScreenshotDeviceId(item)
+      const uiHierarchy = await readAndroidUiHierarchy(env, deviceId)
+      if (
+        await dismissAndroidRuntimePermissionDialog(env, deviceId, uiHierarchy)
+        || await dismissAndroidDeviceIdentificationDialog(env, deviceId, uiHierarchy)
+      ) {
+        await wait(500)
+        continue
+      }
     }
     const iosRuntime = item.platform === 'app-ios'
       ? await waitForIosRuntimeEvidence({

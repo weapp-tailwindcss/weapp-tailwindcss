@@ -90,6 +90,38 @@ export function findAndroidDeviceIdentificationPermissionButton(xml: string) {
   return undefined
 }
 
+/** 识别 HBuilder 调试基座的 Android 系统运行时权限页，返回允许按钮边界。 */
+export function findAndroidRuntimePermissionAllowButton(xml: string) {
+  const tags = [...xml.matchAll(/<node\b[^>]*>/g)].map(match => match[0])
+  const packageName = readXmlAttribute(tags.find(tag => readXmlAttribute(tag, 'package')) ?? '', 'package')
+  const texts = tags.map(tag => `${readXmlAttribute(tag, 'text')} ${readXmlAttribute(tag, 'content-desc')}`).join(' ')
+  if (packageName !== 'com.google.android.permissioncontroller' || !/\bHBuilder\b/i.test(texts)) {
+    return undefined
+  }
+  const isRuntimePermissionPrompt = /make and manage phone calls|拨打和管理电话/i.test(texts)
+  if (!isRuntimePermissionPrompt) {
+    return undefined
+  }
+  for (const tag of tags) {
+    const text = readXmlAttribute(tag, 'text').trim()
+    const contentDescription = readXmlAttribute(tag, 'content-desc').trim()
+    const resourceId = readXmlAttribute(tag, 'resource-id')
+    const clickable = readXmlAttribute(tag, 'clickable') === 'true'
+    const enabled = readXmlAttribute(tag, 'enabled') !== 'false'
+    const isAllowButton = resourceId === 'com.android.permissioncontroller:id/permission_allow_button'
+      || /^(?:allow|允许|同意|确定)$/i.test(text)
+      || /^(?:allow|允许|同意|确定)$/i.test(contentDescription)
+    if (!clickable || !enabled || !isAllowButton) {
+      continue
+    }
+    const bounds = readNodeBounds(readXmlAttribute(tag, 'bounds'))
+    if (bounds && bounds.right > bounds.left && bounds.bottom > bounds.top) {
+      return bounds
+    }
+  }
+  return undefined
+}
+
 /** 每次采集独占一个 Android 设备文件，任何取证或清理失败都不能返回证据。 */
 export async function readAndroidUiDump(adb: string, deviceArgs: string[], env: Record<string, string | undefined>) {
   // 这里是 Android shell 路径，与运行测试的 Windows/macOS/Linux 文件系统无关。

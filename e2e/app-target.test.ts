@@ -4,6 +4,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { bindAppTarget } from './hbuilderx-local/app-target'
+import { uniAppAppCases, uniAppXAppCases } from './hbuilderx-local/cases'
 
 vi.mock('node:child_process', () => ({ spawnSync: vi.fn() }))
 vi.mock('./hbuilderx-local/process', () => ({ resolveHdcCommand: () => 'hdc' }))
@@ -77,6 +78,12 @@ describe('HBuilderX App 启动与证据的目标身份', () => {
   ])('$platform 将指定设备写入启动参数', ({ platform, stdout, env }) => {
     vi.mocked(spawnSync).mockReturnValue(output(stdout))
     expect(bindAppTarget(item(platform), env).launchArgs).toEqual(['--deviceId', 'second'])
+  })
+
+  it('Android App case 将设备选择延迟到运行时绑定', () => {
+    const androidCases = [...uniAppAppCases, ...uniAppXAppCases].filter(item => item.platform === 'app-android')
+    expect(androidCases).not.toHaveLength(0)
+    expect(androidCases.every(item => item.launchArgs?.length === 0)).toBe(true)
   })
 
   it('仅通过 SDK 配置提供 adb 时沿用工具链解析后的命令与环境', () => {

@@ -1,7 +1,7 @@
 import type { SpawnSyncReturns } from 'node:child_process'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readAndroidUiHierarchy } from './hbuilderx-local/android-runtime'
-import { findAndroidDeviceIdentificationPermissionButton } from './hbuilderx-local/android-runtime/ui-hierarchy'
+import { findAndroidDeviceIdentificationPermissionButton, findAndroidRuntimePermissionAllowButton } from './hbuilderx-local/android-runtime/ui-hierarchy'
 
 const mocks = vi.hoisted(() => ({ spawn: vi.fn() }))
 vi.mock('node:child_process', async importOriginal => ({
@@ -30,6 +30,14 @@ describe('Android UI 层级证据采集', () => {
     })
     expect(findAndroidDeviceIdentificationPermissionButton(permissionDialog.replace('device identification code', 'camera'))).toBeUndefined()
     expect(findAndroidDeviceIdentificationPermissionButton(permissionDialog.replace('text="OK" clickable="true" enabled="true"', 'text="OK" clickable="false" enabled="true"'))).toBeUndefined()
+  })
+
+  it('只从 HBuilder 系统权限页提取可点击的允许按钮边界', () => {
+    const prompt = '<hierarchy><node package="com.google.android.permissioncontroller"><node text="Allow HBuilder to make and manage phone calls?" resource-id="com.android.permissioncontroller:id/permission_message" /><node text="Allow" resource-id="com.android.permissioncontroller:id/permission_allow_button" clickable="true" bounds="[137,1210][943,1364]" /><node text="Don’t allow" resource-id="com.android.permissioncontroller:id/permission_deny_button" clickable="true" enabled="true" bounds="[137,1376][943,1530]" /></node></hierarchy>'
+    expect(findAndroidRuntimePermissionAllowButton(prompt)).toEqual({ bottom: 1364, left: 137, right: 943, top: 1210 })
+    expect(findAndroidRuntimePermissionAllowButton(prompt.replace('HBuilder', 'Other'))).toBeUndefined()
+    expect(findAndroidRuntimePermissionAllowButton(prompt.replace('make and manage phone calls', 'access your camera'))).toBeUndefined()
+    expect(findAndroidRuntimePermissionAllowButton(prompt.replaceAll('Allow', 'Later').replace('permission_allow_button', 'other'))).toBeUndefined()
   })
 
   let files: Map<string, string>
