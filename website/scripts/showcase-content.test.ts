@@ -14,8 +14,8 @@ const websiteRoot = fileURLToPath(new URL('..', import.meta.url))
 
 it('双语描述、标题全集与共享案例一致，所有共享图片真实存在', async () => {
   await checkShowcase(websiteRoot)
-  expect(showcaseCatalog.entries).toHaveLength(14)
-  expect(showcaseCatalog.entries.flatMap(entry => [entry.primaryImage, ...entry.screenshots])).toHaveLength(49)
+  expect(showcaseCatalog.entries).toHaveLength(17)
+  expect(showcaseCatalog.entries.flatMap(entry => [entry.primaryImage, ...entry.screenshots])).toHaveLength(54)
 })
 
 it('本地化只改变展示文本，案例身份和图片 URL 保持原样', () => {
