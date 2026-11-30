@@ -5,7 +5,7 @@ import { setTimeout } from 'node:timers/promises'
 import { stripVTControlCharacters } from 'node:util'
 import { createIosUpdateTransactions } from './ios-update-transactions'
 
-export type AppUpdateMode = 'hmr' | 'native-reload'
+export type AppUpdateMode = 'hmr' | 'native-reload' | 'native-rebuild'
 
 export function classifyHmrStep(output: string) {
   const text = stripVTControlCharacters(output)
@@ -30,6 +30,7 @@ export function observeHmrStep(
   const outputs = { stdout: '', stderr: '' }
   let overflow = false
   let runtimeVerified = false
+  let rebuildRuntimeVerified = false
   let verifiedTransfer: string | undefined
   const iosTransactions = platform === 'app-ios' ? createIosUpdateTransactions() : undefined
   const subscribe = (name: 'stdout' | 'stderr') => {
@@ -48,7 +49,16 @@ export function observeHmrStep(
   }
   const subscriptions = [subscribe('stdout'), subscribe('stderr')]
   const output = () => `${outputs.stdout}\n${outputs.stderr}`
-  const modeLabel = mode === 'native-reload' ? '原生热重载' : '纯 HMR'
+  if (mode === 'native-rebuild' && platform !== 'app-harmony') {
+    throw new Error('native-rebuild 仅适用于 Harmony App 用例')
+  }
+  const modeLabel = mode === 'native-reload' ? '原生热重载' : mode === 'native-rebuild' ? 'Harmony 原生重建' : '纯 HMR'
+  const hasHarmonyRebuildInstallEvidence = () => {
+    const text = stripVTControlCharacters(output())
+    return /开始构建鸿蒙工程/.test(text)
+      && /开始制作运行包\s*\.hap/.test(text)
+      && /安装\s*\.hap\s*到鸿蒙设备/.test(text)
+  }
   const readIosTransfer = () => iosTransactions?.read()
   const hasCurrentRuntimeEvidence = () => runtimeVerified && verifiedTransfer === readIosTransfer()
   const state = () => {
@@ -62,14 +72,21 @@ export function observeHmrStep(
     state: state(),
     appLaunchCount: stripVTControlCharacters(output()).match(/App Launch/g)?.length ?? 0,
     ...(platform === 'app-ios' ? { runtimeVerified: hasCurrentRuntimeEvidence() } : {}),
+    ...(mode === 'native-rebuild' ? { runtimeVerified: rebuildRuntimeVerified } : {}),
   })
   const assertNoFallback = () => {
     if (overflow) {
       throw new Error(`${modeLabel} 单轮日志超过 32 MiB，不能确认运行结果`)
     }
     const state = classifyHmrStep(output())
-    if (state !== 'pending' && state !== 'updated' && !(mode === 'native-reload' && state === 'restarted')) {
-      const reason = mode === 'native-reload' ? '更新失败或重装不能计作原生热重载' : '增量重启或重装不能计作保持运行状态的更新'
+    const nativeReload = mode === 'native-reload' && state === 'restarted'
+    const nativeRebuild = mode === 'native-rebuild' && state === 'reinstalled' && hasHarmonyRebuildInstallEvidence()
+    if (state !== 'pending' && state !== 'updated' && !nativeReload && !nativeRebuild) {
+      const reason = mode === 'native-reload'
+        ? '更新失败或重装不能计作原生热重载'
+        : mode === 'native-rebuild'
+          ? '缺少完整 Harmony .hap 构建与安装证据'
+          : '增量重启或重装不能计作保持运行状态的更新'
       throw new Error(`${modeLabel} 验收失败：${state}；${reason}\n${output()}`)
     }
     if (platform === 'app-ios' && runtimeVerified && !hasCurrentRuntimeEvidence()) {
@@ -86,11 +103,31 @@ export function observeHmrStep(
       if (overflow) {
         return 'Harmony 本轮更新日志超过 32 MiB，已丢失停止期间的完整证据'
       }
+      if (mode === 'native-rebuild' && !rebuildRuntimeVerified) {
+        return 'Harmony .hap 已重建，但尚未确认新进程和本轮运行时 marker'
+      }
       const text = stripVTControlCharacters(output())
       const observed = classifyHmrStep(text)
-      return observed === 'failed' || observed === 'reinstalled' || text.includes('开始构建鸿蒙工程')
+      return observed === 'failed'
+        || (observed === 'reinstalled' && mode !== 'native-rebuild')
+        || (text.includes('开始构建鸿蒙工程') && mode !== 'native-rebuild')
         ? `Harmony 本轮更新已进入 ${observed} / native fallback，缺少按 session 的停止完成证明`
         : undefined
+    },
+    confirmNativeRebuild(evidence: { afterPid: string, markerFound: boolean, pid: string, previousPid: string }) {
+      if (mode !== 'native-rebuild' || platform !== 'app-harmony') {
+        throw new Error('当前用例未声明 Harmony native-rebuild')
+      }
+      if (classifyHmrStep(output()) !== 'reinstalled' || !hasHarmonyRebuildInstallEvidence()) {
+        throw new Error(`Harmony 原生重建缺少完整构建与安装日志\n${output()}`)
+      }
+      if (!/^\d+$/.test(evidence.pid) || evidence.pid !== evidence.afterPid || evidence.pid === evidence.previousPid) {
+        throw new Error(`Harmony 原生重建未取得变化后的稳定进程：before=${evidence.previousPid} pid=${evidence.pid} after=${evidence.afterPid}`)
+      }
+      if (!evidence.markerFound) {
+        throw new Error('Harmony 原生重建后的设备页面缺少本轮 marker')
+      }
+      rebuildRuntimeVerified = true
     },
     async waitForCompletion<T>(timeoutMs: number, ensureRunning: () => void, verifyRuntime?: (remainingMs: number, transfer: string) => Promise<T>): Promise<T | undefined> {
       // Android 由调用方的运行时探针确认；iOS 必须把设备取证纳入完成契约。
@@ -127,6 +164,9 @@ export function observeHmrStep(
           }
         }
         else if (classifyHmrStep(output()) === 'updated') {
+          return
+        }
+        else if (mode === 'native-rebuild' && classifyHmrStep(output()) === 'reinstalled' && hasHarmonyRebuildInstallEvidence()) {
           return
         }
         await setTimeout(100)

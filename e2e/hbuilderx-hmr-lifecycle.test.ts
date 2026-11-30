@@ -25,14 +25,18 @@ describe('原生 HMR 生命周期验收', () => {
       child.stderr.destroy()
     }
   })
-  it('仅普通 uni-app、Android VDOM 与 Issue 1325 Vapor iOS 显式启用原生重载', () => {
+  it('普通 uni-app、Android/iOS VDOM 与 Issue 1325 Vapor iOS 显式启用原生重载', () => {
     expect(uniAppAppCases.length).toBeGreaterThan(0)
     expect(uniAppAppCases.every(item => item.updateMode === 'native-reload')).toBe(true)
     expect(uniAppXAppCases.filter(item => item.updateMode === 'native-reload').map(item => [item.name, item.platform])).toEqual([
       ['uni-app-x-vdom-tailwindcss-v4 android', 'app-android'],
+      ['uni-app-x-vdom-tailwindcss-v4 ios', 'app-ios'],
       ['uni-app-x-vapor-tailwindcss-v4 ios vapor native-reload', 'app-ios'],
     ])
-    expect(uniAppXAppCases.filter(item => item.platform === 'app-harmony' || (item.platform === 'app-ios' && item.renderMode !== 'vapor')).every(item => item.updateMode === undefined)).toBe(true)
+    expect(uniAppXAppCases.filter(item => item.platform === 'app-harmony').map(item => [item.name, item.updateMode])).toEqual([
+      ['uni-app-x-vdom-tailwindcss-v4 harmony', undefined],
+      ['uni-app-x-vapor-tailwindcss-v4 harmony vapor', 'native-rebuild'],
+    ])
   })
 
   it.each(['app-android', 'app-ios'] as const)('%s 原生热重载记录本轮重启，仍拒绝更新失败和重装', async (platform) => {
@@ -78,6 +82,25 @@ describe('原生 HMR 生命周期验收', () => {
     }
     expect(stdout.listenerCount('data')).toBe(0)
     expect(stderr.listenerCount('data')).toBe(0)
+  })
+
+  it('Harmony 原生重建必须同时具备 .hap 安装日志、新进程和新 marker', () => {
+    const stdout = new PassThrough()
+    const stderr = new PassThrough()
+    const child = Object.assign(new ChildProcess(), { stdout, stderr })
+    const observer = observeHmrStep(child, 'app-harmony', 'native-rebuild')
+    try {
+      stdout.emit('data', '开始构建鸿蒙工程\n开始制作运行包 .hap\n安装 .hap 到鸿蒙设备\n')
+      expect(observer.assertNoFallback).not.toThrow()
+      expect(() => observer.confirmNativeRebuild({ afterPid: '42', markerFound: true, pid: '42', previousPid: '41' })).not.toThrow()
+      expect(observer.snapshot()).toMatchObject({ mode: 'native-rebuild', state: 'reinstalled', runtimeVerified: true })
+      expect(() => observer.confirmNativeRebuild({ afterPid: '42', markerFound: true, pid: '42', previousPid: '42' })).toThrow('变化后的稳定进程')
+    }
+    finally {
+      observer.dispose()
+      stdout.destroy()
+      stderr.destroy()
+    }
   })
 
   it('设备必须出现本轮 marker，并保持同一个有效运行进程', () => {

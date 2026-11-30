@@ -1,4 +1,4 @@
-import type { Page, Request } from '@playwright/test'
+import type { Page, Request, Response } from '@playwright/test'
 import type { EventEmitter } from 'node:events'
 import { expect, test } from '@playwright/test'
 import { createDocumentFixture } from './helpers/document-fixture'
@@ -217,8 +217,11 @@ test.describe('website document evidence', () => {
     test(`rejects invalid final document evidence: ${pathname}`, async ({ page }) => {
       const fixture = await createDocumentFixture()
       const failures: string[] = []
+      const responses: Array<{ url: string, status: number }> = []
       const onFailed = (request: Request) => failures.push(request.url())
+      const onResponse = (response: Response) => responses.push({ url: response.url(), status: response.status() })
       page.on('requestfailed', onFailed)
+      page.on('response', onResponse)
       const before = listenerCounts(page)
       try {
         if (pathname === '/invalid304') {
@@ -234,12 +237,18 @@ test.describe('website document evidence', () => {
           pathname.includes('error') ? /HTTP 500/ : pathname === '/invalid304' ? /HTTP 304|ERR_ABORTED/ : undefined,
         )
         if (pathname.includes('failed')) {
-          expect(failures).toContain(fixture.url('/failed'))
+          const failedUrl = fixture.url('/failed')
+          // Firefox 将主文档的断连暴露为 502 响应，其他浏览器通常发出 requestfailed。
+          expect(
+            failures.includes(failedUrl)
+            || responses.some(response => response.url === failedUrl && response.status >= 400),
+          ).toBe(true)
         }
         expect(listenerCounts(page)).toEqual(before)
       }
       finally {
         page.off('requestfailed', onFailed)
+        page.off('response', onResponse)
         await fixture.dispose()
       }
     })

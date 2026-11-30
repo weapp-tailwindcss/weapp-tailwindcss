@@ -14,6 +14,7 @@ import { PNG } from 'pngjs'
 import {
   analyzeScreenshotColorPresence,
   captureAndroidScreenshot,
+  dismissAndroidDeviceIdentificationDialog,
   isAndroidDebugShell,
   parseHexColorFromClass,
   readAndroidUiHierarchy,
@@ -526,6 +527,10 @@ async function waitForAppScreenshotReady(
   let latest: Record<string, unknown> | undefined
   while (Date.now() - startedAt < timeoutMs) {
     ensureRunning()
+    if (item.platform === 'app-android' && await dismissAndroidDeviceIdentificationDialog(env, resolveAndroidScreenshotDeviceId(item))) {
+      await wait(500)
+      continue
+    }
     const iosRuntime = item.platform === 'app-ios'
       ? await waitForIosRuntimeEvidence({
           deviceId: readAppLaunchOption(item.launchArgs ?? [], '--deviceId'),
@@ -802,10 +807,19 @@ async function runAppCaseVariant(
             directory: path.join(path.dirname(stepAfterScreenshot), `runtime-${step.name}`),
             marker: step.markerText,
             previousPid: initialHarmony.pid,
+            ...(item.updateMode === 'native-rebuild' ? { processMode: 'rebuild' as const } : {}),
             timeoutMs: appOutputTimeoutMs,
             ensureRunning: ensureHmrRunning,
           })
         : undefined
+      if (item.updateMode === 'native-rebuild' && initialHarmony && harmonyRuntime) {
+        hmrLifecycle?.confirmNativeRebuild({
+          afterPid: harmonyRuntime.afterPid,
+          markerFound: harmonyRuntime.markerFound,
+          pid: harmonyRuntime.pid,
+          previousPid: initialHarmony.pid,
+        })
+      }
       const expectedMarkerColor = parseHexColorFromClass(step.runtime?.backgroundColor ? `bg-[${step.runtime.backgroundColor}]` : step.markerClass)
       const beforeMarker = expectedMarkerColor
         ? await analyzeScreenshotColorPresence(stepBeforeScreenshot, expectedMarkerColor)

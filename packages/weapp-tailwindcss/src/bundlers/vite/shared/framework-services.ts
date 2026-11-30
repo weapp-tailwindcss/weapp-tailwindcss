@@ -9,6 +9,7 @@ export interface FrameworkBuildFacts {
   readonly root: string
   readonly command: 'build' | 'serve'
   readonly build: Readonly<{ outDir: string, watch?: boolean }>
+  readonly webRpxFinalizerConfigured: boolean
 }
 
 export interface FrameworkGenerationRequest {

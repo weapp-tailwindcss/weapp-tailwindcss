@@ -22,6 +22,17 @@ function compactCss(css: string) {
 }
 
 describe('e2e', () => {
+  it('bundles Vue 3 runtime helpers in the production Webpack output', async () => {
+    const root = path.resolve(__dirname, '../demo', project.name)
+    await ensureProjectBuilt(root)
+    const outputRoot = path.resolve(root, 'dist')
+    const files = await fg('**/*.js', { cwd: outputRoot, absolute: true, onlyFiles: true })
+    const output = (await Promise.all(files.map(file => fs.readFile(file, 'utf8')))).join('\n')
+
+    expect(output).toContain('openBlock')
+    expect(output).toContain('createElementBlock')
+  })
+
   it('keeps Tailwind utilities after NutUI icon defaults in the CSS module graph', async () => {
     const root = path.resolve(__dirname, '../demo', project.name)
     await ensureProjectBuilt(root)

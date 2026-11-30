@@ -78,8 +78,9 @@ export async function writeReport(results: CaseResult[], context: RuntimeContext
     const error = item.error ? item.error.split('\n')[0] : ''
     return `| ${item.name} | ${item.platform} | ${item.styleIsolationVariant ?? ''} | ${item.status} | ${item.updateMode ?? 'hmr'} | ${screenshot} | ${themeLight} | ${themeManualDark} | ${hmrBefore} | ${hmrAfter} | ${hmrSteps} | ${diff} | ${comparison} | ${error} |`
   })
-  const hmrResults = results.filter(item => item.updateMode !== 'native-reload')
+  const hmrResults = results.filter(item => !item.updateMode || item.updateMode === 'hmr')
   const reloadResults = results.filter(item => item.updateMode === 'native-reload')
+  const rebuildResults = results.filter(item => item.updateMode === 'native-rebuild')
   const hmrPairs = hmrResults.filter(item => item.hmrBeforeScreenshot && item.hmrAfterScreenshot)
   const hmrStepCount = hmrResults.reduce((total, item) => total + (item.hmrSteps?.length ?? 0), 0)
   await fs.writeFile(reportMd, [
@@ -96,6 +97,7 @@ export async function writeReport(results: CaseResult[], context: RuntimeContext
     `- HMR visual pairs: ${hmrPairs.length}`,
     `- HMR visual steps: ${hmrStepCount}`,
     `- Native reload visual steps: ${reloadResults.reduce((total, item) => total + (item.hmrSteps?.length ?? 0), 0)}`,
+    `- Native rebuild visual steps: ${rebuildResults.reduce((total, item) => total + (item.hmrSteps?.length ?? 0), 0)}`,
     `- Cross-platform comparisons: ${comparisons.length}`,
     '',
     '## Visual Matrix',

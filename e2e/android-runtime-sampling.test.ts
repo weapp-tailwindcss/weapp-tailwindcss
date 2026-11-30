@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { PNG } from 'pngjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { waitForAndroidRuntimeEvidence } from './hbuilderx-local/android-runtime'
+import { dismissAndroidDeviceIdentificationDialog, waitForAndroidRuntimeEvidence } from './hbuilderx-local/android-runtime'
+import { readAndroidUiDump } from './hbuilderx-local/android-runtime/ui-hierarchy'
 
 const mocks = vi.hoisted(() => ({ spawn: vi.fn() }))
 vi.mock('node:child_process', async importOriginal => ({
@@ -36,9 +37,11 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
   let remoteFiles: Map<string, string>
   let events: string[]
   let dumps: number
+  let dumpFiles: string[]
   let screenshots: number
   let visibleVersion: number
   let failDump: number | undefined
+  let uiFileReadFailures: string[]
   let failScreenshot: boolean
   let screenshotImage: Buffer | undefined
 
@@ -48,9 +51,11 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
     remoteFiles = new Map([['/sdcard/window.xml', 'unrelated old dump']])
     events = []
     dumps = 0
+    dumpFiles = []
     screenshots = 0
     visibleVersion = 0
     failDump = undefined
+    uiFileReadFailures = []
     failScreenshot = false
     screenshotImage = undefined
     mocks.spawn.mockReset().mockImplementation((_command: string, args: string[]) => {
@@ -73,6 +78,7 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
       }
       if (command === 'uiautomator') {
         dumps++
+        dumpFiles.push(file)
         events.push(`dump:${dumps}`)
         if (dumps === failDump) {
           return { ...success(), status: 1, stderr: 'dump failed during capture' }
@@ -83,6 +89,9 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
       if (command === 'cat') {
         events.push(`read:${dumps}`)
         visibleVersion = dumps
+        if (uiFileReadFailures.length > 0) {
+          return { ...success(), status: 1, stderr: `cat: ${file}: ${uiFileReadFailures.shift()}` }
+        }
         return success(remoteFiles.get(file)!)
       }
       if (command === 'rm') {
@@ -93,7 +102,7 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
         return success('')
       }
       if (command === 'input') {
-        events.push('scroll')
+        events.push(args[4] === 'tap' ? `tap:${args[5]},${args[6]}` : 'scroll')
         return success()
       }
       throw new Error(`不允许的设备命令：${args.join(' ')}`)
@@ -134,6 +143,14 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
     expect(evidence.markerTextVisible).toBe(true)
     expect(evidence.markerBounds).toEqual({ minX: 0, minY: 0, maxX: 172, maxY: 40 })
     expectNoOwnedDeviceFiles()
+  })
+
+  it('从明确的设备标识码弹窗层级点击允许按钮中心点', async () => {
+    const prompt = '<hierarchy><node text="Please obtain the device identification code permission, please allow."><node text="OK" clickable="true" bounds="[840,1300][960,1380]" /></node></hierarchy>'
+
+    await expect(dismissAndroidDeviceIdentificationDialog({}, deviceId, prompt)).resolves.toBe(true)
+    expect(events).toContain('tap:900,1340')
+    expect(dumpFiles).toHaveLength(0)
   })
 
   it('旧 marker 尚未切换时不截图，等到新 marker 稳定才返回', async () => {
@@ -181,6 +198,26 @@ describe('Android marker 与截图属于同一次稳定采样', () => {
     failDump = 2
     await expect(capture()).rejects.toThrow('dump failed during capture')
     expect(screenshots).toBe(1)
+    expectNoOwnedDeviceFiles()
+  })
+
+  it('UI dump 文件短暂不可见时重做独占采集并清理每次尝试', async () => {
+    uiFileReadFailures = ['No such file or directory']
+
+    await expect(readAndroidUiDump('adb', ['-s', deviceId], {})).resolves.toBe(samples[0])
+
+    expect(dumps).toBe(2)
+    expect(dumpFiles).toHaveLength(2)
+    expect(new Set(dumpFiles).size).toBe(2)
+    expectNoOwnedDeviceFiles()
+  })
+
+  it('UI dump 读取遇到非瞬时错误时不重试并清理独占文件', async () => {
+    uiFileReadFailures = ['Permission denied']
+
+    await expect(readAndroidUiDump('adb', ['-s', deviceId], {})).rejects.toThrow('Permission denied')
+
+    expect(dumps).toBe(1)
     expectNoOwnedDeviceFiles()
   })
 

@@ -9,6 +9,7 @@ import { extractSfcStyleBlocks } from '@/bundlers/vite/generate-bundle/sfc-style
 import { parseVueRequest } from '@/bundlers/vite/query'
 import { cleanUrl, isCSSRequest } from '@/bundlers/vite/utils'
 import { hasTailwindApplyDirective, hasTailwindRootDirectives } from '@/generation/directives'
+import { createWebRpxFinalizerPlugin } from '@/generation/web-rpx-finalizer'
 import { isUniAppXHarmonyOutDir } from '@/uni-app-x/harmony'
 import { shouldEnablePageLocalStyle as isPageLocalStyleFile } from '@/uni-app-x/local-style-matcher'
 import { resolveUniUtsPlatform } from '@/utils'
@@ -210,8 +211,12 @@ export function createUniAppXPlugins(options: CreateUniAppXPluginsOptions): Plug
         isNativeStyle && hasTailwindRoot ? 'tailwind-root' : isNativeStyle ? 'author-apply' : undefined,
       )
       // Web 生成结果已完成目标转换，只生成映射，避免再次套用小程序选择器与变量降级。
+      const shouldFinalizeWebRpx = isWebGeneratorTarget()
+        && getResolvedConfig()?.webRpxFinalizerConfigured === true
       const postcssResult = isWebGeneratorTarget() && typeof generatedCss === 'string' && generatedCss.trim().length > 0
-        ? await postcss().process(styleCode, styleHandlerOptions.postcssOptions.options)
+        ? await postcss(
+            shouldFinalizeWebRpx ? [createWebRpxFinalizerPlugin()] : [],
+          ).process(styleCode, styleHandlerOptions.postcssOptions.options)
         : await styleHandler(styleCode, styleHandlerOptions)
       harmonyApply.rememberSource(sourceCode, id)
       return createUniAppXStyleResult(id, postcssResult)

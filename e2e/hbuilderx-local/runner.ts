@@ -25,7 +25,7 @@ import { createHarmonyDomProbe } from './harmony-dom-probe'
 import { captureHarmonyRuntimeEvidence, waitForHarmonyRuntimeEvidence } from './harmony-runtime'
 import { observeHmrStep } from './hmr-lifecycle'
 import { waitForIosRuntimeEvidence } from './ios-runtime'
-import { captureNativeLog } from './native-log'
+import { captureNativeLog, stripAllowedLogEntries } from './native-log'
 import {
   assertAndroidToolchain,
   assertHarmonyToolchain,
@@ -678,12 +678,21 @@ export async function verifyAppHmrWithHBuilderX(item: AppCase, hooks?: AppRuntim
           directory: path.resolve(runtimeEvidenceRoot, step.name),
           marker: step.markerText,
           previousPid: initialHarmony.pid,
+          ...(item.updateMode === 'native-rebuild' ? { processMode: 'rebuild' as const } : {}),
           timeoutMs: hbuilderxAppTimeoutMs,
           ensureRunning: () => {
             ensureLaunchRunning()
             hmrLifecycle?.assertNoFallback()
           },
         })
+        if (item.updateMode === 'native-rebuild') {
+          hmrLifecycle?.confirmNativeRebuild({
+            afterPid: evidence.afterPid,
+            markerFound: evidence.markerFound,
+            pid: evidence.pid,
+            previousPid: initialHarmony.pid,
+          })
+        }
         process.stdout.write(`${JSON.stringify({ step: step.name, runtimeEvidence: evidence })}\n`)
       }
       if (item.platform === 'app-android' && step.runtime) {
@@ -720,7 +729,9 @@ export async function verifyAppHmrWithHBuilderX(item: AppCase, hooks?: AppRuntim
       process.stdout.write(`[hbuilderx-app-hmr] ${item.name} step=${step.name} ${item.platform === 'app-ios' ? '当轮产物、同步、运行时节点文字与可见样式标记检查通过' : '产物与传输检查通过'}\n`)
     }
     await assertAppOutputHasNoUnsupportedContent(item, hmrOutputRoot)
-    expectNoContent(logs.join(''), item.logNotContains, `${item.name} HBuilderX 日志`)
+    const logContent = logs.join('')
+    expectContent(logContent, item.logNotContainsAllowed ?? [], `${item.name} HBuilderX 允许日志`)
+    expectNoContent(stripAllowedLogEntries(logContent, item.logNotContainsAllowed), item.logNotContains, `${item.name} HBuilderX 日志`)
     expectNoContent(logs.join(''), resolveAppRuntimeLogContract(item).notContains, `${item.name} HBuilderX 渲染模式日志`)
   }
   catch (error) {

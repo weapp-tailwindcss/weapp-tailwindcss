@@ -68,6 +68,7 @@ export async function captureHarmonyRuntimeEvidence(options: HarmonyEvidenceOpti
 }
 
 export async function waitForHarmonyRuntimeEvidence(options: HarmonyEvidenceOptions & {
+  processMode?: 'rebuild' | 'stable'
   previousPid?: string
   timeoutMs: number
   ensureRunning: () => void
@@ -79,10 +80,10 @@ export async function waitForHarmonyRuntimeEvidence(options: HarmonyEvidenceOpti
     await setTimeout(0)
     options.ensureRunning()
     assertHarmonyProcessUnchanged(evidence.pid, evidence.afterPid)
-    if (options.previousPid) {
+    if (options.previousPid && options.processMode !== 'rebuild') {
       assertHarmonyProcessUnchanged(options.previousPid, evidence.pid)
     }
-    if (evidence.markerFound) {
+    if (evidence.markerFound && (!options.previousPid || options.processMode !== 'rebuild' || evidence.pid !== options.previousPid)) {
       return evidence
     }
     await setTimeout(100)

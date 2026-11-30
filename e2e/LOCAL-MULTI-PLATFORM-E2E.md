@@ -328,9 +328,9 @@ App 端同时检查 transformed output、compiled style output 和真实截图�
 
 HMR 必须满足三件事：增量产物包含新 class、运行时页面发生预期变化、前后截图存在可解释的 diff。只有产物变了但截图没变，或截图变了但 marker 不对，都不能判定 HMR 通过。
 
-普通 uni-app Vue3 的 App 用例显式使用 `updateMode: 'native-reload'`：HBuilderX 5.26 在 `app-service.js` 变化时可能全量同步并重启应用生命周期。这类结果单独作为平台原生热重载验收，仍检查本轮产物、运行时和截图，报告记录 `App Launch` 次数，不计入纯 HMR 步数。默认模式仍是 `hmr`，uni-app x 与 Harmony 不自动放宽；两种模式均拒绝更新失败和重装。实现及回归见 `e2e/hbuilderx-local/hmr-lifecycle.ts`、`e2e/hbuilderx-hmr-lifecycle.test.ts` 和 `e2e/demo-visual-update-mode.test.ts`。
+普通 uni-app Vue3 的 App 用例显式使用 `updateMode: 'native-reload'`：HBuilderX 5.26 在 `app-service.js` 变化时可能全量同步并重启应用生命周期。这类结果单独作为平台原生热重载验收，仍检查本轮产物、运行时和截图，报告记录 `App Launch` 次数，不计入纯 HMR 步数。默认模式仍是 `hmr`，uni-app x 与 Harmony 不自动放宽；纯 HMR 与原生热重载均拒绝更新失败和重装。实现及回归见 `e2e/hbuilderx-local/hmr-lifecycle.ts`、`e2e/hbuilderx-hmr-lifecycle.test.ts` 和 `e2e/demo-visual-update-mode.test.ts`。
 
-uni-app x 的 `uni-app-x-vdom-tailwindcss-v4 android` 用例依据[无插件原生对照](../docs/engineering/lessons/pr1316-android-native-reload.md)显式声明 `native-reload`。Issue #1325 新增的 `uni-app-x-vapor-tailwindcss-v4 ios vapor native-reload` 也显式使用该模式：HBuilderX 5.34 的无插件 Vapor bytecode 对照保存后重启，插件四轮样式更新均取得新 token、真实节点和截图，详见[样式来源记录](../docs/engineering/lessons/uni-app-x-vapor-style-snapshot.md)。两项只报告原生重载；VDOM+iOS、Harmony VDOM/Vapor 及其他未声明用例保持严格 HMR，不自动继承声明。
+uni-app x 的 `uni-app-x-vdom-tailwindcss-v4 android` 用例依据[无插件原生对照](../docs/engineering/lessons/pr1316-android-native-reload.md)显式声明 `native-reload`。Issue #1325 新增的 `uni-app-x-vapor-tailwindcss-v4 ios vapor native-reload` 也显式使用该模式：HBuilderX 5.34 的无插件 Vapor bytecode 对照保存后重启，插件四轮样式更新均取得新 token、真实节点和截图，详见[样式来源记录](../docs/engineering/lessons/uni-app-x-vapor-style-snapshot.md)。Harmony Vapor 使用 `native-rebuild`，只有在日志明确包含 `.hap` 构建与安装、设备进程发生变化且本轮 marker 出现时才通过。两项 iOS/Android 只报告原生重载；Harmony VDOM 与其他未声明用例保持严格 HMR。
 
 ## 5. VDOM、Vapor 和 Harmony 特别规则
 

@@ -21,6 +21,20 @@ describe('watch failure diagnostics', () => {
     expect(formatWatchFailure(error)).toContain(error.message)
   })
 
+  it('bounds deeply nested cleanup diagnostics', () => {
+    let error: Error = new Error('deepest provider failure')
+    for (let index = 0; index < 100_000; index++) {
+      error = new Error(`cleanup layer ${index}`, { cause: error })
+    }
+
+    const startedAt = Date.now()
+    const report = formatWatchFailure(error)
+
+    expect(Date.now() - startedAt).toBeLessThan(1000)
+    expect(report).toContain('cleanup layer 99999')
+    expect(report.length).toBeLessThan(2_000_000)
+  })
+
   it.each(['raw failure', undefined, null, 42])('preserves a non-Error failure: %s', (error) => {
     expect(formatWatchFailure(error)).toBe(String(error))
   })

@@ -6,6 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { createCache } from '@/cache'
+import { createWebRpxFinalizerPlugin } from '@/generation/web-rpx-finalizer'
 import { collectUniAppXHarmonyApplyStyleSources, createUniAppXHarmonyApplyGeneratorSource, injectUniAppXHarmonyBundleStyles, injectUniAppXStylePlaceholder } from '@/uni-app-x/style-asset'
 import { createUniAppXAssetTask, createUniAppXPlugins } from '@/uni-app-x/vite'
 import { createUniAppXHarmonyApplyExpander } from '@/uni-app-x/vite/harmony-apply'
@@ -101,6 +102,37 @@ function getHotUpdateHandler(plugin: Plugin | undefined) {
 }
 
 describe('uni-app-x vite plugins', () => {
+  it.each([false, true])('applies the configured Web rpx finalizer in generated style modules (configured=%s)', async (configured) => {
+    const finalizer = createWebRpxFinalizerPlugin()
+    const styleHandler = vi.fn()
+    const plugins = createUniAppXPlugins({
+      appType: 'uni-app-x',
+      customAttributesEntities: [],
+      disabledDefaultTemplateHandler: false,
+      mainCssChunkMatcher: vi.fn(() => true),
+      runtimeState: { readyPromise: Promise.resolve() },
+      styleHandler,
+      generateCss: vi.fn(async () => '.wtu-navbar{width:100rpx;height:100rpx;padding-inline:30rpx}'),
+      jsHandler: vi.fn(),
+      ensureRuntimeClassSet: vi.fn(async () => new Set<string>()),
+      getResolvedConfig: () => ({
+        command: 'build',
+        root: '/project',
+        build: { outDir: 'dist/build/h5', watch: false },
+        webRpxFinalizerConfigured: configured,
+      } as unknown as ResolvedConfig),
+      isWebGeneratorTarget: () => true,
+    })
+    const cssPlugin = plugins.find((plugin): plugin is Plugin => plugin.name === 'weapp-tailwindcss:uni-app-x:css')
+
+    const result = await cssPlugin!.transform?.('@import "tailwindcss";', '/project/main.css')
+
+    expect(result?.code).toBe(configured
+      ? '.wtu-navbar{width:3.125rem;height:3.125rem;padding-inline:0.9375rem}'
+      : '.wtu-navbar{width:100rpx;height:100rpx;padding-inline:30rpx}')
+    expect(styleHandler).not.toHaveBeenCalled()
+  })
+
   it('reuses an authoritative SFC reference for generated local @apply style requests', () => {
     const expander = createUniAppXHarmonyApplyExpander({
       getResolvedConfig: () => undefined,

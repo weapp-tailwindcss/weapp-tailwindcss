@@ -111,6 +111,7 @@ export interface AppCase {
   runtimeNodes?: RuntimeStructureNodeExpectation[]
   harmonyRuntimeTextPairs?: HarmonyRuntimeTextPair[]
   runtime?: AndroidRuntimeStyleExpectation
+  logNotContainsAllowed?: Array<string | RegExp>
   logNotContains?: Array<string | RegExp>
 }
 
@@ -470,6 +471,10 @@ const nativeScopedAuthorLogNotContains = [
   /(?:selector|pseudo).*(?::is|:deep).*(?:invalid|not supported|parse)/i,
   /(?:@apply|@theme|@source).*(?:invalid|not supported|unknown)/i,
   /empty at-rule/i,
+]
+const issue1019NativeScopedSelectorDiagnostics = [
+  /Selector `\.z-paging-probe:is\(\.is-ready, \.is-loading\)` is not supported\. uvue only support classname selector/i,
+  /Selector `\.up-button:is\(\.up-button--primary, \.is-ready\)` is not supported\. uvue only support classname selector/i,
 ]
 const issue1002HarmonyStyleNotContains = issue1002AppOutputNotContains
 function createUniAppAppCases(options: {
@@ -867,6 +872,7 @@ export const uniAppXAppCases: AppCase[] = [
       },
     ],
     runtimeLogContains: ['App Launch'],
+    logNotContainsAllowed: issue1019NativeScopedSelectorDiagnostics,
     logNotContains: [
       ...issue1002AppLogNotContains,
       ...iconifyNativeLogNotContains,
@@ -878,6 +884,8 @@ export const uniAppXAppCases: AppCase[] = [
   {
     name: 'uni-app-x-vdom-tailwindcss-v4 ios',
     platform: 'app-ios',
+    // HBuilderX 5.34 的 VDOM iOS 更新会重启 App，按原生热重载契约验收运行时证据。
+    updateMode: 'native-reload',
     projectDir: 'demo/uni-app-x-vdom-tailwindcss-v4',
     outputDir: '.debug/bundle-post/chunk',
     outputDirCandidates: [
@@ -1011,6 +1019,8 @@ export const uniAppXAppCases: AppCase[] = [
     name: 'uni-app-x-vapor-tailwindcss-v4 harmony vapor',
     renderMode: 'vapor',
     platform: 'app-harmony',
+    // HBuilderX 5.34 会为 Harmony Vapor 重新制作并安装 .hap，按原生重建契约验收。
+    updateMode: 'native-rebuild',
     projectDir: 'demo/uni-app-x-vapor-tailwindcss-v4',
     outputDir: 'unpackage/dist/dev/.app-harmony',
     outputDirCandidates: [

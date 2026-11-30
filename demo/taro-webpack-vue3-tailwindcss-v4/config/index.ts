@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import process from 'node:process'
+import { createRequire } from 'node:module'
 import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin'
 import devConfig from './dev'
@@ -29,6 +30,7 @@ const generator = (officialPostcssParity ? false : {
   },
 }) satisfies UserDefinedOptions['generator']
 const projectRoot = resolve(__dirname, '..')
+const projectRequire = createRequire(resolve(projectRoot, 'package.json'))
 const cssEntries = [
   resolve(projectRoot, 'src/app.css'),
   resolve(projectRoot, 'src/sub-normal/pages/index.css'),
@@ -40,6 +42,11 @@ function disableWebpackDevServerClientOverlay(chain: any) {
     ...(chain.devServer.get('client') ?? {}),
     overlay: false,
   })
+}
+
+function setProjectVueAlias(chain: any) {
+  // Taro Vue3 插件的生产构建不会设置 vue alias，显式绑定项目依赖避免解析到工作区的 Vue2。
+  chain.resolve.alias.set('vue', projectRequire.resolve('vue'))
 }
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
@@ -111,6 +118,7 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
         }
       },
       webpackChain(chain) {
+        setProjectVueAlias(chain)
         chain.resolve.plugin('tsconfig-paths').use(TsconfigPathsPlugin)
         chain.merge({
           plugin: {
@@ -168,6 +176,7 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
       webpackChain(chain) {
         chain.plugins.delete('webpackbar')
         disableWebpackDevServerClientOverlay(chain)
+        setProjectVueAlias(chain)
         chain.resolve.plugin('tsconfig-paths').use(TsconfigPathsPlugin)
         chain.merge({
           plugin: {

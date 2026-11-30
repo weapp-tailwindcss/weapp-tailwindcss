@@ -1,6 +1,7 @@
 import type { SpawnSyncReturns } from 'node:child_process'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readAndroidUiHierarchy } from './hbuilderx-local/android-runtime'
+import { findAndroidDeviceIdentificationPermissionButton } from './hbuilderx-local/android-runtime/ui-hierarchy'
 
 const mocks = vi.hoisted(() => ({ spawn: vi.fn() }))
 vi.mock('node:child_process', async importOriginal => ({
@@ -13,17 +14,30 @@ const staleXml = '<hierarchy rotation="0"><node text="stale marker" /></hierarch
 const sharedPath = '/sdcard/window.xml'
 const otherPath = '/sdcard/another-task.xml'
 const deviceId = 'emulator-current'
+const permissionDialog = '<hierarchy><node text="In order to ensure your normal and safe use, you need to obtain the device identification code use permission, please allow."><node text="CANCEL" clickable="true" bounds="[600,1300][800,1380]" /><node text="OK" clickable="true" enabled="true" bounds="[840,1300][960,1380]" /></node></hierarchy>'
 
 function result(stdout = '', overrides: Partial<SpawnSyncReturns<string>> = {}): SpawnSyncReturns<string> {
   return { pid: 1, output: [null, stdout, ''], status: 0, signal: null, stdout, stderr: '', ...overrides }
 }
 
 describe('Android UI 层级证据采集', () => {
+  it('只从设备标识码权限弹窗提取可点击的允许按钮边界', () => {
+    expect(findAndroidDeviceIdentificationPermissionButton(permissionDialog)).toEqual({
+      bottom: 1380,
+      left: 840,
+      right: 960,
+      top: 1300,
+    })
+    expect(findAndroidDeviceIdentificationPermissionButton(permissionDialog.replace('device identification code', 'camera'))).toBeUndefined()
+    expect(findAndroidDeviceIdentificationPermissionButton(permissionDialog.replace('text="OK" clickable="true" enabled="true"', 'text="OK" clickable="false" enabled="true"'))).toBeUndefined()
+  })
+
   let files: Map<string, string>
   let dumpResult: SpawnSyncReturns<string>
   let catResult: SpawnSyncReturns<string> | undefined
   let cleanupResult: SpawnSyncReturns<string>
   let dumpError: Error | undefined
+  let transientDumpFailures: number
   let createDump: boolean
 
   beforeEach(() => {
@@ -32,6 +46,7 @@ describe('Android UI 层级证据采集', () => {
     catResult = undefined
     cleanupResult = result()
     dumpError = undefined
+    transientDumpFailures = 0
     createDump = true
     mocks.spawn.mockReset().mockImplementation((_command: string, args: string[]) => {
       if (args[0] === 'version') {
@@ -43,6 +58,10 @@ describe('Android UI 层级证据采集', () => {
       if (command === 'uiautomator') {
         if (dumpError) {
           throw dumpError
+        }
+        if (transientDumpFailures > 0) {
+          transientDumpFailures--
+          return result('uiautomator process was killed', { status: 137 })
         }
         if (createDump && dumpResult.status === 0 && !dumpResult.error) {
           files.set(remoteFile, currentXml)
@@ -107,6 +126,21 @@ describe('Android UI 层级证据采集', () => {
     dumpError = new Error('spawn exception')
     await expect(readAndroidUiHierarchy({}, deviceId)).rejects.toBe(dumpError)
     expectOwnedCleanup()
+  })
+
+  it('uiautomator 被 Android 暂时以 137 终止时重试并清理每个独占文件', async () => {
+    transientDumpFailures = 1
+
+    await expect(readAndroidUiHierarchy({}, deviceId)).resolves.toBe(currentXml)
+
+    const calls = shellCalls()
+    const dumpPaths = calls.filter(args => args.includes('uiautomator')).map(args => args.at(-1))
+    expect(dumpPaths).toHaveLength(2)
+    expect(new Set(dumpPaths).size).toBe(2)
+    for (const dumpPath of dumpPaths) {
+      expect(calls).toContainEqual(['-s', deviceId, 'shell', 'rm', '-f', dumpPath])
+      expect(files.has(dumpPath!)).toBe(false)
+    }
   })
 
   it('dump 返回零但没有产生本轮文件时，不能读共享旧文件', async () => {

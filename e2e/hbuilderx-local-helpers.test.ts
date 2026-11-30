@@ -3,7 +3,9 @@ import os from 'node:os'
 import path from 'pathe'
 import { hasScreenshotContentChanged, parseHexColorFromClass, shouldRestoreAndroidRuntime } from './hbuilderx-local/android-runtime'
 import { rewriteAppMarker } from './hbuilderx-local/app-marker'
+import { uniAppXAppCases } from './hbuilderx-local/cases'
 import { createIssue1325IosCase } from './hbuilderx-local/issue-1325'
+import { stripAllowedLogEntries } from './hbuilderx-local/native-log'
 import { appendHmrSourceMutation, createHmrOutputSnapshot, createHmrSourceRestore, haveHmrOutputsChanged } from './hbuilderx-local/source-mutations'
 import { collectMiniProgramStyleFiles } from './hbuilderx-local/styles'
 
@@ -32,6 +34,17 @@ describe('HBuilderX local helpers', () => {
     expect(shouldRestoreAndroidRuntime(debugShell, '')).toBe(false)
     expect(shouldRestoreAndroidRuntime(debugShell, 'adb: process not found')).toBe(false)
     expect(shouldRestoreAndroidRuntime('<node text="issue-1021-runtime" />', '1234')).toBe(false)
+  })
+
+  it('strips only explicitly allowed native diagnostics before negative log checks', () => {
+    const allowed = /Selector `\.z-paging-probe:is\(\.is-ready, \.is-loading\)` is not supported\. uvue only support classname selector/i
+    const diagnostic = 'Selector `.z-paging-probe:is(.is-ready, .is-loading)` is not supported. uvue only support classname selector'
+    const unexpected = 'Selector `.unknown:is(.ready, .loading)` is not supported. uvue only support classname selector'
+    const source = [diagnostic, unexpected, diagnostic].join('\n')
+    const filtered = stripAllowedLogEntries(source, [allowed])
+
+    expect(filtered).toContain(unexpected)
+    expect(filtered).not.toContain('z-paging-probe')
   })
 
   it('restores files after appending HBuilderX HMR source mutations', async () => {
@@ -127,6 +140,11 @@ describe('HBuilderX local helpers', () => {
     finally {
       await fs.rm(root, { force: true, recursive: true })
     }
+  })
+
+  it('按 HBuilderX 5.34 iOS VDOM 的原生热重载生命周期验收', () => {
+    const item = uniAppXAppCases.find(item => item.name === 'uni-app-x-vdom-tailwindcss-v4 ios')
+    expect(item?.updateMode).toBe('native-reload')
   })
 
   it('collects platform style files recursively without assuming output filenames', async () => {

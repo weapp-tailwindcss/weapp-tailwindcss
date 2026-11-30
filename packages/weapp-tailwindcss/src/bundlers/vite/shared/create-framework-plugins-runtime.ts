@@ -19,6 +19,7 @@ import { resolveContextViteRuntimeRefresh } from '@/context/vite-environment'
 import { createDebug } from '@/debug'
 import { hasTailwindRootDirectives } from '@/generation/directives'
 import { hasUserCssLayerBlocks } from '@/generation/user-css'
+import { hasWebRpxFinalizerPlugin } from '@/generation/web-rpx-finalizer'
 import { resolveContextGeneratorConfiguration } from '@/generator/context-options'
 import { createBuiltinViteStyleInjectorPlugins } from '@/style-injector/vite/runtime'
 import { extractCandidatesFromSource } from '@/tailwindcss/candidates'
@@ -230,6 +231,7 @@ function createRuntimePlugins(options: ViteFrameworkRuntimeOptions, frameworkBra
         root: resolvedConfig.root,
         command: resolvedConfig.command,
         build: Object.freeze({ outDir: resolvedConfig.build.outDir, watch: resolvedConfig.build.watch != null }),
+        webRpxFinalizerConfigured: hasWebRpxFinalizerPlugin(resolvedConfig.css?.postcss && typeof resolvedConfig.css.postcss === 'object' ? resolvedConfig.css.postcss.plugins : undefined),
       }),
       getSkylineTypographyResetCss: () => resolveViteSkylineTypographyResetCss(opts, resolveViteStylePlatform(), resolveCurrentGeneratorBranch().isWeb, tailwindcssMajorVersion),
       hmrCssModuleVersions: Object.freeze({
