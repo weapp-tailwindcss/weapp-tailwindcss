@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-10-28T17:36:25.959Z",
+  "generatedAt": "2026-12-01T02:36:23.804Z",
   "locale": "en-US",
   "contentTier": "full",
   "siteUrl": "https://tw.weapp.dev",
@@ -5728,8 +5728,8 @@
       "contentTier": "full",
       "productArea": "showcase",
       "title": "Excellent case display",
-      "description": "The following content comes from Who uses weapp-tailwindcss? , the list is sorted by submission time.",
-      "summary": "The following content comes from Who is using weapp-tailwindcss? , the list is sorted by submission time.",
+      "description": "Cases aggregated from multiple annual showcase issues and sorted by submission time.",
+      "summary": "Cases are aggregated from multiple annual showcase issues and sorted by submission time. New submissions go to the 2026 showcase issue.",
       "url": "/docs/showcase",
       "canonical": "https://tw.weapp.dev/docs/showcase",
       "alternates": {

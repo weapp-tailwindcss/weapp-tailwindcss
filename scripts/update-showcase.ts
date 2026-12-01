@@ -161,6 +161,8 @@ interface ShowcaseConfigEntry {
 }
 
 interface ShowcaseConfig {
+  issues?: number[]
+  activeIssue?: number
   entries?: Record<string, ShowcaseConfigEntry>
 }
 
@@ -173,6 +175,7 @@ const wechatQrScannerPath = path.resolve(repoRoot, 'scripts/scan-wechat-qrcode.p
 const env = process.env as NodeJS.ProcessEnv & {
   SHOWCASE_REPO?: string
   SHOWCASE_ISSUE?: string
+  SHOWCASE_ISSUES?: string
   SHOWCASE_IMAGE_TIMEOUT?: string
   SHOWCASE_IMAGE_RETRY?: string
   SHOWCASE_SKIP_IMAGES?: string
@@ -184,10 +187,44 @@ const env = process.env as NodeJS.ProcessEnv & {
 }
 
 const repo = env.SHOWCASE_REPO ?? 'weapp-tailwindcss/weapp-tailwindcss'
-const issueNumber = Number(env.SHOWCASE_ISSUE ?? '270')
 
-if (Number.isNaN(issueNumber)) {
-  throw new TypeError('SHOWCASE_ISSUE must be a valid number')
+function parseIssueNumbers(value: string | undefined, setting: string): number[] {
+  if (!value?.trim()) {
+    return []
+  }
+
+  const parts = value.split(',').map(part => part.trim())
+  if (parts.some(part => !/^\d+$/.test(part) || Number(part) <= 0 || !Number.isSafeInteger(Number(part)))) {
+    throw new TypeError(`${setting} must contain positive issue numbers separated by commas`)
+  }
+
+  return [...new Set(parts.map(Number))]
+}
+
+function resolveIssueNumbers(config: ShowcaseConfig): number[] {
+  const configured = parseIssueNumbers(env.SHOWCASE_ISSUES, 'SHOWCASE_ISSUES')
+  if (configured.length) {
+    return configured
+  }
+
+  const legacy = parseIssueNumbers(env.SHOWCASE_ISSUE, 'SHOWCASE_ISSUE')
+  if (legacy.length) {
+    return legacy
+  }
+
+  if (config.issues?.some(number => !Number.isSafeInteger(number) || number <= 0)) {
+    throw new TypeError('showcase config issues must contain positive issue numbers')
+  }
+  if (config.activeIssue !== undefined && (!Number.isSafeInteger(config.activeIssue) || config.activeIssue <= 0)) {
+    throw new TypeError('showcase config activeIssue must be a positive issue number')
+  }
+
+  const fromConfig = config.issues ?? []
+  if (config.activeIssue && fromConfig.length && !fromConfig.includes(config.activeIssue)) {
+    throw new TypeError('showcase config activeIssue must be included in issues')
+  }
+
+  return fromConfig.length ? [...new Set(fromConfig)] : [270]
 }
 
 function parseProxyOption(args: string[]): { enabled: boolean, url?: string } {
@@ -219,8 +256,6 @@ function parseProxyOption(args: string[]): { enabled: boolean, url?: string } {
 }
 
 const apiBase = `https://api.github.com/repos/${repo}`
-const issueApiUrl = `${apiBase}/issues/${issueNumber}`
-const commentsApiUrl = `${issueApiUrl}/comments`
 const parsedTimeout = Number(env.SHOWCASE_IMAGE_TIMEOUT ?? '20000')
 const imageTimeoutMs = Number.isFinite(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : 20000
 const parsedAttempts = Number(env.SHOWCASE_IMAGE_RETRY ?? '3')
@@ -383,12 +418,12 @@ async function fetchJson<T>(url: string): Promise<T> {
   return response.json() as Promise<T>
 }
 
-async function fetchAllComments(): Promise<GitHubComment[]> {
+async function fetchAllComments(issueNumber: number): Promise<GitHubComment[]> {
   const results: GitHubComment[] = []
   let page = 1
 
   while (true) {
-    const url = `${commentsApiUrl}?per_page=100&page=${page}`
+    const url = `${apiBase}/issues/${issueNumber}/comments?per_page=100&page=${page}`
     const chunk = await fetchJson<GitHubComment[]>(url)
 
     if (!Array.isArray(chunk) || chunk.length === 0) {
@@ -405,6 +440,21 @@ async function fetchAllComments(): Promise<GitHubComment[]> {
   }
 
   return results
+}
+
+interface ShowcaseSource {
+  issue: GitHubIssue
+  comments: GitHubComment[]
+}
+
+async function fetchShowcaseSources(issueNumbers: number[]): Promise<ShowcaseSource[]> {
+  return Promise.all(issueNumbers.map(async (issueNumber) => {
+    const issueApiUrl = `${apiBase}/issues/${issueNumber}`
+    return {
+      issue: await fetchJson<GitHubIssue>(issueApiUrl),
+      comments: await fetchAllComments(issueNumber),
+    }
+  }))
 }
 
 function sanitizeUrl(value: string | undefined | null): string | null {
@@ -869,7 +919,7 @@ async function downloadImageWithRetry(
 interface UpdateShowcaseOptions {
   root?: string
   skipImages?: boolean
-  loadSource?: () => Promise<{ issue: GitHubIssue, comments: GitHubComment[] }>
+  loadSource?: () => Promise<ShowcaseSource | ShowcaseSource[]>
   download?: typeof downloadImageWithRetry
   rank?: typeof rankShowcaseImagesByMiniProgramCode
 }
@@ -886,11 +936,28 @@ export async function updateShowcase(options: UpdateShowcaseOptions = {}) {
   const skipImageDownload = options.skipImages ?? /^1|true$/i.test(env.SHOWCASE_SKIP_IMAGES ?? '')
   const download = options.download ?? downloadImageWithRetry
   const rank = options.rank ?? rankShowcaseImagesByMiniProgramCode
-  console.log(`🔄 Fetching issue #${issueNumber} from ${repo}...`)
-  const { issue, comments } = await (options.loadSource?.() ?? (async () => ({ issue: await fetchJson<GitHubIssue>(issueApiUrl), comments: await fetchAllComments() }))())
-  console.log(`📥 Received ${comments.length} comments, parsing entries...`)
-
   const config = await loadShowcaseConfig(showcaseConfigPath)
+  const issueNumbers = resolveIssueNumbers(config)
+  console.log(`🔄 Fetching issues ${issueNumbers.map(number => `#${number}`).join(', ')} from ${repo}...`)
+  const loadedSource = await (options.loadSource?.() ?? fetchShowcaseSources(issueNumbers))
+  const sources = Array.isArray(loadedSource) ? loadedSource : [loadedSource]
+  if (!sources.length) {
+    throw new Error('No showcase issue sources were found.')
+  }
+
+  const activeIssueNumber = config.activeIssue ?? issueNumbers.at(-1)
+  const activeSource = sources.find((source) => {
+    const match = source.issue.html_url.match(/\/issues\/(\d+)(?:$|[?#])/)
+    return match?.[1] === String(activeIssueNumber)
+  }) ?? sources.at(-1)!
+  const commentsById = new Map<number, GitHubComment>()
+  for (const comment of sources.flatMap(source => source.comments)) {
+    if (!commentsById.has(comment.id)) {
+      commentsById.set(comment.id, comment)
+    }
+  }
+  const comments = [...commentsById.values()]
+  console.log(`📥 Received ${comments.length} comments from ${sources.length} issues, parsing entries...`)
 
   const parsed = comments
     .map(comment => parseComment(comment))
@@ -1005,8 +1072,8 @@ export async function updateShowcase(options: UpdateShowcaseOptions = {}) {
       })
     }
 
-    const catalog = renderShowcaseCatalog(issue.html_url, generatedEntries, new Date().toISOString())
-    const mdxContent = renderShowcaseMarkdown(issue, generatedEntries)
+    const catalog = renderShowcaseCatalog(activeSource.issue.html_url, generatedEntries, new Date().toISOString())
+    const mdxContent = renderShowcaseMarkdown(activeSource.issue, generatedEntries, sources.length)
     return { catalog, markdown: mdxContent }
   })
   console.log('✅ Showcase 图片、共享目录和中文正文已一起更新。')

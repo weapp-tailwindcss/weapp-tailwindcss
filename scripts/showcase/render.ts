@@ -68,11 +68,18 @@ export function renderShowcaseCatalog(issueUrl: string, entries: ShowcaseSourceE
 }
 
 /** MDX 只保存可翻译正文；结构化字段不能再进入机器翻译链路。 */
-export function renderShowcaseMarkdown(issue: { title: string, html_url: string }, entries: ShowcaseSourceEntry[]) {
+export function renderShowcaseMarkdown(issue: { title: string, html_url: string }, entries: ShowcaseSourceEntry[], sourceIssueCount = 1) {
+  const sourceDescription = '多个年度投稿 Issue'
+  const contentDescription = sourceIssueCount > 1
+    ? `以下内容汇总自${sourceDescription}，列表顺序按照提交时间排序。当前投稿入口为 [${issue.title}](${issue.html_url})。`
+    : `以下内容来自 [${issue.title}](${issue.html_url})，列表顺序按照提交时间排序。`
+  const frontmatterDescription = sourceIssueCount > 1
+    ? `以下内容汇总自${sourceDescription}，列表顺序按照提交时间排序。`
+    : `以下内容来自 ${issue.title}，列表顺序按照提交时间排序。`
   const lines = [
     '---',
     'title: 优秀案例展示',
-    `description: 以下内容来自 ${issue.title}，列表顺序按照提交时间排序。`,
+    `description: ${frontmatterDescription}`,
     'keywords:',
     ...['优秀案例展示', 'showcase', 'weapp-tailwindcss', 'tailwindcss', '小程序', '微信小程序', 'uni-app', 'taro', 'mpx'].map(keyword => `  - ${keyword}`),
     '---',
@@ -82,7 +89,7 @@ export function renderShowcaseMarkdown(issue: { title: string, html_url: string 
     '',
     '# 优秀案例展示',
     '',
-    `以下内容来自 [${issue.title}](${issue.html_url})，列表顺序按照提交时间排序。`,
+    contentDescription,
     '',
     '<ShowcaseIndex />',
     '',

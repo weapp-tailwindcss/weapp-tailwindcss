@@ -1,6 +1,6 @@
 {
-  "issueUrl": "https://github.com/weapp-tailwindcss/weapp-tailwindcss/issues/270",
-  "generatedAt": "2026-11-30T03:16:42.181Z",
+  "issueUrl": "https://github.com/weapp-tailwindcss/weapp-tailwindcss/issues/1378",
+  "generatedAt": "2026-12-01T02:27:48.509Z",
   "entries": [
     {
       "id": "1893805052",
@@ -414,6 +414,52 @@
         {
           "src": "/img/showcase/017.汉字派/02-微信图片-20261128134603-119-139.jpg",
           "alt": "微信图片_20261128134603_119_139"
+        }
+      ]
+    },
+    {
+      "id": "7275444093",
+      "name": "口袋里的词典",
+      "createdAt": "2026-11-30T10:19:52Z",
+      "commentUrl": "https://github.com/weapp-tailwindcss/weapp-tailwindcss/issues/270#issuecomment-7275444093",
+      "authorLogin": "mengxianghan",
+      "authorUrl": "https://github.com/mengxianghan",
+      "primaryImage": {
+        "src": "/img/showcase/018.口袋里的词典/01-7a6654146b38efd4f9c8e8a4fa4b62c2.jpg",
+        "alt": "7a6654146b38efd4f9c8e8a4fa4b62c2"
+      },
+      "screenshots": [
+        {
+          "src": "/img/showcase/018.口袋里的词典/02-18cfe5dcf2728b60cb575596478d4bbb.jpg",
+          "alt": "18cfe5dcf2728b60cb575596478d4bbb"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/03-1a945e6fa7dd8b1319bdce408a6bc25b.jpg",
+          "alt": "1a945e6fa7dd8b1319bdce408a6bc25b"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/04-bcfb90fc0b93ed8c4db7e9d1ff6077ac.jpg",
+          "alt": "bcfb90fc0b93ed8c4db7e9d1ff6077ac"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/05-8ed27b77246b000e79a4d072170a33ab.jpg",
+          "alt": "8ed27b77246b000e79a4d072170a33ab"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/06-c564ff4c907b6b3bd21587498c6c6958.jpg",
+          "alt": "c564ff4c907b6b3bd21587498c6c6958"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/07-c3e6af149185bd62b00e405250e67424.jpg",
+          "alt": "c3e6af149185bd62b00e405250e67424"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/08-2fe6ae9eb75b89a8f06fba6cfc385cbd.jpg",
+          "alt": "2fe6ae9eb75b89a8f06fba6cfc385cbd"
+        },
+        {
+          "src": "/img/showcase/018.口袋里的词典/09-ea94b59e6fa87bba413c16dbae829f16.jpg",
+          "alt": "ea94b59e6fa87bba413c16dbae829f16"
         }
       ]
     }

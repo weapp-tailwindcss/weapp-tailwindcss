@@ -14,8 +14,8 @@ const websiteRoot = fileURLToPath(new URL('..', import.meta.url))
 
 it('双语描述、标题全集与共享案例一致，所有共享图片真实存在', async () => {
   await checkShowcase(websiteRoot)
-  expect(showcaseCatalog.entries).toHaveLength(17)
-  expect(showcaseCatalog.entries.flatMap(entry => [entry.primaryImage, ...entry.screenshots])).toHaveLength(54)
+  expect(showcaseCatalog.entries).toHaveLength(18)
+  expect(showcaseCatalog.entries.flatMap(entry => [entry.primaryImage, ...entry.screenshots])).toHaveLength(63)
 })
 
 it('本地化只改变展示文本，案例身份和图片 URL 保持原样', () => {
@@ -142,6 +142,10 @@ it('生成共享资源和中文正文时不复制本地化字段或改写资源�
   expect(markdown).not.toContain('/img/showcase/')
   expect(markdown).not.toContain('title={')
   expect(markdown).toContain('<!-- 该文件由 scripts/update-showcase.ts 自动生成，维护命令：pnpm showcase:update。 -->')
+
+  const aggregatedMarkdown = renderShowcaseMarkdown(issue, entries, 2)
+  expect(aggregatedMarkdown).toContain('以下内容汇总自多个年度投稿 Issue')
+  expect(aggregatedMarkdown).toContain('当前投稿入口为 [案例来源](https://github.com/example/repo/issues/1)')
 })
 
 it.each([

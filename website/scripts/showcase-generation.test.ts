@@ -25,6 +25,37 @@ it('跳过下载按稳定 ID 复用已发布选择，名称与远端顺序变化
   expect(await readFile(f.markdownFile, 'utf8')).toContain('保留中文描述。')
 })
 
+it('汇总多个投稿 Issue，按评论 ID 去重并把投稿入口指向当前年度 Issue', async () => {
+  const f = await fixture([1, 2])
+  const currentIssue = {
+    title: '2026 年用户作品展示',
+    html_url: 'https://github.com/example/repo/issues/42',
+    updated_at: '2026-10-16T00:00:00Z',
+  }
+  const sharedComment = comment(1)
+  const currentComment = {
+    ...comment(2),
+    html_url: 'https://github.com/example/repo/issues/42#issuecomment-2',
+  }
+  await writeFile(f.configFile, JSON.stringify({ issues: [1, 42], activeIssue: 42 }))
+  await f.translations([1, 2])
+
+  await updateShowcase({
+    root: f.root,
+    skipImages: true,
+    loadSource: async () => [
+      { issue: currentIssue, comments: [currentComment, sharedComment] },
+      { issue, comments: [sharedComment] },
+    ],
+  })
+
+  const catalog = await catalogAt(f.catalogFile)
+  expect(catalog.entries.map(entry => entry.id)).toEqual(['1', '2'])
+  expect(catalog.entries[0]?.commentUrl).toBe(sharedComment.html_url)
+  expect(catalog.issueUrl).toBe(currentIssue.html_url)
+  expect(await readFile(f.markdownFile, 'utf8')).toContain('当前投稿入口为 [2026 年用户作品展示]')
+})
+
 it.each(['missing', 'new', 'remote', 'empty', 'duplicate', 'symlink'])('跳过下载遇到 %s 资产或身份时在任何产物改写之前失败', async (failure) => {
   const f = await fixture()
   if (failure === 'missing') {

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-11-03T15:52:25.129Z",
+  "generatedAt": "2026-12-01T02:30:00.960Z",
   "locale": "zh-CN",
   "contentTier": "full",
   "siteUrl": "https://tw.weapp.dev/zh-cn",
@@ -5888,8 +5888,8 @@
       "contentTier": "full",
       "productArea": "showcase",
       "title": "优秀案例展示",
-      "description": "以下内容来自 谁在使用 weapp-tailwindcss ？，列表顺序按照提交时间排序。",
-      "summary": "以下内容来自 谁在使用 weapp-tailwindcss ？，列表顺序按照提交时间排序。",
+      "description": "以下内容汇总自多个年度投稿 Issue，列表顺序按照提交时间排序。",
+      "summary": "以下内容汇总自多个年度投稿 Issue，列表顺序按照提交时间排序。当前投稿入口为 2026 年用户作品展示。",
       "url": "/zh-cn/docs/showcase",
       "canonical": "https://tw.weapp.dev/zh-cn/docs/showcase",
       "alternates": {

@@ -102,7 +102,7 @@ pnpm --filter @weapp-tailwindcss/website verify:domain-migration
 
 ## Showcase 数据同步
 
-`docs/showcase` 页面由 `scripts/update-showcase.ts` 生成，会从 [issue #270](https://github.com/sonofmagic/weapp-tailwindcss/issues/270) 采集最新的文本与截图/二维码。脚本会把 **所有** 附件下载到 `website/static/img/showcase/<序号.小程序名称>/` 下：页面优先把识别到的小程序码/二维码作为主图展示，其余图片全部收起到作品截图里，可通过配置文件手动筛选或隐藏。只有填写了「小程序名称」字段的评论才会被收录，其余会在脚本执行时输出警告。
+`docs/showcase` 页面由 `scripts/update-showcase.ts` 生成，会从 `website/docs/showcase/config.json` 中配置的多个年度 Issue 采集文本与截图/二维码。脚本会把 **所有** 附件下载到 `website/static/img/showcase/<序号.小程序名称>/` 下：页面优先把识别到的小程序码/二维码作为主图展示，其余图片全部收起到作品截图里，可通过配置文件手动筛选或隐藏。只有填写了「小程序名称」字段的评论才会被收录，其余会在脚本执行时输出警告。
 
 ```bash
 # 在仓库根目录执行
@@ -111,6 +111,18 @@ pnpm showcase:update
 
 > 建议在运行前导出 `GITHUB_TOKEN`（或 `GH_TOKEN`）以提升 GitHub API 额度。脚本会清空 `website/static/img/showcase` 后重新下载所有图片，因此请勿在该目录放置其他静态资源。你也可以在 CI/cron 中周期性执行上面的命令，让官网自动获得最新的展示内容。
 
+年度入口配置在 `website/docs/showcase/config.json`：
+
+```json
+{
+  "issues": [270, 1378],
+  "activeIssue": 1378,
+  "entries": {}
+}
+```
+
+`issues` 保留历史原始记录和当前投稿入口，`activeIssue` 决定官网索引中的投稿链接。新的一年创建投稿 Issue 后，把编号追加到 `issues` 并更新 `activeIssue`，旧 Issue 保留为归档记录。
+
 若本机安装了 Python 版 OpenCV contrib（例如 `opencv-contrib-python-headless`），同步脚本会调用 `scripts/scan-wechat-qrcode.py`，优先用 `cv2.wechat_qrcode_WeChatQRCode` 识别普通二维码，并用 OpenCV 图形特征检测微信小程序码。未安装 OpenCV 时脚本会自动降级为图片尺寸兜底，不会阻塞页面生成。
 
 可选环境变量：
@@ -118,7 +130,8 @@ pnpm showcase:update
 - `SHOWCASE_SKIP_IMAGES=1`：仅更新文案，跳过图片下载（比如在无外网的环境调试）。
 - `SHOWCASE_IMAGE_TIMEOUT=20000`：单张图片的超时时间，单位 ms。
 - `SHOWCASE_IMAGE_RETRY=3`：下载失败时的重复次数。
-- `SHOWCASE_REPO`、`SHOWCASE_ISSUE`：若需要同步其他仓库/Issue，可覆盖默认值 `weapp-tailwindcss/weapp-tailwindcss` 与 `270`。
+- `SHOWCASE_REPO`：若需要同步其他仓库，可覆盖默认值 `weapp-tailwindcss/weapp-tailwindcss`。
+- `SHOWCASE_ISSUES`：临时覆盖配置文件中的多个 Issue 编号，使用逗号分隔，例如 `270,1378`。保留 `SHOWCASE_ISSUE` 作为单 Issue 兼容入口。
 - `SHOWCASE_PROXY`：需要走代理抓取 GitHub API/图片时设置，例如 `SHOWCASE_PROXY=http://127.0.0.1:7890`。若未设置则会自动默认 `http://127.0.0.1:7890`，再依次尝试读取 `HTTPS_PROXY` / `HTTP_PROXY`。
 
 ### 手动控制展示的作品 & 图片
