@@ -123,6 +123,23 @@ pnpm showcase:update
 
 `issues` 保留历史原始记录和当前投稿入口，`activeIssue` 决定官网索引中的投稿链接。新的一年创建投稿 Issue 后，把编号追加到 `issues` 并更新 `activeIssue`，旧 Issue 保留为归档记录。
 
+### 年度投稿 Issue 规范
+
+- 统一使用 `showcase` 标签，方便筛选年度入口和归档。
+- 当前投稿 Issue 标题使用 `YYYY 年用户作品展示`，归档 Issue 标题追加 `（归档）`。
+- 每条评论按下面的字段填写，并保留 `小程序名称` 字段名。`小程序名称` 和图片是官网收录所需字段，其余字段可按需提供。
+
+```md
+- 小程序名称：
+- 介绍：
+- 链接：
+- GitHub（可选）：
+- 联系方式（可选）：
+
+![二维码](https://example.com/qrcode.png)
+![截图-1](https://example.com/screenshot-1.png)
+```
+
 若本机安装了 Python 版 OpenCV contrib（例如 `opencv-contrib-python-headless`），同步脚本会调用 `scripts/scan-wechat-qrcode.py`，优先用 `cv2.wechat_qrcode_WeChatQRCode` 识别普通二维码，并用 OpenCV 图形特征检测微信小程序码。未安装 OpenCV 时脚本会自动降级为图片尺寸兜底，不会阻塞页面生成。
 
 可选环境变量：
