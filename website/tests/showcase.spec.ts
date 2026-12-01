@@ -92,6 +92,63 @@ for (const locale of ['en', 'zh-cn']) {
       expect(scrollWidth).toBeLessThanOrEqual(viewportWidth + 1)
     })
 
+    test('keeps image preview stable while the pointer leaves the card', async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 1000 })
+      await navigateWebsite(page, new URL(`${route}#showcase-5969274603`, baseURL).toString())
+
+      const card = page.locator('article.showcase-card').filter({ has: page.locator('h3[id="showcase-5969274603"]') })
+      const imageButton = card.locator('.showcase-card__image-button--code')
+      await expect(imageButton).toBeVisible()
+      await imageButton.click()
+
+      const lightbox = page.locator('.showcase-card__lightbox')
+      await expect(lightbox).toHaveCount(1)
+      await expect(lightbox).toBeVisible()
+
+      const lightboxPlacement = await lightbox.evaluate(element => ({
+        insideCard: Boolean(element.closest('.showcase-card')),
+        parent: element.parentElement?.tagName,
+        position: getComputedStyle(element).position,
+      }))
+      expect(lightboxPlacement).toEqual({ insideCard: false, parent: 'BODY', position: 'fixed' })
+
+      await lightbox.locator('img').click()
+      await expect(lightbox).toHaveCount(1)
+
+      const initialImage = await lightbox.locator('img').boundingBox()
+      expect(initialImage).not.toBeNull()
+      await page.evaluate(() => {
+        const root = document.documentElement
+        root.dataset.showcasePreviewMutations = '0'
+        const observer = new MutationObserver((records) => {
+          const count = Number(root.dataset.showcasePreviewMutations ?? 0)
+          const mutations = records.reduce((total, record) => total + record.addedNodes.length + record.removedNodes.length, 0)
+          root.dataset.showcasePreviewMutations = String(count + mutations)
+        })
+        observer.observe(document.body, { childList: true, subtree: true })
+      })
+
+      for (const position of [[10, 10], [1430, 990], [720, 500]] as const) {
+        await page.mouse.move(position[0], position[1], { steps: 20 })
+        await expect(lightbox).toBeVisible()
+        const currentImage = await lightbox.locator('img').boundingBox()
+        expect(currentImage).not.toBeNull()
+        expect(Math.abs((currentImage?.x ?? 0) - (initialImage?.x ?? 0))).toBeLessThan(0.5)
+        expect(Math.abs((currentImage?.y ?? 0) - (initialImage?.y ?? 0))).toBeLessThan(0.5)
+      }
+
+      const mutationCount = await page.evaluate(() => Number(document.documentElement.dataset.showcasePreviewMutations ?? 0))
+      expect(mutationCount).toBe(0)
+
+      await lightbox.click({ position: { x: 10, y: 10 } })
+      await expect(lightbox).toHaveCount(0)
+
+      await imageButton.click()
+      await expect(lightbox).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(lightbox).toHaveCount(0)
+    })
+
     test('keeps every translated link and image tied to the shared catalog', async ({ page }, testInfo) => {
       await navigateWebsite(page, new URL(route, baseURL).toString())
       await expect(page.locator('.showcase-card')).toHaveCount(catalog.entries.length)

@@ -1,5 +1,6 @@
 import { useCurrentSiteLocale } from '@site/src/i18n/runtime'
 import { useEffect, useId, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 type ShowcaseImage = {
   src: string
@@ -86,6 +87,30 @@ export default function ShowcaseCard({
   const panelId = useId()
   const hasScreenshots = screenshots.length > 0
   const titleContent = titleHref ? <a href={titleHref}>{title}</a> : title
+  const preview = previewImage && typeof document !== 'undefined'
+    ? createPortal(
+        <div
+          className="showcase-card__lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={locale === 'en' ? `Image preview: ${previewImage.alt || title}` : `图片预览：${previewImage.alt || title}`}
+          onClick={() => setPreviewImage(null)}
+        >
+          <button
+            type="button"
+            className="showcase-card__lightbox-close"
+            onClick={() => setPreviewImage(null)}
+            aria-label={locale === 'en' ? 'Close image preview' : '关闭图片预览'}
+          >
+            ×
+          </button>
+          <div className="showcase-card__lightbox-frame" onClick={event => event.stopPropagation()}>
+            <img src={previewImage.src} alt={previewImage.alt || title} />
+          </div>
+        </div>,
+        document.body,
+      )
+    : null
 
   useEffect(() => {
     if (!previewImage) {
@@ -193,27 +218,7 @@ export default function ShowcaseCard({
         ) : null}
       </div>
 
-      {previewImage ? (
-        <div
-          className="showcase-card__lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={locale === 'en' ? `Image preview: ${previewImage.alt || title}` : `图片预览：${previewImage.alt || title}`}
-          onClick={() => setPreviewImage(null)}
-        >
-          <button
-            type="button"
-            className="showcase-card__lightbox-close"
-            onClick={() => setPreviewImage(null)}
-            aria-label={locale === 'en' ? 'Close image preview' : '关闭图片预览'}
-          >
-            ×
-          </button>
-          <div className="showcase-card__lightbox-frame" onClick={event => event.stopPropagation()}>
-            <img src={previewImage.src} alt={previewImage.alt || title} />
-          </div>
-        </div>
-      ) : null}
+      {preview}
     </article>
   )
 }
