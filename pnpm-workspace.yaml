@@ -487,3 +487,4 @@ patchedDependencies:
   '@mpxjs/webpack-plugin@2.11.1': patches/@mpxjs__webpack-plugin@2.11.1.patch
   webpack-virtual-modules@0.6.2: patches/webpack-virtual-modules@0.6.2.patch
   postcss-preset-env@11.6.3: patches/postcss-preset-env@11.6.3.patch
+  '@tarojs/rn-runner@4.3.1': patches/@tarojs__rn-runner@4.3.1.patch

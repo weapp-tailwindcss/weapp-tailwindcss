@@ -1,10 +1,10 @@
 import type { NativeCaseReceipt } from '../../examples/react-native-expo/src/compatibility/protocol'
-import { NATIVE_CAPTURE_TIMEOUT } from './capture-budget'
+import { NATIVE_CAPTURE_TIMEOUT, NATIVE_PAIR_CAPTURE_TIMEOUT } from './capture-budget'
 
 /** 不接受旧单帧证据、跳号或超出原判定预算的连续帧声明。 */
 export function validateNativeFrameSequence(receipt: NativeCaseReceipt) {
   const capture = receipt.capture
-  if (capture?.version !== 1 || capture.timeoutMs !== NATIVE_CAPTURE_TIMEOUT || !Array.isArray(capture.frames) || capture.frames.length < 2) {
+  if (capture?.version !== 1 || ![NATIVE_CAPTURE_TIMEOUT, NATIVE_PAIR_CAPTURE_TIMEOUT].includes(capture.timeoutMs) || !Array.isArray(capture.frames) || capture.frames.length < 2) {
     throw new Error('Native capture requires fresh consecutive frame evidence')
   }
   let previousEnd = 0
@@ -13,7 +13,8 @@ export function validateNativeFrameSequence(receipt: NativeCaseReceipt) {
     const expectedName = `${receipt.artifact.name.slice(0, -4)}-frame-${index + 1}.png`
     if (frame.index !== index + 1 || frame.artifact?.name !== expectedName || !/^[\w.-]+$/.test(expectedName)
       || !/^[a-f\d]{64}$/.test(frame.artifact.sha256) || !Number.isSafeInteger(frame.artifact.byteLength) || frame.artifact.byteLength < 100
-      || times.some((time, position) => !Number.isFinite(time) || time < (position ? times[position - 1]! : previousEnd) || time >= NATIVE_CAPTURE_TIMEOUT)
+      || times.some((time, position) => !Number.isFinite(time) || time < (position ? times[position - 1]! : previousEnd) || time >= capture.timeoutMs)
+      || frame.assessedAtMs - frame.startedAtMs >= NATIVE_CAPTURE_TIMEOUT
       || !Array.isArray(frame.checkpoints) || frame.checkpoints.length !== 3
       || (frame.assessmentReusedFromFrame !== undefined
         ? index === 0 || frame.assessmentReusedFromFrame !== index || frame.decodedAtMs !== undefined

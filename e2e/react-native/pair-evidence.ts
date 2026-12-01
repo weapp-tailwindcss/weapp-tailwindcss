@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { PNG } from 'pngjs'
-import { NATIVE_CAPTURE_TIMEOUT } from './capture-budget'
+import { NATIVE_CAPTURE_TIMEOUT, NATIVE_PAIR_CAPTURE_TIMEOUT } from './capture-budget'
 import { validateNativeFrameSequence } from './frame-contract'
 import { assertRuntimeIdentity, runtimeIdentity, validateRuntimeIdentity, validateRuntimeInstallation } from './installation-evidence'
 import { assessNativePair } from './pair-assessment'
@@ -21,7 +21,7 @@ export async function captureNativePair(pair: NativePairEvidence, options: {
   runId: string
   artifacts: string
   cancelSignal?: AbortSignal
-  capture: (filename: string) => Promise<string>
+  capture: (filename: string, cancelSignal: AbortSignal) => Promise<string>
 }): Promise<NativeCaseReceipt> {
   validateRuntimeIdentity(pair.runtimeInstallation)
   if (pair.runId !== options.runId || !/^[\w.-]+$/.test(pair.id) || !/^[\w.-]+$/.test(pair.phase) || !/^[\w.-]+$/.test(pair.revision)) {
@@ -35,12 +35,27 @@ export async function captureNativePair(pair: NativePairEvidence, options: {
     const frames: NativeCaptureFrame[] = []
     let previous: { contents: Buffer, checkpoints: ReturnType<typeof assessNativePair>, index: number } | undefined
     let consecutive = 0
-    const deadline = Date.now() + NATIVE_CAPTURE_TIMEOUT
+    const deadline = Date.now() + NATIVE_PAIR_CAPTURE_TIMEOUT
     while (Date.now() < deadline) {
       options.cancelSignal?.throwIfAborted()
       const frame = diagnostics.beginFrame()
       const frameName = nativeFrameName(name, frame.index)
-      const file = await options.capture(frameName)
+      const frameController = new AbortController()
+      const abortFrame = () => frameController.abort(options.cancelSignal?.reason)
+      options.cancelSignal?.addEventListener('abort', abortFrame, { once: true })
+      if (options.cancelSignal?.aborted) {
+        abortFrame()
+      }
+      const frameTimer = setTimeout(() => frameController.abort(new Error(`Native screenshot frame exceeded ${NATIVE_CAPTURE_TIMEOUT}ms`)), NATIVE_CAPTURE_TIMEOUT)
+      let file: string
+      try {
+        file = await options.capture(frameName, frameController.signal)
+        frameController.signal.throwIfAborted()
+      }
+      finally {
+        clearTimeout(frameTimer)
+        options.cancelSignal?.removeEventListener('abort', abortFrame)
+      }
       options.cancelSignal?.throwIfAborted()
       frame.capturedAtMs = diagnostics.elapsed()
       if (path.resolve(file) !== path.resolve(options.artifacts, frameName)) {
@@ -100,7 +115,7 @@ export async function captureNativePair(pair: NativePairEvidence, options: {
       phase: pair.phase,
       checkpoints: previous.checkpoints,
       artifact: { ...frames.at(-1)!.artifact, name },
-      capture: { version: 1, timeoutMs: NATIVE_CAPTURE_TIMEOUT, frames },
+      capture: { version: 1, timeoutMs: NATIVE_PAIR_CAPTURE_TIMEOUT, frames },
     }
     validateNativeFrameSequence(receipt)
     diagnostics.stage('write-receipt')

@@ -2,7 +2,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { NativeCaseReceipt, NativePairEvidence, NativeRuntimeIdentity, NativeSemanticDiagnostic, ReactNativePlatform, ReactNativeReport } from '../../examples/react-native-expo/src/compatibility/protocol'
 import { Buffer } from 'node:buffer'
 import { nativeFixtures } from '../../examples/react-native-expo/src/compatibility/protocol'
-import { createNativeCaptureBudget } from './capture-budget'
+import { createNativeCaptureBudget, NATIVE_PAIR_CAPTURE_TIMEOUT } from './capture-budget'
 import { awaitCaptureCleanup } from './capture-cleanup'
 import { assertRuntimeIdentity, runtimeIdentity, validateRuntimeIdentity, validateRuntimeInstallation } from './installation-evidence'
 import { assertScrollTransition } from './scroll-sequence'
@@ -39,7 +39,7 @@ export function createSemanticReporter<Envelope extends ReportEnvelope = ReportE
   let previousPublication: string | undefined
   let expectedPublication: NativeRuntimeIdentity['publication'] | undefined
   const registeredCases = Object.values(nativeFixtures).reduce((count, fixture) => count + (fixture.phases?.length ?? 1), 0)
-  let captureBudget = createNativeCaptureBudget(registeredCases)
+  let captureBudget = createNativeCaptureBudget(registeredCases, NATIVE_PAIR_CAPTURE_TIMEOUT)
   let previousCaptureElapsed = 0
   let reportCompletion: Promise<void> | undefined
   let reportFailure: { error: unknown } | undefined
@@ -285,7 +285,7 @@ export function createSemanticReporter<Envelope extends ReportEnvelope = ReportE
       scrolls.clear()
       revisions.add(next)
       previousCaptureElapsed += captureBudget.elapsed()
-      captureBudget = createNativeCaptureBudget(registeredCases)
+      captureBudget = createNativeCaptureBudget(registeredCases, NATIVE_PAIR_CAPTURE_TIMEOUT)
     },
     captureElapsed: () => previousCaptureElapsed + captureBudget.elapsed(),
     capturePending: () => pending || diagnosticWrites.size > 0 || captureBudget.pending(),

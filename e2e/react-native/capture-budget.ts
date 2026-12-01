@@ -1,8 +1,9 @@
 export const NATIVE_CAPTURE_TIMEOUT = 10_000
+export const NATIVE_PAIR_CAPTURE_TIMEOUT = NATIVE_CAPTURE_TIMEOUT * 2
 export const NATIVE_CAPTURE_DRAIN_TIMEOUT = 5_000
 
-/** 只抵扣已认证宿主操作的实际区间；每个已登记用例最多占用既有的 10 秒。 */
-export function createNativeCaptureBudget(registeredCases: number) {
+/** 只抵扣已认证宿主操作的实际区间；双帧采集分别受单帧与总预算约束。 */
+export function createNativeCaptureBudget(registeredCases: number, timeoutMs = NATIVE_CAPTURE_TIMEOUT) {
   let elapsed = 0
   let started: number | undefined
   let captures = 0
@@ -44,7 +45,7 @@ export function createNativeCaptureBudget(registeredCases: number) {
       finally { clearTimeout(timer) }
     },
     elapsed() {
-      return elapsed + (started === undefined ? 0 : Math.min(NATIVE_CAPTURE_TIMEOUT, Math.max(0, performance.now() - started)))
+      return elapsed + (started === undefined ? 0 : Math.min(timeoutMs, Math.max(0, performance.now() - started)))
     },
     async capture<T>(operation: (cancelSignal: AbortSignal) => Promise<T>): Promise<T> {
       if (inFlight) {
@@ -58,7 +59,7 @@ export function createNativeCaptureBudget(registeredCases: number) {
       }
       captures++
       started = performance.now()
-      const deadline = started + NATIVE_CAPTURE_TIMEOUT
+      const deadline = started + timeoutMs
       const activeController = controller = new AbortController()
       inFlight = true
       completion = undefined
@@ -86,7 +87,7 @@ export function createNativeCaptureBudget(registeredCases: number) {
           owned,
           new Promise<never>((_resolve, reject) => {
             const expire = () => {
-              const error = new Error(`Native semantic host capture exceeded ${NATIVE_CAPTURE_TIMEOUT}ms`)
+              const error = new Error(`Native semantic host capture exceeded ${timeoutMs}ms`)
               activeController.abort(error)
               reject(error)
             }
@@ -101,8 +102,8 @@ export function createNativeCaptureBudget(registeredCases: number) {
           }),
         ])
         activeController.signal.throwIfAborted()
-        if (performance.now() - started >= NATIVE_CAPTURE_TIMEOUT) {
-          const error = new Error(`Native semantic host capture exceeded ${NATIVE_CAPTURE_TIMEOUT}ms`)
+        if (performance.now() - started >= timeoutMs) {
+          const error = new Error(`Native semantic host capture exceeded ${timeoutMs}ms`)
           activeController.abort(error)
           throw error
         }
@@ -116,7 +117,7 @@ export function createNativeCaptureBudget(registeredCases: number) {
       }
       finally {
         clearTimeout(timer)
-        elapsed += Math.min(NATIVE_CAPTURE_TIMEOUT, Math.max(0, performance.now() - started))
+        elapsed += Math.min(timeoutMs, Math.max(0, performance.now() - started))
         started = undefined
         logicalFinished = true
         if (ownedSettled) {

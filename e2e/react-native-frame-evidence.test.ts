@@ -5,6 +5,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { PNG } from 'pngjs'
 import { describe, expect, it, vi } from 'vitest'
+import { NATIVE_CAPTURE_TIMEOUT, NATIVE_PAIR_CAPTURE_TIMEOUT } from './react-native/capture-budget'
+import { validateNativeFrameSequence } from './react-native/frame-contract'
 import { syntheticRuntimeInstallation } from './react-native/installation-fixture'
 import { captureNativePair, validateNativeArtifacts } from './react-native/pair-evidence'
 import { captureWebScreenshot } from './react-native/web-capture'
@@ -51,6 +53,39 @@ async function withCapture(action: (context: { directory: string, pair: NativePa
 }
 
 describe('连续帧原件与真实截图', () => {
+  it('两张未超单帧上限的慢截图可共用双帧总预算', () => withCapture(async ({ directory, pair, png }) => {
+    const now = vi.spyOn(Date, 'now').mockReturnValue(0)
+    let frame = 0
+    const capture = vi.fn(async (name: string, signal: AbortSignal) => {
+      signal.throwIfAborted()
+      const filename = path.join(directory, name)
+      await fs.writeFile(filename, png)
+      frame++
+      now.mockReturnValue(frame * (NATIVE_CAPTURE_TIMEOUT - 500))
+      return filename
+    })
+
+    const receipt = await captureNativePair(pair, { runId: pair.runId, artifacts: directory, capture })
+
+    expect(capture).toHaveBeenCalledTimes(2)
+    expect(receipt.capture.timeoutMs).toBe(NATIVE_PAIR_CAPTURE_TIMEOUT)
+    expect(receipt.capture.frames.at(-1)!.assessedAtMs).toBeLessThan(NATIVE_PAIR_CAPTURE_TIMEOUT)
+    expect(() => validateNativeFrameSequence({ ...receipt, capture: { ...receipt.capture, timeoutMs: NATIVE_CAPTURE_TIMEOUT } })).not.toThrow()
+  }))
+
+  it('挂起的单帧仍受 10 秒上限约束', () => withCapture(async ({ directory, pair }) => {
+    const originalSetTimeout = globalThis.setTimeout
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation((callback, timeout, ...args) => {
+      return originalSetTimeout(callback, timeout === NATIVE_CAPTURE_TIMEOUT ? 0 : timeout, ...args)
+    })
+    const capture = vi.fn((_name: string, signal: AbortSignal) => new Promise<string>((_resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+    }))
+
+    await expect(captureNativePair(pair, { runId: pair.runId, artifacts: directory, capture })).rejects.toThrow(`Native screenshot frame exceeded ${NATIVE_CAPTURE_TIMEOUT}ms`)
+    expect(capture).toHaveBeenCalledOnce()
+  }))
+
   it('相同字节仍截图两次并保留两份原件，仅复用同 pair 上一帧的计算', () => withCapture(async ({ directory, pair, png }) => {
     const read = vi.spyOn(PNG.sync, 'read')
     const capture = vi.fn(async (name: string) => {

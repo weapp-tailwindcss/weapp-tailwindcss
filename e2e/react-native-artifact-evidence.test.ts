@@ -6,6 +6,7 @@ import path from 'node:path'
 import { PNG } from 'pngjs'
 import { describe, expect, it, vi } from 'vitest'
 import { androidPairCoordinates } from './react-native/android-window'
+import { NATIVE_CAPTURE_TIMEOUT, NATIVE_PAIR_CAPTURE_TIMEOUT } from './react-native/capture-budget'
 import { syntheticRuntimeInstallation } from './react-native/installation-fixture'
 import { captureNativePair, validateNativeArtifacts } from './react-native/pair-evidence'
 import { createSemanticReporter } from './react-native/semantic-reporter'
@@ -55,7 +56,7 @@ describe('原生宿主截图证据', () => {
         const file = path.join(directory, name)
         await fs.writeFile(file, pixels())
         frames++
-        now.mockReturnValue(frames === lateFrame ? 10_001 : 9_000)
+        now.mockReturnValue(frames === lateFrame ? NATIVE_PAIR_CAPTURE_TIMEOUT + 1 : NATIVE_CAPTURE_TIMEOUT - 1_000)
         return file
       })
       await expect(captureNativePair(pair, { runId: pair.runId, artifacts: directory, capture })).rejects.toThrow(/two consecutive/)
@@ -68,7 +69,7 @@ describe('原生宿主截图证据', () => {
         revision: pair.revision,
         id: pair.id,
         phase: pair.phase,
-        timeoutMs: 10_000,
+        timeoutMs: NATIVE_PAIR_CAPTURE_TIMEOUT,
         status: 'failed',
         stage: 'assess-screenshot',
       })
@@ -113,17 +114,17 @@ describe('原生宿主截图证据', () => {
     const outcome = capturing.catch(error => error as Error)
     try {
       await pending
-      controller.abort(new Error('host capture exceeded 10000ms'))
+      controller.abort(new Error('host capture was cancelled'))
       // 外层预算可能先返回，诊断必须在取消通知内落盘，不能依赖挂起截图完成。
       const diagnostic = JSON.parse(await fs.readFile(`${file}.capture.json`, 'utf8'))
-      expect(diagnostic).toMatchObject({ status: 'failed', stage: 'capture-screenshot', consecutive: 1, error: 'Error: host capture exceeded 10000ms' })
+      expect(diagnostic).toMatchObject({ status: 'failed', stage: 'capture-screenshot', consecutive: 1, error: 'Error: host capture was cancelled' })
       expect(diagnostic.frames).toHaveLength(2)
       expect(diagnostic.frames[0]).toMatchObject({ index: 1, consecutive: 1, byteLength: pixels().length })
       expect(diagnostic.frames[0].checkpoints.every((item: { passed: boolean }) => item.passed)).toBe(true)
       expect(diagnostic.frames[1]).toMatchObject({ index: 2 })
       expect(diagnostic.frames[1].capturedAtMs).toBeUndefined()
       release()
-      expect(await outcome).toMatchObject({ message: 'host capture exceeded 10000ms' })
+      expect(await outcome).toMatchObject({ message: 'host capture was cancelled' })
       await expect(fs.stat(`${file}.json`)).rejects.toMatchObject({ code: 'ENOENT' })
       expect(JSON.parse(await fs.readFile(`${file}.capture.json`, 'utf8'))).toEqual(diagnostic)
     }
@@ -148,7 +149,7 @@ describe('原生宿主截图证据', () => {
       const file = path.join(directory, 'case-baseline-background-color-default.png')
       await fs.writeFile(file, PNG.sync.write(image))
       await expect(captureNativePair(pair, { runId: pair.runId, artifacts: directory, capture: async (name) => {
-        now.mockReturnValue(10_001)
+        now.mockReturnValue(NATIVE_PAIR_CAPTURE_TIMEOUT + 1)
         const frameFile = path.join(directory, name)
         await fs.copyFile(file, frameFile)
         return frameFile

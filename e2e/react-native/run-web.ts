@@ -51,12 +51,12 @@ const semanticReporter = createSemanticReporter<ReportEnvelope>({ runId, catalog
     runId,
     artifacts,
     cancelSignal,
-    capture: async (name) => {
+    capture: async (name, frameSignal) => {
       if (!semanticPage) {
         throw new Error('Web semantic page is not ready')
       }
       const file = path.join(artifacts, name)
-      return captureWebScreenshot(semanticPage, file, cancelSignal)
+      return captureWebScreenshot(semanticPage, file, frameSignal)
     },
   })
 }, {

@@ -7,7 +7,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 import YAML from 'yaml'
-import { NATIVE_CAPTURE_DRAIN_TIMEOUT, NATIVE_CAPTURE_TIMEOUT } from './react-native/capture-budget'
+import { NATIVE_CAPTURE_DRAIN_TIMEOUT, NATIVE_CAPTURE_TIMEOUT, NATIVE_PAIR_CAPTURE_TIMEOUT } from './react-native/capture-budget'
 import { createExpoNativeEnvironment } from './react-native/native-environment'
 import { stopOwnedProcess } from './react-native/process'
 
@@ -80,6 +80,7 @@ it('iOS 验证 ARM 宿主及匹配的 CoreSimulator，保留 18.5 模拟器与�
   expect(ios.steps.some((step: { run?: string }) => step.run === 'pnpm e2e:react-native:ios')).toBe(true)
   expect(ios.steps.every((step: Record<string, unknown>) => !step['continue-on-error'])).toBe(true)
   expect(NATIVE_CAPTURE_TIMEOUT).toBe(10_000)
+  expect(NATIVE_PAIR_CAPTURE_TIMEOUT).toBe(20_000)
   expect(NATIVE_CAPTURE_DRAIN_TIMEOUT).toBe(5_000)
 })
 

@@ -1,7 +1,7 @@
 import type { NativeCheckpoint, NativePairEvidence } from '../../examples/react-native-expo/src/compatibility/protocol'
 import { writeFileSync } from 'node:fs'
 import process from 'node:process'
-import { NATIVE_CAPTURE_TIMEOUT } from './capture-budget'
+import { NATIVE_PAIR_CAPTURE_TIMEOUT } from './capture-budget'
 
 type CaptureStage = 'write-pair' | 'capture-screenshot' | 'read-screenshot' | 'decode-screenshot' | 'assess-screenshot' | 'wait-for-next-frame' | 'write-receipt'
 
@@ -42,7 +42,7 @@ export function createPairCaptureDiagnostics(pair: NativePairEvidence, filename:
         id: pair.id,
         phase: pair.phase,
         platform: pair.platform,
-        timeoutMs: NATIVE_CAPTURE_TIMEOUT,
+        timeoutMs: NATIVE_PAIR_CAPTURE_TIMEOUT,
         status: 'failed',
         stage,
         elapsedMs: elapsed(),

@@ -119,7 +119,7 @@ const semanticReporter = createSemanticReporter<ReportEnvelope>({ runId, catalog
     const window = await execa('adb', ['-s', semanticDevice, 'exec-out', 'cat', '/sdcard/window.xml'], { cancelSignal, forceKillAfterDelay: 1_000 })
     pair = androidPairCoordinates(window.stdout, pair)
   }
-  return captureNativePair(pair, { runId, artifacts, cancelSignal, capture: name => capture(name, semanticDevice, cancelSignal) })
+  return captureNativePair(pair, { runId, artifacts, cancelSignal, capture: (name, frameSignal) => capture(name, semanticDevice, frameSignal) })
 }, {
   clientToken,
   diagnostic: createNativeDiagnosticWriter(artifacts),
