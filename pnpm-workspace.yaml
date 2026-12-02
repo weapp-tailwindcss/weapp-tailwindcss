@@ -117,6 +117,7 @@ overrides:
   request@2.88.2>form-data: 2.5.6
   oxfmt@0.35.0>tinypool: 2.1.2
   '@docusaurus/core@3.10.2>tinypool': 2.1.2
+  # PostCSS 8.5.34 的 Ubuntu HMR RSS 反向复测超出门禁，复测通过前固定 8.5.33。
   '@docusaurus/bundler>postcss': 8.5.33
   '@docusaurus/cssnano-preset>postcss': 8.5.33
   '@docusaurus/theme-classic>postcss': 8.5.33
