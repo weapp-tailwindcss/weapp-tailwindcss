@@ -8,7 +8,7 @@
 
 根 `pnpm-workspace.yaml` 的正式 catalog 和根 `package.json` 的直接开发依赖已刷新，主要变化如下。
 
-- PostCSS `8.5.33` 升至 `8.5.34`，同步更新 Docusaurus 使用的 PostCSS `8.5.34`。
+- PostCSS 运行时 catalog 经过 `8.5.34` 评估后保留在 `8.5.33`，Docusaurus peer override 同步固定为 `8.5.33`。Ubuntu Benchmark 反向复测显示 `8.5.34` 会使 weapp-vite 小程序 HMR RSS 增长约 `9–11%`，`8.5.33` 版本的门禁通过。待上游修复或独立复测满足退出条件后再升级。
 - Oxc npm 包、`@oxc-project/types` 和 Rust native crate 已从 `0.160` 升至 `0.161`，Rust AST 访问逻辑已按 Oxc 0.161 的对象属性节点拆分完成迁移。
 - `tailwind-merge` `3.7.1` 升至 `3.7.3`，`tailwind-variants` `4.0.2` 升至 `4.1.0`。
 - ESLint `10.15` 升至 `10.16`，Vitest `5.1.1` 升至 `5.1.2`，Playwright `1.65.1` 升至 `1.65.2`。
@@ -106,6 +106,7 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 - Playwright `1.65.2` 升级同步到 React Native、CSS compatibility 和 Website SEO 三条 workflow 的官方 `v1.65.2-noble` 镜像及 digest；CI 预装镜像合同测试 13 项通过。
 - Docusaurus PostCSS peer override 修复后，`pnpm --filter @weapp-tailwindcss/website build` 的中英文生产构建均通过，`website/scripts/docusaurus-versions.test.mjs` 与 `website/scripts/check-config-docs.test.mjs` 共 5 项通过。
 - repoctl `6.6.12` 将多个原生包的 version-only 说明合并为分组维护条目；同步更新 release-notes 回归断言，`packages/weapp-tailwindcss/test/ci/repoctl-release-notes.test.ts` 2 项通过。
+- Benchmark 诊断记录：`weapp-vite 7.13.0` 与 `PostCSS 8.5.34` 组合在 Ubuntu 的 HMR RSS 反向确认中失败；临时回退 weapp-vite 到 `7.12.0` 仍失败，固定 PostCSS `8.5.33` 后该 shard 通过。正式分支保留 weapp-vite `7.13.0`，仅保留 PostCSS 性能 pin。
 
 ## Release 与后续
 
