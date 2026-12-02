@@ -89,7 +89,7 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 
 ### 未通过或未执行
 
-- website build 受 Docusaurus provider 错误阻塞，见上文。
+- website build 已通过。此前失败的根因是 Docusaurus 专用 PostCSS override 仍固定在 `8.5.32`，与本轮 catalog `8.5.34` 形成两套 plugin-content-docs peer 实例，SSG 时主题组件读取了不同的 React context。三个 Docusaurus override 已统一到 `8.5.34`，英文和中文生产构建均通过。
 - `pnpm native:artifacts:verify` 读取到本机忽略目录中旧的 Oxc `0.160` 绑定 metadata，sourceDigest 与当前源码不一致。仓库规则禁止提交或手工改写本地二进制和摘要，跨平台 binding 需要 CI native 矩阵重新生成。
 - 本轮扩展预检的微信 IDE、HBuilderX、iOS、Android、Harmony、Web、Rust 和 runtime 工具检查已通过，但 Chrome computer-use 证据未能按仓库格式保存。`verify` 因缺少 `computer-use.json` 失败，后续系统截图捕获到用户微信窗口，不能作为本轮证据。预检报告位于 `e2e/.artifacts/preflight/2c543403-17d6-46b6-93a1-91829b5f0ac1`。
 - 由于 computer-use 预检失败，完整 demo workflow、设备阶段、全端 E2E 和完整 static 矩阵没有启动。五个代表性 `E2E_PROJECT_FILTER` static 命令曾被启动，但仓库入口仍收集完整 475 项测试并在共享 watchdog 上停留，已结束本次任务启动的进程，没有形成通过结论。
@@ -104,9 +104,10 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 - `pnpm e2e:demo:matrix weapp-vite-tailwindcss-v4:weapp --update` 完整生产与 HMR 轮次通过，随后以禁止更新模式复验通过。静态产物与原语义基线相同，没有产生快照 diff。
 - 构建时 weapp-vite 提示当前 `runner` config loader 将在 Vite 9 移除；Vite 8.4.1 构建成功，该弃用提示记录为后续升级提示。
 - Playwright `1.65.2` 升级同步到 React Native、CSS compatibility 和 Website SEO 三条 workflow 的官方 `v1.65.2-noble` 镜像及 digest；CI 预装镜像合同测试 13 项通过。
+- Docusaurus PostCSS peer override 修复后，`pnpm --filter @weapp-tailwindcss/website build` 的中英文生产构建均通过，`website/scripts/docusaurus-versions.test.mjs` 与 `website/scripts/check-config-docs.test.mjs` 共 5 项通过。
 
 ## Release 与后续
 
 `pnpm release status` 已运行。除已有 `.changeset/warm-maps-add.md`、`.changeset/web-css-compat-policy.md` 和 `.changeset/web-official-css-parity.md` 外，本轮新增 `.changeset/native-oxc-161-migrate.md`，覆盖 Oxc native 迁移及固定发布组。根开发工具、website、benchmark、`packages/postcss-calc` 开发依赖和独立模板依赖更新不会触发 `create-weapp-vite` 联动。
 
-weapp-vite 7.13.0 对应 demo 已完成定向 static/HMR 基线复验。其他受影响 demo 的静态基线和全端验收仍需在预检证据恢复后执行。website Docusaurus provider 错误和跨平台 native binding 仍需在对应环境处理，不能由本轮已通过的包构建和模板 smoke 代替。
+weapp-vite 7.13.0 对应 demo 已完成定向 static/HMR 基线复验。其他受影响 demo 的静态基线和全端验收仍需在预检证据恢复后执行。跨平台 native binding 仍需在对应环境处理，不能由本轮已通过的包构建和模板 smoke 代替。

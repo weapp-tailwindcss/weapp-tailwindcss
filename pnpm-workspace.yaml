@@ -117,9 +117,9 @@ overrides:
   request@2.88.2>form-data: 2.5.6
   oxfmt@0.35.0>tinypool: 2.1.2
   '@docusaurus/core@3.10.2>tinypool': 2.1.2
-  '@docusaurus/bundler>postcss': 8.5.32
-  '@docusaurus/cssnano-preset>postcss': 8.5.32
-  '@docusaurus/theme-classic>postcss': 8.5.32
+  '@docusaurus/bundler>postcss': 8.5.34
+  '@docusaurus/cssnano-preset>postcss': 8.5.34
+  '@docusaurus/theme-classic>postcss': 8.5.34
   # Mpx HMR 的 Watchpack 2.6.4 在 Linux CI 中触发稳定 RSS 回归，等待上游修复后再评估升级。
   watchpack: 2.6.3
   weapp-vite>weapp-tailwindcss: workspace:*
