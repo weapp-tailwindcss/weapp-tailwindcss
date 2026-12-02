@@ -478,7 +478,7 @@
     "vite5": "npm:vite@^5.4.21",
     "vite6": "npm:vite@^6.4.5",
     "vite7": "npm:vite@^7.3.7",
-    "vite8": "npm:vite@^8.3.5",
+    "vite8": "npm:vite@^8.4.1",
     "vitest": "catalog:vitest",
     "weapp-tailwindcss": "workspace:*",
     "weapp-tailwindcss-children": "catalog:weappChildren",

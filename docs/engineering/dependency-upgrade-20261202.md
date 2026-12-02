@@ -13,7 +13,7 @@
 - `tailwind-merge` `3.7.1` 升至 `3.7.3`，`tailwind-variants` `4.0.2` 升至 `4.1.0`。
 - ESLint `10.15` 升至 `10.16`，Vitest `5.1.1` 升至 `5.1.2`，Playwright `1.65.1` 升至 `1.65.2`。
 - `repoctl` `6.6.4` 升至 `6.6.12`，Wrangler `4.168` 升至 `4.170`，`weapp-ide-cli` `6.4.6` 升至 `6.4.8`。
-- weapp-vite 从 `7.10.0` 升至正式版 `7.12.2`，同步解析 `wevu@7.12.2`、`@weapp-vite/ast@7.12.2`、`devframe@1.4.0` 和 `@devframes/agentic@1.4.0`。`@weapp-vite/miniprogram-automator` 已是 `1.5.8` 最新正式版。
+- weapp-vite 从 `7.10.0` 升至正式版 `7.13.0`，同步解析 `wevu@7.13.0`、`@weapp-vite/ast@7.13.0`、devframe `1.4.0` 和 `@devframes/agentic@1.4.0`，并将 Vite 8 catalog 升至 `8.4.1`、Rolldown 兼容覆盖升至 `1.3.4`。`@weapp-vite/miniprogram-automator` 已是 `1.5.8` 最新正式版。
 - Oxc、PostCSS selector parser、autoprefixer、lru-cache、Rsbuild、Node 类型、Iconify、baseline-browser-mapping、undici、commitlint 与仓库维护的 ESLint/Stylelint 配置同步刷新。
 - Lynx Rspeedy 范围从 `^0.19.0` 更新为 `^0.19.1`。
 - `packages/postcss-calc` 的 `eslint-config-prettier` 从 `10.1.8` 升至 `10.1.9`。
@@ -55,13 +55,13 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 ### 已是最新或已对齐
 
 - 根 workspace、website、benchmark、`packages/postcss-calc` 和 7 个模板的依赖声明与锁文件已同步。
-- Tailwind CSS `4.3.5`、Sass `1.107.1`、Storybook `10.6.8`、weapp-vite `7.12.2` 已按当前兼容矩阵核对。
+- Tailwind CSS `4.3.5`、Sass `1.107.1`、Storybook `10.6.8`、weapp-vite `7.13.0` 已按当前兼容矩阵核对。
 - Taro、Mpx、React Native、Vite 和 uni-app 的多代工具链继续保留各自的 catalog、patch 和 fixture 边界。
 
 ### 保留
 
 - Sass 与 `sass-embedded` 保留 `1.107.1`。更高版本的 Windows weapp-vite 分包 smoke 仍会进入 pure-JS fallback，并出现 `Dispatcher closed before compilation completed`。退出条件是上游修复并通过 Windows Node 22/24 的独立分包编译。
-- Storybook 保留 `10.6.8`。weapp-vite 已从 `7.10.0` 升至正式版 `7.12.2`，并继续使用已验证的 Rolldown `1.2.19` 覆盖。
+- Storybook 保留 `10.6.8`。weapp-vite 已从 `7.10.0` 升至正式版 `7.13.0`，并同步使用 Vite `8.4.1` 与 Rolldown `1.3.4`。
 - Taro、Mpx、React Native、Vite 与历史 Tailwind 兼容 fixture 保留其精确版本和 patch。升级这些版本需要分别通过对应的 Webpack、HMR、Harmony、原生和旧版兼容回归。
 - `templates/uni-app-webpack-tailwindcss-v4` 保留 UVM 推荐的 Vue 2/Webpack 正式配套，不与现代 uni-app 项目混用。
 
@@ -93,10 +93,19 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 - `pnpm native:artifacts:verify` 读取到本机忽略目录中旧的 Oxc `0.160` 绑定 metadata，sourceDigest 与当前源码不一致。仓库规则禁止提交或手工改写本地二进制和摘要，跨平台 binding 需要 CI native 矩阵重新生成。
 - 本轮扩展预检的微信 IDE、HBuilderX、iOS、Android、Harmony、Web、Rust 和 runtime 工具检查已通过，但 Chrome computer-use 证据未能按仓库格式保存。`verify` 因缺少 `computer-use.json` 失败，后续系统截图捕获到用户微信窗口，不能作为本轮证据。预检报告位于 `e2e/.artifacts/preflight/2c543403-17d6-46b6-93a1-91829b5f0ac1`。
 - 由于 computer-use 预检失败，完整 demo workflow、设备阶段、全端 E2E 和完整 static 矩阵没有启动。五个代表性 `E2E_PROJECT_FILTER` static 命令曾被启动，但仓库入口仍收集完整 475 项测试并在共享 watchdog 上停留，已结束本次任务启动的进程，没有形成通过结论。
-- 没有更新 e2e static 快照。临时采集产生的非依赖语义差异已撤销，工作树中不保留生成物。
+- 其余 demo 的全量 static 基线和多端验证仍未执行。此前临时采集产生的非依赖语义差异已撤销，工作树中不保留对应生成物。
+
+### weapp-vite 7.13.0 定向复验
+
+- npm registry 查询确认 `weapp-vite@7.13.0` 为当前 latest；workspace 和 canonical 模板冻结安装均通过。升级后的 Vite/Rolldown 解析为 `vite@8.4.1`、`rolldown@1.3.4`。
+- `pnpm --filter @weapp-tailwindcss-demo/weapp-vite-tailwindcss-v4 build` 通过；输出主包 518 KB，独立分包 3.18 KB，普通分包 2.88 KB，packageA 731 B，packageB 896 B。
+- weapp-vite 引擎、运行时与关闭契约测试 3 个文件、20 项通过；demo 的 `e2e/weapp-vite-tailwindcss-v4.test.ts` 5 项通过。
+- canonical 模板构建 smoke 2 项通过，`starter/weapp-vite` 构建 smoke 2 项通过。
+- `pnpm e2e:demo:matrix weapp-vite-tailwindcss-v4:weapp --update` 完整生产与 HMR 轮次通过，随后以禁止更新模式复验通过。静态产物与原语义基线相同，没有产生快照 diff。
+- 构建时 weapp-vite 提示当前 `runner` config loader 将在 Vite 9 移除；Vite 8.4.1 构建成功，该弃用提示记录为后续升级提示。
 
 ## Release 与后续
 
 `pnpm release status` 已运行。除已有 `.changeset/warm-maps-add.md`、`.changeset/web-css-compat-policy.md` 和 `.changeset/web-official-css-parity.md` 外，本轮新增 `.changeset/native-oxc-161-migrate.md`，覆盖 Oxc native 迁移及固定发布组。根开发工具、website、benchmark、`packages/postcss-calc` 开发依赖和独立模板依赖更新不会触发 `create-weapp-vite` 联动。
 
-提交前仍需在预检证据恢复后重新生成受影响 demo 的 static 基线，并重新执行不更新模式验证。website Docusaurus provider 错误和跨平台 native binding 仍需在对应环境处理，不能由本轮已通过的包构建和模板 smoke 代替。
+weapp-vite 7.13.0 对应 demo 已完成定向 static/HMR 基线复验。其他受影响 demo 的静态基线和全端验收仍需在预检证据恢复后执行。website Docusaurus provider 错误和跨平台 native binding 仍需在对应环境处理，不能由本轮已通过的包构建和模板 smoke 代替。
