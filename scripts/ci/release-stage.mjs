@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url'
 const stages = new Set(['plan', 'verify', 'prepare', 'upload', 'confirm', 'finalize'])
 const releaseBranches = new Set(['main', 'alpha', 'beta', 'rc', 'next'])
 const fullShaPattern = /^[a-f\d]{40}$/i
+const finalizeRetryDelays = [10_000, 30_000]
 
 /**
  * 验证只能消费已提交源码，不能把生成文件或已有暂存改动交给 repoctl 的版本提交。
@@ -86,6 +87,29 @@ async function pinDriver(headSha) {
   process.stdout.write(`已固定工作流 ${headSha} 的发布 driver：${driver}\n`)
 }
 
+/**
+ * GitHub refs 写入可能在短暂的最终一致性窗口返回 422。finalize 具备 durable checkpoint，失败后可安全重试。
+ * @param {string} stage 发布阶段。
+ * @param {{ command: string, args: string[], options: import('node:child_process').SpawnSyncOptions }} invocation 阶段调用配置。
+ * @param {{ spawn?: typeof spawnSync, sleep?: (milliseconds: number) => Promise<void> }} [hooks] 测试用的进程和等待替身。
+ */
+export async function runStage(stage, invocation, { spawn = spawnSync, sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)) } = {}) {
+  const attempts = stage === 'finalize' ? finalizeRetryDelays.length + 1 : 1
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const result = spawn(invocation.command, invocation.args, invocation.options)
+    if (result.error) {
+      throw result.error
+    }
+    if (result.status === 0 || attempt === attempts - 1) {
+      return result
+    }
+    const delay = finalizeRetryDelays[attempt]
+    process.stderr.write(`Release finalize failed; retrying in ${delay / 1000}s (${attempt + 2}/${attempts})\n`)
+    await sleep(delay)
+  }
+  throw new Error(`Release ${stage} did not return a result`)
+}
+
 async function main() {
   const args = process.argv.slice(2)
   if (args.length !== 1 || (!stages.has(args[0]) && args[0] !== '--pin')) {
@@ -100,10 +124,7 @@ async function main() {
   if (['verify', 'prepare'].includes(args[0])) {
     assertCleanReleaseSource(args[0], headSha)
   }
-  const result = spawnSync(invocation.command, invocation.args, invocation.options)
-  if (result.error) {
-    throw result.error
-  }
+  const result = await runStage(args[0], invocation)
   process.exitCode = result.status ?? 1
   if (args[0] === 'verify' && result.status === 0) {
     assertCleanReleaseSource('verify', headSha)
