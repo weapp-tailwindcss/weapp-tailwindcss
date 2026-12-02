@@ -117,9 +117,9 @@ overrides:
   request@2.88.2>form-data: 2.5.6
   oxfmt@0.35.0>tinypool: 2.1.2
   '@docusaurus/core@3.10.2>tinypool': 2.1.2
-  '@docusaurus/bundler>postcss': 8.5.34
-  '@docusaurus/cssnano-preset>postcss': 8.5.34
-  '@docusaurus/theme-classic>postcss': 8.5.34
+  '@docusaurus/bundler>postcss': 8.5.33
+  '@docusaurus/cssnano-preset>postcss': 8.5.33
+  '@docusaurus/theme-classic>postcss': 8.5.33
   # Mpx HMR 的 Watchpack 2.6.4 在 Linux CI 中触发稳定 RSS 回归，等待上游修复后再评估升级。
   watchpack: 2.6.3
   weapp-vite>weapp-tailwindcss: workspace:*
@@ -250,9 +250,9 @@ catalogs:
   miniApiTypings:
     miniprogram-api-typings: ^5.3.1
   postcss85:
-    postcss: ^8.5.34
+    postcss: 8.5.33
   postcss85tilde:
-    postcss: ^8.5.34
+    postcss: 8.5.33
   postcssComment2:
     postcss-comment: ^2.0.0
   postcssRem:
@@ -394,7 +394,7 @@ catalogs:
   websiteTooling:
     dotenv: ^18.0.10
   docusaurusPostcss:
-    postcss: 8.5.34
+    postcss: 8.5.33
   lynxFixture:
     '@lynx-js/react': 0.129.4
     '@lynx-js/react-rsbuild-plugin': 0.22.4
