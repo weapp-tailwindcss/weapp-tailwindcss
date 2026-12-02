@@ -123,7 +123,7 @@ overrides:
   # Mpx HMR 的 Watchpack 2.6.4 在 Linux CI 中触发稳定 RSS 回归，等待上游修复后再评估升级。
   watchpack: 2.6.3
   weapp-vite>weapp-tailwindcss: workspace:*
-  weapp-vite@7.10.0>rolldown: 1.2.19
+  weapp-vite@7.12.2>rolldown: 1.2.19
   vite@8.3.5>rolldown: 1.2.19
   eslint-config-taro@4.3.1>@typescript-eslint/parser: 8.72.1
   eslint-config-taro@4.3.1>@typescript-eslint/eslint-plugin: 8.72.1
@@ -135,7 +135,7 @@ overrides:
 
 catalogs:
   autoprefixer10:
-    autoprefixer: ^10.7.0
+    autoprefixer: ^10.7.1
   buildUtilities:
     '@parcel/watcher': ^2.6.0
     debug: ~4.4.3
@@ -145,19 +145,19 @@ catalogs:
     htmlparser2: ^12.0.0
     local-pkg: 1.2.1
     lightningcss: ^1.33.0
-    lru-cache: 11.5.3
+    lru-cache: 11.5.4
     magic-string: ^1.4.5
     micromatch: ^4.0.8
     pathe: ^2.0.3
     picocolors: ^1.1.1
     postcss-load-config: ^6.0.1
-    postcss-selector-parser: 7.1.7
+    postcss-selector-parser: 7.2.1
     vite-plugin-dts: ^4.5.4
     yaml: ^2.9.1
   compilerUtilities:
     comment-json: ^5.0.0
-    '@oxc-project/types': ^0.160.0
-    oxc-parser: ^0.160.0
+    '@oxc-project/types': ^0.161.0
+    oxc-parser: ^0.161.0
     oxc-walker: ^1.1.1
     semver: ~7.8.6
   lilconfig315:
@@ -168,19 +168,19 @@ catalogs:
     postcss-scss: ^4.0.9
     postcss-value-parser: ^4.2.0
   runtimeVariants:
-    tailwind-variants: ^4.0.2
+    tailwind-variants: ^4.1.0
   runtimeLodash:
     lodash.castarray: ^4.4.0
     lodash.isplainobject: ^4.0.6
     lodash.merge: ^4.6.2
   tooling:
-    '@icebreakers/commitlint-config': ^4.1.6
-    '@icebreakers/eslint-config': ^8.0.21
-    '@icebreakers/stylelint-config': ^6.0.6
+    '@icebreakers/commitlint-config': ^4.1.8
+    '@icebreakers/eslint-config': ^8.0.24
+    '@icebreakers/stylelint-config': ^6.0.9
     ci-info: ^4.5.0
     del: ^9.0.1
     execa: ^9.6.1
-    repoctl: ^6.6.4
+    repoctl: ^6.6.12
     tar: ^7.5.23
     traverse: ^0.6.14
     turbo: ^2.11.13
@@ -199,7 +199,7 @@ catalogs:
   babelRuntime7284tilde:
     '@babel/runtime': ^7.29.10
   baselineBrowserMapping:
-    baseline-browser-mapping: ^2.11.39
+    baseline-browser-mapping: ^2.11.41
   classVarianceAuthority:
     class-variance-authority: ^0.7.1
   clsx:
@@ -226,7 +226,7 @@ catalogs:
   egoistTailwindcssIcons:
     '@egoist/tailwindcss-icons': ^1.9.2
   eslint10:
-    eslint: ^10.15.0
+    eslint: ^10.16.0
   eslint9Mpx:
     eslint: 9.39.5
   eslintPluginReact:
@@ -237,9 +237,9 @@ catalogs:
     '@iconify-json/bi': ^1.2.7
     '@iconify-json/line-md': ^1.2.16
     '@iconify-json/logos': ^1.2.21
-    '@iconify-json/lucide': ^1.2.159
+    '@iconify-json/lucide': ^1.2.163
     '@iconify-json/mdi': ^1.2.3
-    '@iconify-json/mdi-light': ^1.2.2
+    '@iconify-json/mdi-light': ^1.2.3
     '@iconify-json/svg-spinners': ^1.2.4
   inquirerPrompts:
     '@inquirer/prompts': ^8.8.1
@@ -250,9 +250,9 @@ catalogs:
   miniApiTypings:
     miniprogram-api-typings: ^5.3.1
   postcss85:
-    postcss: ^8.5.33
+    postcss: ^8.5.34
   postcss85tilde:
-    postcss: ^8.5.33
+    postcss: ^8.5.34
   postcssComment2:
     postcss-comment: ^2.0.0
   postcssRem:
@@ -278,7 +278,7 @@ catalogs:
   reactRefresh018:
     react-refresh: ^0.18.0
   rsbuild2:
-    '@rsbuild/core': ^2.3.4
+    '@rsbuild/core': ^2.3.7
     '@rsbuild/plugin-react': ^2.1.1
     '@rsbuild/plugin-vue': ^2.0.1
   sass195:
@@ -294,7 +294,7 @@ catalogs:
   swc:
     '@swc/core': ^1.16.22
   tailwindMerge:
-    tailwind-merge: ^3.7.1
+    tailwind-merge: ^3.7.3
   tailwindMerge2:
     tailwind-merge: ^2.6.1
   tailwindcss4:
@@ -369,7 +369,7 @@ catalogs:
   tsx:
     tsx: ^4.23.15
   typesNode2410:
-    '@types/node': ^26.6.7
+    '@types/node': ^26.6.11
   typescript59:
     typescript: ^6.0.3
   typescript59tilde:
@@ -389,22 +389,22 @@ catalogs:
   vite724:
     vite: ^7.3.7
   browserTesting:
-    '@playwright/test': ^1.65.1
-    playwright: ^1.65.1
+    '@playwright/test': ^1.65.2
+    playwright: ^1.65.2
   websiteTooling:
     dotenv: ^18.0.10
   docusaurusPostcss:
-    postcss: 8.5.32
+    postcss: 8.5.34
   lynxFixture:
     '@lynx-js/react': 0.129.4
     '@lynx-js/react-rsbuild-plugin': 0.22.4
     '@lynx-js/rspeedy': 0.19.0
   lynxRspeedyRange:
-    '@lynx-js/rspeedy': ^0.19.0
+    '@lynx-js/rspeedy': ^0.19.1
   typescriptRecommended:
     '@tsconfig/recommended': ^1.0.14
   weappAutomation:
-    '@weapp-vite/miniprogram-automator': ^1.5.6
+    '@weapp-vite/miniprogram-automator': ^1.5.8
   vite8:
     vite: ^8.3.5
   vitePluginInspect:
@@ -416,9 +416,9 @@ catalogs:
   vitePluginVue6:
     '@vitejs/plugin-vue': ^6.0.10
   vitest:
-    '@vitest/coverage-v8': ~5.1.1
-    '@vitest/ui': ~5.1.1
-    vitest: ~5.1.1
+    '@vitest/coverage-v8': ~5.1.2
+    '@vitest/ui': ~5.1.2
+    vitest: ~5.1.2
   vue2:
     vue: ^2.7.16
   vue3:
@@ -432,9 +432,9 @@ catalogs:
   weappChildren:
     weapp-tailwindcss-children: ^0.1.0
   weappIdeCli:
-    weapp-ide-cli: ^6.4.6
+    weapp-ide-cli: ^6.4.8
   weappVite:
-    weapp-vite: 7.10.0
+    weapp-vite: 7.12.2
   webpackTools:
     '@pmmmwh/react-refresh-webpack-plugin': ^0.6.3
     '@types/webpack-env': ^1.18.8
@@ -443,7 +443,7 @@ catalogs:
     webpack-cli: ^7.3.1
     webpack-dev-server: ^5.2.7
   wrangler:
-    wrangler: ^4.168.0
+    wrangler: ^4.170.0
   uniVite:
     vite: 5.2.8
   taroRnReact18:
@@ -464,9 +464,9 @@ packageExtensions:
   weapp-vite@7.8.0:
     dependencies:
       '@devframes/agentic': 1.3.0
-  weapp-vite@7.10.0:
+  weapp-vite@7.12.2:
     dependencies:
-      '@devframes/agentic': 1.3.3
+      '@devframes/agentic': 1.4.0
   '@tarojs/plugin-platform-harmony-hybrid@4.3.1':
     dependencies:
       '@babel/core': ^7.26.10

@@ -15,7 +15,7 @@
     "@weapp-tailwindcss/variants": "workspace:*",
     "class-variance-authority": "catalog:classVarianceAuthority",
     "tailwind-merge": "catalog:tailwindMerge",
-    "tailwind-variants": "^4.0.2",
+    "tailwind-variants": "^4.1.0",
     "tailwindcss": "catalog:tailwindcss4"
   },
   "devDependencies": {

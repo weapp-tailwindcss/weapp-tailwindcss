@@ -18,12 +18,12 @@ napi = { version = "=3.16.3", default-features = false, features = [
   "dyn-symbols",
 ] }
 napi-derive = "=3.7.2"
-oxc_allocator = "=0.160.0"
-oxc_ast = "=0.160.0"
-oxc_ast_visit = "=0.160.0"
-oxc_parser = "=0.160.0"
-oxc_semantic = "=0.160.0"
-oxc_span = "=0.160.0"
+oxc_allocator = "=0.161.0"
+oxc_ast = "=0.161.0"
+oxc_ast_visit = "=0.161.0"
+oxc_parser = "=0.161.0"
+oxc_semantic = "=0.161.0"
+oxc_span = "=0.161.0"
 
 [build-dependencies]
 napi-build = "=2.7.0"
