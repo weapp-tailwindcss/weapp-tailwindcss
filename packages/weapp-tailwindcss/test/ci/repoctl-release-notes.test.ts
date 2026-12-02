@@ -67,12 +67,12 @@ describe('repoctl 原生平台包发布说明', () => {
     expect(ensurePullRequest).toHaveBeenCalledTimes(1)
     const { body } = ensurePullRequest.mock.calls[0]![0]
     expect(body).toContain(locale === 'zh-CN' ? '9 个包更新' : '9 packages updated')
+    expect(body).toContain(locale === 'zh-CN'
+      ? '- **仅更新版本；未记录该包的独立变更说明。** · 影响 8 个包'
+      : '- **Version-only release; no package-specific changelog entries.** · 8 packages affected')
     for (const name of nativeNames) {
       expect(body).toContain(`| \`${name}\` | [\`5.5.12\`]`)
-      expect(body).toContain(`**${name}@5.6.0**: ${locale === 'zh-CN'
-        ? '仅更新版本；未记录该包的独立变更说明。'
-        : 'Version-only release; no package-specific changelog entries.'}`)
-      expect(body).not.toContain(`**${name}@5.6.0**: 新增可选 Rust 内核。`)
+      expect(body).not.toContain(`**${name}@5.6.0**`)
     }
     expect(body).toContain('新增可选 Rust 内核。')
     expect(body).not.toContain('@fixture/unchanged')

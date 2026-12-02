@@ -105,6 +105,7 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 - 构建时 weapp-vite 提示当前 `runner` config loader 将在 Vite 9 移除；Vite 8.4.1 构建成功，该弃用提示记录为后续升级提示。
 - Playwright `1.65.2` 升级同步到 React Native、CSS compatibility 和 Website SEO 三条 workflow 的官方 `v1.65.2-noble` 镜像及 digest；CI 预装镜像合同测试 13 项通过。
 - Docusaurus PostCSS peer override 修复后，`pnpm --filter @weapp-tailwindcss/website build` 的中英文生产构建均通过，`website/scripts/docusaurus-versions.test.mjs` 与 `website/scripts/check-config-docs.test.mjs` 共 5 项通过。
+- repoctl `6.6.12` 将多个原生包的 version-only 说明合并为分组维护条目；同步更新 release-notes 回归断言，`packages/weapp-tailwindcss/test/ci/repoctl-release-notes.test.ts` 2 项通过。
 
 ## Release 与后续
 
