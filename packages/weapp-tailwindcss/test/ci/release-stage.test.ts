@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { buildStageInvocation } from '../../../../scripts/ci/release-stage.mjs'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { buildStageInvocation, runStage } from '../../../../scripts/ci/release-stage.mjs'
 
 const sourceSha = 'a'.repeat(40)
 const env = {
@@ -233,6 +233,25 @@ process.exitCode = Number(process.env.STAGE_FIXTURE_EXIT_CODE || 0)
   it('保持 repoctl 的非零退出码', () => {
     const result = run(['verify'], { STAGE_FIXTURE_EXIT_CODE: '7' })
     expect(result.status, result.stderr).toBe(7)
+  })
+
+  it('finalize 的瞬时失败会从 durable checkpoint 有界重试', async () => {
+    const spawn = vi.fn()
+      .mockReturnValueOnce({ status: 1 })
+      .mockReturnValueOnce({ status: 1 })
+      .mockReturnValueOnce({ status: 0 })
+    const sleep = vi.fn(async () => {})
+
+    const result = await runStage('finalize', {
+      command: 'pnpm',
+      args: [],
+      options: {},
+    }, { spawn, sleep })
+
+    expect(result.status).toBe(0)
+    expect(spawn).toHaveBeenCalledTimes(3)
+    expect(sleep).toHaveBeenNthCalledWith(1, 10_000)
+    expect(sleep).toHaveBeenNthCalledWith(2, 30_000)
   })
 
   it('初始 HEAD 漂移时不启动 pnpm', async () => {
