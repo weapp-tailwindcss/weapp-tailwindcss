@@ -103,6 +103,7 @@ pnpm dlx @dcloudio/uvm@0.3.1 latest --manager manual
 - canonical 模板构建 smoke 2 项通过，`starter/weapp-vite` 构建 smoke 2 项通过。
 - `pnpm e2e:demo:matrix weapp-vite-tailwindcss-v4:weapp --update` 完整生产与 HMR 轮次通过，随后以禁止更新模式复验通过。静态产物与原语义基线相同，没有产生快照 diff。
 - 构建时 weapp-vite 提示当前 `runner` config loader 将在 Vite 9 移除；Vite 8.4.1 构建成功，该弃用提示记录为后续升级提示。
+- Playwright `1.65.2` 升级同步到 React Native、CSS compatibility 和 Website SEO 三条 workflow 的官方 `v1.65.2-noble` 镜像及 digest；CI 预装镜像合同测试 13 项通过。
 
 ## Release 与后续
 
