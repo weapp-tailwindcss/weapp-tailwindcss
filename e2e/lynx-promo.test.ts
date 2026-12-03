@@ -33,12 +33,11 @@ const outputs = new Map<StageId, BuildOutput>()
 const tailwindVersion = readInstalledVersion(path.join(exampleDir, 'package.json'), 'tailwindcss')
 let temporaryRoot: string | undefined
 
-async function runPnpm(args: string[], logName: string, debug = '', cwd = repoRoot) {
-  const command = createPnpmCommand(args)
+async function runCommand(command: string, args: string[], logName: string, debug = '', cwd = repoRoot) {
   try {
-    const result = await promisify(execFile)(command.command, command.args, {
+    const result = await promisify(execFile)(command, args, {
       cwd,
-      shell: command.shell,
+      shell: false,
       env: { ...process.env, CI: '1', DEBUG: debug },
       timeout: 300_000,
       maxBuffer: 20 * 1024 * 1024,
@@ -50,6 +49,11 @@ async function runPnpm(args: string[], logName: string, debug = '', cwd = repoRo
     await fs.writeFile(path.join(artifactsDir, logName), `${failure.stdout ?? ''}\n${failure.stderr ?? ''}\n${failure.message}`)
     throw error
   }
+}
+
+async function runPnpm(args: string[], logName: string, debug = '', cwd = repoRoot) {
+  const command = createPnpmCommand(args)
+  return runCommand(command.command, command.args, logName, debug, cwd)
 }
 
 async function readBuildOutput(directory: string, stage: StageId): Promise<BuildOutput> {
@@ -90,7 +94,7 @@ async function readBuildOutput(directory: string, stage: StageId): Promise<Build
   return { encoderCss, decodedCss: decoded.css.text.replace(/\{\{(--[a-z0-9-]+)\}\}/gi, 'var($1)'), decodedText: JSON.stringify(decoded), bundle, tasm, images }
 }
 
-async function buildStageFixture(stage: typeof stages[number]) {
+async function buildStageFixture(stage: typeof stages[number], rspeedyBin: string) {
   const directory = path.join(temporaryRoot!, stage.id)
   await fs.mkdir(directory)
   await fs.cp(path.join(exampleDir, 'src'), path.join(directory, 'src'), { recursive: true })
@@ -103,7 +107,8 @@ async function buildStageFixture(stage: typeof stages[number]) {
     .replaceAll('rounded-[28px]', `rounded-[${stage.radius}]`)
     .replace('bg-[#047857]', `bg-[${stage.color}]`)
   await fs.writeFile(path.join(directory, cardPath), next)
-  await runPnpm(['exec', 'rspeedy', 'build', '--mode', 'development'], `${stage.id}.log`, 'lynx', directory)
+  // 直接调用已解析的 bin，避免 Windows junction 下 pnpm exec 重写到不存在的临时入口。
+  await runCommand(process.execPath, [rspeedyBin, 'build', '--mode', 'development'], `${stage.id}.log`, 'lynx', directory)
   outputs.set(stage.id, await readBuildOutput(directory, stage.id))
 }
 
@@ -142,8 +147,9 @@ describe('ReactLynx 宣传示例真实 static 产物', () => {
     ], 'encoder.log', 'lynx')
     outputs.set('color', await readBuildOutput(exampleDir, 'color'))
     temporaryRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'lynx-promo-static-'))
+    const rspeedyBin = path.join(await fs.realpath(path.join(exampleDir, 'node_modules', '@lynx-js', 'rspeedy')), 'bin', 'rspeedy.js')
     for (const stage of stages.slice(0, 2)) {
-      await buildStageFixture(stage)
+      await buildStageFixture(stage, rspeedyBin)
     }
   }, 420_000)
 

@@ -75,6 +75,20 @@ const pendingServices = new Set<number>()
 const serviceQueues = new Map<number, Promise<void>>()
 let nextRunId = 0
 
+/** 仅供同进程单元测试隔离模拟服务状态，生产流程不调用。 */
+export function resetWechatServiceStateForTests() {
+  if (process.env.NODE_ENV !== 'test') {
+    throw new Error('仅允许在测试环境重置微信服务状态。')
+  }
+  blocked.clear()
+  projects.clear()
+  serviceLeases.clear()
+  pendingProjects.clear()
+  pendingServices.clear()
+  serviceQueues.clear()
+  nextRunId = 0
+}
+
 function lockDirectory() {
   return process.env['E2E_WECHAT_LOCK_DIRECTORY'] || os.tmpdir()
 }

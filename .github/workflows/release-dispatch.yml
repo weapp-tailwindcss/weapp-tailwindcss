@@ -1,0 +1,48 @@
+name: Release Dispatch
+
+on:
+  pull_request_target:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  classify:
+    name: Classify release dispatch event
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      dispatch: ${{ steps.classify.outputs.dispatch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Classify closed pull request
+        id: classify
+        run: node scripts/ci/release-dispatch.mjs --classify --github-output "$GITHUB_OUTPUT"
+
+  dispatch:
+    name: Dispatch merged version PR release
+    needs: classify
+    if: needs.classify.outputs.dispatch == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      # PR 身份只调度；npm OIDC 始终由 main 上原 release.yml 的 dispatch 身份取得。
+      - run: node scripts/ci/release-dispatch.mjs

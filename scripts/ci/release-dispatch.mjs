@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { readFile } from 'node:fs/promises'
+import { appendFile, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -73,13 +73,31 @@ export function buildReleaseDispatch(event, repository) {
   }
 }
 
+/** 普通关闭 PR 也走成功的只读分类 job，避免触发零 job 的 startup_failure。 */
+export function shouldDispatchReleaseEvent(event, repository) {
+  return event?.action === 'closed'
+    && event.repository?.full_name === repository
+    && isMergedVersionPr(event.pull_request, repository)
+    && event.pull_request.state === 'closed'
+    && Number.isSafeInteger(event.pull_request.number)
+    && event.pull_request.number > 0
+}
+
 async function main() {
-  if (process.argv.length !== 2 || process.env.GITHUB_EVENT_NAME !== 'pull_request_target'
-    || !process.env.GITHUB_EVENT_PATH) {
+  const args = process.argv.slice(2)
+  const classify = args[0] === '--classify'
+  if ((classify ? args.length !== 3 || args[1] !== '--github-output' : args.length !== 0)
+    || process.env.GITHUB_EVENT_NAME !== 'pull_request_target' || !process.env.GITHUB_EVENT_PATH) {
     throw new Error('发布调度仅接受真实 pull_request_target 合并事件')
   }
   const repository = process.env.GITHUB_REPOSITORY
   const event = JSON.parse(await readFile(path.resolve(process.env.GITHUB_EVENT_PATH), 'utf8'))
+  if (classify) {
+    const shouldDispatch = shouldDispatchReleaseEvent(event, repository)
+    await appendFile(path.resolve(args[2]), `dispatch=${shouldDispatch}\n`)
+    process.stdout.write(`${shouldDispatch ? '已识别受管版本 PR' : '普通 PR 关闭事件，无需发布调度'}\n`)
+    return
+  }
   const dispatch = buildReleaseDispatch(event, repository)
   const pullRequest = await loadMergedVersionPr(dispatch.body.inputs.version_pr, repository)
   if (pullRequest.merge_commit_sha !== event.pull_request.merge_commit_sha) {

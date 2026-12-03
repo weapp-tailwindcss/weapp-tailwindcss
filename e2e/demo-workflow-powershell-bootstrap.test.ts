@@ -1,10 +1,13 @@
 import type { spawn, SpawnOptions } from 'node:child_process'
+import { Buffer } from 'node:buffer'
 import { spawn as spawnNative } from 'node:child_process'
 import process from 'node:process'
 import { expect, it } from 'vitest'
+import { observerInputStages } from '../scripts/demo-e2e-workflow/process-observer/input'
 import { resolveObserverLaunchEnvironment } from '../scripts/demo-e2e-workflow/process-observer/launch-environment'
 import { windowsObserverArgs } from '../scripts/demo-e2e-workflow/process-observer/script'
 import { createProcessObserverTransport } from '../scripts/demo-e2e-workflow/process-observer/transport'
+import { windowsWatchMemoryArgs } from '../tools/weapp-tailwindcss-scripts/src/watch-hmr-regression/memory/windows'
 
 it('中介进程的 PowerShell 7 模块路径不能进入 Windows PowerShell 采集器真实子进程', async () => {
   const inherited = { ...process.env, PSModulePath: 'fixture-PowerShell-7-only', psmodulepath: 'fixture-case-duplicate', PROBE_OTHER: 'unchanged' }
@@ -96,6 +99,33 @@ it('没有模块路径时仍保留其它环境，不创造 WinPSModulePath 约�
   const launch = resolveObserverLaunchEnvironment('powershell', { platform: 'win32', env })
   expect(launch.env).toEqual(env)
   expect(launch.diagnostic.inheritedModulePath).toBe(false)
+})
+
+it('宿主握手只在 JSON serializer 初始化后发送', () => {
+  const encoded = windowsObserverArgs.at(-1)
+  expect(encoded).toBeDefined()
+  const script = Buffer.from(encoded!, 'base64').toString('utf16le')
+  expect(script.indexOf('Add-Type -AssemblyName System.Web.Extensions')).toBeLessThan(script.indexOf('observer-ready'))
+  expect(script).toContain('$script:observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer')
+})
+
+it('输入协议显式追踪 serializer 初始化阶段后再进入 JSON 解析', () => {
+  expect(observerInputStages.slice(0, 4)).toEqual([
+    'json-module-start',
+    'json-module-ready',
+    'json-parse-start',
+    'json-parsed',
+  ])
+})
+
+it('Watch observer 在首次请求解析前初始化脚本级 JSON serializer', () => {
+  const encoded = windowsWatchMemoryArgs.at(-1)
+  expect(encoded).toBeDefined()
+  const script = Buffer.from(encoded!, 'base64').toString('utf16le')
+  const serializerInitialization = script.lastIndexOf('$script:observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer')
+  const requestParsing = script.indexOf('$request = $script:observerJsonSerializer.DeserializeObject($line)')
+  expect(serializerInitialization).toBeGreaterThan(script.indexOf('request-line-received'))
+  expect(serializerInitialization).toBeLessThan(requestParsing)
 })
 
 it.each([{}, null, 51, '5.1', '5.1.0"forged', '5.1.0\nforged'])('运行时版本不是有限数字版本字符串时使会话失效：%j', async (version) => {

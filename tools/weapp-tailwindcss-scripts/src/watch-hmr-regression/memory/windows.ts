@@ -52,7 +52,7 @@ export function createWindowsProcessTreeMemoryScript(rootPid: number, cwd = proc
     '$ErrorActionPreference = "Stop"',
     '[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)',
     'Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop',
-    '$observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer',
+    '$script:observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer',
     windowsWatchMemoryFunction,
     `$observerJsonSerializer.Serialize((Get-WatchMemory -root ${JSON.stringify(rootPid)} -repositoryRoot '${cwd.replaceAll('\'', '\'\'')}'))`,
   ].join('\n')
@@ -70,7 +70,7 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
   $observerInputLine = $null
   $observerInputStage = $null
   $observerInputComplete = $false
-  $observerInputTrace = $null -eq $observerJsonSerializer
+  $observerInputTrace = $null -eq $script:observerJsonSerializer
   try {
   ${windowsObserverInputScript}
   if ($request.kind -ne 'memory') { throw 'Watch memory source accepts memory requests only' }
@@ -92,7 +92,7 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
   }
   $response = @{ id = [int]$request.id; error = $_.Exception.Message }
   }
-  $json = $observerJsonSerializer.Serialize($response)
+  $json = $script:observerJsonSerializer.Serialize($response)
   if ($null -eq $response.error) {
   [Console]::Out.WriteLine('{"event":"response-ready","kind":"memory","id":' + [string][int]$request.id + '}')
   [Console]::Out.Flush()

@@ -79,7 +79,7 @@ it.each([{ args: windowsObserverArgs }, { args: windowsWatchMemoryArgs }])('åŽŸç
   const script = Buffer.from(args.at(-1)!, 'base64').toString('utf16le')
   const read = script.indexOf('[Console]::In.ReadLine()')
   const marker = script.indexOf('request-line-received')
-  const parse = script.indexOf('$observerJsonSerializer.DeserializeObject($line)')
+  const parse = script.indexOf('$script:observerJsonSerializer.DeserializeObject($line)')
   expect(marker).toBeGreaterThan(read)
   expect(parse).toBeGreaterThan(marker)
   expect(script.slice(marker, parse)).toContain('[Console]::Out.Flush()')

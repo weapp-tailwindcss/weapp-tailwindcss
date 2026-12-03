@@ -18,16 +18,19 @@ export const dependencyVersions = {
   'tailwindcss': '4.3.4',
 }
 
-/** 框架依赖保留原始复现版本，Tailwind 使用当前升级版本；临时工程沿用仓库 pnpm，准备失败同样保存证据。 */
-export async function prepareDependencies(temporary: string, artifacts = path.join(temporary, 'preparation')) {
+export const fixtureRoot = path.resolve(import.meta.dirname, 'fixture')
+
+/** 框架依赖保留原始复现版本，优先复用 workspace fixture，准备失败同样保存证据。 */
+export async function prepareDependencies(temporary: string, artifacts = path.join(temporary, 'preparation'), preparedRoot?: string) {
   const reused = process.env['E2E_ISSUE_1241_DEPENDENCIES']
-  const root = reused ?? path.join(temporary, 'dependencies')
+  const root = reused ?? preparedRoot ?? path.join(temporary, 'dependencies')
+  const reuseInstalledRoot = Boolean(reused || preparedRoot)
   const repository = JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8'))
   const expected = declaredPackageManager(repository)
-  const report = createPreparationReport(artifacts, { root, temporary, reused: Boolean(reused), packageManager: repository.packageManager, dependencies: dependencyVersions })
+  const report = createPreparationReport(artifacts, { root, temporary, reused: reuseInstalledRoot, packageManager: repository.packageManager, dependencies: dependencyVersions })
   try {
     await report.phase('manifest')
-    if (!reused) {
+    if (!reuseInstalledRoot) {
       await mkdir(root, { recursive: true })
       await writeFile(path.join(root, 'package.json'), JSON.stringify({ name: 'issue-1241-framework', private: true, packageManager: repository.packageManager, dependencies: dependencyVersions }, null, 2))
     }
@@ -42,7 +45,7 @@ export async function prepareDependencies(temporary: string, artifacts = path.jo
     await report.output('version.log', version)
     await report.pnpm(version.stdout.trim())
     assert.equal(version.stdout.trim(), expected.version, `pnpm 版本不符，要求 ${repository.packageManager}`)
-    if (!reused) {
+    if (!reuseInstalledRoot) {
       await report.phase('install')
       const command = createPnpmCommand(['install', '--ignore-scripts'])
       await report.command(command)

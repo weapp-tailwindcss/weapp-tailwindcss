@@ -12,13 +12,16 @@ describe('main 自动准备与合并发布的触发边界', () => {
   it('仅 main push 自动准备版本，手动默认 prepare', () => {
     const release = workflow('release.yml')
     expect(release.on.push).toEqual({ branches: ['main'] })
+    expect(release.on.pull_request_target).toBeUndefined()
     expect(release.on.workflow_dispatch.inputs.mode.default).toBe('prepare')
     expect(release.on.workflow_dispatch.inputs.mode.options).toEqual(['auto', 'prepare', 'publish', 'publish-unpublished', 'nightly'])
     expect(release.on.workflow_dispatch.inputs.mode.description).toContain('auto 仅用于预发布分支')
-    expect(release.on.pull_request_target).toEqual({ types: ['closed'], branches: ['main'] })
-    expect(release.jobs.dispatch.if).toContain('github.event.pull_request.merged == true')
-    expect(release.jobs.dispatch.if).toContain('github.event.pull_request.head.ref == \'release/pnpm-version\'')
-    expect(release.jobs.dispatch.if).toContain('github.event.pull_request.head.repo.full_name == github.repository')
+    const dispatch = workflow('release-dispatch.yml')
+    expect(dispatch.on.pull_request_target).toEqual({ types: ['closed'], branches: ['main'] })
+    expect(dispatch.jobs.classify.permissions).toEqual({ contents: 'read' })
+    expect(dispatch.jobs.classify.steps.find((step: any) => step.id === 'classify').run).toBe('node scripts/ci/release-dispatch.mjs --classify --github-output "$GITHUB_OUTPUT"')
+    expect(dispatch.jobs.dispatch.needs).toBe('classify')
+    expect(dispatch.jobs.dispatch.if).toBe("needs.classify.outputs.dispatch == 'true'")
     expect(release.jobs.plan.if).toContain('github.event_name == \'push\' && github.ref == \'refs/heads/main\'')
     expect(release.jobs.plan.if).not.toContain('pull_request_target')
     expect(release.jobs.plan.steps[0].with.ref).toBe('${{ github.event.after || github.sha }}')
@@ -27,13 +30,14 @@ describe('main 自动准备与合并发布的触发边界', () => {
 
   it('合并事件只调度 main 的原工作流，不获取 OIDC 或直接发布', () => {
     const release = workflow('release.yml')
-    const dispatch = release.jobs.dispatch
+    const dispatch = workflow('release-dispatch.yml').jobs.dispatch
     expect(dispatch.permissions).toEqual({ 'contents': 'read', 'pull-requests': 'read', 'actions': 'write' })
     expect(dispatch.steps[0].with).toMatchObject({ 'ref': 'main', 'fetch-depth': 0, 'persist-credentials': false })
     expect(dispatch.steps.find((step: any) => step.run).run).toBe('node scripts/ci/release-dispatch.mjs')
     expect(dispatch.env.GH_TOKEN).toBe('${{ github.token }}')
-    expect(release.jobs.release.if).toContain('github.event_name != \'pull_request_target\'')
+    expect(release.jobs.release.if).not.toContain('pull_request_target')
     expect(release.on.workflow_dispatch.inputs.version_pr).toMatchObject({ type: 'string', required: false })
+    expect(workflow('release-gate.yml').on.pull_request.paths).toContain('.github/workflows/release-dispatch.yml')
   })
 
   it('路由、native 与发布 checkout 消费相同提交，repoctl 分支和模式来自严格路由', () => {
@@ -75,8 +79,11 @@ describe('main 自动准备与合并发布的触发边界', () => {
 
   it('所有 PR 调度事件使用独立队列，不能挤占或等待自己的 publish', () => {
     const { concurrency } = workflow('release.yml')
-    expect(concurrency.group).toContain('github.event_name == \'pull_request_target\' && format(\'dispatch-{0}\', github.run_id)')
+    expect(concurrency.group).not.toContain('pull_request_target')
     expect(concurrency.group).toContain('format(\'-ignored-{0}\', github.run_id)')
+    const dispatchWorkflow = workflow('release-dispatch.yml')
+    expect(dispatchWorkflow.jobs.classify.permissions).toEqual({ contents: 'read' })
+    expect(dispatchWorkflow.jobs.dispatch.permissions).toEqual({ 'contents': 'read', 'pull-requests': 'read', 'actions': 'write' })
   })
 
   it('完整验证后再次核对自动 source，过期任务不能进入 prepare 改写生成分支', () => {

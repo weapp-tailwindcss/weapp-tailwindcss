@@ -21,11 +21,13 @@ describe('独立 CSS 兼容内核 CI 契约', () => {
     expect(workflow.on).toHaveProperty('workflow_call')
     expect(workflow.env.CI).toBe('1')
     expect(job.strategy['fail-fast']).toBe(false)
+    expect(job.strategy['max-parallel']).toBe(2)
     expect(job.strategy.matrix).toEqual({
       os: ['ubuntu-latest', 'macos-15', 'windows-latest'],
       node: [22, 24],
     })
     expect(job['runs-on']).toBe('${{ matrix.os }}')
+    expect(job['timeout-minutes']).toBe(30)
     expect(job.steps.find((step: { uses?: string }) => step.uses === './.github/actions/setup-pnpm').with['node-version']).toBe('${{ matrix.node }}')
     expect(commands(job)).toEqual([
       'pnpm --filter @weapp-tailwindcss/css-compat build',

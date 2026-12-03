@@ -17,13 +17,13 @@ $observerInputLine = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetB
 [Console]::Out.WriteLine('{"event":"request-line-received","pid":' + [string]$PID + ',"line":"' + $observerInputLine + '"}')
 [Console]::Out.Flush()
 ${windowsObserverInputProgress('json-module-start')}
-if ($null -eq $observerJsonSerializer) {
+if ($null -eq $script:observerJsonSerializer) {
   Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
-  $observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+  $script:observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer
 }
 ${windowsObserverInputProgress('json-module-ready')}
 ${windowsObserverInputProgress('json-parse-start')}
-$request = $observerJsonSerializer.DeserializeObject($line)
+$request = $script:observerJsonSerializer.DeserializeObject($line)
 ${windowsObserverInputProgress('json-parsed')}
 `
 
