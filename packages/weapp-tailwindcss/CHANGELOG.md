@@ -1,5 +1,24 @@
 # weapp-tailwindcss
 
+## 5.8.1
+
+### Patch Changes
+
+- 将原生 JavaScript AST 解析器升级到 Oxc 0.161.0，并迁移对象字面量属性节点访问逻辑，保持 class context 判定与 JavaScript 回退行为一致。
+
+- 升级 canonical 模板和 starter 使用的 weapp-vite 至 7.13.0，并同步 Vite 8.4 与 Rolldown 1.3 的正式工具链。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.1
+  - @weapp-tailwindcss/native-darwin-x64@5.8.1
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.1
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.1
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.1
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.1
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.1
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.1
+  - @weapp-tailwindcss/postcss@4.1.1
+
 ## 5.8.0
 
 ### Minor Changes
