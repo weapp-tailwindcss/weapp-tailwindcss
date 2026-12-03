@@ -30,7 +30,7 @@
     "vue-router": "^3.6.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
+    "@babel/core": "^7.29.16",
     "@babel/plugin-transform-runtime": "^7.29.7",
     "@babel/preset-env": "catalog:babelPresetEnv",
     "@babel/runtime-corejs3": "catalog:babelRuntimeCorejs3",

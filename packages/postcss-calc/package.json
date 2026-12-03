@@ -58,7 +58,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "catalog:typesNode2410",
     "eslint": "catalog:eslint10",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.1.9",
     "jison-gho": "0.6.1-216",
     "postcss": "catalog:postcss85",
     "prettier": "catalog:prettier371",

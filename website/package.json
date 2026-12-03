@@ -76,7 +76,7 @@
     "react-dom": "catalog:react19",
     "react-github-btn": "^1.4.0",
     "tailwind-merge": "catalog:tailwindMerge",
-    "tailwind-variants": "^4.0.2",
+    "tailwind-variants": "^4.1.0",
     "weapp-tailwindcss": "workspace:*"
   },
   "devDependencies": {

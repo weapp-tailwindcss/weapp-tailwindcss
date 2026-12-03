@@ -1,6 +1,6 @@
 use oxc_ast::{
     AstKind,
-    ast::{Expression, JSXAttributeName, PropertyKey, PropertyKind},
+    ast::{Expression, JSXAttributeName, PropertyKey},
 };
 use oxc_span::{GetSpan, Span};
 
@@ -35,9 +35,7 @@ fn helper_name<'a>(expression: &'a Expression<'a>) -> Option<&'a str> {
 pub(super) fn is_class_context(ancestors: &[AstKind<'_>], mut span: Span) -> bool {
     for parent in ancestors.iter().rev() {
         match parent {
-            AstKind::ObjectProperty(node)
-                if !node.method && node.kind == PropertyKind::Init && node.value.span() == span =>
-            {
+            AstKind::ObjectProperty(node) if node.value.span() == span => {
                 // Babel 也将 computed Identifier 的名字作为关键词读取。
                 let name = match &node.key {
                     PropertyKey::Identifier(node) => Some(node.name.into()),
