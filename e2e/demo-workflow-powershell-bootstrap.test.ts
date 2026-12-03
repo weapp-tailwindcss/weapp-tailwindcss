@@ -3,6 +3,7 @@ import { Buffer } from 'node:buffer'
 import { spawn as spawnNative } from 'node:child_process'
 import process from 'node:process'
 import { expect, it } from 'vitest'
+import { observerInputStages } from '../scripts/demo-e2e-workflow/process-observer/input'
 import { resolveObserverLaunchEnvironment } from '../scripts/demo-e2e-workflow/process-observer/launch-environment'
 import { windowsObserverArgs } from '../scripts/demo-e2e-workflow/process-observer/script'
 import { createProcessObserverTransport } from '../scripts/demo-e2e-workflow/process-observer/transport'
@@ -106,6 +107,15 @@ it('宿主握手只在 JSON serializer 初始化后发送', () => {
   const script = Buffer.from(encoded!, 'base64').toString('utf16le')
   expect(script.indexOf('Add-Type -AssemblyName System.Web.Extensions')).toBeLessThan(script.indexOf('observer-ready'))
   expect(script).toContain('$script:observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer')
+})
+
+it('输入协议显式追踪 serializer 初始化阶段后再进入 JSON 解析', () => {
+  expect(observerInputStages.slice(0, 4)).toEqual([
+    'json-module-start',
+    'json-module-ready',
+    'json-parse-start',
+    'json-parsed',
+  ])
 })
 
 it('Watch observer 在首次请求解析前初始化脚本级 JSON serializer', () => {

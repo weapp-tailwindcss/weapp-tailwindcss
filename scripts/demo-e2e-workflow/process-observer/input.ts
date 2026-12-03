@@ -19,6 +19,8 @@ export function observerInputRequest<T extends { line: string }>(message: { pid?
 }
 
 export const observerInputStages = [
+  'json-module-start',
+  'json-module-ready',
   'json-parse-start',
   'json-parsed',
   'request-ack-serialize-start',
