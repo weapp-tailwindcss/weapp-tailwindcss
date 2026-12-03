@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { prepareWorkflowProcessObserver } from '../scripts/demo-e2e-workflow/process-observer'
-import { createProcessObserverTransport } from '../scripts/demo-e2e-workflow/process-observer/transport'
+import { createProcessObserverTransport, PROCESS_OBSERVER_HOST_STARTUP_MS } from '../scripts/demo-e2e-workflow/process-observer/transport'
 import { prepareWatchMemorySource, spawnWithWatchMemorySource } from '../tools/weapp-tailwindcss-scripts/src/watch-hmr-regression/memory/source'
 import { createColdObserverProvider } from './helpers/observer-cold-provider'
 
@@ -89,7 +89,7 @@ it('冷模块 5169ms 与首次 CIM 8100ms 只消耗一次准备查询，完成�
 
 it('宿主启动超时前不发查询或启动业务，失败仅回收本轮持有的采集器', async () => {
   vi.useFakeTimers()
-  const fixture = coldProvider(20_000)
+  const fixture = coldProvider(PROCESS_OBSERVER_HOST_STARTUP_MS + 5000)
   const spawnChild = vi.fn()
   const running = spawnWithWatchMemorySource('repo', spawnChild, () => prepareWatchMemorySource('repo', {
     platform: 'win32',
@@ -97,7 +97,7 @@ it('宿主启动超时前不发查询或启动业务，失败仅回收本轮持�
     args: [],
     spawn: fixture.createChild,
   })).catch(error => error)
-  await vi.advanceTimersByTimeAsync(15_000)
+  await vi.advanceTimersByTimeAsync(PROCESS_OBSERVER_HOST_STARTUP_MS)
   expect(await running).toBeInstanceOf(Error)
   expect(fixture.requests).toEqual([])
   expect(spawnChild).not.toHaveBeenCalled()

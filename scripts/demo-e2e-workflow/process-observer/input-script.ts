@@ -16,12 +16,6 @@ export const windowsObserverInputScript = String.raw`
 $observerInputLine = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($line))
 [Console]::Out.WriteLine('{"event":"request-line-received","pid":' + [string]$PID + ',"line":"' + $observerInputLine + '"}')
 [Console]::Out.Flush()
-${windowsObserverInputProgress('json-module-start')}
-if ($null -eq $observerJsonSerializer) {
-  Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
-  $observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer
-}
-${windowsObserverInputProgress('json-module-ready')}
 ${windowsObserverInputProgress('json-parse-start')}
 $request = $observerJsonSerializer.DeserializeObject($line)
 ${windowsObserverInputProgress('json-parsed')}

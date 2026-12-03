@@ -47,4 +47,8 @@ describe('PR 变更范围解析', () => {
       templates: true,
     })
   })
+
+  it('独立 Release Dispatch 工作流变化启用 release 专项范围', () => {
+    expect(resolveScopes(['.github/workflows/release-dispatch.yml'])).toMatchObject({ core: true, release: true })
+  })
 })

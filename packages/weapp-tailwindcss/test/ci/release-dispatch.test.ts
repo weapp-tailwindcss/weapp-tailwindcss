@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildReleaseDispatch, loadMergedVersionPr } from '../../../../scripts/ci/release-dispatch.mjs'
+import { buildReleaseDispatch, loadMergedVersionPr, shouldDispatchReleaseEvent } from '../../../../scripts/ci/release-dispatch.mjs'
 import { resolveReleaseRoute } from '../../../../scripts/ci/release-route.mjs'
 
 const repository = 'weapp-tailwindcss/weapp-tailwindcss'
@@ -17,6 +17,12 @@ const event = { action: 'closed', repository: { full_name: repository }, pull_re
 const context = { repository, sha: currentSha, refName: 'main', mode: 'publish', versionPr: '1279', pullRequest }
 
 describe('已合并版本 PR 的受信任发布调度', () => {
+  it('只读分类接受目标版本 PR，普通关闭 PR 返回 false', () => {
+    expect(shouldDispatchReleaseEvent(event, repository)).toBe(true)
+    expect(shouldDispatchReleaseEvent({ ...event, pull_request: { ...pullRequest, head: { ...pullRequest.head, ref: 'feature' } } }, repository)).toBe(false)
+    expect(shouldDispatchReleaseEvent({ ...event, pull_request: { ...pullRequest, merged: false } }, repository)).toBe(false)
+  })
+
   it('PR 事件只请求 main 的 release.yml，不传入任意 SHA 或其他工作流', () => {
     expect(buildReleaseDispatch(event, repository)).toEqual({
       workflow: 'release.yml',

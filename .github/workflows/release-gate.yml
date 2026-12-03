@@ -18,6 +18,10 @@ on:
       - .github/workflows/native.yml
       - .github/workflows/nightly-consumers.yml
       - .github/workflows/release.yml
+      - .github/workflows/release-dispatch.yml
+      - scripts/ci/release-dispatch.mjs
+      - packages/weapp-tailwindcss/test/ci/release-trigger-workflow.test.ts
+      - packages/weapp-tailwindcss/test/ci/pr-scope.test.ts
       - scripts/verify-packed-packages.mjs
       - scripts/release-certificate.ts
       - scripts/release-nightly/**

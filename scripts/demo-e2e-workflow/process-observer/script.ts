@@ -8,6 +8,13 @@ const script = `
 $ErrorActionPreference = 'Stop'
 [Console]::InputEncoding = [System.Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+try {
+  Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+  $observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer
+} catch {
+  [Console]::Error.WriteLine($_.Exception.ToString())
+  [Environment]::Exit(1)
+}
 [Console]::Out.WriteLine('{"event":"observer-ready","pid":' + [int]$PID + ',"version":"' + $PSVersionTable.PSVersion.ToString() + '"}')
 [Console]::Out.Flush()
 ${windowsProcessTreeMemoryFunction}

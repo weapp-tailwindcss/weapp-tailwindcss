@@ -8,7 +8,8 @@ import { createObserverReapWindow } from './reap-window'
 
 export type ProcessObserverQuery = { kind: 'identity', pids?: readonly number[] } | { kind: 'memory' | 'prepare', rootPid: number, cwd: string }
 
-export const PROCESS_OBSERVER_HOST_STARTUP_MS = 15_000
+// Windows PowerShell 5.1 冷启动 System.Web.Extensions 可能耗时超过 15 秒；ready 在 serializer 初始化后发送。
+export const PROCESS_OBSERVER_HOST_STARTUP_MS = 30_000
 export const PROCESS_OBSERVER_PREPARE_MS = 15_000
 
 interface PendingOperation {

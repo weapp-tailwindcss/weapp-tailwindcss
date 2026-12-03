@@ -35,6 +35,25 @@ afterEach(async () => {
 })
 
 describe('Issue 1241 临时安装身份与首次准备失败证据', () => {
+  it('复用已安装 workspace fixture，只核验 pnpm 和依赖版本', async () => {
+    const item = await fixture()
+    await mkdir(item.root, { recursive: true })
+    await writeFile(path.join(item.root, 'package.json'), JSON.stringify({
+      name: 'issue-1241-framework',
+      private: true,
+      packageManager: repositoryManifest.packageManager,
+      dependencies: dependencyVersions,
+    }))
+    await installed(item.root)
+    mocks.execa.mockResolvedValue({ stdout: expectedVersion, stderr: '' })
+
+    expect(await prepareDependencies(item.temporary, item.artifacts, item.root)).toBe(item.root)
+    expect(mocks.execa).toHaveBeenCalledOnce()
+    expect(mocks.execa.mock.calls[0]?.[1]).toEqual(['--version'])
+    expect(JSON.parse(await readFile(path.join(item.artifacts, 'report.json'), 'utf8'))).toMatchObject({ status: 'passed', reused: true, root: item.root })
+    await expect(readFile(path.join(item.root, 'pnpm-lock.yaml'))).rejects.toMatchObject({ code: 'ENOENT' })
+  })
+
   it('从根 manifest 固定 pnpm，先验证实际版本，再安装并核对依赖', async () => {
     const item = await fixture()
     mocks.execa.mockImplementation(async (_command, args, options) => {

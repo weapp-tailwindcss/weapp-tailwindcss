@@ -5,12 +5,13 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Launcher } from '../scripts/wechat/automator'
-import { assertWechatLogin, ownedWechatEndpoint, ownedWechatPort, serviceDirectory, servicePort, wechatRequest, wechatServiceLockPath } from '../scripts/wechat/service'
+import { assertWechatLogin, ownedWechatEndpoint, ownedWechatPort, resetWechatServiceStateForTests, serviceDirectory, servicePort, wechatRequest, wechatServiceLockPath } from '../scripts/wechat/service'
 import { readFreshDevToolsPageContent } from './frameworkIdeReopen'
 
 const cleanup: Array<() => Promise<void>> = []
 let lockDirectory: string
 beforeEach(async () => {
+  resetWechatServiceStateForTests()
   lockDirectory = await mkdtemp(path.join(os.tmpdir(), 'weapp-wechat-service-test-'))
   vi.stubEnv('E2E_WECHAT_LOCK_DIRECTORY', lockDirectory)
 })

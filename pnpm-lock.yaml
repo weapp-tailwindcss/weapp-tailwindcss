@@ -4523,6 +4523,30 @@ importers:
         specifier: catalog:tailwindcssPatch
         version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
 
+  e2e/issue-1241/fixture:
+    dependencies:
+      '@dcloudio/uni-app':
+        specifier: 3.0.0-5010520260709002
+        version: 3.0.0-5010520260709002(3510c7912cf2555033fac08abdc6513e)
+      '@dcloudio/uni-components':
+        specifier: 3.0.0-5010520260709002
+        version: 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-mp-weixin':
+        specifier: 3.0.0-5010520260709002
+        version: 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(debug@4.4.3(supports-color@10.2.2))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/vite-plugin-uni':
+        specifier: 3.0.0-5010520260709002
+        version: 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      tailwindcss:
+        specifier: 4.3.4
+        version: 4.3.4
+      vite:
+        specifier: 5.2.8
+        version: 5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
+      vue:
+        specifier: 3.5.42
+        version: 3.5.42(typescript@6.0.3)
+
   examples/node-api-core:
     dependencies:
       weapp-tailwindcss:
@@ -8917,6 +8941,11 @@ packages:
   '@dcloudio/uni-app-x@0.7.134':
     resolution: {integrity: sha512-Hr+ppGoldkBbMlUNVdbalkH/VIa/EulngY8Bx2t7CyJ25WiYLWpnOrUYPsx2fl+QqmWC3JyVLATXtbmCFAl0MQ==}
 
+  '@dcloudio/uni-app@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-yMfuGjj52VIgdG1VJ/YpQus3TyVnlc1JYt7rcqGfsSG+pPI7M/kTKSEIsXZ2acEPKH6hHYX/DC3k4wPdwf18Ag==}
+    peerDependencies:
+      '@dcloudio/types': 3.4.31
+
   '@dcloudio/uni-app@3.0.0-5030420261029002':
     resolution: {integrity: sha512-rp3VL2snkxW/QoZcnsOhfDbzcWmZ+EYwsrNewOTgfbjt7gzGTbMXU1+d9vgLWqQ/RuHlxxZWqzjs1HQ7ZAyiiQ==}
     peerDependencies:
@@ -8928,27 +8957,52 @@ packages:
       jest: 27.0.4
       jest-environment-node: 27.5.1
 
+  '@dcloudio/uni-cli-shared@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-2zZvEQ5fAZpmWDR+u2BcKnuYNrzoWtHUgUG7ZtGaLwMJSowSOywHZRR/dokKuW89Ll5pFCJC32Q85ECkaq0y5A==}
+    engines: {node: ^14.18.0 || >=16.0.0}
+
   '@dcloudio/uni-cli-shared@3.0.0-5030420261029002':
     resolution: {integrity: sha512-LeWJgMtiPGT6kCBDadh31nXyn7i7YHDoRfkY4/5hD7I3jgWYCwpULxMWCG9eUji/6MpL0hGxbXFoSBqsBzXfjg==}
     engines: {node: '>=22.12.0'}
 
+  '@dcloudio/uni-cloud@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-/AGi0uKwEZzL58rPNjHTYPlH0TN5903ldyOJYMYWhwTvDftfAvoVI4rFrAmDTeVxF/eEsTSNr73Sh+gw0qTC2g==}
+
   '@dcloudio/uni-cloud@3.0.0-5030420261029002':
     resolution: {integrity: sha512-ij4rlg74GCmHbXrbWiXjeBy0/h5vRKIIJqkKzzFUqm1bvt8Hia4najAHu5R0wueHb8hllfmdaQ55XpA41WTABw==}
+
+  '@dcloudio/uni-components@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-Pj8bPRjPwUKvFt3JOj1HDfEyz1Pejnq2lpJ3MWGnWQlATZgESfruWcglGt1+D8KJolrzodyXk8ffSXBEkn6moA==}
 
   '@dcloudio/uni-components@3.0.0-5030420261029002':
     resolution: {integrity: sha512-RwfGoGoV32kDOjV13YqnhwDuIplGrLQdgTiFjMNzhOX6CEO17h77KVbKGQcJhd0VXA48FI3VF4/z011aYgqGtw==}
 
+  '@dcloudio/uni-console@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-CXpJt726xYdtGSvDvEny5zsQllB1TY23aq6ShSj4CEkdoxz2+6fJxlFBdIHwcO55C5GWlZSqjQfUKC99bslNDw==}
+
   '@dcloudio/uni-console@3.0.0-5030420261029002':
     resolution: {integrity: sha512-rfpP7k6Qu5c/HQcSuLgsqfhCMbjb4+owt0zCtXO/uT0s6xSEVLCv2eqX0WrrNzIQOVQv8ccD55dWCdVBz4v+1A==}
+
+  '@dcloudio/uni-h5-vite@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-jUOvuSsu89TMM/S7ZieqyQI7fBSjDAMSHiH5RwBLFyYgp8ln8BtNtaDrlWBhrz+TXY7lGzRj2842+KM1PAn7VQ==}
 
   '@dcloudio/uni-h5-vite@3.0.0-5030420261029002':
     resolution: {integrity: sha512-/O21JnpJfgzjfMsQcyqDTrrqEgtdH30Uck+jwQlTjfHb/Xt7iBtz5PynpL94a/Y7q6WkwB07+j3KlaKzbodATQ==}
 
+  '@dcloudio/uni-h5-vue@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-lo/mZdF+NgJESVpJC7ec5MiEMbnY8hF9PNBLlvrsloqMiC8epvFcqCsNCe5QW/ZqQD7szS4vuC8lbqWs7rDfFA==}
+
   '@dcloudio/uni-h5-vue@3.0.0-5030420261029002':
     resolution: {integrity: sha512-fmLddQzb4IjVQHPBa4BZWjG8L8T5tilV/zK1tyKoD8t2HznrNm/IJ+0JdEUy+HPu7oMK/UVPVakvUTSBJ0ZcxA==}
 
+  '@dcloudio/uni-h5@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-a/PXypwJjJUa5iqufJ0PGt7+1H5KjUksHsv9p0r+naYj2pA8+MhIDnrLQJ36rAepgCRwkSV1K3WqxYJxVpdA0Q==}
+
   '@dcloudio/uni-h5@3.0.0-5030420261029002':
     resolution: {integrity: sha512-hnnV6GbgRU3QS/dDFrYnizAdx1xBIFsDFxLX7mJRd1Ajd75rEVc2pDT+dI8OzRjM6c3tmTWIIp4V2G5kQ7XUJw==}
+
+  '@dcloudio/uni-i18n@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-DktZWotqAOT1dtrGq+IO61LXW1z7FBxqh+Zl71BU2lgWcnjrPNdxJmbDOsDmlM+QuXPCial0VEyzCtJqqkvWjg==}
 
   '@dcloudio/uni-i18n@3.0.0-5030420261029002':
     resolution: {integrity: sha512-4FlPKXAcsOF+Rx1zVy/cxrAr3xbFw4wQocQlGCZO2Nq/M3SiFOEedYZIRF4jTdlk7xAeGaBGrZ7f2/3fphSNVQ==}
@@ -8958,6 +9012,9 @@ packages:
 
   '@dcloudio/uni-mp-baidu@3.0.0-5030420261029002':
     resolution: {integrity: sha512-jDx3Q/AN1K2Oh5/wXJJ61VvO8rLtZKN9MRfI+WhFEfdN8Q9fLsn/JIwWkjXwxmcl0T4mDBqfYYT2XRAxlH735g==}
+
+  '@dcloudio/uni-mp-compiler@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-5svWqWCzyUMiSTwz2b6xo+QWcZryLm1C8z3clhbJwQUSGxopLzalUCorA8nJx/4zfG6QcxdKVp/O4GymXw9vbg==}
 
   '@dcloudio/uni-mp-compiler@3.0.0-5030420261029002':
     resolution: {integrity: sha512-mDorLvJ9EBhR8eh/YjiCM6MvO+BFFhwTUTu8GhUZCPWhm97mxMMt1FnDdSxw+vd6AIW0MBH54ovPiXJYvylcZw==}
@@ -8980,11 +9037,20 @@ packages:
   '@dcloudio/uni-mp-toutiao@3.0.0-5030420261029002':
     resolution: {integrity: sha512-Dxvx8KfUUf7t2loLMtynnLbI8JI4VPWQLmP8wfeum7l9EAQNVEwhH1hpoNahYHhyswxB19n/j2UkTsWvXbWY7w==}
 
+  '@dcloudio/uni-mp-vite@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-Sr+omTz9dqxRaXL0MgVJoxCX7s5Iouo0SQL86I55CdCaybACx9cr5y3idNoFkCHXQaycjg3U6ZQts9PeEUVlwg==}
+
   '@dcloudio/uni-mp-vite@3.0.0-5030420261029002':
     resolution: {integrity: sha512-JK4yhaBB2XA0tV/dNgF803xqhwwjz0D2Ta5qmBGOm0hDtwotd5VC1RHDL2UqvC3rSNnkzD5/mEXmeWejkibNtQ==}
 
+  '@dcloudio/uni-mp-vue@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-ZdVsTcWQA6YFFXbQ5lqV1ghk81Nn6/TNCMs1EbTANMXtyCa/yboWrqBt7c+UENwheGQTqIMb+hdeqMx+XF3BQw==}
+
   '@dcloudio/uni-mp-vue@3.0.0-5030420261029002':
     resolution: {integrity: sha512-ZiBy7TYEeO/MZ9SVHAJA64kv5G8kG0RHjizcGMMXJudjgKFRUp5ZhW900ZMsYoVjKHLq4IvwV92dl0IGez/7ag==}
+
+  '@dcloudio/uni-mp-weixin@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-Nmd8Gst6BnMbhouoc7JWZaYA8xCU9Wp+vu1/QTjn0f0nTUHKLXvQMV/itC9X9CLQiebLUpZ4BcsDaRIPHiFVhg==}
 
   '@dcloudio/uni-mp-weixin@3.0.0-5030420261029002':
     resolution: {integrity: sha512-A+Zpvwn83gvHIm9nu2XGw/5ka6PizGYlO3eKUhGUwSjNymud4v5o0WRENU3HZHKxIGQdTAzbgBOcoN5ai54qjA==}
@@ -8992,8 +9058,14 @@ packages:
   '@dcloudio/uni-mp-xhs@3.0.0-5030420261029002':
     resolution: {integrity: sha512-u9AVtxyUiHaL7qiOWLsZep2f0BMZgs+E+/MJwX0rf2c3KGhQYh7Vr8JaNzgPLTKpink2+s+gCm1L0r+uz78lEA==}
 
+  '@dcloudio/uni-nvue-styler@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-83M+uqEpokNqngpb47Qvc70FLp11oBDSMtgwsj2jphjMSyrFq7jPtIEcccQZJk+nJeo0XsJxNR3ZXOCigipOKw==}
+
   '@dcloudio/uni-nvue-styler@3.0.0-5030420261029002':
     resolution: {integrity: sha512-KN/XtRG/gOlwoauFNbv1imO+wIeAW3/yUtiXZU6rAU56oaarAugqMPss9SUn4vvWnvEBGxFbXD/iX3i8cvnTyg==}
+
+  '@dcloudio/uni-push@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-WatifhlclLyjpnA8zu0CmKvNa2k2917idUe5sFsHyJyK3VNuvxBxbJ6gJnnMVKJDWTitHwUkoByPUapkdzdEHw==}
 
   '@dcloudio/uni-push@3.0.0-5030420261029002':
     resolution: {integrity: sha512-6NTwedRMaCc/tjD1MADvTes2luj/GHJ5rA9wTZmNsemXy0OTR42aIN/EEQrQkuq3mjMI0NsSY99462t7d7jAwg==}
@@ -9001,11 +9073,17 @@ packages:
   '@dcloudio/uni-quickapp-webview@3.0.0-5030420261029002':
     resolution: {integrity: sha512-ABiQTW7BPZp1BxyEt+OY3q7p4jrjfKbfdXsEr8uBX/xfrE8TYj7ua98d4sGBVcCMyJgUtg0FxsrQe9nT6GpDdw==}
 
+  '@dcloudio/uni-shared@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-+LvzWApQTNV+x7exXWNZcwmk6dAUhkpzjMqC8lYUZ4TnduoSq940XxEbPQEBR4ZELvKzhp18nyP3IzkQ97TSow==}
+
   '@dcloudio/uni-shared@3.0.0-5030420261029002':
     resolution: {integrity: sha512-hlY6iLBsdJQ/RTVx/mVkzpL/SSyMWl61MRQIutZ3DM6zJkIcXCEeMg0JUq3vUTCTtPmlyi1R7zCytIm72dpuXA==}
 
   '@dcloudio/uni-stacktracey@3.0.0-5030420261029002':
     resolution: {integrity: sha512-2ZNQzIXaBPnNk4P2ZN6nA14d9UIrBe17uWwt3qc+tMNKWCKdz8umIDVMtTolrcYYstsQglQoglB6rEE7rUcXRg==}
+
+  '@dcloudio/uni-stat@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-+adkx156iY4/B6JzttO0AJBi4PyJEByz+NlP5si72RSVbIYgrGXUsljuYM2vGgzIaVuyl5isilg8DozNNU57YA==}
 
   '@dcloudio/uni-stat@3.0.0-5030420261029002':
     resolution: {integrity: sha512-bmqlSjzUJExdV5ezGXbs9JyrCsURFDFTxfnqYSvOMYuu8gUdQtPOrItKUZLP1NXLP2bMPvJd23z3nc7b++hM5g==}
@@ -9053,6 +9131,13 @@ packages:
 
   '@dcloudio/uts@3.0.0-5030420261029002':
     resolution: {integrity: sha512-gQDIXkZ9O9aPdBuDEKfCapbPLr3hKMxuMapEQKyWLtprCoNhhhLNabiOnslm2Jd2br6JjzubdU0toaNFAvCYwQ==}
+
+  '@dcloudio/vite-plugin-uni@3.0.0-5010520260709002':
+    resolution: {integrity: sha512-HynSNsicIj8KJ9OztI3hVcU7inFw/vzQGauqfzlLV+yBNRhAGqxx9WKN/NZiN6HVpOc8xTyICr0x4XlI7r7f7A==}
+    engines: {node: ^14.18.0 || >=16.0.0}
+    hasBin: true
+    peerDependencies:
+      vite: 5.2.8
 
   '@dcloudio/vite-plugin-uni@3.0.0-5030420261029002':
     resolution: {integrity: sha512-49hsNFImSg2C5+6omnyltoBYmFlzaqZgRMcBlL5GFljuwK3K284bVzLLdvC0magTF+6e6yMfd/wFtsprIJDUwg==}
@@ -17291,6 +17376,9 @@ packages:
   '@vue/compiler-core@3.4.21':
     resolution: {integrity: sha512-MjXawxZf2SbZszLPYxaFCjxfibYrzr3eYbKxwpLR9EQN+oaziSu3qKVbwBERj1IFIB8OLUewxB5m/BFzi613og==}
 
+  '@vue/compiler-core@3.5.42':
+    resolution: {integrity: sha512-2Ye1ilMtKXxl8qZUrQ5j0CdgenFp/HFQmta6rfRyfEsTG69L6Wk+tWuNoHYHMx9E8tF2Slvdg1FuwDvAXdy1LQ==}
+
   '@vue/compiler-core@3.5.44':
     resolution: {integrity: sha512-k34nCytbK8PQ1gR2mGROYOw6Pnv/mumqIdrZ3x2tbyXZDWm7ViKGLTfdB+DRrWqEQsLgGJvn0WN9jBif5zCTLQ==}
 
@@ -17302,6 +17390,9 @@ packages:
 
   '@vue/compiler-dom@3.4.21':
     resolution: {integrity: sha512-IZC6FKowtT1sl0CR5DpXSiEB5ayw75oT2bma1BEhV7RRR1+cfwLrxc2Z8Zq/RGFzJ8w5r9QtCOvTjQgdn0IKmA==}
+
+  '@vue/compiler-dom@3.5.42':
+    resolution: {integrity: sha512-qbhQZEFmycr+ni/qyuccS4sucNN7VAbDfbkvNxWOX2VfgFm90MNs3/UhRNKoPMEIVn0F8gdlYjLPvqxHwHeQOA==}
 
   '@vue/compiler-dom@3.5.44':
     resolution: {integrity: sha512-W5AoBFWdw1lQAKiHowkfgFKFab82oSRT6sGsPfw/q1GRjsy/ZJFLHGhJyBRIFN9APLTUduDH9U2JAiPOIyKuYg==}
@@ -17318,6 +17409,9 @@ packages:
   '@vue/compiler-sfc@3.4.21':
     resolution: {integrity: sha512-me7epoTxYlY+2CUM7hy9PCDdpMPfIwrOvAXud2Upk10g4YLv9UBW7kL798TvMeDhPthkZ0CONNrK2GoeI1ODiQ==}
 
+  '@vue/compiler-sfc@3.5.42':
+    resolution: {integrity: sha512-fkCAFB4okcAANGMThboWnScp/gzWjU0ZSkVnjTIiplmMDq2uq0tIB3j+xVu4rhv5rvOgBySCysudmbMd6xRRqw==}
+
   '@vue/compiler-sfc@3.5.44':
     resolution: {integrity: sha512-dzHmQ4jXTpdr5FjIQUeykVakN/uzqFbUo9/C5ikBFg3a3PeM6uRxeczx1ZbXBML0/zJstEh3ygYipzR5Z7b2Pw==}
 
@@ -17329,6 +17423,9 @@ packages:
 
   '@vue/compiler-ssr@3.4.21':
     resolution: {integrity: sha512-M5+9nI2lPpAsgXOGQobnIueVqc9sisBFexh5yMIMRAPYLa7+5wEJs8iqOZc1WAa9WQbx9GR2twgznU8LTIiZ4Q==}
+
+  '@vue/compiler-ssr@3.5.42':
+    resolution: {integrity: sha512-xmLk3wLkbizPAiLyomjgFFosf2ys9b5Ghb+oh/k2tnvipNz8OFrQOiTcWCzyK7MpBp9KkyGtfvgfLUivbmuGYA==}
 
   '@vue/compiler-ssr@3.5.44':
     resolution: {integrity: sha512-xr5gb1JVHlfXJwSlRz1FeP6uxoazdzHuMTVLE7up+4Vrqxk219CvxLPxD9NXBt47yvZW7+p4DXfyp4O1fkByIA==}
@@ -17383,17 +17480,26 @@ packages:
   '@vue/language-core@3.3.14':
     resolution: {integrity: sha512-kRB+3hHg0c+BdD1XLAvwjVMQd5pC05zijSlPDRI3ERvC/s04JlRs5upy2KjeMg/9m9oD5zuMVh9yVvkKfZqoJg==}
 
+  '@vue/reactivity@3.5.42':
+    resolution: {integrity: sha512-TzNNfKpb7hDxbQltwAut8VDQA5YP+BuRlxntHUuRjyKwlMvmAPbs3unhCvieijifY6vFfVBwsS7wG/C7uq+bEQ==}
+
   '@vue/reactivity@3.5.44':
     resolution: {integrity: sha512-u+QJdKeBBEADkPdevsL+6E12QlYVfBD8Zcw5qjDQKtamI6l14KyqazJMobhCKelhWN5zpyKUiEDoTyHE93cqWw==}
 
   '@vue/reactivity@3.5.46':
     resolution: {integrity: sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==}
 
+  '@vue/runtime-core@3.5.42':
+    resolution: {integrity: sha512-9uACtuHs7vJGkm5Bp3xu4xRDLFTIYy5DgxpToVjqGIAhAEKwQfsaLvKINhM6nFVp6bZPRFGdDqd1g52MqKsotA==}
+
   '@vue/runtime-core@3.5.44':
     resolution: {integrity: sha512-uEa/ndwjhrrhnOfb2p+sZy6zeoamJOISqaLSJGk/8R6nABT1ZldpzcJoPzKj+zHVomVBPcmQYyC2r4LtvDV6CQ==}
 
   '@vue/runtime-core@3.5.46':
     resolution: {integrity: sha512-eJUzKAUaHAmtnys/l9qduPzUnBrYMkmsCU7TN+vbSOSpm8kcETT7nacKxIO4MBej/XiOraVzq+lSeZv7o1//jQ==}
+
+  '@vue/runtime-dom@3.5.42':
+    resolution: {integrity: sha512-rsCmhiWLaRxGltLwhlCWyYkFn7WAbKRh0q17eZ1A6Dq6eqc2ACQ61IIryxz0LrsvCzHSilLA9JHovVwM8CNE2g==}
 
   '@vue/runtime-dom@3.5.44':
     resolution: {integrity: sha512-3fc4ARcXVhVBaJ3ujWiNZJARD6pkyRcwG+ZYhMzjKtKUp7MAY0HLwr7r3Smep3Li6ZaWT6ewdmx8XqdaD5oNZg==}
@@ -17405,6 +17511,9 @@ packages:
     resolution: {integrity: sha512-aV1gXyKSN6Rz+6kZ6kr5+Ll14YzmIbeuWe7ryJl5muJ4uwSwY/aStXTixx76TwkZFJLm1aAlA/HSWEJ4EyiMkg==}
     peerDependencies:
       vue: 3.4.21
+
+  '@vue/server-renderer@3.5.42':
+    resolution: {integrity: sha512-2++5dUyYS4gvo7xQXSECUDhB7TS0aOl5SeVfC5qSq1Jgfhjvegw1zqhwTIR3imZ+QYPJQw9gfcFvXGAjGZ7ajQ==}
 
   '@vue/server-renderer@3.5.44':
     resolution: {integrity: sha512-R4S1UoH4h5Frrauv8Z5XE5TxV9oBiUSgWIC4TyVK1FK+RocRnOLwFA5Xcmo2011RlgJp+AbZCnw6afrhlgRuUQ==}
@@ -31209,6 +31318,9 @@ packages:
       tailwindcss:
         optional: true
 
+  tailwindcss@4.3.4:
+    resolution: {integrity: sha512-PCJZTFFdG+sL3gvnP1Do9o6GbkvH2q0p04xSs3f7cSvmAeK+sttG+/7ncK1fdRwKFfC7n+wDDJaOMBSefkI9ow==}
+
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
@@ -33041,6 +33153,14 @@ packages:
   vue@2.7.16:
     resolution: {integrity: sha512-4gCtFXaAA3zYZdTp5s4Hl2sozuySsgz4jy1EnpBHNfpMa9dK1ZCG7viqBPCwXtmgc8nHqUsAu3G4gtmXkkY3Sw==}
     deprecated: Vue 2 has reached EOL and is no longer actively maintained. See https://v2.vuejs.org/eol/ for more details.
+
+  vue@3.5.42:
+    resolution: {integrity: sha512-4RyHQTbQvOPs3MfvUO1Sg0YRrKNnA0mAVtvpd12Tg1fKDN7OHBUl1IqSn8zGJjK9nI3NkNp8cgTpVrSZC5TTcA==}
+    peerDependencies:
+      typescript: '*'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   vue@3.5.44:
     resolution: {integrity: sha512-dvvmaOCG7lAMkJTPqPwWeGMsPS6DIsFsfZDUgBp9V6mHf9b3+/wyVwYR4Es+WV6uJC0FKRxp81Obcq0ZwUcGFQ==}
@@ -38855,6 +38975,27 @@ snapshots:
 
   '@dcloudio/uni-app-x@0.7.134': {}
 
+  '@dcloudio/uni-app@3.0.0-5010520260709002(3510c7912cf2555033fac08abdc6513e)':
+    dependencies:
+      '@dcloudio/types': 3.4.31
+      '@dcloudio/uni-cloud': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-components': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-console': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-i18n': 3.0.0-5010520260709002
+      '@dcloudio/uni-push': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@dcloudio/uni-stat': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@vue/shared': 3.4.21
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vite
+      - vue
+
   '@dcloudio/uni-app@3.0.0-5030420261029002(1b00090857706a16d9582d370fbcf75f)':
     dependencies:
       '@dcloudio/types': 3.4.31
@@ -38922,6 +39063,68 @@ snapshots:
       - supports-color
       - ts-node
       - utf-8-validate
+      - vue
+
+  '@dcloudio/uni-cli-shared@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@ampproject/remapping': 2.3.0
+      '@babel/code-frame': 7.24.7
+      '@babel/core': 7.25.2(supports-color@10.2.2)
+      '@babel/parser': 7.25.6
+      '@babel/types': 7.25.6
+      '@dcloudio/uni-i18n': 3.0.0-5010520260709002
+      '@dcloudio/uni-nvue-styler': 3.0.0-5010520260709002
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@intlify/core-base': 9.1.9
+      '@intlify/shared': 9.1.9
+      '@intlify/vue-devtools': 9.1.9
+      '@rollup/pluginutils': 5.1.0(rollup@4.68.3)
+      '@vue/compiler-core': 3.4.21
+      '@vue/compiler-dom': 3.4.21
+      '@vue/compiler-sfc': 3.4.21
+      '@vue/compiler-ssr': 3.4.21
+      '@vue/server-renderer': 3.4.21(vue@3.5.42(typescript@6.0.3))
+      '@vue/shared': 3.4.21
+      adm-zip: 0.5.16
+      autoprefixer: 10.4.20(postcss@8.5.33)
+      base64url: 3.0.1
+      chokidar: 3.6.0
+      compare-versions: 3.6.0
+      debug: 4.3.7(supports-color@10.2.2)
+      entities: 7.0.1
+      es-module-lexer: 1.5.4
+      esbuild: 0.20.2
+      estree-walker: 2.0.2
+      fast-glob: 3.3.3
+      fs-extra: 10.1.0
+      hash-sum: 2.0.0
+      isbinaryfile: 5.0.2
+      jsonc-parser: 3.3.1
+      lines-and-columns: 2.0.4
+      magic-string: 0.30.11
+      merge: 2.1.1
+      mime: 3.0.0
+      module-alias: 2.2.3
+      os-locale-s-fix: 1.0.8-fix-1
+      picocolors: 1.1.0
+      postcss-import: 14.1.0(postcss@8.5.33)
+      postcss-load-config: 3.1.4(postcss@8.5.33)
+      postcss-modules: 4.3.1(postcss@8.5.33)
+      postcss-selector-parser: 6.1.2
+      resolve: 1.22.8
+      source-map-js: 1.2.1
+      tapable: 2.3.4
+      tinycolor2: 1.6.0
+      unimport: 4.1.1
+      unplugin-auto-import: 19.1.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))
+      xregexp: 5.1.2
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
       - vue
 
   '@dcloudio/uni-cli-shared@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
@@ -39052,6 +39255,22 @@ snapshots:
       - ts-node
       - vue
 
+  '@dcloudio/uni-cloud@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-i18n': 3.0.0-5010520260709002
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/shared': 3.4.21
+      fast-glob: 3.3.3
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vue
+
   '@dcloudio/uni-cloud@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dcloudio/uni-cli-shared': 3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))
@@ -39084,6 +39303,21 @@ snapshots:
       - ts-node
       - vue
 
+  ? '@dcloudio/uni-components@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))'
+  : dependencies:
+      '@dcloudio/uni-cloud': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-h5': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-i18n': 3.0.0-5010520260709002
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vite
+      - vue
+
   ? '@dcloudio/uni-components@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.44(typescript@6.0.3))'
   : dependencies:
       '@dcloudio/uni-cloud': 3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))
@@ -39114,6 +39348,19 @@ snapshots:
       - vite
       - vue
 
+  '@dcloudio/uni-console@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      fs-extra: 10.1.0
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vue
+
   '@dcloudio/uni-console@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dcloudio/uni-cli-shared': 3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))
@@ -39138,6 +39385,30 @@ snapshots:
       - rollup
       - supports-color
       - ts-node
+      - vue
+
+  ? '@dcloudio/uni-h5-vite@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))'
+  : dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@rollup/pluginutils': 5.1.0(rollup@4.68.3)
+      '@vitejs/plugin-basic-ssl': 1.2.0(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))
+      '@vue/compiler-dom': 3.4.21
+      '@vue/compiler-sfc': 3.4.21
+      '@vue/server-renderer': 3.4.21(vue@3.5.42(typescript@6.0.3))
+      '@vue/shared': 3.4.21
+      debug: 4.3.7(supports-color@10.2.2)
+      fs-extra: 10.1.0
+      mime: 3.0.0
+      module-alias: 2.2.3
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vite
       - vue
 
   ? '@dcloudio/uni-h5-vite@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.44(typescript@6.0.3))'
@@ -39188,11 +39459,42 @@ snapshots:
       - vite
       - vue
 
+  '@dcloudio/uni-h5-vue@3.0.0-5010520260709002(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/server-renderer': 3.4.21(vue@3.5.42(typescript@6.0.3))
+    transitivePeerDependencies:
+      - vue
+
   '@dcloudio/uni-h5-vue@3.0.0-5030420261029002(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dcloudio/uni-shared': 3.0.0-5030420261029002
       '@vue/server-renderer': 3.4.21(vue@3.5.44(typescript@6.0.3))
     transitivePeerDependencies:
+      - vue
+
+  '@dcloudio/uni-h5@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-h5-vite': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-h5-vue': 3.0.0-5010520260709002(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-i18n': 3.0.0-5010520260709002
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/server-renderer': 3.4.21(vue@3.5.42(typescript@6.0.3))
+      '@vue/shared': 3.4.21
+      debug: 4.3.7(supports-color@10.2.2)
+      localstorage-polyfill: 1.0.1
+      postcss-selector-parser: 6.1.2
+      safe-area-insets: 1.4.1
+      vue-router: 4.4.4(vue@3.5.42(typescript@6.0.3))
+      xmlhttprequest: 1.8.0
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vite
       - vue
 
   '@dcloudio/uni-h5@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.44(typescript@6.0.3))':
@@ -39242,6 +39544,8 @@ snapshots:
       - ts-node
       - vite
       - vue
+
+  '@dcloudio/uni-i18n@3.0.0-5010520260709002': {}
 
   '@dcloudio/uni-i18n@3.0.0-5030420261029002': {}
 
@@ -39313,6 +39617,26 @@ snapshots:
       - ts-node
       - utf-8-validate
       - vite
+      - vue
+
+  '@dcloudio/uni-mp-compiler@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@babel/generator': 7.25.6
+      '@babel/parser': 7.25.6
+      '@babel/types': 7.25.6
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/compiler-core': 3.4.21
+      '@vue/compiler-dom': 3.4.21
+      '@vue/shared': 3.4.21
+      estree-walker: 2.0.2
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
       - vue
 
   '@dcloudio/uni-mp-compiler@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
@@ -39485,6 +39809,26 @@ snapshots:
       - ts-node
       - vue
 
+  '@dcloudio/uni-mp-vite@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-i18n': 3.0.0-5010520260709002
+      '@dcloudio/uni-mp-compiler': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-mp-vue': 3.0.0-5010520260709002
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/compiler-dom': 3.4.21
+      '@vue/compiler-sfc': 3.4.21
+      '@vue/shared': 3.4.21
+      debug: 4.3.7(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vue
+
   '@dcloudio/uni-mp-vite@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@dcloudio/uni-cli-shared': 3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))
@@ -39525,10 +39869,40 @@ snapshots:
       - ts-node
       - vue
 
+  '@dcloudio/uni-mp-vue@3.0.0-5010520260709002':
+    dependencies:
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/shared': 3.4.21
+
   '@dcloudio/uni-mp-vue@3.0.0-5030420261029002':
     dependencies:
       '@dcloudio/uni-shared': 3.0.0-5030420261029002
       '@vue/shared': 3.4.21
+
+  '@dcloudio/uni-mp-weixin@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(debug@4.4.3(supports-color@10.2.2))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-mp-compiler': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-mp-vite': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-mp-vue': 3.0.0-5010520260709002
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@vue/shared': 3.4.21
+      jimp: 0.10.3(debug@4.4.3(supports-color@10.2.2))
+      licia: 1.41.1
+      qrcode-reader: 1.0.4
+      qrcode-terminal: 0.12.0
+      ws: 8.18.0
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - bufferutil
+      - debug
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - utf-8-validate
+      - vue
 
   '@dcloudio/uni-mp-weixin@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(debug@4.4.3(supports-color@10.2.2))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
@@ -39597,12 +39971,31 @@ snapshots:
       - ts-node
       - vue
 
+  '@dcloudio/uni-nvue-styler@3.0.0-5010520260709002':
+    dependencies:
+      '@vue/shared': 3.4.21
+      parse-css-font: 4.0.0
+      postcss: 8.5.6
+      tinycolor2: 1.6.0
+
   '@dcloudio/uni-nvue-styler@3.0.0-5030420261029002':
     dependencies:
       '@vue/shared': 3.4.21
       parse-css-font: 4.0.0
       postcss: 8.5.6
       tinycolor2: 1.6.0
+
+  '@dcloudio/uni-push@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vue
 
   '@dcloudio/uni-push@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
@@ -39644,11 +40037,29 @@ snapshots:
       - ts-node
       - vue
 
+  '@dcloudio/uni-shared@3.0.0-5010520260709002':
+    dependencies:
+      '@vue/shared': 3.4.21
+
   '@dcloudio/uni-shared@3.0.0-5030420261029002':
     dependencies:
       '@vue/shared': 3.4.21
 
   '@dcloudio/uni-stacktracey@3.0.0-5030420261029002': {}
+
+  '@dcloudio/uni-stat@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      debug: 4.3.7(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vue
 
   '@dcloudio/uni-stat@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(supports-color@10.2.2)(vue@3.5.44(typescript@6.0.3))':
     dependencies:
@@ -39730,6 +40141,44 @@ snapshots:
       '@dcloudio/uts-linux-x64-musl': 3.0.0-5030420261029002
       '@dcloudio/uts-win32-ia32-msvc': 3.0.0-5030420261029002
       '@dcloudio/uts-win32-x64-msvc': 3.0.0-5030420261029002
+
+  ? '@dcloudio/vite-plugin-uni@3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))'
+  : dependencies:
+      '@babel/core': 7.25.2(supports-color@10.2.2)
+      '@babel/plugin-syntax-import-meta': 7.10.4(@babel/core@7.25.2(supports-color@10.2.2))
+      '@babel/plugin-transform-typescript': 7.29.9(@babel/core@7.25.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@dcloudio/uni-cli-shared': 3.0.0-5010520260709002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vue@3.5.42(typescript@6.0.3))
+      '@dcloudio/uni-nvue-styler': 3.0.0-5010520260709002
+      '@dcloudio/uni-shared': 3.0.0-5010520260709002
+      '@rollup/pluginutils': 5.1.0(rollup@4.68.3)
+      '@vitejs/plugin-legacy': 5.3.2(supports-color@10.2.2)(terser@5.51.4)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))
+      '@vitejs/plugin-vue': 5.2.4(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      '@vitejs/plugin-vue-jsx': 3.1.0(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))
+      '@vue/compiler-core': 3.4.21
+      '@vue/compiler-dom': 3.4.21
+      '@vue/compiler-sfc': 3.4.21
+      '@vue/shared': 3.4.21
+      cac: 6.7.9
+      debug: 4.3.7(supports-color@10.2.2)
+      estree-walker: 2.0.2
+      express: 4.20.0(supports-color@10.2.2)
+      fast-glob: 3.3.3
+      fs-extra: 10.1.0
+      hash-sum: 2.0.0
+      jsonc-parser: 3.3.1
+      magic-string: 0.30.11
+      picocolors: 1.1.0
+      terser: 5.51.4
+      unplugin-auto-import: 19.1.0(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))
+      vite: 5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
+    transitivePeerDependencies:
+      - '@nuxt/kit'
+      - '@vueuse/core'
+      - postcss
+      - rollup
+      - supports-color
+      - ts-node
+      - vue
 
   ? '@dcloudio/vite-plugin-uni@3.0.0-5030420261029002(@nuxt/kit@4.6.4(@nuxt/schema@4.6.4)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.161.0)(rolldown@1.3.2)(unplugin@3.7.0(@rsbuild/core@2.3.7(core-js@3.51.0))(@rspack/core@2.3.4(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(postcss@8.5.33)(rolldown@1.3.2)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(sharp@0.35.5(@types/node@26.6.11))(vite@7.3.7(@types/node@26.6.11)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.107.1)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack-cli@7.3.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)))(postcss@8.5.33)(rollup@4.68.3)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.44(typescript@6.0.3))'
   : dependencies:
@@ -52430,6 +52879,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@vitejs/plugin-vue-jsx@3.1.0(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@babel/core': 7.29.7(supports-color@10.2.2)
+      '@babel/plugin-transform-typescript': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
+      '@vue/babel-plugin-jsx': 1.5.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)
+      vite: 5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
+      vue: 3.5.42(typescript@6.0.3)
+    transitivePeerDependencies:
+      - supports-color
+
   '@vitejs/plugin-vue-jsx@3.1.0(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
@@ -52456,6 +52915,11 @@ snapshots:
     dependencies:
       vite: 4.5.14(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
       vue: 3.5.44(typescript@6.0.3)
+
+  '@vitejs/plugin-vue@5.2.4(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      vite: 5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
+      vue: 3.5.42(typescript@6.0.3)
 
   '@vitejs/plugin-vue@5.2.4(vite@5.2.8(@types/node@26.6.11)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.107.1)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.44(typescript@6.0.3))':
     dependencies:
@@ -53009,6 +53473,14 @@ snapshots:
       estree-walker: 2.0.2
       source-map-js: 1.2.1
 
+  '@vue/compiler-core@3.5.42':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/shared': 3.5.42
+      entities: 7.0.1
+      estree-walker: 2.0.2
+      source-map-js: 1.3.0
+
   '@vue/compiler-core@3.5.44':
     dependencies:
       '@babel/parser': 7.29.15
@@ -53037,6 +53509,11 @@ snapshots:
     dependencies:
       '@vue/compiler-core': 3.4.21
       '@vue/shared': 3.4.21
+
+  '@vue/compiler-dom@3.5.42':
+    dependencies:
+      '@vue/compiler-core': 3.5.42
+      '@vue/shared': 3.5.42
 
   '@vue/compiler-dom@3.5.44':
     dependencies:
@@ -53072,6 +53549,18 @@ snapshots:
       magic-string: 0.30.11
       postcss: 8.5.34
       source-map-js: 1.2.1
+
+  '@vue/compiler-sfc@3.5.42':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@vue/compiler-core': 3.5.42
+      '@vue/compiler-dom': 3.5.42
+      '@vue/compiler-ssr': 3.5.42
+      '@vue/shared': 3.5.42
+      estree-walker: 2.0.2
+      magic-string: 0.30.21
+      postcss: 8.5.34
+      source-map-js: 1.3.0
 
   '@vue/compiler-sfc@3.5.44':
     dependencies:
@@ -53113,6 +53602,11 @@ snapshots:
     dependencies:
       '@vue/compiler-dom': 3.4.21
       '@vue/shared': 3.4.21
+
+  '@vue/compiler-ssr@3.5.42':
+    dependencies:
+      '@vue/compiler-dom': 3.5.42
+      '@vue/shared': 3.5.42
 
   '@vue/compiler-ssr@3.5.44':
     dependencies:
@@ -53267,6 +53761,10 @@ snapshots:
       path-browserify: 1.0.1
       picomatch: 4.0.7
 
+  '@vue/reactivity@3.5.42':
+    dependencies:
+      '@vue/shared': 3.5.42
+
   '@vue/reactivity@3.5.44':
     dependencies:
       '@vue/shared': 3.5.44
@@ -53274,6 +53772,11 @@ snapshots:
   '@vue/reactivity@3.5.46':
     dependencies:
       '@vue/shared': 3.5.46
+
+  '@vue/runtime-core@3.5.42':
+    dependencies:
+      '@vue/reactivity': 3.5.42
+      '@vue/shared': 3.5.42
 
   '@vue/runtime-core@3.5.44':
     dependencies:
@@ -53284,6 +53787,13 @@ snapshots:
     dependencies:
       '@vue/reactivity': 3.5.46
       '@vue/shared': 3.5.46
+
+  '@vue/runtime-dom@3.5.42':
+    dependencies:
+      '@vue/reactivity': 3.5.42
+      '@vue/runtime-core': 3.5.42
+      '@vue/shared': 3.5.42
+      csstype: 3.2.4
 
   '@vue/runtime-dom@3.5.44':
     dependencies:
@@ -53299,11 +53809,23 @@ snapshots:
       '@vue/shared': 3.5.46
       csstype: 3.2.4
 
+  '@vue/server-renderer@3.4.21(vue@3.5.42(typescript@6.0.3))':
+    dependencies:
+      '@vue/compiler-ssr': 3.4.21
+      '@vue/shared': 3.4.21
+      vue: 3.5.42(typescript@6.0.3)
+
   '@vue/server-renderer@3.4.21(vue@3.5.44(typescript@6.0.3))':
     dependencies:
       '@vue/compiler-ssr': 3.4.21
       '@vue/shared': 3.4.21
       vue: 3.5.44(typescript@6.0.3)
+
+  '@vue/server-renderer@3.5.42':
+    dependencies:
+      '@vue/compiler-ssr': 3.5.42
+      '@vue/runtime-dom': 3.5.42
+      '@vue/shared': 3.5.42
 
   '@vue/server-renderer@3.5.44':
     dependencies:
@@ -72726,6 +73248,8 @@ snapshots:
     transitivePeerDependencies:
       - magicast
 
+  tailwindcss@4.3.4: {}
+
   tailwindcss@4.3.5: {}
 
   tapable@2.3.4: {}
@@ -74942,6 +75466,11 @@ snapshots:
     dependencies:
       vue: 2.7.16
 
+  vue-router@4.4.4(vue@3.5.42(typescript@6.0.3)):
+    dependencies:
+      '@vue/devtools-api': 6.6.4
+      vue: 3.5.42(typescript@6.0.3)
+
   vue-router@4.4.4(vue@3.5.44(typescript@6.0.3)):
     dependencies:
       '@vue/devtools-api': 6.6.4
@@ -75019,6 +75548,16 @@ snapshots:
     dependencies:
       '@vue/compiler-sfc': 2.7.16
       csstype: 3.2.3
+
+  vue@3.5.42(typescript@6.0.3):
+    dependencies:
+      '@vue/compiler-dom': 3.5.42
+      '@vue/compiler-sfc': 3.5.42
+      '@vue/runtime-dom': 3.5.42
+      '@vue/server-renderer': 3.5.42
+      '@vue/shared': 3.5.42
+    optionalDependencies:
+      typescript: 6.0.3
 
   vue@3.5.44(typescript@6.0.3):
     dependencies:

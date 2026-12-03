@@ -106,6 +106,7 @@ describe('hosted E2E workflow contract', () => {
       { os: 'ubuntu-latest', node: 24 },
     ])
     expect(matrix.shard).toEqual([1, 2, 3, 4])
+    expect(job.strategy['max-parallel']).toBe(2)
     expect(job['runs-on']).toBe(`\${{ matrix.host.os }}`)
     const steps = job.steps as Step[]
     expect(steps.find(step => step.name === 'Run hosted static suite')?.run).toBe(`pnpm e2e:static --shard=\${{ matrix.shard }}/4`)

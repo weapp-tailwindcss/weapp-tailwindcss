@@ -1,4 +1,5 @@
 import type { spawn, SpawnOptions } from 'node:child_process'
+import { Buffer } from 'node:buffer'
 import { spawn as spawnNative } from 'node:child_process'
 import process from 'node:process'
 import { expect, it } from 'vitest'
@@ -96,6 +97,14 @@ it('没有模块路径时仍保留其它环境，不创造 WinPSModulePath 约�
   const launch = resolveObserverLaunchEnvironment('powershell', { platform: 'win32', env })
   expect(launch.env).toEqual(env)
   expect(launch.diagnostic.inheritedModulePath).toBe(false)
+})
+
+it('宿主握手只在 JSON serializer 初始化后发送', () => {
+  const encoded = windowsObserverArgs.at(-1)
+  expect(encoded).toBeDefined()
+  const script = Buffer.from(encoded!, 'base64').toString('utf16le')
+  expect(script.indexOf('Add-Type -AssemblyName System.Web.Extensions')).toBeLessThan(script.indexOf('observer-ready'))
+  expect(script).toContain('$observerJsonSerializer = New-Object System.Web.Script.Serialization.JavaScriptSerializer')
 })
 
 it.each([{}, null, 51, '5.1', '5.1.0"forged', '5.1.0\nforged'])('运行时版本不是有限数字版本字符串时使会话失效：%j', async (version) => {

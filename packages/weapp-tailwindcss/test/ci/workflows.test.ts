@@ -244,6 +244,7 @@ describe('ci workflows', () => {
     ]))
     expect(coveragePr.on.pull_request).toBeUndefined()
     expect(coverageNightly.on.push).toBeUndefined()
+    expect(coverageNightly.jobs['framework-matrix'].strategy['max-parallel']).toBe(2)
     expect(docs.on.pull_request).toBeUndefined()
     expect(websiteSource).toContain('Build website')
     expect(websiteSource).toContain('Verify Worker routing locally')
@@ -789,7 +790,8 @@ describe('ci workflows', () => {
     expect(workflow.concurrency['cancel-in-progress']).toBe(`\${{ !inputs.oidc_audit && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'prepare')) }}`)
     expect(workflow.jobs.release.needs).toEqual(['plan', 'native-artifacts'])
     // eslint-disable-next-line no-template-curly-in-string -- 按字面量核验 GitHub Actions 表达式。
-    expect(workflow.jobs.release.if).toBe("${{ !cancelled() && github.event_name != 'pull_request_target' && needs.plan.result == 'success' && needs.plan.outputs.run == 'true' && needs.native-artifacts.result == 'success' }}")
+    expect(workflow.jobs.release.if).toBe("${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.run == 'true' && needs.native-artifacts.result == 'success' }}")
+    expect(workflow.on.pull_request_target).toBeUndefined()
     expect(workflow.jobs.release.permissions['id-token']).toBe('write')
     expect(workflow.env.NPM_CONFIG_PROVENANCE).toBe(true)
     expect(workflow.env.npm_config_registry).toBe('https://registry.npmjs.org')
@@ -1172,6 +1174,7 @@ describe('e2e watch workflow', () => {
     ]
 
     expect(workflow.jobs['pr-quick-gate'].strategy['fail-fast']).toBe(false)
+    expect(workflow.jobs['pr-quick-gate'].strategy['max-parallel']).toBe(4)
     for (const watchCase of retainedDemoShards) {
       const expectedProfile = watchCase === 'demo-core' ? 'main-style' : 'default'
       expect(cases, `linux should cover ${watchCase}`).toContain(`linux:22:${watchCase}:${expectedProfile}`)
@@ -1285,6 +1288,7 @@ describe('e2e watch workflow', () => {
     const rows: Array<Record<string, unknown>> = workflow.jobs['nightly-full-regression'].strategy.matrix.include
 
     expect(workflow.jobs['nightly-full-regression'].strategy['fail-fast']).toBe(false)
+    expect(workflow.jobs['nightly-full-regression'].strategy['max-parallel']).toBe(4)
     expect(matrixCases(rows)).toEqual(expect.arrayContaining([
       'macos:22:demo-core:default',
       'macos:22:demo-taro-react:default',

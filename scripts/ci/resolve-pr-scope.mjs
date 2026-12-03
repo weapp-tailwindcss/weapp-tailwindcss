@@ -39,7 +39,7 @@ const scopeRules = {
     /^packages\/[^/]+\/package\.json$/,
     /^packages-runtime\/[^/]+\/package\.json$/,
     /^scripts\/(?:verify-packed-packages|release|version|publish)/,
-    /^\.github\/workflows\/release(?:-gate)?\.yml$/,
+    /^\.github\/workflows\/release(?:-dispatch|-gate)?\.yml$/,
   ],
   'website': [
     /^website\//,
