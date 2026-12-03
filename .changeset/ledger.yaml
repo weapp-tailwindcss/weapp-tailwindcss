@@ -29,6 +29,10 @@
   dir: packages/cli
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/cli@5.8.1":
+  dir: packages/cli
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/cn@0.1.1":
   dir: packages-runtime/cn
   intents:
@@ -355,6 +359,10 @@
   dir: packages-native/darwin-arm64
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-darwin-arm64@5.8.1":
+  dir: packages-native/darwin-arm64
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-darwin-x64@5.7.0":
   dir: packages-native/darwin-x64
   intents:
@@ -364,6 +372,10 @@
   dir: packages-native/darwin-x64
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-darwin-x64@5.8.1":
+  dir: packages-native/darwin-x64
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-arm64-gnu@5.7.0":
   dir: packages-native/linux-arm64-gnu
   intents:
@@ -373,6 +385,10 @@
   dir: packages-native/linux-arm64-gnu
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-arm64-gnu@5.8.1":
+  dir: packages-native/linux-arm64-gnu
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-arm64-musl@5.7.0":
   dir: packages-native/linux-arm64-musl
   intents:
@@ -382,6 +398,10 @@
   dir: packages-native/linux-arm64-musl
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-arm64-musl@5.8.1":
+  dir: packages-native/linux-arm64-musl
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-x64-gnu@5.7.0":
   dir: packages-native/linux-x64-gnu
   intents:
@@ -391,6 +411,10 @@
   dir: packages-native/linux-x64-gnu
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-x64-gnu@5.8.1":
+  dir: packages-native/linux-x64-gnu
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-x64-musl@5.7.0":
   dir: packages-native/linux-x64-musl
   intents:
@@ -400,6 +424,10 @@
   dir: packages-native/linux-x64-musl
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-x64-musl@5.8.1":
+  dir: packages-native/linux-x64-musl
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-win32-arm64-msvc@5.7.0":
   dir: packages-native/win32-arm64-msvc
   intents:
@@ -409,6 +437,10 @@
   dir: packages-native/win32-arm64-msvc
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-win32-arm64-msvc@5.8.1":
+  dir: packages-native/win32-arm64-msvc
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-win32-x64-msvc@5.7.0":
   dir: packages-native/win32-x64-msvc
   intents:
@@ -418,6 +450,10 @@
   dir: packages-native/win32-x64-msvc
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-win32-x64-msvc@5.8.1":
+  dir: packages-native/win32-x64-msvc
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/postcss-calc@1.0.10":
   dir: packages/postcss-calc
   intents:
@@ -1193,6 +1229,11 @@ weapp-tailwindcss@5.8.0:
     - warm-maps-add
     - web-css-compat-policy
     - web-official-css-parity
+weapp-tailwindcss@5.8.1:
+  dir: packages/weapp-tailwindcss
+  intents:
+    - native-oxc-161-migrate
+    - weapp-vite-7130
 weapp-tw@0.0.3:
   dir: packages/weapp-tw
   intents:
