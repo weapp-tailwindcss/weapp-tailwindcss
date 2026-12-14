@@ -45,6 +45,7 @@
 
 | 范围 | 结果 | 说明 |
 | --- | --- | --- |
+| Lynx 双端基线 | 已重放 | [托管双端报告](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49299752073) 在旧基线比较处失败。iOS、Android 各 118 项结论一致，差异为 4 个工具包版本与目录哈希。使用双端原始证据执行 `pnpm e2e:lynx:update`，重放后与两份报告完全匹配，104 项证据测试和 247 项示例测试通过。 |
 | Mpx 与官网 | 通过 | Mpx 单测 23 项，中英文官网构建通过 |
 | tar 8 和浏览器契约 | 通过 | 4 个测试文件合计 83 项，真实浏览器与设备结果另见 PR |
 | 根 `pnpm install --frozen-lockfile` | 通过 | Node 24.22.3，pnpm 12.29.0 |
