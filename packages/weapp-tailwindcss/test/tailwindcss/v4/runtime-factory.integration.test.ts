@@ -181,7 +181,7 @@ describe('tailwindcss/v4 runtime integration with @config + cssEntries', () => {
     }
   })
 
-  it('falls back to generator source scan when runtime extract returns an empty class set', async () => {
+  it('uses the populated sync cache when a runtime wrapper returns an empty class set', async () => {
     const workspaceRoot = path.resolve(__dirname, '../../../../..')
     const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'weapp-tw-v4-runtime-fallback-'))
     const cssEntry = path.resolve(fixtureRoot, 'src/app.css')

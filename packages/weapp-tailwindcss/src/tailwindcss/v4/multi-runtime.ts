@@ -17,6 +17,13 @@ export function createMultiTailwindcssRuntime(runtimes: TailwindcssRuntimeLike[]
     packageInfo: first?.packageInfo,
     majorVersion: first?.majorVersion,
     options: first?.options,
+    collectSourceMetadata() {
+      const reports = runtimes.flatMap(runtime => runtime.collectSourceMetadata?.() ?? [])
+      return {
+        files: [...new Set(reports.flatMap(report => report.files))],
+        sources: reports.flatMap(report => report.sources),
+      }
+    },
     async getClassSet() {
       const aggregated = new Set<string>()
       for (const runtime of runtimes) {
@@ -59,6 +66,10 @@ export function createMultiTailwindcssRuntime(runtimes: TailwindcssRuntimeLike[]
         filename,
       }) as Awaited<ReturnType<TailwindcssRuntimeLike['extract']>>
     },
+  }
+
+  if (!runtimes.every(runtime => typeof runtime.collectSourceMetadata === 'function')) {
+    delete multiRuntime.collectSourceMetadata
   }
 
   if (runtimes.every(runtime => typeof runtime.getClassSetSync === 'function')) {

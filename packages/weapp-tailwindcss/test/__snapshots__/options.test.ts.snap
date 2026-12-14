@@ -132,9 +132,7 @@ exports[`get options > default options 1`] = `
   "rewriteCssImports": false,
   "styleHandler": [Function],
   "tailwindcssBasedir": "<cwd>",
-  "tailwindcssRuntimeOptions": {
-    "filter": [Function],
-  },
+  "tailwindcssRuntimeOptions": {},
   "templateHandler": [Function],
   "transform": {
     "exclude": [],

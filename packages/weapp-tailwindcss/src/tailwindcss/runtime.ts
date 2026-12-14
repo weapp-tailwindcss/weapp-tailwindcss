@@ -180,15 +180,15 @@ export async function ensureRuntimeClassSet(
   }
 }
 
-function tryGetRuntimeClassSetSync(tailwindRuntime: TailwindcssRuntimeLike) {
+function tryGetRuntimeClassSetSync(tailwindRuntime: TailwindcssRuntimeLike, extracted?: Set<string>) {
   if (typeof tailwindRuntime.getClassSetSync !== 'function') {
     return undefined
   }
 
   try {
     const set = tailwindRuntime.getClassSetSync()
-    if (set && set.size === 0) {
-      // 空集合通常意味着运行时尚未真正执行提取，继续走异步路径
+    if (set && set.size === 0 && set !== extracted) {
+      // 当前提取已写入的空集合也是有效结果。独立的空缓存仍需走异步路径。
       return undefined
     }
     return set
@@ -240,31 +240,21 @@ async function collectRuntimeClassSet(
   }
 
   const task = (async () => {
-    // 强制收集时优先走 extract()：
-    // 在多构建/热更新场景下，sync class set 可能受上轮缓存影响而滞后，
-    // 先用 extract() 能拿到更接近当前源码状态的类集合。
-    const preferExtract = options.force === true
-
+    // 热更新时同步缓存可能仍属于上一轮，先提取当前源码中的类名。
+    let extracted: Set<string> | undefined
     try {
       const result = await activeRuntime.extract({ write: false })
-      if (result?.classSet) {
-        if (result.classSet.size > 0) {
-          debug('runtime class set resolved via extract(), size=%d', result.classSet.size)
-          return result.classSet
-        }
-        if (preferExtract) {
-          debug('runtime class set from extract() is empty on force collect, fallback to generator/sync/async class set')
-        }
-        else {
-          debug('runtime class set from extract() is empty, fallback to sync/async class set')
-        }
+      extracted = result?.classSet
+      if (extracted?.size) {
+        debug('runtime class set resolved via extract(), size=%d', extracted.size)
+        return extracted
       }
     }
     catch (error) {
       debug('extract() failed, fallback to getClassSet(): %O', error)
     }
 
-    const syncSet = tryGetRuntimeClassSetSync(activeRuntime)
+    const syncSet = tryGetRuntimeClassSetSync(activeRuntime, extracted)
     if (syncSet) {
       debug('runtime class set resolved via getClassSetSync(), size=%d', syncSet.size)
       return syncSet

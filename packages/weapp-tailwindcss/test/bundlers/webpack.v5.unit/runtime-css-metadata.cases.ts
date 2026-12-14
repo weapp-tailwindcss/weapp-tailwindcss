@@ -72,7 +72,10 @@ describe('bundlers/webpack WeappTailwindcss / runtime css metadata', () => {
     } as any
     testState.currentContext.tailwindRuntime.collectSourceMetadata = vi.fn(() => ({
       files: ['/workspace/src/pages/home.wxml'],
-      sources: [{ base: '/workspace/src/pages' }],
+      sources: [
+        { base: '/workspace', pattern: 'src/pages/**/*.wxml', negated: false },
+        { base: '/workspace', pattern: 'dist/**/*', negated: true },
+      ],
     }))
     testState.currentContext.tailwindRuntime.collectContentTokens = vi.fn(async () => ({
       entries: [],
@@ -100,9 +103,7 @@ describe('bundlers/webpack WeappTailwindcss / runtime css metadata', () => {
       '/workspace/src/app.css',
       '/workspace/src/pages/home.wxml',
     ])
-    expect([...dependencies.contexts]).toEqual([
-      '/workspace/src/pages',
-    ])
+    expect([...dependencies.contexts]).toEqual([path.resolve('/workspace/src/pages')])
   })
 
   it('reuses webpack runtime metadata across unrelated watch compilations', async () => {

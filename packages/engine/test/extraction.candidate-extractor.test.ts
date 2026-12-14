@@ -12,6 +12,7 @@ import {
   extractValidCandidates,
   groupTokensByFile,
   resolveProjectSourceFiles,
+  scanProjectCandidates,
 } from '@/extraction/candidate-extractor'
 
 const require = createRequire(import.meta.url)
@@ -247,6 +248,41 @@ describe('candidate extractor', () => {
       'admin/page.html',
       'shared/page.html',
     ])
+  })
+
+  it('does not revive automatic scanning when source(none) has no file sources', async () => {
+    const root = await createTempDir('tw-engine-disabled-source-')
+    await writeTempFile(path.join(root, 'page.html'), '<div class="flex"></div>')
+    const options = {
+      cwd: root,
+      baseFallbacks: [tailwindNodeBase],
+      css: '@import "tailwindcss" source(none); @source inline("grid");',
+    }
+    expect(await resolveProjectSourceFiles(options)).toEqual([])
+    expect(await scanProjectCandidates(options)).toMatchObject({ files: [], candidates: new Set(['grid']) })
+    expect(await extractProjectCandidatesWithPositions(options)).toMatchObject({
+      entries: [],
+      filesScanned: 0,
+      sources: [],
+    })
+  })
+
+  it('keeps watch files and applies inline exclusions and bare values without location reports', async () => {
+    const root = await createTempDir('tw-engine-candidates-')
+    const page = path.join(root, 'page.html')
+    const empty = path.join(root, 'empty.html')
+    await writeTempFile(page, '<div class="flex flex w-10%"></div>')
+    await writeTempFile(empty, '')
+    const result = await scanProjectCandidates({
+      cwd: root,
+      baseFallbacks: [tailwindNodeBase],
+      css: '@import "tailwindcss"; @source not inline("flex"); @source inline("grid");',
+      bareArbitraryValues: true,
+    })
+    expect(result.files.sort()).toEqual([empty, page])
+    expect(result.candidates).toContain('w-10%')
+    expect(result.candidates).toContain('grid')
+    expect(result.candidates).not.toContain('flex')
   })
 
   it('uses the Tailwind v4 default source root when css has no source override', async () => {

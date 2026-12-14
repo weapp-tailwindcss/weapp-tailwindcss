@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const extractProjectCandidatesWithPositions = vi.fn()
+const scanProjectCandidates = vi.fn()
 const resolveValidTailwindV4Candidates = vi.fn()
 const loadTailwindV4DesignSystem = vi.fn()
 const resolveTailwindV4SourceFromRuntime = vi.fn()
@@ -9,6 +10,7 @@ const loggerError = vi.fn()
 
 vi.mock('@weapp-tailwindcss/engine', () => ({
   extractProjectCandidatesWithPositions,
+  scanProjectCandidates,
   resolveValidTailwindV4Candidates,
 }))
 
@@ -35,6 +37,7 @@ async function loadRuntimeFactory() {
 describe('tailwindcss runtime factory internals', () => {
   beforeEach(() => {
     extractProjectCandidatesWithPositions.mockReset()
+    scanProjectCandidates.mockReset()
     resolveValidTailwindV4Candidates.mockReset()
     loadTailwindV4DesignSystem.mockReset()
     resolveTailwindV4SourceFromRuntime.mockReset()
@@ -76,6 +79,11 @@ describe('tailwindcss runtime factory internals', () => {
   })
 
   it('collects v4 candidates, apply utilities, filters output, and caches class sets', async () => {
+    scanProjectCandidates.mockResolvedValue({
+      candidates: new Set(['text-red-500', '*']),
+      files: ['/project/src/index.tsx', '/project/src/empty.tsx'],
+      sources: [{ base: '/project/src', pattern: '**/*', negated: false }],
+    })
     extractProjectCandidatesWithPositions.mockResolvedValue({
       entries: [
         { file: '/project/src/index.tsx', rawCandidate: 'text-red-500' },
@@ -99,7 +107,7 @@ describe('tailwindcss runtime factory internals', () => {
       sources: ['src/**/*'],
     })
     loadTailwindV4DesignSystem.mockResolvedValue({ design: true })
-    resolveValidTailwindV4Candidates.mockReturnValue(['text-red-500', '*'])
+    resolveValidTailwindV4Candidates.mockReturnValue(new Set(['text-red-500', '*']))
     const { createTailwindcssRuntime } = await loadRuntimeFactory()
 
     const runtime = createTailwindcssRuntime({
@@ -121,15 +129,17 @@ describe('tailwindcss runtime factory internals', () => {
       expect.any(Set),
       { bareArbitraryValues: { units: ['px'] } },
     )
-    expect(extractProjectCandidatesWithPositions).toHaveBeenCalledTimes(1)
+    expect(scanProjectCandidates).toHaveBeenCalledTimes(1)
+    expect(resolveTailwindV4SourceFromRuntime).toHaveBeenCalledTimes(1)
+    expect(extractProjectCandidatesWithPositions).not.toHaveBeenCalled()
     expect(extracted.classSet.has('text-red-500')).toBe(true)
     expect(extracted.classSet.has('*')).toBe(false)
     expect(extracted.classSet.has('flex')).toBe(true)
     expect(extracted.classSet.has('grid')).toBe(false)
     expect(extracted.classSet.has('bg-[#123456]')).toBe(false)
     expect(runtime.collectSourceMetadata?.()).toEqual({
-      files: ['/project/src/index.tsx'],
-      sources: [{ base: '/project/src' }],
+      files: ['/project/src/index.tsx', '/project/src/empty.tsx'],
+      sources: [{ base: '/project/src', pattern: '**/*', negated: false }],
     })
     expect(runtime.getClassSetSync?.().has('text-red-500')).toBe(true)
     await expect(runtime.collectContentTokens?.()).resolves.toMatchObject({
