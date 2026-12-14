@@ -33,17 +33,32 @@ it.each(consumers)('Mpx 完整插件从 %s 消费同一个 Webpack 模块身份'
   expect(result.stdout).toContain('mpx-webpack-compat-ready')
 })
 
-it('Mpx 开发态仅在当前编译器内缓存，生产态不使用文件系统快照', async () => {
-  const result = await execa(process.execPath, ['-e', `
-    const assert = require('node:assert/strict')
-    const { configureWebpack } = require('./mpx.config.js')
-    for (const mode of ['none', 'development', 'production']) {
-      const config = { mode, plugins: [], cache: { type: 'filesystem' } }
-      configureWebpack(config)
-      assert.deepEqual(config.cache, mode === 'production' ? false : { type: 'memory', maxGenerations: 1 })
-    }
-  `], { cwd: path.join(repo, 'demo', 'mpx-tailwindcss-v4'), reject: false, timeout: 15_000 })
-  expect(result.exitCode, result.stderr).toBe(0)
+it('Mpx 开发态仅在当前编译器内缓存，生产态不使用文件系统快照', () => {
+  // 矩阵枚举早于包构建，配置测试隔离插件注册和 Webpack 全局序列化表。
+  const root = path.join(repo, 'demo', 'mpx-tailwindcss-v4')
+  const filename = path.join(root, 'mpx.config.js')
+  const modules = new Map([
+    ['@vue/cli-service', { defineConfig: config => config }],
+    ['weapp-tailwindcss/webpack', { WeappTailwindcss: class {} }],
+    ['weapp-tailwindcss/framework', { resolveMpxPlatform: () => ({ normalized: 'wx' }) }],
+    ['path', path],
+    ['../official-postcss-parity-plugin.cjs', {
+      createOfficialPostcssParityPlugins: () => [],
+      createOfficialPostcssParityPostcssOptions: () => ({}),
+    }],
+    ['webpack/lib/serialization/ObjectMiddleware', { register() {} }],
+  ])
+  const module = { exports: {} }
+  compileFunction(readFileSync(filename, 'utf8'), ['require', 'module', '__dirname'], { filename })(
+    id => modules.get(id),
+    module,
+    root,
+  )
+  for (const mode of ['none', 'development', 'production']) {
+    const config = { mode, plugins: [], cache: { type: 'filesystem' } }
+    module.exports.configureWebpack(config)
+    expect(config.cache).toEqual(mode === 'production' ? false : { type: 'memory', maxGenerations: 1 })
+  }
 })
 
 it('Mpx 入口导出保护兼容真实旧版 Webpack 并传播模块加载错误', () => {
