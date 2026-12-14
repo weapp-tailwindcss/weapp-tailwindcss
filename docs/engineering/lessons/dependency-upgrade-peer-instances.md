@@ -3,6 +3,7 @@ status: partial
 issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/pull/1385
 baseline: 5d87be945f78dea02e14d6128c162e852b930866
 regressions:
+  - packages/weapp-tailwindcss/test/js/babel-unchanged.test.ts
   - packages/weapp-tailwindcss/test/shared/mpx.test.ts
   - e2e/apps-generator-mode-compare.test.ts
   - e2e/lynx-decoder-rebuild.test.ts
@@ -26,6 +27,14 @@ regressions:
 ## 验证
 
 冻结安装通过。执行 `pnpm --filter @weapp-tailwindcss/website build` 通过两种语言的构建。Mpx 定向测试 23 项通过，Lynx 与浏览器清单定向测试合计 83 项通过。快照标记测试覆盖 Windows 盘符、POSIX 根路径、相对路径与嵌套依赖。详见[升级审计](../dependency-upgrade-20261214.md)。
+
+## Mpx 冷构建复测
+
+[第二轮基准](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49294587162/job/151674548606) 的插件中位数从 669 ms 增至 874 ms，三次 JS 阶段分别从 263、262、256 ms 变为 398、463、450 ms。单独回退 Mpx 运行时、Webpack 或 Oxc 的本地对照均未消除该阶段开销，因此保留升级版本。上述计时包含异步等待，无法据此归因于某一依赖。
+
+生产路径解析后会为没有可改写字面量的脚本分配整棵树的 NodePath。复用 Babel AST，按同一候选分词、Unicode 解码和类名集合判断是否可能产生改写，无法排除时仍走完整路径。未更改生产解析器、性能门槛或类名集合。回归覆盖大输入、重复类名、模板、转义、eval、图和自定义选项。
+
+Node 24.22.3 下在 Mpx demo 目录设置 WEAPP_TW_HMR_TIMING=1 和 NODE_ENV=production，分别在优化前后执行三次独立冷启动的 `node node_modules/@mpxjs/mpx-cli-service/bin/mpx-cli-service.js build`，无进程内预热。JS 产物合计 359392 字节，已有文件内容一致。插件计时 389、403、397 ms 降至 322、319、324 ms，JS 任务中位数 153 ms 降至 84 ms。JS、Webpack 和 Mpx 定向测试 662 项通过。设置 E2E_PROJECT_FILTER 匹配 mpx-tailwindcss-v4 后执行 `pnpm e2e:apps-generator:u`，基线无差异，`CI=1 pnpm e2e:apps-generator --update=none` 复验 12 项通过。远端 HMR 和内存门禁以新提交的基准为准。
 
 ## 适用边界
 

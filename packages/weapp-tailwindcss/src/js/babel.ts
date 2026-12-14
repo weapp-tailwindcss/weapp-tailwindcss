@@ -5,6 +5,7 @@ import type { EvalHandler } from './evalTransforms'
 import { analyzeSource as analyze } from './babel/analyze'
 import { babelParse } from './babel/parse'
 import { processUpdatedSource } from './babel/process'
+import { isUnchangedScript } from './babel/unchanged'
 import { JsModuleGraph } from './ModuleGraph'
 
 const EXPRESSION_WRAPPER_PREFIX = '(\n'
@@ -28,6 +29,9 @@ export function jsHandler(rawSource: string, options: IJsHandlerOptions): JsHand
       code: rawSource,
       error: error as ParseError,
     } as JsHandlerResult
+  }
+  if (isUnchangedScript(ast, options)) {
+    return { code: rawSource }
   }
   const needsModuleMetadata = Boolean(options.moduleSpecifierReplacements || (options.moduleGraph && options.filename))
   const analysis = analyzeSource(ast, options, jsHandler, needsModuleMetadata)
