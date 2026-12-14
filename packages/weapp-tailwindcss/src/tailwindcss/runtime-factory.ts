@@ -150,6 +150,7 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
   const packageInfo = createPackageInfo(tailwindOptions)
   const majorVersion = resolveMajorVersion(tailwindOptions, packageInfo)
   let classSetCache: Set<string> | undefined
+  let sourceMetadata: { files: string[], sources: Array<{ base?: string }> } = { files: [], sources: [] }
   let runtime: TailwindcssRuntimeLike
 
   function applyClassSetFilter(classSet: Set<string>) {
@@ -170,12 +171,14 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
     const candidates = new Set(resolveValidTailwindV4Candidates(designSystem, rawCandidates, {
       ...(bareArbitraryValues === undefined ? {} : { bareArbitraryValues }),
     }))
-    await collectTailwindV4CssCandidates(candidates)
+    collectTailwindV4CssCandidates(candidates, source)
     return applyClassSetFilter(candidates)
   }
 
-  async function collectTailwindV4CssCandidates(candidates: Set<string>) {
-    const source = resolveCssMacroTailwindV4Source(await resolveTailwindV4SourceFromRuntime(runtime))
+  function collectTailwindV4CssCandidates(
+    candidates: Set<string>,
+    source: Awaited<ReturnType<typeof resolveTailwindV4SourceFromRuntime>>,
+  ) {
     const cssList = [
       source.css,
       ...(source.cssSources ?? []).map(cssSource => cssSource.css).filter((css): css is string => typeof css === 'string'),
@@ -196,6 +199,10 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
       cwd: source.projectRoot,
       ...(source.sources === undefined ? {} : { sources: source.sources }),
     })
+    sourceMetadata = {
+      files: [...new Set(report.entries.map(entry => entry.file))],
+      sources: (report.sources ?? []).map(item => ({ base: item.base })),
+    }
     return {
       entries: report.entries,
       filesScanned: report.filesScanned,
@@ -226,6 +233,12 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
     packageInfo,
     majorVersion,
     options,
+    collectSourceMetadata() {
+      return {
+        files: [...sourceMetadata.files],
+        sources: sourceMetadata.sources.map(item => ({ ...item })),
+      }
+    },
     async getClassSet() {
       return (await extract({ write: false })).classSet
     },

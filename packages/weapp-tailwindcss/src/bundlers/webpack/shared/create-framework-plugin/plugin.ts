@@ -166,6 +166,28 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
           }
         }
 
+        if (typeof runtimeState.tailwindRuntime.collectSourceMetadata === 'function') {
+          let collected = false
+          try {
+            const metadata = runtimeState.tailwindRuntime.collectSourceMetadata()
+            for (const file of metadata.files) {
+              runtimeWatchDependencyFiles.add(file)
+            }
+            for (const source of metadata.sources) {
+              if (source.base) {
+                runtimeWatchDependencyContexts.add(source.base)
+              }
+            }
+            collected = true
+          }
+          catch (error) {
+            debug('collect runtime source metadata failed: %O', error)
+          }
+          if (collected) {
+            return
+          }
+        }
+
         if (typeof runtimeState.tailwindRuntime.collectContentTokens !== 'function') {
           return
         }

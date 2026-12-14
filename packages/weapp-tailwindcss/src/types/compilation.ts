@@ -17,12 +17,18 @@ export interface JsHandlerResult {
   linked?: Record<string, LinkedJsModuleResult>
 }
 
+export interface TailwindcssRuntimeSourceMetadata {
+  files: string[]
+  sources: Array<{ base?: string | undefined }>
+}
+
 export interface TailwindcssRuntimeLike {
   packageInfo: TailwindPackageInfo
   majorVersion?: number | undefined
   getClassSet: () => Promise<Set<string>> | Set<string>
   getClassSetSync?: (() => Set<string>) | undefined
   extract: (options?: TailwindcssExtractOptions) => Promise<TailwindcssExtractResult> | TailwindcssExtractResult
+  collectSourceMetadata?: (() => TailwindcssRuntimeSourceMetadata) | undefined
   collectContentTokens?: (() => Promise<TailwindContentTokenReport> | TailwindContentTokenReport) | undefined
   options?: TailwindCssRuntimeOptions | undefined
 }

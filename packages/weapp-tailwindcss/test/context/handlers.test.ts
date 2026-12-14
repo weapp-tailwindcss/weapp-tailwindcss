@@ -102,8 +102,8 @@ describe('createHandlersFromContext', () => {
     expect(jsHandlerFactory).toHaveBeenCalledWith(expect.objectContaining({
       escapeMap: ctx.escapeMap,
       arbitraryValues: ctx.arbitraryValues,
-      experimentalJsFastPath: 'oxc',
-      generateMap: false,
+      experimentalJsFastPath: undefined,
+      generateMap: true,
     }))
 
     expect(templateHandlerFactory).toHaveBeenCalledWith(expect.objectContaining({
@@ -120,10 +120,10 @@ describe('createHandlersFromContext', () => {
   })
 
   it.each([
-    ['disabled', false, false],
-    ['enabled', true, true],
-    ['oxc', 'oxc', 'oxc'],
-  ] as const)('preserves an explicitly %s JS fast path', async (_label, experimentalJsFastPath, expected) => {
+    ['disabled', false, false, true],
+    ['enabled', true, true, false],
+    ['oxc', 'oxc', 'oxc', false],
+  ] as const)('preserves an explicitly %s JS fast path', async (_label, experimentalJsFastPath, expected, generateMap) => {
     const { createHandlersFromContext } = await import('@/context/handlers')
     const ctx = createContext()
     ctx.experimentalJsFastPath = experimentalJsFastPath
@@ -132,6 +132,7 @@ describe('createHandlersFromContext', () => {
 
     expect(jsHandlerFactory).toHaveBeenCalledWith(expect.objectContaining({
       experimentalJsFastPath: expected,
+      generateMap,
     }))
   })
 

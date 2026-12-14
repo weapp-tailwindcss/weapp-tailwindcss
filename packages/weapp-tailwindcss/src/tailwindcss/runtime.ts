@@ -3,9 +3,6 @@ import type {
   TailwindcssRuntimeLike,
 } from '@/types'
 import { createDebug } from '@/debug'
-import { createTailwindV4Engine, loadTailwindV4DesignSystem, resolveTailwindV4SourceFromRuntime, resolveValidTailwindV4Candidates } from '@/tailwindcss/v4-engine'
-import { resolveCssMacroTailwindV4Source } from '@/tailwindcss/v4-engine/css-macro-source'
-import { resolveRuntimeBareArbitraryValues } from './runtime-options'
 import {
   getRuntimeClassSetCacheEntry,
   getRuntimeClassSetSignatureWithSources,
@@ -202,32 +199,6 @@ function tryGetRuntimeClassSetSync(tailwindRuntime: TailwindcssRuntimeLike) {
   }
 }
 
-async function collectTailwindV4GeneratorClassSet(tailwindRuntime: TailwindcssRuntimeLike) {
-  if (typeof tailwindRuntime.collectContentTokens !== 'function') {
-    return undefined
-  }
-
-  try {
-    const source = resolveCssMacroTailwindV4Source(await resolveTailwindV4SourceFromRuntime(tailwindRuntime))
-    const bareArbitraryValues = resolveRuntimeBareArbitraryValues(tailwindRuntime.options)
-    const generated = await createTailwindV4Engine(source).generate({
-      ...(bareArbitraryValues === undefined ? {} : { bareArbitraryValues }),
-      scanSources: true,
-      target: 'web',
-    })
-    const designSystem = await loadTailwindV4DesignSystem(source)
-    const classSet = resolveValidTailwindV4Candidates(designSystem, generated.classSet, {
-      ...(bareArbitraryValues === undefined ? {} : { bareArbitraryValues }),
-    })
-    debug('runtime class set resolved via tailwindcss v4 generator source scan, raw=%d valid=%d', generated.classSet.size, classSet.size)
-    return classSet
-  }
-  catch (error) {
-    debug('tailwindcss v4 generator source scan failed, continuing fallback chain: %O', error)
-    return undefined
-  }
-}
-
 async function collectRuntimeClassSet(
   tailwindRuntime: TailwindcssRuntimeLike,
   options: CollectRuntimeClassSetOptions = {},
@@ -291,11 +262,6 @@ async function collectRuntimeClassSet(
     }
     catch (error) {
       debug('extract() failed, fallback to getClassSet(): %O', error)
-    }
-
-    const generatorClassSet = await collectTailwindV4GeneratorClassSet(activeRuntime)
-    if (generatorClassSet && generatorClassSet.size > 0) {
-      return generatorClassSet
     }
 
     const syncSet = tryGetRuntimeClassSetSync(activeRuntime)

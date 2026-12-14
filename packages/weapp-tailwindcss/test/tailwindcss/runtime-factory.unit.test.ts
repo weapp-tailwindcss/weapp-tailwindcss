@@ -78,11 +78,12 @@ describe('tailwindcss runtime factory internals', () => {
   it('collects v4 candidates, apply utilities, filters output, and caches class sets', async () => {
     extractProjectCandidatesWithPositions.mockResolvedValue({
       entries: [
-        { rawCandidate: 'text-red-500' },
-        '*',
-        { rawCandidate: '' },
+        { file: '/project/src/index.tsx', rawCandidate: 'text-red-500' },
+        { file: '/project/src/index.tsx', rawCandidate: '*' },
+        { file: '/project/src/index.tsx', rawCandidate: '' },
       ],
       filesScanned: 2,
+      sources: [{ base: '/project/src', pattern: '**/*', negated: false }],
       skippedFiles: ['dist'],
     })
     resolveTailwindV4SourceFromRuntime.mockResolvedValue({
@@ -120,11 +121,16 @@ describe('tailwindcss runtime factory internals', () => {
       expect.any(Set),
       { bareArbitraryValues: { units: ['px'] } },
     )
+    expect(extractProjectCandidatesWithPositions).toHaveBeenCalledTimes(1)
     expect(extracted.classSet.has('text-red-500')).toBe(true)
+    expect(extracted.classSet.has('*')).toBe(false)
     expect(extracted.classSet.has('flex')).toBe(true)
     expect(extracted.classSet.has('grid')).toBe(false)
     expect(extracted.classSet.has('bg-[#123456]')).toBe(false)
-    expect(extracted.classSet.has('*')).toBe(false)
+    expect(runtime.collectSourceMetadata?.()).toEqual({
+      files: ['/project/src/index.tsx'],
+      sources: [{ base: '/project/src' }],
+    })
     expect(runtime.getClassSetSync?.().has('text-red-500')).toBe(true)
     await expect(runtime.collectContentTokens?.()).resolves.toMatchObject({
       filesScanned: 2,

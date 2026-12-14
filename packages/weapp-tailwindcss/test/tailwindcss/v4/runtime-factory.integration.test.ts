@@ -9,6 +9,50 @@ import { createTailwindcssRuntimeForBase } from '@/tailwindcss/v4'
 import { createTemplateHandler } from '@/wxml'
 
 describe('tailwindcss/v4 runtime integration with @config + cssEntries', () => {
+  it('collects standard utilities from the default CSS source scan', async () => {
+    const workspaceRoot = path.resolve(__dirname, '../../../../..')
+    const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'weapp-tw-v4-default-scan-'))
+    const cssEntry = path.resolve(fixtureRoot, 'src/app.css')
+    const page = path.resolve(fixtureRoot, 'src/pages/index/index.tsx')
+
+    try {
+      await fs.mkdir(path.dirname(page), { recursive: true })
+      await fs.writeFile(cssEntry, '@import "tailwindcss";\n', 'utf8')
+      await fs.writeFile(
+        page,
+        '<view className="flex text-slate-500 mt-2 h-8 h-20 h-50">default source scan</view>',
+        'utf8',
+      )
+
+      const runtime = createTailwindcssRuntimeForBase(fixtureRoot, [cssEntry], {
+        tailwindcss: {
+          packageName: 'tailwindcss4',
+          version: 4,
+          resolve: {
+            paths: [path.resolve(workspaceRoot, 'node_modules')],
+          },
+        },
+        tailwindcssRuntimeOptions: undefined,
+        supportCustomLengthUnits: true,
+        appType: 'taro',
+      } as any)
+
+      const classSet = await runtime.extract({ write: false })
+
+      expect([...classSet.classSet]).toEqual(expect.arrayContaining([
+        'flex',
+        'text-slate-500',
+        'mt-2',
+        'h-8',
+        'h-20',
+        'h-50',
+      ]))
+    }
+    finally {
+      await fs.rm(fixtureRoot, { force: true, recursive: true })
+    }
+  })
+
   it('preserves entry base, collects class set, and escapes runtime literals', async () => {
     const workspaceRoot = path.resolve(__dirname, '../../../../..')
     const fixtureRoot = path.resolve(__dirname, '../../fixtures/tailwind-v4-config-import')
