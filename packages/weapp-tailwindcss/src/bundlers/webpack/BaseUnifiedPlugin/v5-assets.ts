@@ -166,7 +166,10 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
             cssMatcher: compilerOptions.cssMatcher,
           }),
         )
-        const watchChangedFiles = new Set([...getWatchChangedFiles?.() ?? []].map(file => path.resolve(file)))
+        const changedFiles = getWatchChangedFiles?.()
+        const watchChangedFiles = changedFiles === undefined
+          ? undefined
+          : new Set([...changedFiles].map(file => path.resolve(file)))
         const recordedChanges = getCompilationChangeRecord?.()
         const compilationChanges = recordedChanges?.changes ?? createCompilationDependencyChanges(watchChangedFiles)
         const affectedCompilationScopes = recordedChanges?.affectedScopes ?? recordCompilationDependencyChanges(runtimeState, compilationChanges)
