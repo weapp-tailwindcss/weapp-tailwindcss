@@ -51,7 +51,7 @@
 | canonical template build smoke | 通过 | `pnpm e2e:canonical-templates`，4 项通过 |
 | static 快照 | 已更新并复验 | `pnpm e2e:apps-generator`，12 项通过，uni-app Vite 输出基线随工具链变更更新 |
 | peer 兼容性检查与依赖漏洞审计 | 非零 | 结果和 SHA256 见 risks JSON，未伪造为通过 |
-| 全端预检 | 阻塞 | [报告](../../e2e/.artifacts/preflight/7eba6e5e-6f1b-416e-bc71-befbdda797b8/report.md) 中记录微信 IDE、HBuilderX、模拟器和 computer-use 缺证 |
+| 全端预检 | 阻塞 | 本轮忽略目录 `e2e/.artifacts/preflight/7eba6e5e-6f1b-416e-bc71-befbdda797b8/report.md` 中记录微信 IDE、HBuilderX、模拟器和 computer-use 缺证 |
 
 全端预检阻塞期间没有启动本地全仓或设备矩阵测试。普通 CI 和定向验证不受该门禁影响。
 
