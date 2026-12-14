@@ -109,7 +109,7 @@ describe.each(projects)('%s RN 样式校验', (name) => {
       assert.equal(metadata(requireFrom, 'stylelint').version, compatibleStylelint, `${owner} 必须解析兼容版本`)
     }
     for (const [owner, manifest] of Object.entries(toolchain.packages)) {
-      assert.equal(manifest.version, '4.3.1', `${owner} 必须来自同一 Taro 版本`)
+      assert.equal(manifest.version, '4.3.3', `${owner} 必须来自同一 Taro 版本`)
       if (owner.endsWith('Config') || owner.endsWith('Plugin')) {
         assert.equal(manifest.peerDependencies.stylelint, '^16', `${owner} 的上游 peer 契约不能被改写`)
       }

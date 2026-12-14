@@ -2001,8 +2001,8 @@ importers:
         specifier: catalog:reactRefresh014
         version: 0.14.2
       stylelint:
-        specifier: catalog:stylelint18
-        version: 18.2.0
+        specifier: 16.10.0
+        version: 16.10.0(supports-color@10.2.2)(typescript@6.0.3)
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
@@ -2105,22 +2105,22 @@ importers:
     dependencies:
       '@mpxjs/api-proxy':
         specifier: ^2.11.3
-        version: 2.11.3(41fc95e9d4bffced3fbe4f03a49520a6)
+        version: 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
       '@mpxjs/core':
         specifier: ^2.11.3
-        version: 2.11.3(2c2cfec61a827efca333cf7be2afca06)
+        version: 2.11.3(229fcb5032938627846d4ce30fa37946)
       '@mpxjs/fetch':
         specifier: ^2.11.3
-        version: 2.11.3(dd5f140d977c73b94ca1dfcf08facd89)
+        version: 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
       '@mpxjs/pinia':
         specifier: ^2.11.3
-        version: 2.11.3(0303b932034643fd06743b863116cacd)
+        version: 2.11.3(@mpxjs/core@2.11.3)(pinia@2.3.1(typescript@6.0.3)(vue@2.7.16))(vue-demi@0.14.10(vue@2.7.16))(vue@2.7.16)
       '@mpxjs/store':
         specifier: ^2.11.3
-        version: 2.11.3(0a618e85c6e495dffa07603d9f55a141)
+        version: 2.11.3(@mpxjs/core@2.11.3)
       '@mpxjs/utils':
         specifier: ^2.11.3
-        version: 2.11.3(7e372a8c075d764661fb47a0b1319260)
+        version: 2.11.3(@mpxjs/core@2.11.3)
       pinia:
         specifier: ^2.3.1
         version: 2.3.1(typescript@6.0.3)(vue@2.7.16)
@@ -2172,16 +2172,16 @@ importers:
         version: 2.3.0(0f768e02c95554fd0751214fad23fea7)
       '@mpxjs/size-report':
         specifier: ^2.11.3
-        version: 2.11.3(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850))(supports-color@10.2.2)
+        version: 2.11.3(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(supports-color@10.2.2)
       '@mpxjs/vue-cli-plugin-mpx':
         specifier: ^2.3.0
-        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684)
+        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb)
       '@mpxjs/vue-cli-plugin-mpx-typescript':
         specifier: ^2.3.0
-        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@mpxjs/webpack-plugin':
         specifier: ^2.11.3
-        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)
+        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@tailwindcss/postcss':
         specifier: catalog:tailwindcss4
         version: 4.3.5
@@ -2235,22 +2235,22 @@ importers:
         version: 7.29.10
       '@mpxjs/api-proxy':
         specifier: ^2.11.3
-        version: 2.11.3(41fc95e9d4bffced3fbe4f03a49520a6)
+        version: 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
       '@mpxjs/core':
         specifier: ^2.11.3
-        version: 2.11.3(2c2cfec61a827efca333cf7be2afca06)
+        version: 2.11.3(229fcb5032938627846d4ce30fa37946)
       '@mpxjs/fetch':
         specifier: ^2.11.3
-        version: 2.11.3(dd5f140d977c73b94ca1dfcf08facd89)
+        version: 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
       '@mpxjs/pinia':
         specifier: ^2.11.3
-        version: 2.11.3(0303b932034643fd06743b863116cacd)
+        version: 2.11.3(@mpxjs/core@2.11.3)(pinia@2.3.1(typescript@6.0.3)(vue@2.7.16))(vue-demi@0.14.10(vue@2.7.16))(vue@2.7.16)
       '@mpxjs/store':
         specifier: ^2.11.3
-        version: 2.11.3(0a618e85c6e495dffa07603d9f55a141)
+        version: 2.11.3(@mpxjs/core@2.11.3)
       '@mpxjs/utils':
         specifier: ^2.11.3
-        version: 2.11.3(7e372a8c075d764661fb47a0b1319260)
+        version: 2.11.3(@mpxjs/core@2.11.3)
       pinia:
         specifier: ^2.3.1
         version: 2.3.1(typescript@6.0.3)(vue@2.7.16)
@@ -2302,13 +2302,13 @@ importers:
         version: 2.3.0(0f768e02c95554fd0751214fad23fea7)
       '@mpxjs/vue-cli-plugin-mpx':
         specifier: ^2.3.0
-        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684)
+        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb)
       '@mpxjs/vue-cli-plugin-mpx-typescript':
         specifier: ^2.3.0
-        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@mpxjs/webpack-plugin':
         specifier: ^2.11.3
-        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)
+        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@vue/cli-service':
         specifier: ~5.0.9
         version: 5.0.9(0f768e02c95554fd0751214fad23fea7)
@@ -4152,7 +4152,7 @@ importers:
         version: link:../../packages/weapp-tailwindcss
       weapp-vite:
         specifier: catalog:weappVite
-        version: 7.14.0(@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b))(@oxc-project/types@0.162.0)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(crossws@0.4.17(srvx@1.0.10))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(miniprogram-api-typings@5.3.2)(oxc-resolver@11.25.0)(postcss@8.5.35)(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(sharp@0.35.6(@types/node@26.6.12))(srvx@1.0.10)(stylus@0.63.0(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.3.5)(terser@5.51.4)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)(yaml@2.9.1)
+        version: 7.14.0(504258b378ebd954d35d3e77ce347c78)
 
   demo/web/nuxt-vite-tailwindcss-v4:
     dependencies:
@@ -5518,8 +5518,8 @@ importers:
         specifier: ^0.3.31
         version: 0.3.31
       '@mpxjs/webpack-plugin':
-        specifier: ^2.11.1
-        version: 2.11.1(12304c2c8268ee658397b2da13a57376)
+        specifier: ^2.11.3
+        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       tsx:
         specifier: catalog:tsx
         version: 4.23.16
@@ -5626,13 +5626,13 @@ importers:
     dependencies:
       '@mpxjs/api-proxy':
         specifier: ^2.11.3
-        version: 2.11.3(41fc95e9d4bffced3fbe4f03a49520a6)
+        version: 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
       '@mpxjs/core':
         specifier: ^2.11.3
-        version: 2.11.3(2c2cfec61a827efca333cf7be2afca06)
+        version: 2.11.3(229fcb5032938627846d4ce30fa37946)
       '@mpxjs/utils':
         specifier: ^2.11.3
-        version: 2.11.3(7e372a8c075d764661fb47a0b1319260)
+        version: 2.11.3(@mpxjs/core@2.11.3)
       vue:
         specifier: ^2.7.16
         version: 2.7.16
@@ -5657,13 +5657,13 @@ importers:
         version: 2.3.0(0f768e02c95554fd0751214fad23fea7)
       '@mpxjs/vue-cli-plugin-mpx':
         specifier: ^2.3.0
-        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684)
+        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb)
       '@mpxjs/vue-cli-plugin-mpx-typescript':
         specifier: ^2.3.0
-        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@mpxjs/webpack-plugin':
         specifier: ^2.11.3
-        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)
+        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@vue/cli-service':
         specifier: ~5.0.9
         version: 5.0.9(0f768e02c95554fd0751214fad23fea7)
@@ -5921,7 +5921,7 @@ importers:
         version: link:../../packages/weapp-tailwindcss
       weapp-vite:
         specifier: catalog:weappVite
-        version: 7.14.0(@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376))(@oxc-project/types@0.162.0)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(crossws@0.4.17(srvx@1.0.10))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(miniprogram-api-typings@5.3.2)(oxc-resolver@11.25.0)(postcss@8.5.35)(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(sharp@0.35.6(@types/node@26.6.12))(srvx@1.0.10)(stylus@0.63.0(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.3.5)(terser@5.51.4)(tsx@4.23.16)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)(yaml@2.9.1)
+        version: 7.14.0(a36342c5b0799aa79634073ff677777a)
 
   tools/ci-scope:
     dependencies:
@@ -12345,9 +12345,6 @@ packages:
     engines: {node: '>=8'}
     hasBin: true
 
-  '@mpxjs/perf@2.11.1':
-    resolution: {integrity: sha512-MtgQevKfcWehVIZuhj9ltmpcn15VYzz2Z22kI17laGK5h/+DX5keeoTjNN80P8N9aazW8CvtXu9mxc8oj6zlBA==}
-
   '@mpxjs/perf@2.11.3':
     resolution: {integrity: sha512-GRGTO+zJg8NDf8cW1US3XwiZFZL86RJPobJDZJsyXvcnWjYVMdADAO6Zz4iHjq7Re8GzaSMsz7eg3YGxKqFHsg==}
 
@@ -12407,16 +12404,6 @@ packages:
       sass-loader:
         optional: true
       stylus-loader:
-        optional: true
-
-  '@mpxjs/webpack-plugin@2.11.1':
-    resolution: {integrity: sha512-1pTtJA7eYiekaZz6g1NCbPGDb2aYjHStHjMbpgL3Ptk1gxuLc/RL757RNKfhZ3fKUnh279G5KseB+YIybop/xA==}
-    engines: {node: '>=14.14.0'}
-    peerDependencies:
-      vue: ^2.7.10
-      webpack: ^5.83.1
-    peerDependenciesMeta:
-      vue:
         optional: true
 
   '@mpxjs/webpack-plugin@2.11.3':
@@ -34224,34 +34211,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/helper-create-class-features-plugin@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-member-expression-to-functions': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-optimise-call-expression': 7.29.7
-      '@babel/helper-replace-supers': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/helper-create-class-features-plugin@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-member-expression-to-functions': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-optimise-call-expression': 7.29.7
-      '@babel/helper-replace-supers': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/helper-create-class-features-plugin@8.1.6(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -34284,22 +34243,6 @@ snapshots:
       regexpu-core: 6.5.4
       semver: 6.3.2
 
-  '@babel/helper-create-regexp-features-plugin@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      regexpu-core: 6.5.4
-      semver: 6.3.2
-    optional: true
-
-  '@babel/helper-create-regexp-features-plugin@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      regexpu-core: 6.5.4
-      semver: 6.3.2
-    optional: true
-
   '@babel/helper-create-regexp-features-plugin@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -34328,30 +34271,6 @@ snapshots:
       resolve: 1.22.14
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/helper-define-polyfill-provider@0.6.6(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      debug: 4.4.3(supports-color@10.2.2)
-      lodash.debounce: 4.0.8
-      resolve: 1.22.14
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/helper-define-polyfill-provider@0.6.6(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      debug: 4.4.3(supports-color@10.2.2)
-      lodash.debounce: 4.0.8
-      resolve: 1.22.14
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/helper-define-polyfill-provider@0.6.8(@babel/core@7.25.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
@@ -34493,26 +34412,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/helper-module-transforms@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-validator-identifier': 7.29.7
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/helper-module-transforms@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-validator-identifier': 7.29.7
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/helper-module-transforms@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -34566,26 +34465,6 @@ snapshots:
       '@babel/traverse': 7.29.10(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/helper-remap-async-to-generator@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-wrap-function': 7.29.7(supports-color@10.2.2)
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/helper-remap-async-to-generator@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-wrap-function': 7.29.7(supports-color@10.2.2)
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/helper-remap-async-to-generator@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -34667,26 +34546,6 @@ snapshots:
       '@babel/traverse': 7.29.14(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/helper-replace-supers@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-member-expression-to-functions': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-optimise-call-expression': 7.29.7
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/helper-replace-supers@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-member-expression-to-functions': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-optimise-call-expression': 7.29.7
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/helper-replace-supers@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -34995,28 +34854,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-proposal-async-generator-functions@7.20.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-environment-visitor': 7.24.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-remap-async-to-generator': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@8.0.9)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-proposal-async-generator-functions@7.20.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-environment-visitor': 7.24.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-remap-async-to-generator': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@8.1.7)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-proposal-class-properties@7.18.6(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
@@ -35024,24 +34861,6 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.7
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/plugin-proposal-class-properties@7.18.6(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-proposal-class-properties@7.18.6(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/plugin-proposal-decorators@7.29.7(@babel/core@7.29.19(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
@@ -35067,57 +34886,17 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-proposal-export-default-from@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-proposal-export-default-from@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-proposal-nullish-coalescing-operator@7.18.6(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@7.29.7(supports-color@10.2.2))
 
-  '@babel/plugin-proposal-nullish-coalescing-operator@7.18.6(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.0.9)
-    optional: true
-
-  '@babel/plugin-proposal-nullish-coalescing-operator@7.18.6(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.1.7)
-    optional: true
-
   '@babel/plugin-proposal-numeric-separator@7.18.6(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@7.29.7(supports-color@10.2.2))
-
-  '@babel/plugin-proposal-numeric-separator@7.18.6(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@8.0.9)
-    optional: true
-
-  '@babel/plugin-proposal-numeric-separator@7.18.6(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@8.1.7)
-    optional: true
 
   '@babel/plugin-proposal-object-rest-spread@7.20.7(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
@@ -35128,45 +34907,11 @@ snapshots:
       '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@7.29.7(supports-color@10.2.2))
       '@babel/plugin-transform-parameters': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))
 
-  '@babel/plugin-proposal-object-rest-spread@7.20.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/compat-data': 7.29.7
-      '@babel/core': 8.0.9
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-transform-parameters': 7.29.7(@babel/core@8.0.9)
-    optional: true
-
-  '@babel/plugin-proposal-object-rest-spread@7.20.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/compat-data': 7.29.7
-      '@babel/core': 8.1.7
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-transform-parameters': 7.29.7(@babel/core@8.1.7)
-    optional: true
-
   '@babel/plugin-proposal-optional-catch-binding@7.18.6(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@7.29.7(supports-color@10.2.2))
-
-  '@babel/plugin-proposal-optional-catch-binding@7.18.6(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@8.0.9)
-    optional: true
-
-  '@babel/plugin-proposal-optional-catch-binding@7.18.6(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@8.1.7)
-    optional: true
 
   '@babel/plugin-proposal-optional-chaining@7.21.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
@@ -35176,26 +34921,6 @@ snapshots:
       '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@7.29.7(supports-color@10.2.2))
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/plugin-proposal-optional-chaining@7.21.0(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.0.9)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-proposal-optional-chaining@7.21.0(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.1.7)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/plugin-proposal-private-property-in-object@7.21.0-placeholder-for-preset-env.2(@babel/core@7.25.2(supports-color@10.2.2))':
     dependencies:
@@ -35219,18 +34944,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-async-generators@7.8.4(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-async-generators@7.8.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-bigint@7.8.3(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35240,18 +34953,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-bigint@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-bigint@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-class-properties@7.12.13(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
@@ -35263,18 +34964,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-class-properties@7.12.13(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-class-properties@7.12.13(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-class-static-block@7.14.5(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35284,18 +34973,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-class-static-block@7.14.5(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-class-static-block@7.14.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-decorators@7.29.7(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
@@ -35318,51 +34995,15 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-dynamic-import@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-dynamic-import@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-export-default-from@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-export-default-from@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-export-default-from@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-flow@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-flow@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-flow@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-import-assertions@7.29.7(@babel/core@7.25.2(supports-color@10.2.2))':
     dependencies:
@@ -35399,18 +35040,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-import-attributes@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-import-attributes@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-import-meta@7.10.4(@babel/core@7.25.2(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.25.2(supports-color@10.2.2)
@@ -35426,18 +35055,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.17
 
-  '@babel/plugin-syntax-import-meta@7.10.4(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.17
-    optional: true
-
-  '@babel/plugin-syntax-import-meta@7.10.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.17
-    optional: true
-
   '@babel/plugin-syntax-json-strings@7.8.3(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35447,18 +35064,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-json-strings@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-json-strings@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
@@ -35480,18 +35085,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-jsx@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-jsx@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-jsx@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -35507,18 +35100,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-logical-assignment-operators@7.10.4(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-logical-assignment-operators@7.10.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-nullish-coalescing-operator@7.8.3(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35528,18 +35109,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-nullish-coalescing-operator@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-nullish-coalescing-operator@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-numeric-separator@7.10.4(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
@@ -35551,18 +35120,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-numeric-separator@7.10.4(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-numeric-separator@7.10.4(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-object-rest-spread@7.8.3(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35572,18 +35129,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-object-rest-spread@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-object-rest-spread@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-optional-catch-binding@7.8.3(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
@@ -35595,18 +35140,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-optional-catch-binding@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-optional-catch-binding@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-optional-chaining@7.8.3(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35616,18 +35149,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-optional-chaining@7.8.3(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-optional-chaining@7.8.3(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-private-property-in-object@7.14.5(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
@@ -35639,18 +35160,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-syntax-private-property-in-object@7.14.5(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-private-property-in-object@7.14.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-syntax-top-level-await@7.14.5(@babel/core@7.29.19(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.19(supports-color@10.2.2)
@@ -35660,18 +35169,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-top-level-await@7.14.5(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-top-level-await@7.14.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.25.2(supports-color@10.2.2))':
     dependencies:
@@ -35702,18 +35199,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-syntax-typescript@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-syntax-typescript@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-syntax-typescript@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -35752,18 +35237,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-arrow-functions@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-arrow-functions@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-arrow-functions@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -35831,26 +35304,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-async-to-generator@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-remap-async-to-generator': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-async-to-generator@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-remap-async-to-generator': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-async-to-generator@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -35892,18 +35345,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-block-scoping@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-block-scoping@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-block-scoping@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -36006,32 +35447,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-classes@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-globals': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-replace-supers': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-classes@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-globals': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-replace-supers': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-classes@8.1.7(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -36059,20 +35474,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/template': 7.29.7
-
-  '@babel/plugin-transform-computed-properties@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/template': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-computed-properties@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/template': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-computed-properties@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -36118,24 +35519,6 @@ snapshots:
       '@babel/traverse': 7.29.10(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/plugin-transform-destructuring@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-destructuring@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/plugin-transform-destructuring@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -36307,20 +35690,6 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.7
       '@babel/plugin-syntax-flow': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))
 
-  '@babel/plugin-transform-flow-strip-types@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-flow': 7.29.7(@babel/core@8.0.9)
-    optional: true
-
-  '@babel/plugin-transform-flow-strip-types@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-flow': 7.29.7(@babel/core@8.1.7)
-    optional: true
-
   '@babel/plugin-transform-for-of@7.29.13(@babel/core@7.25.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.25.2(supports-color@10.2.2)
@@ -36378,26 +35747,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-function-name@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-function-name@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-compilation-targets': 7.29.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/traverse': 7.29.10(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-function-name@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -36438,18 +35787,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-literals@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-literals@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-literals@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -36567,24 +35904,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-modules-commonjs@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-module-transforms': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-modules-commonjs@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-module-transforms': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-modules-commonjs@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -36675,20 +35994,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-create-regexp-features-plugin': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-named-capturing-groups-regex@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-create-regexp-features-plugin': 7.29.7(@babel/core@8.0.9)
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-named-capturing-groups-regex@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-create-regexp-features-plugin': 7.29.7(@babel/core@8.1.7)
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-named-capturing-groups-regex@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -36892,18 +36197,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-transform-parameters@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-parameters@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-transform-parameters@8.1.5(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -36932,24 +36225,6 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.7
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/plugin-transform-private-methods@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-private-methods@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/plugin-transform-private-methods@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -36983,26 +36258,6 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.7
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/plugin-transform-private-property-in-object@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-private-property-in-object@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/plugin-transform-private-property-in-object@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -37046,18 +36301,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-transform-react-display-name@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-react-display-name@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-transform-react-jsx-development@7.29.7(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.13(supports-color@10.2.2)
@@ -37077,34 +36320,10 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
 
-  '@babel/plugin-transform-react-jsx-self@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-react-jsx-self@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
   '@babel/plugin-transform-react-jsx-source@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-react-jsx-source@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-react-jsx-source@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-react-jsx@7.29.7(@babel/core@7.29.13(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
@@ -37127,30 +36346,6 @@ snapshots:
       '@babel/types': 7.29.14
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/plugin-transform-react-jsx@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-jsx': 7.29.7(@babel/core@8.0.9)
-      '@babel/types': 7.29.14
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-react-jsx@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/plugin-syntax-jsx': 7.29.7(@babel/core@8.1.7)
-      '@babel/types': 7.29.14
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   '@babel/plugin-transform-react-pure-annotations@7.29.7(@babel/core@7.29.13(supports-color@10.2.2))':
     dependencies:
@@ -37252,32 +36447,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-runtime@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      babel-plugin-polyfill-corejs2: 0.4.15(@babel/core@8.0.9)(supports-color@10.2.2)
-      babel-plugin-polyfill-corejs3: 0.13.0(@babel/core@8.0.9)(supports-color@10.2.2)
-      babel-plugin-polyfill-regenerator: 0.6.6(@babel/core@8.0.9)(supports-color@10.2.2)
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-runtime@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      babel-plugin-polyfill-corejs2: 0.4.15(@babel/core@8.1.7)(supports-color@10.2.2)
-      babel-plugin-polyfill-corejs3: 0.13.0(@babel/core@8.1.7)(supports-color@10.2.2)
-      babel-plugin-polyfill-regenerator: 0.6.6(@babel/core@8.1.7)(supports-color@10.2.2)
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-shorthand-properties@7.29.7(@babel/core@7.25.2(supports-color@10.2.2))':
     dependencies:
       '@babel/core': 7.25.2(supports-color@10.2.2)
@@ -37292,18 +36461,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-shorthand-properties@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-shorthand-properties@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-shorthand-properties@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -37334,24 +36491,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-spread@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-spread@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-spread@8.1.6(@babel/core@8.1.7)':
     dependencies:
       '@babel/core': 8.1.7
@@ -37372,18 +36511,6 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-sticky-regex@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-sticky-regex@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-sticky-regex@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -37486,30 +36613,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/plugin-transform-typescript@7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-      '@babel/plugin-syntax-typescript': 7.29.7(@babel/core@8.0.9)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  '@babel/plugin-transform-typescript@7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-annotate-as-pure': 7.29.7
-      '@babel/helper-create-class-features-plugin': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-skip-transparent-expression-wrappers': 7.29.7(supports-color@10.2.2)
-      '@babel/plugin-syntax-typescript': 7.29.7(@babel/core@8.1.7)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   '@babel/plugin-transform-typescript@7.29.9(@babel/core@7.25.2(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.25.2(supports-color@10.2.2)
@@ -37591,20 +36694,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       '@babel/helper-create-regexp-features-plugin': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))
       '@babel/helper-plugin-utils': 7.29.7
-
-  '@babel/plugin-transform-unicode-regex@7.29.7(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-create-regexp-features-plugin': 7.29.7(@babel/core@8.0.9)
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
-
-  '@babel/plugin-transform-unicode-regex@7.29.7(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-create-regexp-features-plugin': 7.29.7(@babel/core@8.1.7)
-      '@babel/helper-plugin-utils': 7.29.7
-    optional: true
 
   '@babel/plugin-transform-unicode-regex@8.1.5(@babel/core@8.1.7)':
     dependencies:
@@ -45930,31 +45019,9 @@ snapshots:
     dependencies:
       '@mpcore/simulator': 1.3.9
 
-  '@mpxjs/api-proxy@2.11.3(041618cea3e303be9e24db41e1882aa4)':
+  '@mpxjs/api-proxy@2.11.3(122847a214bf5e152f16d7fa05c9dda7)':
     dependencies:
-      '@mpxjs/utils': 2.11.3(c26c2326d04acbfdd1808ef55fd29ad1)
-      axios: 1.17.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      lodash: 4.18.1
-    optionalDependencies:
-      '@react-native-async-storage/async-storage': 1.21.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))
-      '@react-native-community/netinfo': 11.1.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))
-      react-native-device-info: 14.1.1(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-    transitivePeerDependencies:
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - debug
-      - react-native
-      - react-native-gesture-handler
-      - react-native-screens
-      - react-native-webview
-      - supports-color
-
-  '@mpxjs/api-proxy@2.11.3(41fc95e9d4bffced3fbe4f03a49520a6)':
-    dependencies:
-      '@mpxjs/utils': 2.11.3(7e372a8c075d764661fb47a0b1319260)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
       axios: 1.17.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       lodash: 4.18.1
     optionalDependencies:
@@ -45964,38 +45031,8 @@ snapshots:
       react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
     transitivePeerDependencies:
       - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
       - debug
-      - react-native
-      - react-native-gesture-handler
-      - react-native-screens
-      - react-native-webview
       - supports-color
-
-  '@mpxjs/api-proxy@2.11.3(b0ad6c55b16930c2e4c7f641773592c2)':
-    dependencies:
-      '@mpxjs/utils': 2.11.3(7d47019beae4a186f250f11a983efecb)
-      axios: 1.17.0(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      lodash: 4.18.1
-    optionalDependencies:
-      '@react-native-async-storage/async-storage': 1.21.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))
-      '@react-native-community/netinfo': 11.1.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))
-      react-native-device-info: 14.1.1(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-    transitivePeerDependencies:
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - debug
-      - react-native
-      - react-native-gesture-handler
-      - react-native-screens
-      - react-native-webview
-      - supports-color
-    optional: true
 
   '@mpxjs/babel-plugin-inject-page-events@2.11.3': {}
 
@@ -46003,12 +45040,12 @@ snapshots:
     dependencies:
       execa: 5.1.1
 
-  '@mpxjs/core@2.11.3(2c2cfec61a827efca333cf7be2afca06)':
+  '@mpxjs/core@2.11.3(229fcb5032938627846d4ce30fa37946)':
     dependencies:
-      '@mpxjs/api-proxy': 2.11.3(41fc95e9d4bffced3fbe4f03a49520a6)
+      '@mpxjs/api-proxy': 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
       '@mpxjs/perf': 2.11.3
-      '@mpxjs/store': 2.11.3(0a618e85c6e495dffa07603d9f55a141)
-      '@mpxjs/utils': 2.11.3(7e372a8c075d764661fb47a0b1319260)
+      '@mpxjs/store': 2.11.3(@mpxjs/core@2.11.3)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
       lodash: 4.18.1
       miniprogram-api-typings: 3.12.3
     optionalDependencies:
@@ -46024,63 +45061,6 @@ snapshots:
       vue-demi: 0.14.10(vue@2.7.16)
       vue-i18n: 8.28.2(vue@2.7.16)
       vue-i18n-bridge: 9.14.5(vue@2.7.16)
-    transitivePeerDependencies:
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - react-native-device-info
-
-  '@mpxjs/core@2.11.3(9ea92b92b809ac70bee98f1505a338e1)':
-    dependencies:
-      '@mpxjs/api-proxy': 2.11.3(b0ad6c55b16930c2e4c7f641773592c2)
-      '@mpxjs/perf': 2.11.3
-      '@mpxjs/store': 2.11.3(58f6842450e5613b32ce39a68ac2cb65)
-      '@mpxjs/utils': 2.11.3(7d47019beae4a186f250f11a983efecb)
-      lodash: 4.18.1
-      miniprogram-api-typings: 3.12.3
-    optionalDependencies:
-      '@react-navigation/native': 6.1.18(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      '@react-navigation/native-stack': 6.11.0(149855c335b8a6b7346b2d06b65f9047)
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      react-native-gesture-handler: 2.14.1(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-screens: 3.29.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-webview: 13.6.4(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      vue: 2.7.16
-      vue-demi: 0.14.10(vue@2.7.16)
-      vue-i18n: 8.28.2(vue@2.7.16)
-      vue-i18n-bridge: 9.14.5(vue@2.7.16)
-    transitivePeerDependencies:
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - react-native-device-info
-    optional: true
-
-  '@mpxjs/core@2.11.3(b8c017bfc151bdbbb6775135a55435e8)':
-    dependencies:
-      '@mpxjs/api-proxy': 2.11.3(041618cea3e303be9e24db41e1882aa4)
-      '@mpxjs/perf': 2.11.3
-      '@mpxjs/store': 2.11.3(d54ea67f979389b5cc2eb73f10f92c72)
-      '@mpxjs/utils': 2.11.3(c26c2326d04acbfdd1808ef55fd29ad1)
-      lodash: 4.18.1
-      miniprogram-api-typings: 3.12.3
-    optionalDependencies:
-      '@react-navigation/native': 6.1.18(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      '@react-navigation/native-stack': 6.11.0(2ff11237907640bae158e7c37cde650d)
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      react-native-gesture-handler: 2.14.1(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-screens: 3.29.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-webview: 13.6.4(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      vue: 2.7.16
-      vue-demi: 0.14.10(vue@2.7.16)
-      vue-i18n: 8.28.2(vue@2.7.16)
-      vue-i18n-bridge: 9.14.5(vue@2.7.16)
-    transitivePeerDependencies:
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - react-native-device-info
 
   '@mpxjs/eslint-config-ts@1.0.10(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
@@ -46108,30 +45088,22 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  '@mpxjs/fetch@2.11.3(dd5f140d977c73b94ca1dfcf08facd89)':
+  '@mpxjs/fetch@2.11.3(122847a214bf5e152f16d7fa05c9dda7)':
     dependencies:
-      '@mpxjs/api-proxy': 2.11.3(41fc95e9d4bffced3fbe4f03a49520a6)
-      '@mpxjs/utils': 2.11.3(7e372a8c075d764661fb47a0b1319260)
+      '@mpxjs/api-proxy': 2.11.3(122847a214bf5e152f16d7fa05c9dda7)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
       json-bigint: 1.0.0
       path-to-regexp: 6.3.0
     transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
       - '@mpxjs/core'
-      - '@mpxjs/store'
       - '@react-native-async-storage/async-storage'
       - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
       - debug
-      - react-native
       - react-native-ble-manager
       - react-native-device-info
-      - react-native-gesture-handler
       - react-native-get-location
       - react-native-haptic-feedback
       - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
       - react-native-wifi-reborn
       - supports-color
 
@@ -46232,35 +45204,20 @@ snapshots:
       - webpack-sources
       - whiskers
 
-  '@mpxjs/perf@2.11.1': {}
-
   '@mpxjs/perf@2.11.3': {}
 
-  '@mpxjs/pinia@2.11.3(0303b932034643fd06743b863116cacd)':
+  '@mpxjs/pinia@2.11.3(@mpxjs/core@2.11.3)(pinia@2.3.1(typescript@6.0.3)(vue@2.7.16))(vue-demi@0.14.10(vue@2.7.16))(vue@2.7.16)':
     dependencies:
-      '@mpxjs/core': 2.11.3(2c2cfec61a827efca333cf7be2afca06)
-      '@mpxjs/utils': 2.11.3(7e372a8c075d764661fb47a0b1319260)
+      '@mpxjs/core': 2.11.3(229fcb5032938627846d4ce30fa37946)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
     optionalDependencies:
       pinia: 2.3.1(typescript@6.0.3)(vue@2.7.16)
       vue: 2.7.16
       vue-demi: 0.14.10(vue@2.7.16)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
 
-  '@mpxjs/size-report@2.11.3(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850))(supports-color@10.2.2)':
+  '@mpxjs/size-report@2.11.3(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(supports-color@10.2.2)':
     dependencies:
-      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)
+      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       acorn: 8.19.2
       acorn-walk: 7.2.0
       ejs: 3.1.10
@@ -46273,78 +45230,19 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@mpxjs/store@2.11.3(0a618e85c6e495dffa07603d9f55a141)':
+  '@mpxjs/store@2.11.3(@mpxjs/core@2.11.3)':
     dependencies:
-      '@mpxjs/core': 2.11.3(2c2cfec61a827efca333cf7be2afca06)
-      '@mpxjs/utils': 2.11.3(7e372a8c075d764661fb47a0b1319260)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
+      '@mpxjs/core': 2.11.3(229fcb5032938627846d4ce30fa37946)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
 
-  '@mpxjs/store@2.11.3(58f6842450e5613b32ce39a68ac2cb65)':
+  '@mpxjs/template-engine@2.8.7(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
     dependencies:
-      '@mpxjs/core': 2.11.3(9ea92b92b809ac70bee98f1505a338e1)
-      '@mpxjs/utils': 2.11.3(7d47019beae4a186f250f11a983efecb)
+      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-    optional: true
-
-  '@mpxjs/store@2.11.3(d54ea67f979389b5cc2eb73f10f92c72)':
-    dependencies:
-      '@mpxjs/core': 2.11.3(b8c017bfc151bdbbb6775135a55435e8)
-      '@mpxjs/utils': 2.11.3(c26c2326d04acbfdd1808ef55fd29ad1)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-
-  '@mpxjs/template-engine@2.8.7(12304c2c8268ee658397b2da13a57376)':
-    dependencies:
-      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(12304c2c8268ee658397b2da13a57376)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
       - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
       - cssnano
       - esbuild
       - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
       - sharp
       - supports-color
       - ts-node
@@ -46353,118 +45251,13 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
 
-  '@mpxjs/template-engine@2.8.7(14addb70aed660c2da6633539688c850)':
+  '@mpxjs/utils@2.11.3(@mpxjs/core@2.11.3)':
     dependencies:
-      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - cssnano
-      - esbuild
-      - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-      - sharp
-      - supports-color
-      - ts-node
-      - vue
-      - webpack
-      - webpack-cli
-      - webpack-dev-server
+      '@mpxjs/core': 2.11.3(229fcb5032938627846d4ce30fa37946)
 
-  '@mpxjs/template-engine@2.8.7(c43c50f52e650d0b2c34babd12fd271b)':
+  '@mpxjs/vue-cli-plugin-mpx-typescript@2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
     dependencies:
-      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(c43c50f52e650d0b2c34babd12fd271b)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - cssnano
-      - esbuild
-      - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-      - sharp
-      - supports-color
-      - ts-node
-      - vue
-      - webpack
-      - webpack-cli
-      - webpack-dev-server
-    optional: true
-
-  '@mpxjs/utils@2.11.3(7d47019beae4a186f250f11a983efecb)':
-    dependencies:
-      '@mpxjs/core': 2.11.3(9ea92b92b809ac70bee98f1505a338e1)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-    optional: true
-
-  '@mpxjs/utils@2.11.3(7e372a8c075d764661fb47a0b1319260)':
-    dependencies:
-      '@mpxjs/core': 2.11.3(2c2cfec61a827efca333cf7be2afca06)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-
-  '@mpxjs/utils@2.11.3(c26c2326d04acbfdd1808ef55fd29ad1)':
-    dependencies:
-      '@mpxjs/core': 2.11.3(b8c017bfc151bdbbb6775135a55435e8)
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-
-  '@mpxjs/vue-cli-plugin-mpx-typescript@2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
-    dependencies:
-      '@mpxjs/vue-cli-plugin-mpx': 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684)
+      '@mpxjs/vue-cli-plugin-mpx': 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb)
       ts-loader: 9.6.2(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(loader-utils@3.3.1)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(typescript@6.0.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
       - cssnano
@@ -46477,11 +45270,11 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
 
-  '@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(5523e88d32160efea506a689cc596684)':
+  '@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(6bcb561eb553a054e3e4d7baa2a5e4eb)':
     dependencies:
       '@babel/parser': 7.29.19
       '@mpxjs/cli-shared-utils': 2.3.0
-      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)
+      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@soda/friendly-errors-webpack-plugin': 1.8.1(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@vue/cli-shared-utils': 5.0.9(encoding@0.1.14)
       '@vue/vue-loader-v15': vue-loader@15.11.1(@vue/compiler-sfc@3.5.47)(css-loader@7.1.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(cssnano@9.9.0(postcss@8.5.35))(ejs@3.1.10)(esbuild@0.28.2)(lodash@4.18.1)(postcss@8.5.35)(prettier@3.10.3)(react@19.3.1)(sharp@0.35.5(@types/node@26.6.12))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
@@ -46592,162 +45385,7 @@ snapshots:
       - webpack-dev-server
       - whiskers
 
-  '@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376)':
-    dependencies:
-      '@babel/code-frame': 7.29.7
-      '@babel/generator': 7.29.14
-      '@babel/parser': 7.29.14
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-      '@babel/types': 7.29.14
-      '@better-scroll/core': 2.5.1
-      '@better-scroll/mouse-wheel': 2.5.1
-      '@better-scroll/movable': 2.5.1
-      '@better-scroll/observe-dom': 2.5.1
-      '@better-scroll/pull-down': 2.5.1
-      '@better-scroll/slide': 2.5.1
-      '@better-scroll/wheel': 2.5.1
-      '@better-scroll/zoom': 2.5.1
-      '@jridgewell/trace-mapping': 0.3.31
-      '@mpxjs/perf': 2.11.1
-      '@mpxjs/template-engine': 2.8.7(12304c2c8268ee658397b2da13a57376)
-      '@mpxjs/utils': 2.11.3(c26c2326d04acbfdd1808ef55fd29ad1)
-      acorn: 8.19.0
-      acorn-walk: 7.2.0
-      async: 2.6.4
-      css: 2.2.4
-      css-selector-tokenizer: 0.7.3
-      cssnano: 5.1.15(postcss@8.5.35)
-      de-indent: 1.0.2
-      fastparse: 1.1.2
-      hash-sum: 1.0.2
-      he: 1.2.0
-      html-minifier: 3.5.21
-      icss-utils: 2.1.0
-      json5: 2.2.3
-      loader-utils: 2.0.4
-      lodash: 4.18.1
-      lodash.camelcase: 4.3.0
-      lru-cache: 4.1.5
-      magic-string: 0.26.7
-      mime: 2.6.0
-      object-assign: 4.1.1
-      postcss: 8.5.35
-      postcss-load-config: 3.1.4(postcss@8.5.35)
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.35)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.35)
-      postcss-modules-scope: 3.2.1(postcss@8.5.35)
-      postcss-modules-values: 4.0.0(postcss@8.5.35)
-      postcss-selector-parser: 6.1.5
-      postcss-value-parser: 4.2.0
-      semver: 7.8.6
-      source-list-map: 2.0.1
-      source-map: 0.7.6
-      webpack: 5.113.0(patch_hash=30c2d854f46674ce21328ed4de0a854f14f60ed08127b77669638329ff0dbc97)(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-      webpack-virtual-modules: 0.6.2(patch_hash=083e97fa04d8d6cd6151825305e72d3756746a42995c4ad9d7428b89c528f681)
-    optionalDependencies:
-      vue: 2.7.16
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - cssnano
-      - esbuild
-      - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-      - sharp
-      - supports-color
-      - ts-node
-      - webpack-cli
-      - webpack-dev-server
-
-  '@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b)':
-    dependencies:
-      '@babel/code-frame': 7.29.7
-      '@babel/generator': 7.29.14
-      '@babel/parser': 7.29.14
-      '@babel/traverse': 7.29.14(supports-color@10.2.2)
-      '@babel/types': 7.29.14
-      '@better-scroll/core': 2.5.1
-      '@better-scroll/mouse-wheel': 2.5.1
-      '@better-scroll/movable': 2.5.1
-      '@better-scroll/observe-dom': 2.5.1
-      '@better-scroll/pull-down': 2.5.1
-      '@better-scroll/slide': 2.5.1
-      '@better-scroll/wheel': 2.5.1
-      '@better-scroll/zoom': 2.5.1
-      '@jridgewell/trace-mapping': 0.3.31
-      '@mpxjs/perf': 2.11.1
-      '@mpxjs/template-engine': 2.8.7(c43c50f52e650d0b2c34babd12fd271b)
-      '@mpxjs/utils': 2.11.3(7d47019beae4a186f250f11a983efecb)
-      acorn: 8.19.0
-      acorn-walk: 7.2.0
-      async: 2.6.4
-      css: 2.2.4
-      css-selector-tokenizer: 0.7.3
-      cssnano: 5.1.15(postcss@8.5.35)
-      de-indent: 1.0.2
-      fastparse: 1.1.2
-      hash-sum: 1.0.2
-      he: 1.2.0
-      html-minifier: 3.5.21
-      icss-utils: 2.1.0
-      json5: 2.2.3
-      loader-utils: 2.0.4
-      lodash: 4.18.1
-      lodash.camelcase: 4.3.0
-      lru-cache: 4.1.5
-      magic-string: 0.26.7
-      mime: 2.6.0
-      object-assign: 4.1.1
-      postcss: 8.5.35
-      postcss-load-config: 3.1.4(postcss@8.5.35)
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.35)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.35)
-      postcss-modules-scope: 3.2.1(postcss@8.5.35)
-      postcss-modules-values: 4.0.0(postcss@8.5.35)
-      postcss-selector-parser: 6.1.5
-      postcss-value-parser: 4.2.0
-      semver: 7.8.6
-      source-list-map: 2.0.1
-      source-map: 0.7.6
-      webpack: 5.113.0(patch_hash=30c2d854f46674ce21328ed4de0a854f14f60ed08127b77669638329ff0dbc97)(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-      webpack-virtual-modules: 0.6.2(patch_hash=083e97fa04d8d6cd6151825305e72d3756746a42995c4ad9d7428b89c528f681)
-    optionalDependencies:
-      vue: 2.7.16
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - cssnano
-      - esbuild
-      - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-      - sharp
-      - supports-color
-      - ts-node
-      - webpack-cli
-      - webpack-dev-server
-    optional: true
-
-  '@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(12304c2c8268ee658397b2da13a57376)':
+  '@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
     dependencies:
       '@babel/code-frame': 7.29.17
       '@babel/generator': 7.29.19
@@ -46764,85 +45402,8 @@ snapshots:
       '@better-scroll/zoom': 2.5.1
       '@jridgewell/trace-mapping': 0.3.31
       '@mpxjs/perf': 2.11.3
-      '@mpxjs/template-engine': 2.8.7(14addb70aed660c2da6633539688c850)
-      '@mpxjs/utils': 2.11.3(c26c2326d04acbfdd1808ef55fd29ad1)
-      acorn: 8.19.2
-      acorn-walk: 7.2.0
-      async: 2.6.4
-      css: 2.2.4
-      css-selector-tokenizer: 0.7.3
-      cssnano: 5.1.15(postcss@8.5.35)
-      de-indent: 1.0.2
-      fastparse: 1.1.2
-      hash-sum: 1.0.2
-      he: 1.2.0
-      html-minifier: 3.5.21
-      icss-utils: 2.1.0
-      json5: 2.2.3
-      loader-utils: 2.0.4
-      lodash: 4.18.1
-      lodash.camelcase: 4.3.0
-      lru-cache: 4.1.5
-      magic-string: 0.26.7
-      mime: 2.6.0
-      object-assign: 4.1.1
-      postcss: 8.5.35
-      postcss-load-config: 3.1.4(postcss@8.5.35)
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.35)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.35)
-      postcss-modules-scope: 3.2.1(postcss@8.5.35)
-      postcss-modules-values: 4.0.0(postcss@8.5.35)
-      postcss-selector-parser: 6.1.6
-      postcss-value-parser: 4.2.0
-      semver: 7.8.6
-      source-list-map: 2.0.1
-      source-map: 0.7.6
-      webpack: 5.113.0(patch_hash=30c2d854f46674ce21328ed4de0a854f14f60ed08127b77669638329ff0dbc97)(@swc/core@1.16.30(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
-      webpack-virtual-modules: 0.6.2(patch_hash=083e97fa04d8d6cd6151825305e72d3756746a42995c4ad9d7428b89c528f681)
-    optionalDependencies:
-      vue: 2.7.16
-    transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
-      - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
-      - cssnano
-      - esbuild
-      - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
-      - sharp
-      - supports-color
-      - ts-node
-      - webpack-cli
-      - webpack-dev-server
-
-  '@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(14addb70aed660c2da6633539688c850)':
-    dependencies:
-      '@babel/code-frame': 7.29.17
-      '@babel/generator': 7.29.19
-      '@babel/parser': 7.29.19
-      '@babel/traverse': 7.29.18(supports-color@10.2.2)
-      '@babel/types': 7.29.18
-      '@better-scroll/core': 2.5.1
-      '@better-scroll/mouse-wheel': 2.5.1
-      '@better-scroll/movable': 2.5.1
-      '@better-scroll/observe-dom': 2.5.1
-      '@better-scroll/pull-down': 2.5.1
-      '@better-scroll/slide': 2.5.1
-      '@better-scroll/wheel': 2.5.1
-      '@better-scroll/zoom': 2.5.1
-      '@jridgewell/trace-mapping': 0.3.31
-      '@mpxjs/perf': 2.11.3
-      '@mpxjs/template-engine': 2.8.7(14addb70aed660c2da6633539688c850)
-      '@mpxjs/utils': 2.11.3(7e372a8c075d764661fb47a0b1319260)
+      '@mpxjs/template-engine': 2.8.7(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
       acorn: 8.19.2
       acorn-walk: 7.2.0
       async: 2.6.4
@@ -46879,29 +45440,17 @@ snapshots:
     optionalDependencies:
       vue: 2.7.16
     transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
       - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
       - cssnano
       - esbuild
       - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
       - sharp
       - supports-color
       - ts-node
       - webpack-cli
       - webpack-dev-server
 
-  '@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(c43c50f52e650d0b2c34babd12fd271b)':
+  '@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
     dependencies:
       '@babel/code-frame': 7.29.17
       '@babel/generator': 7.29.19
@@ -46918,8 +45467,8 @@ snapshots:
       '@better-scroll/zoom': 2.5.1
       '@jridgewell/trace-mapping': 0.3.31
       '@mpxjs/perf': 2.11.3
-      '@mpxjs/template-engine': 2.8.7(14addb70aed660c2da6633539688c850)
-      '@mpxjs/utils': 2.11.3(7d47019beae4a186f250f11a983efecb)
+      '@mpxjs/template-engine': 2.8.7(@mpxjs/core@2.11.3)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@mpxjs/utils': 2.11.3(@mpxjs/core@2.11.3)
       acorn: 8.19.2
       acorn-walk: 7.2.0
       async: 2.6.4
@@ -46956,28 +45505,15 @@ snapshots:
     optionalDependencies:
       vue: 2.7.16
     transitivePeerDependencies:
-      - '@mpxjs/api-proxy'
       - '@mpxjs/core'
-      - '@mpxjs/store'
-      - '@react-native-async-storage/async-storage'
-      - '@react-native-community/netinfo'
-      - '@react-navigation/native'
-      - '@react-navigation/native-stack'
       - cssnano
       - esbuild
       - postcss
-      - react-native
-      - react-native-device-info
-      - react-native-gesture-handler
-      - react-native-safe-area-context
-      - react-native-screens
-      - react-native-webview
       - sharp
       - supports-color
       - ts-node
       - webpack-cli
       - webpack-dev-server
-    optional: true
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
@@ -48352,18 +46888,6 @@ snapshots:
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
-  '@react-native-async-storage/async-storage@1.21.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))':
-    dependencies:
-      merge-options: 3.0.4
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  '@react-native-async-storage/async-storage@1.21.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))':
-    dependencies:
-      merge-options: 3.0.4
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
   '@react-native-camera-roll/camera-roll@7.10.2(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))':
     dependencies:
       react-native: 0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2)
@@ -48528,16 +47052,6 @@ snapshots:
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
-  '@react-native-community/netinfo@11.1.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))':
-    dependencies:
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  '@react-native-community/netinfo@11.1.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))':
-    dependencies:
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
   '@react-native-community/segmented-control@2.2.2(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0)':
     dependencies:
       react: 18.2.0
@@ -48617,104 +47131,6 @@ snapshots:
       - '@babel/preset-env'
       - supports-color
 
-  '@react-native/babel-preset@0.73.21(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/plugin-proposal-async-generator-functions': 7.20.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-proposal-export-default-from': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-proposal-nullish-coalescing-operator': 7.18.6(@babel/core@8.0.9)
-      '@babel/plugin-proposal-numeric-separator': 7.18.6(@babel/core@8.0.9)
-      '@babel/plugin-proposal-object-rest-spread': 7.20.7(@babel/core@8.0.9)
-      '@babel/plugin-proposal-optional-catch-binding': 7.18.6(@babel/core@8.0.9)
-      '@babel/plugin-proposal-optional-chaining': 7.21.0(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-syntax-dynamic-import': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-export-default-from': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-syntax-flow': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-transform-arrow-functions': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-async-to-generator': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-block-scoping': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-classes': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-computed-properties': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-destructuring': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-flow-strip-types': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-function-name': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-literals': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-modules-commonjs': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-named-capturing-groups-regex': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-parameters': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-private-methods': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-private-property-in-object': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-react-display-name': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-react-jsx': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-react-jsx-source': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-runtime': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-shorthand-properties': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-spread': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-sticky-regex': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-transform-typescript': 7.29.7(@babel/core@8.0.9)(supports-color@10.2.2)
-      '@babel/plugin-transform-unicode-regex': 7.29.7(@babel/core@8.0.9)
-      '@babel/template': 7.29.7
-      '@react-native/babel-plugin-codegen': 0.73.4(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2)
-      babel-plugin-transform-flow-enums: 0.0.2(@babel/core@8.0.9)
-      react-refresh: 0.14.2
-    transitivePeerDependencies:
-      - '@babel/preset-env'
-      - supports-color
-    optional: true
-
-  '@react-native/babel-preset@0.73.21(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/plugin-proposal-async-generator-functions': 7.20.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-proposal-class-properties': 7.18.6(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-proposal-export-default-from': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-proposal-nullish-coalescing-operator': 7.18.6(@babel/core@8.1.7)
-      '@babel/plugin-proposal-numeric-separator': 7.18.6(@babel/core@8.1.7)
-      '@babel/plugin-proposal-object-rest-spread': 7.20.7(@babel/core@8.1.7)
-      '@babel/plugin-proposal-optional-catch-binding': 7.18.6(@babel/core@8.1.7)
-      '@babel/plugin-proposal-optional-chaining': 7.21.0(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-syntax-dynamic-import': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-export-default-from': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-syntax-flow': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-transform-arrow-functions': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-async-to-generator': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-block-scoping': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-classes': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-computed-properties': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-destructuring': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-flow-strip-types': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-function-name': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-literals': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-modules-commonjs': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-named-capturing-groups-regex': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-parameters': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-private-methods': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-private-property-in-object': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-react-display-name': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-react-jsx': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-react-jsx-self': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-react-jsx-source': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-runtime': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-shorthand-properties': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-spread': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-sticky-regex': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-transform-typescript': 7.29.7(@babel/core@8.1.7)(supports-color@10.2.2)
-      '@babel/plugin-transform-unicode-regex': 7.29.7(@babel/core@8.1.7)
-      '@babel/template': 7.29.7
-      '@react-native/babel-plugin-codegen': 0.73.4(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2)
-      babel-plugin-transform-flow-enums: 0.0.2(@babel/core@8.1.7)
-      react-refresh: 0.14.2
-    transitivePeerDependencies:
-      - '@babel/preset-env'
-      - supports-color
-    optional: true
-
   '@react-native/babel-preset@0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
@@ -48788,28 +47204,6 @@ snapshots:
       nullthrows: 1.1.1
       yargs: 17.7.3
 
-  '@react-native/codegen@0.81.5(@babel/core@8.0.9)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/parser': 7.29.11
-      glob: 7.2.3
-      hermes-parser: 0.29.1
-      invariant: 2.2.4
-      nullthrows: 1.1.1
-      yargs: 17.7.3
-    optional: true
-
-  '@react-native/codegen@0.81.5(@babel/core@8.1.7)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/parser': 7.29.11
-      glob: 7.2.3
-      hermes-parser: 0.29.1
-      invariant: 2.2.4
-      nullthrows: 1.1.1
-      yargs: 17.7.3
-    optional: true
-
   '@react-native/community-cli-plugin@0.73.18(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(supports-color@10.2.2)':
     dependencies:
       '@react-native-community/cli-server-api': 12.3.7(encoding@0.1.14)(supports-color@10.2.2)
@@ -48847,42 +47241,6 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
-
-  '@react-native/community-cli-plugin@0.81.5(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(supports-color@10.2.2)':
-    dependencies:
-      '@react-native/dev-middleware': 0.81.5(supports-color@10.2.2)
-      debug: 4.4.3(supports-color@10.2.2)
-      invariant: 2.2.4
-      metro: 0.83.7(supports-color@10.2.2)
-      metro-config: 0.83.7(supports-color@10.2.2)
-      metro-core: 0.83.7
-      semver: 7.8.6
-    optionalDependencies:
-      '@react-native-community/cli': 12.3.7(encoding@0.1.14)(supports-color@10.2.2)
-      '@react-native/metro-config': 0.73.5(@babel/core@8.0.9)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-    optional: true
-
-  '@react-native/community-cli-plugin@0.81.5(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(supports-color@10.2.2)':
-    dependencies:
-      '@react-native/dev-middleware': 0.81.5(supports-color@10.2.2)
-      debug: 4.4.3(supports-color@10.2.2)
-      invariant: 2.2.4
-      metro: 0.83.7(supports-color@10.2.2)
-      metro-config: 0.83.7(supports-color@10.2.2)
-      metro-core: 0.83.7
-      semver: 7.8.6
-    optionalDependencies:
-      '@react-native-community/cli': 12.3.7(encoding@0.1.14)(supports-color@10.2.2)
-      '@react-native/metro-config': 0.73.5(@babel/core@8.1.7)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-    optional: true
 
   '@react-native/debugger-frontend@0.73.3': {}
 
@@ -48943,28 +47301,6 @@ snapshots:
       - '@babel/preset-env'
       - supports-color
 
-  '@react-native/metro-babel-transformer@0.73.15(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.0.9
-      '@react-native/babel-preset': 0.73.21(@babel/core@8.0.9)(supports-color@10.2.2)
-      hermes-parser: 0.15.0
-      nullthrows: 1.1.1
-    transitivePeerDependencies:
-      - '@babel/preset-env'
-      - supports-color
-    optional: true
-
-  '@react-native/metro-babel-transformer@0.73.15(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.7
-      '@react-native/babel-preset': 0.73.21(@babel/core@8.1.7)(supports-color@10.2.2)
-      hermes-parser: 0.15.0
-      nullthrows: 1.1.1
-    transitivePeerDependencies:
-      - '@babel/preset-env'
-      - supports-color
-    optional: true
-
   '@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@react-native/js-polyfills': 0.73.1
@@ -48977,34 +47313,6 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
-
-  '@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2)':
-    dependencies:
-      '@react-native/js-polyfills': 0.73.1
-      '@react-native/metro-babel-transformer': 0.73.15(@babel/core@8.0.9)(supports-color@10.2.2)
-      metro-config: 0.80.12(supports-color@10.2.2)
-      metro-runtime: 0.80.12
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@babel/preset-env'
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-    optional: true
-
-  '@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2)':
-    dependencies:
-      '@react-native/js-polyfills': 0.73.1
-      '@react-native/metro-babel-transformer': 0.73.15(@babel/core@8.1.7)(supports-color@10.2.2)
-      metro-config: 0.80.12(supports-color@10.2.2)
-      metro-runtime: 0.80.12
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@babel/preset-env'
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-    optional: true
 
   '@react-native/normalize-color@2.1.0': {}
 
@@ -49037,26 +47345,6 @@ snapshots:
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optionalDependencies:
       '@types/react': 19.3.0
-
-  '@react-native/virtualized-lists@0.81.5(@types/react@19.3.0)(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)':
-    dependencies:
-      invariant: 2.2.4
-      nullthrows: 1.1.1
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optionalDependencies:
-      '@types/react': 19.3.0
-    optional: true
-
-  '@react-native/virtualized-lists@0.81.5(@types/react@19.3.0)(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)':
-    dependencies:
-      invariant: 2.2.4
-      nullthrows: 1.1.1
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optionalDependencies:
-      '@types/react': 19.3.0
-    optional: true
 
   ? '@react-navigation/bottom-tabs@6.6.1(@react-navigation/native@6.1.18(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0))(react-native-safe-area-context@4.8.2(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0))(react-native-screens@3.29.0(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0))(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0)'
   : dependencies:
@@ -49105,44 +47393,6 @@ snapshots:
       react-native: 0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2)
       react-native-safe-area-context: 4.8.2(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0)
 
-  '@react-navigation/elements@1.3.31(@react-navigation/native@6.1.18(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native-safe-area-context@4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)':
-    dependencies:
-      '@react-navigation/native': 6.1.18(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-    optional: true
-
-  '@react-navigation/elements@1.3.31(@react-navigation/native@6.1.18(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native-safe-area-context@4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)':
-    dependencies:
-      '@react-navigation/native': 6.1.18(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-    optional: true
-
-  '@react-navigation/native-stack@6.11.0(149855c335b8a6b7346b2d06b65f9047)':
-    dependencies:
-      '@react-navigation/elements': 1.3.31(@react-navigation/native@6.1.18(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native-safe-area-context@4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      '@react-navigation/native': 6.1.18(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-screens: 3.29.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      warn-once: 0.1.1
-    optional: true
-
-  '@react-navigation/native-stack@6.11.0(2ff11237907640bae158e7c37cde650d)':
-    dependencies:
-      '@react-navigation/elements': 1.3.31(@react-navigation/native@6.1.18(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native-safe-area-context@4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1))(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      '@react-navigation/native': 6.1.18(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      react-native-safe-area-context: 4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      react-native-screens: 3.29.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      warn-once: 0.1.1
-    optional: true
-
   '@react-navigation/native-stack@6.11.0(41cc76c311e3f366adcc489602d0fa18)':
     dependencies:
       '@react-navigation/elements': 1.3.31(71a8dd3f14186d4f7f6cc11465ec9e28)
@@ -49181,26 +47431,6 @@ snapshots:
       nanoid: 3.3.20
       react: 19.3.1
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  '@react-navigation/native@6.1.18(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)':
-    dependencies:
-      '@react-navigation/core': 6.4.17(react@19.3.1)
-      escape-string-regexp: 4.0.0
-      fast-deep-equal: 3.1.3
-      nanoid: 3.3.20
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  '@react-navigation/native@6.1.18(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)':
-    dependencies:
-      '@react-navigation/core': 6.4.17(react@19.3.1)
-      escape-string-regexp: 4.0.0
-      fast-deep-equal: 3.1.3
-      nanoid: 3.3.20
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
   '@react-navigation/routers@6.1.9':
@@ -55230,7 +53460,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@weapp-vite/tailwindcss@1.1.9(@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
+  '@weapp-vite/tailwindcss@1.1.9(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
     dependencies:
       '@types/set-value': 4.0.3
       '@weapp-tailwindcss/engine': 0.1.9(tailwindcss@4.3.5)
@@ -55238,34 +53468,7 @@ snapshots:
       '@weapp-vite/hmr': 0.3.9
       micromatch: 4.0.8
       pathe: 2.0.3
-      weapp-tailwindcss: 5.8.0(@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-    transitivePeerDependencies:
-      - '@mpxjs/webpack-plugin'
-      - '@oxc-project/types'
-      - cssnano
-      - esbuild
-      - jiti
-      - lightningcss
-      - postcss
-      - rolldown
-      - sharp
-      - supports-color
-      - tailwindcss
-      - tsx
-      - vite
-      - webpack
-      - webpack-cli
-      - webpack-dev-server
-
-  '@weapp-vite/tailwindcss@1.1.9(@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)':
-    dependencies:
-      '@types/set-value': 4.0.3
-      '@weapp-tailwindcss/engine': 0.1.9(tailwindcss@4.3.5)
-      '@weapp-tailwindcss/source-scan': 0.1.2
-      '@weapp-vite/hmr': 0.3.9
-      micromatch: 4.0.8
-      pathe: 2.0.3
-      weapp-tailwindcss: 5.8.0(@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      weapp-tailwindcss: 5.8.0(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
     transitivePeerDependencies:
       - '@mpxjs/webpack-plugin'
       - '@oxc-project/types'
@@ -56172,34 +54375,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  babel-jest@29.7.0(@babel/core@8.0.9)(supports-color@10.2.2):
-    dependencies:
-      '@babel/core': 8.0.9
-      '@jest/transform': 29.7.0(supports-color@10.2.2)
-      '@types/babel__core': 7.20.5
-      babel-plugin-istanbul: 6.1.1(supports-color@10.2.2)
-      babel-preset-jest: 29.6.3(@babel/core@8.0.9)
-      chalk: 4.1.2
-      graceful-fs: 4.2.11
-      slash: 3.0.0
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  babel-jest@29.7.0(@babel/core@8.1.7)(supports-color@10.2.2):
-    dependencies:
-      '@babel/core': 8.1.7
-      '@jest/transform': 29.7.0(supports-color@10.2.2)
-      '@types/babel__core': 7.20.5
-      babel-plugin-istanbul: 6.1.1(supports-color@10.2.2)
-      babel-preset-jest: 29.6.3(@babel/core@8.1.7)
-      chalk: 4.1.2
-      graceful-fs: 4.2.11
-      slash: 3.0.0
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   babel-loader@10.1.1(@babel/core@7.29.7(supports-color@10.2.2))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.5(@types/node@26.6.12))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
     dependencies:
       '@babel/core': 7.29.7(supports-color@10.2.2)
@@ -56332,26 +54507,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  babel-plugin-polyfill-corejs2@0.4.15(@babel/core@8.0.9)(supports-color@10.2.2):
-    dependencies:
-      '@babel/compat-data': 7.29.7
-      '@babel/core': 8.0.9
-      '@babel/helper-define-polyfill-provider': 0.6.6(@babel/core@8.0.9)(supports-color@10.2.2)
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  babel-plugin-polyfill-corejs2@0.4.15(@babel/core@8.1.7)(supports-color@10.2.2):
-    dependencies:
-      '@babel/compat-data': 7.29.7
-      '@babel/core': 8.1.7
-      '@babel/helper-define-polyfill-provider': 0.6.6(@babel/core@8.1.7)(supports-color@10.2.2)
-      semver: 6.3.2
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   babel-plugin-polyfill-corejs2@0.4.17(@babel/core@7.25.2(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@babel/compat-data': 7.29.17
@@ -56385,24 +54540,6 @@ snapshots:
       core-js-compat: 3.51.0
     transitivePeerDependencies:
       - supports-color
-
-  babel-plugin-polyfill-corejs3@0.13.0(@babel/core@8.0.9)(supports-color@10.2.2):
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-define-polyfill-provider': 0.6.6(@babel/core@8.0.9)(supports-color@10.2.2)
-      core-js-compat: 3.51.0
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  babel-plugin-polyfill-corejs3@0.13.0(@babel/core@8.1.7)(supports-color@10.2.2):
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-define-polyfill-provider': 0.6.6(@babel/core@8.1.7)(supports-color@10.2.2)
-      core-js-compat: 3.51.0
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
 
   babel-plugin-polyfill-corejs3@0.14.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
@@ -56442,22 +54579,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  babel-plugin-polyfill-regenerator@0.6.6(@babel/core@8.0.9)(supports-color@10.2.2):
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/helper-define-polyfill-provider': 0.6.6(@babel/core@8.0.9)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
-  babel-plugin-polyfill-regenerator@0.6.6(@babel/core@8.1.7)(supports-color@10.2.2):
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/helper-define-polyfill-provider': 0.6.6(@babel/core@8.1.7)(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-    optional: true
-
   babel-plugin-polyfill-regenerator@0.6.8(@babel/core@7.25.2(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@babel/core': 7.25.2(supports-color@10.2.2)
@@ -56491,20 +54612,6 @@ snapshots:
       '@babel/plugin-syntax-flow': 7.29.7(@babel/core@7.29.7(supports-color@10.2.2))
     transitivePeerDependencies:
       - '@babel/core'
-
-  babel-plugin-transform-flow-enums@0.0.2(@babel/core@8.0.9):
-    dependencies:
-      '@babel/plugin-syntax-flow': 7.29.7(@babel/core@8.0.9)
-    transitivePeerDependencies:
-      - '@babel/core'
-    optional: true
-
-  babel-plugin-transform-flow-enums@0.0.2(@babel/core@8.1.7):
-    dependencies:
-      '@babel/plugin-syntax-flow': 7.29.7(@babel/core@8.1.7)
-    transitivePeerDependencies:
-      - '@babel/core'
-    optional: true
 
   babel-plugin-transform-imports-api@1.0.0:
     dependencies:
@@ -56567,46 +54674,6 @@ snapshots:
       '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@7.29.7(supports-color@10.2.2))
       '@babel/plugin-syntax-private-property-in-object': 7.14.5(@babel/core@7.29.7(supports-color@10.2.2))
       '@babel/plugin-syntax-top-level-await': 7.14.5(@babel/core@7.29.7(supports-color@10.2.2))
-
-  babel-preset-current-node-syntax@1.2.0(@babel/core@8.0.9):
-    dependencies:
-      '@babel/core': 8.0.9
-      '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@8.0.9)
-      '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-class-properties': 7.12.13(@babel/core@8.0.9)
-      '@babel/plugin-syntax-class-static-block': 7.14.5(@babel/core@8.0.9)
-      '@babel/plugin-syntax-import-attributes': 7.29.7(@babel/core@8.0.9)
-      '@babel/plugin-syntax-import-meta': 7.10.4(@babel/core@8.0.9)
-      '@babel/plugin-syntax-json-strings': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-logical-assignment-operators': 7.10.4(@babel/core@8.0.9)
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@8.0.9)
-      '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.0.9)
-      '@babel/plugin-syntax-private-property-in-object': 7.14.5(@babel/core@8.0.9)
-      '@babel/plugin-syntax-top-level-await': 7.14.5(@babel/core@8.0.9)
-    optional: true
-
-  babel-preset-current-node-syntax@1.2.0(@babel/core@8.1.7):
-    dependencies:
-      '@babel/core': 8.1.7
-      '@babel/plugin-syntax-async-generators': 7.8.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-bigint': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-class-properties': 7.12.13(@babel/core@8.1.7)
-      '@babel/plugin-syntax-class-static-block': 7.14.5(@babel/core@8.1.7)
-      '@babel/plugin-syntax-import-attributes': 7.29.7(@babel/core@8.1.7)
-      '@babel/plugin-syntax-import-meta': 7.10.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-json-strings': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-logical-assignment-operators': 7.10.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-nullish-coalescing-operator': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-numeric-separator': 7.10.4(@babel/core@8.1.7)
-      '@babel/plugin-syntax-object-rest-spread': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-optional-catch-binding': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-optional-chaining': 7.8.3(@babel/core@8.1.7)
-      '@babel/plugin-syntax-private-property-in-object': 7.14.5(@babel/core@8.1.7)
-      '@babel/plugin-syntax-top-level-await': 7.14.5(@babel/core@8.1.7)
-    optional: true
 
   babel-preset-expo@10.0.2(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
@@ -56741,20 +54808,6 @@ snapshots:
       '@babel/core': 7.29.7(supports-color@10.2.2)
       babel-plugin-jest-hoist: 29.6.3
       babel-preset-current-node-syntax: 1.2.0(@babel/core@7.29.7(supports-color@10.2.2))
-
-  babel-preset-jest@29.6.3(@babel/core@8.0.9):
-    dependencies:
-      '@babel/core': 8.0.9
-      babel-plugin-jest-hoist: 29.6.3
-      babel-preset-current-node-syntax: 1.2.0(@babel/core@8.0.9)
-    optional: true
-
-  babel-preset-jest@29.6.3(@babel/core@8.1.7):
-    dependencies:
-      '@babel/core': 8.1.7
-      babel-plugin-jest-hoist: 29.6.3
-      babel-preset-current-node-syntax: 1.2.0(@babel/core@8.1.7)
-    optional: true
 
   babel-preset-taro@4.3.3(@babel/core@7.29.7(supports-color@10.2.2))(@babel/plugin-transform-typescript@7.29.19(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@babel/preset-react@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@react-native/babel-preset@0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(@swc/helpers@0.5.24)(@tarojs/taro-rn@4.3.3(23d03bb5a5a172c03683ac5c897976c7))(@vue/babel-plugin-jsx@1.5.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(metro-react-native-babel-preset@0.77.0(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(react-refresh@0.14.2)(supports-color@10.2.2):
     dependencies:
@@ -70900,16 +68953,6 @@ snapshots:
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
-  react-native-device-info@14.1.1(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)):
-    dependencies:
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  react-native-device-info@14.1.1(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)):
-    dependencies:
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
   react-native-gesture-handler@2.14.1(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0):
     dependencies:
       '@egjs/hammerjs': 2.0.17
@@ -70929,28 +68972,6 @@ snapshots:
       prop-types: 15.8.1
       react: 19.3.1
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  react-native-gesture-handler@2.14.1(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      '@egjs/hammerjs': 2.0.17
-      hoist-non-react-statics: 3.3.2
-      invariant: 2.2.4
-      lodash: 4.18.1
-      prop-types: 15.8.1
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  react-native-gesture-handler@2.14.1(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      '@egjs/hammerjs': 2.0.17
-      hoist-non-react-statics: 3.3.2
-      invariant: 2.2.4
-      lodash: 4.18.1
-      prop-types: 15.8.1
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
   react-native-image-pan-zoom@2.1.12(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0):
@@ -70999,18 +69020,6 @@ snapshots:
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
-  react-native-safe-area-context@4.8.2(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  react-native-safe-area-context@4.8.2(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
   react-native-screens@3.29.0(react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2))(react@18.2.0):
     dependencies:
       react: 18.2.0
@@ -71023,22 +69032,6 @@ snapshots:
       react: 19.3.1
       react-freeze: 1.0.4(react@19.3.1)
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      warn-once: 0.1.1
-    optional: true
-
-  react-native-screens@3.29.0(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-freeze: 1.0.4(react@19.3.1)
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-      warn-once: 0.1.1
-    optional: true
-
-  react-native-screens@3.29.0(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-freeze: 1.0.4(react@19.3.1)
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
       warn-once: 0.1.1
     optional: true
 
@@ -71113,22 +69106,6 @@ snapshots:
       invariant: 2.2.4
       react: 19.3.1
       react-native: 0.81.5(@babel/core@7.29.7(supports-color@10.2.2))(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  react-native-webview@13.6.4(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      escape-string-regexp: 2.0.0
-      invariant: 2.2.4
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
-    optional: true
-
-  react-native-webview@13.6.4(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1):
-    dependencies:
-      escape-string-regexp: 2.0.0
-      invariant: 2.2.4
-      react: 19.3.1
-      react-native: 0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2)
     optional: true
 
   react-native@0.73.11(@babel/core@7.29.7(supports-color@10.2.2))(@babel/preset-env@7.29.7(@babel/core@7.29.7(supports-color@10.2.2))(supports-color@10.2.2))(encoding@0.1.14)(react@18.2.0)(supports-color@10.2.2):
@@ -71273,102 +69250,6 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
-
-  react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2):
-    dependencies:
-      '@jest/create-cache-key-function': 29.7.0
-      '@react-native/assets-registry': 0.81.5
-      '@react-native/codegen': 0.81.5(@babel/core@8.0.9)
-      '@react-native/community-cli-plugin': 0.81.5(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@react-native/gradle-plugin': 0.81.5
-      '@react-native/js-polyfills': 0.81.5
-      '@react-native/normalize-colors': 0.81.5
-      '@react-native/virtualized-lists': 0.81.5(@types/react@19.3.0)(react-native@0.81.5(@babel/core@8.0.9)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.0.9)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      abort-controller: 3.0.0
-      anser: 1.4.10
-      ansi-regex: 5.0.1
-      babel-jest: 29.7.0(@babel/core@8.0.9)(supports-color@10.2.2)
-      babel-plugin-syntax-hermes-parser: 0.29.1
-      base64-js: 1.5.1
-      commander: 12.1.0
-      flow-enums-runtime: 0.0.6
-      glob: 7.2.3
-      invariant: 2.2.4
-      jest-environment-node: 29.7.0
-      memoize-one: 5.2.1
-      metro-runtime: 0.83.7
-      metro-source-map: 0.83.7(supports-color@10.2.2)
-      nullthrows: 1.1.1
-      pretty-format: 29.7.0
-      promise: 8.3.0
-      react: 19.3.1
-      react-devtools-core: 6.1.5
-      react-refresh: 0.14.2
-      regenerator-runtime: 0.13.11
-      scheduler: 0.26.0
-      semver: 7.8.6
-      stacktrace-parser: 0.1.11
-      whatwg-fetch: 3.6.20
-      ws: 6.2.8
-      yargs: 17.7.3
-    optionalDependencies:
-      '@types/react': 19.3.0
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@react-native-community/cli'
-      - '@react-native/metro-config'
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-    optional: true
-
-  react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2):
-    dependencies:
-      '@jest/create-cache-key-function': 29.7.0
-      '@react-native/assets-registry': 0.81.5
-      '@react-native/codegen': 0.81.5(@babel/core@8.1.7)
-      '@react-native/community-cli-plugin': 0.81.5(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@react-native/gradle-plugin': 0.81.5
-      '@react-native/js-polyfills': 0.81.5
-      '@react-native/normalize-colors': 0.81.5
-      '@react-native/virtualized-lists': 0.81.5(@types/react@19.3.0)(react-native@0.81.5(@babel/core@8.1.7)(@react-native-community/cli@12.3.7(encoding@0.1.14)(supports-color@10.2.2))(@react-native/metro-config@0.73.5(@babel/core@8.1.7)(supports-color@10.2.2))(@types/react@19.3.0)(react@19.3.1)(supports-color@10.2.2))(react@19.3.1)
-      abort-controller: 3.0.0
-      anser: 1.4.10
-      ansi-regex: 5.0.1
-      babel-jest: 29.7.0(@babel/core@8.1.7)(supports-color@10.2.2)
-      babel-plugin-syntax-hermes-parser: 0.29.1
-      base64-js: 1.5.1
-      commander: 12.1.0
-      flow-enums-runtime: 0.0.6
-      glob: 7.2.3
-      invariant: 2.2.4
-      jest-environment-node: 29.7.0
-      memoize-one: 5.2.1
-      metro-runtime: 0.83.7
-      metro-source-map: 0.83.7(supports-color@10.2.2)
-      nullthrows: 1.1.1
-      pretty-format: 29.7.0
-      promise: 8.3.0
-      react: 19.3.1
-      react-devtools-core: 6.1.5
-      react-refresh: 0.14.2
-      regenerator-runtime: 0.13.11
-      scheduler: 0.26.0
-      semver: 7.8.6
-      stacktrace-parser: 0.1.11
-      whatwg-fetch: 3.6.20
-      ws: 6.2.8
-      yargs: 17.7.3
-    optionalDependencies:
-      '@types/react': 19.3.0
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@react-native-community/cli'
-      - '@react-native/metro-config'
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-    optional: true
 
   react-reconciler@0.29.0(react@18.2.0):
     dependencies:
@@ -76476,7 +74357,7 @@ snapshots:
     dependencies:
       tailwindcss: 4.3.5
 
-  weapp-tailwindcss@5.8.0(@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
+  weapp-tailwindcss@5.8.0(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
     dependencies:
       '@babel/parser': 8.1.7
       '@babel/traverse': 8.1.7
@@ -76507,7 +74388,7 @@ snapshots:
       weapp-style-injector: 1.0.10(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       yaml: 2.9.1
     optionalDependencies:
-      '@mpxjs/webpack-plugin': 2.11.1(12304c2c8268ee658397b2da13a57376)
+      '@mpxjs/webpack-plugin': 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@weapp-tailwindcss/native-darwin-arm64': 5.8.0
       '@weapp-tailwindcss/native-darwin-x64': 5.8.0
       '@weapp-tailwindcss/native-linux-arm64-gnu': 5.8.0
@@ -76533,64 +74414,7 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
 
-  weapp-tailwindcss@5.8.0(@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0):
-    dependencies:
-      '@babel/parser': 8.1.7
-      '@babel/traverse': 8.1.7
-      '@babel/types': 8.1.6
-      '@vue/compiler-dom': 3.5.47
-      '@weapp-tailwindcss/engine': 0.1.9(tailwindcss@4.3.5)
-      '@weapp-tailwindcss/env': 0.2.1
-      '@weapp-tailwindcss/escape': 0.0.2
-      '@weapp-tailwindcss/logger': 2.0.5
-      '@weapp-tailwindcss/postcss': 4.1.0(jiti@2.7.0)(lightningcss@1.33.0)(tailwindcss@4.3.5)(tsx@4.23.16)(yaml@2.9.1)
-      '@weapp-tailwindcss/reset': 0.1.7(tailwindcss@4.3.5)
-      '@weapp-tailwindcss/shared': 2.0.5
-      '@weapp-tailwindcss/source-scan': 0.1.2
-      browserslist: 4.29.6
-      comment-json: 5.0.0
-      debug: 4.4.3(supports-color@10.2.2)
-      fast-glob: 3.3.3
-      htmlparser2: 12.0.0
-      local-pkg: 1.2.1
-      lru-cache: 11.5.3
-      magic-string: 1.4.5
-      micromatch: 4.0.8
-      oxc-parser: 0.160.0
-      oxc-walker: 1.1.1(@oxc-project/types@0.162.0)(oxc-parser@0.160.0)(rolldown@1.3.4)
-      rollup: 4.71.0
-      semver: 7.8.6
-      tailwindcss-config: 2.0.9(tailwindcss@4.3.5)
-      weapp-style-injector: 1.0.10(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      yaml: 2.9.1
-    optionalDependencies:
-      '@mpxjs/webpack-plugin': 2.11.1(c43c50f52e650d0b2c34babd12fd271b)
-      '@weapp-tailwindcss/native-darwin-arm64': 5.8.0
-      '@weapp-tailwindcss/native-darwin-x64': 5.8.0
-      '@weapp-tailwindcss/native-linux-arm64-gnu': 5.8.0
-      '@weapp-tailwindcss/native-linux-arm64-musl': 5.8.0
-      '@weapp-tailwindcss/native-linux-x64-gnu': 5.8.0
-      '@weapp-tailwindcss/native-linux-x64-musl': 5.8.0
-      '@weapp-tailwindcss/native-win32-arm64-msvc': 5.8.0
-      '@weapp-tailwindcss/native-win32-x64-msvc': 5.8.0
-      tailwindcss: 4.3.5
-      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - '@oxc-project/types'
-      - cssnano
-      - esbuild
-      - jiti
-      - lightningcss
-      - postcss
-      - rolldown
-      - sharp
-      - supports-color
-      - tsx
-      - webpack
-      - webpack-cli
-      - webpack-dev-server
-
-  weapp-vite@7.14.0(@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376))(@oxc-project/types@0.162.0)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(crossws@0.4.17(srvx@1.0.10))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(miniprogram-api-typings@5.3.2)(oxc-resolver@11.25.0)(postcss@8.5.35)(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(sharp@0.35.6(@types/node@26.6.12))(srvx@1.0.10)(stylus@0.63.0(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.3.5)(terser@5.51.4)(tsx@4.23.16)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)(yaml@2.9.1):
+  weapp-vite@7.14.0(504258b378ebd954d35d3e77ce347c78):
     dependencies:
       '@babel/core': 8.1.7
       '@babel/plugin-transform-dynamic-import': 8.1.5(@babel/core@8.1.7)
@@ -76624,12 +74448,12 @@ snapshots:
       '@weapp-vite/language-service': 0.1.10(rolldown@1.3.4)
       '@weapp-vite/mcp': 2.2.10(@types/node@26.6.12)
       '@weapp-vite/miniprogram-automator': 1.5.9(@types/node@26.6.12)
-      '@weapp-vite/tailwindcss': 1.1.9(@mpxjs/webpack-plugin@2.11.1(12304c2c8268ee658397b2da13a57376))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@weapp-vite/tailwindcss': 1.1.9(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@weapp-vite/volar': 2.2.9
-      '@weapp-vite/web': 2.3.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
+      '@weapp-vite/web': 2.3.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
       '@weapp-vite/wxml': 0.0.7
-      '@wevu/api': 0.4.9(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      '@wevu/web-apis': 1.6.1(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      '@wevu/api': 0.4.9(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      '@wevu/web-apis': 1.6.1(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       cac: 7.1.1
       comment-json: 5.0.0
       devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)
@@ -76666,7 +74490,7 @@ snapshots:
       vue-tsc: 3.4.1(typescript@6.0.3)
       weapp-ide-cli: 6.4.9(@types/node@26.6.12)
       weapp-tailwindcss: link:packages/weapp-tailwindcss
-      wevu: 7.14.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.3.4)(rollup@4.71.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      wevu: 7.14.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.3.4)(rollup@4.71.0)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       zod: 4.6.7
     optionalDependencies:
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)
@@ -76712,7 +74536,7 @@ snapshots:
       - webpack-dev-server
       - yaml
 
-  weapp-vite@7.14.0(@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b))(@oxc-project/types@0.162.0)(@swc/helpers@0.5.24)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(crossws@0.4.17(srvx@1.0.10))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(miniprogram-api-typings@5.3.2)(oxc-resolver@11.25.0)(postcss@8.5.35)(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(sharp@0.35.6(@types/node@26.6.12))(srvx@1.0.10)(stylus@0.63.0(supports-color@10.2.2))(supports-color@10.2.2)(tailwindcss@4.3.5)(terser@5.51.4)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)(yaml@2.9.1):
+  weapp-vite@7.14.0(a36342c5b0799aa79634073ff677777a):
     dependencies:
       '@babel/core': 8.1.7
       '@babel/plugin-transform-dynamic-import': 8.1.5(@babel/core@8.1.7)
@@ -76746,12 +74570,12 @@ snapshots:
       '@weapp-vite/language-service': 0.1.10(rolldown@1.3.4)
       '@weapp-vite/mcp': 2.2.10(@types/node@26.6.12)
       '@weapp-vite/miniprogram-automator': 1.5.9(@types/node@26.6.12)
-      '@weapp-vite/tailwindcss': 1.1.9(@mpxjs/webpack-plugin@2.11.1(c43c50f52e650d0b2c34babd12fd271b))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
+      '@weapp-vite/tailwindcss': 1.1.9(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0))(@oxc-project/types@0.162.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(postcss@8.5.35)(rolldown@1.3.4)(sharp@0.35.6(@types/node@26.6.12))(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)(webpack@5.113.0)
       '@weapp-vite/volar': 2.2.9
-      '@weapp-vite/web': 2.3.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
+      '@weapp-vite/web': 2.3.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
       '@weapp-vite/wxml': 0.0.7
-      '@wevu/api': 0.4.9(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      '@wevu/web-apis': 1.6.1(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      '@wevu/api': 0.4.9(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      '@wevu/web-apis': 1.6.1(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       cac: 7.1.1
       comment-json: 5.0.0
       devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)
@@ -76788,7 +74612,7 @@ snapshots:
       vue-tsc: 3.4.1(typescript@6.0.3)
       weapp-ide-cli: 6.4.9(@types/node@26.6.12)
       weapp-tailwindcss: link:packages/weapp-tailwindcss
-      wevu: 7.14.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.3.4)(rollup@4.71.0)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
+      wevu: 7.14.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.3.4)(rollup@4.71.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       zod: 4.6.7
     optionalDependencies:
       '@swc/core': 1.16.30(@swc/helpers@0.5.24)

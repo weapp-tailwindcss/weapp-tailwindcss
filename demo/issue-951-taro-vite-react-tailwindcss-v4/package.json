@@ -155,7 +155,7 @@
     "metro-react-native-babel-preset": "catalog:metroReactNativeBabelPreset077",
     "postcss": "catalog:postcss85",
     "react-refresh": "catalog:reactRefresh014",
-    "stylelint": "catalog:stylelint18",
+    "stylelint": "16.10.0",
     "tailwindcss": "catalog:tailwindcss4",
     "tailwindcss-patch": "catalog:tailwindcssPatch",
     "terser": "catalog:terser",

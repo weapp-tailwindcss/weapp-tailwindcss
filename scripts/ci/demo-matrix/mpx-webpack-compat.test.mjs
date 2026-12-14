@@ -60,8 +60,8 @@ it('Mpx 入口导出保护兼容真实旧版 Webpack 并传播模块加载错误
 })
 
 it('独立 Mpx 模板携带同一兼容补丁与注册', () => {
-  const patch = 'patches/@mpxjs__webpack-plugin@2.11.1.patch'
+  const patch = 'patches/@mpxjs__webpack-plugin@2.11.3.patch'
   const template = path.join(repo, 'templates', 'mpx-tailwindcss-v4')
   expect(readFileSync(path.join(template, patch), 'utf8')).toBe(readFileSync(path.join(repo, patch), 'utf8'))
-  expect(readFileSync(path.join(template, 'pnpm-workspace.yaml'), 'utf8')).toContain(`'@mpxjs/webpack-plugin@2.11.1': ${patch}`)
+  expect(readFileSync(path.join(template, 'pnpm-workspace.yaml'), 'utf8')).toContain(`'@mpxjs/webpack-plugin@2.11.3': ${patch}`)
 })
