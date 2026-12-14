@@ -3,6 +3,7 @@ status: partial
 issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/pull/1385
 baseline: 5d87be945f78dea02e14d6128c162e852b930866
 regressions:
+  - scripts/ci/demo-matrix/mpx-static-config.test.mjs
   - scripts/ci/demo-matrix/mpx-webpack-compat.test.mjs
   - packages/weapp-tailwindcss/test/js/babel-unchanged.test.ts
   - packages/weapp-tailwindcss/test/shared/mpx.test.ts
@@ -46,6 +47,10 @@ Mpx demo 曾为避免文件系统快照故障关闭所有缓存。开发时同�
 macOS arm64、Node 22.23.4 下，用 run-matrix.mjs 对 demo-mpx-tailwindcss-v4__mp-weixin 独立采集两轮，每轮一次构建和三次真实 watch 更新，间隔 30 ms，未主动触发 GC。开发态修改前峰值 1931、1954 MiB，稳态 1702、1717 MiB。修改后峰值 1143、1143 MiB，稳态 1086、1084 MiB。该结果只说明 demo 配置调整后的整体收益。
 
 Node 24 下分别对 wx、ali、swan、tt、dd 执行 `pnpm e2e:demo:matrix mpx-tailwindcss-v4:<目标> --update` 并去掉更新参数复验，五个目标的替换、新增、恢复均通过，静态产物无差异。Mpx Webpack 契约 7 项通过。
+
+## Windows 文件身份验证
+
+[Windows Node 24 任务](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49328002948/job/151789049852) 中，EPERM 复制回退后两个文件的 inode 都被报告为 10696049116393628，超过 JavaScript 安全整数范围。已安装补丁用 BigInt 比较文件身份，但测试仍用 Number。真实文件测试统一读取 BigInt 设备号、inode 和纳秒时间，继续验证独立副本、原子替换、硬链接与模拟的大整数碰撞。
 
 ## 适用边界
 
