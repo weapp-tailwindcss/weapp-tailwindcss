@@ -67,6 +67,16 @@ view,text,::after,::before {
     expect(map).toMatchSnapshot()
   }, 120_000)
 
+  it('returns a source map when JS conversion explicitly enables it', async () => {
+    const ctx = createFixtureContext()
+    const result = await ctx.transformJs('const className = \'mb-[1.5rem]\'', {
+      runtimeSet: new Set(['mb-[1.5rem]']),
+      generateMap: true,
+    })
+
+    expect(result.map).toBeDefined()
+  }, 120_000)
+
   it('scss usage case 1', async () => {
     const ctx = createFixtureContext()
     const wxml = await ctx.transformWxml('<view class="mt-[8px]" wx:if="{{ xxx.length > 0 }}">')

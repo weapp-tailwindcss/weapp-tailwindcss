@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { MappingChars2String } from '@weapp-tailwindcss/escape'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { transformLiteralText } from '@/js'
 import { collectRuntimeClassSet } from '@/tailwindcss/runtime'
 import { createTailwindcssRuntimeForBase } from '@/tailwindcss/v4'
@@ -200,6 +200,22 @@ describe('tailwindcss/v4 runtime integration with @config + cssEntries', () => {
     finally {
       await fs.rm(fixtureRoot, { force: true, recursive: true })
     }
+  })
+
+  it('does not rescan v4 sources after extract returns a non-empty class set', async () => {
+    const runtime = {
+      packageInfo: { name: 'tailwindcss', version: '4.0.0' },
+      majorVersion: 4,
+      extract: vi.fn(async () => ({ classList: ['text-red-500'], classSet: new Set(['text-red-500']) })),
+      collectContentTokens: vi.fn(async () => ({ entries: [], sources: [] })),
+      getClassSet: vi.fn(async () => new Set(['text-red-500'])),
+    } as any
+
+    const classSet = await collectRuntimeClassSet(runtime, { force: true, clearCache: true })
+
+    expect(classSet).toEqual(new Set(['text-red-500']))
+    expect(runtime.extract).toHaveBeenCalledTimes(1)
+    expect(runtime.collectContentTokens).not.toHaveBeenCalled()
   })
 
   it('collects custom variant conditional comment candidates from css entries', async () => {

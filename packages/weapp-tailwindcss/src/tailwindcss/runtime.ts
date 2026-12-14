@@ -228,20 +228,6 @@ async function collectTailwindV4GeneratorClassSet(tailwindRuntime: TailwindcssRu
   }
 }
 
-async function mergeTailwindV4GeneratorClassSet(
-  tailwindRuntime: TailwindcssRuntimeLike,
-  classSet: Set<string>,
-) {
-  const generatorClassSet = await collectTailwindV4GeneratorClassSet(tailwindRuntime).catch(() => undefined)
-  if (!generatorClassSet || generatorClassSet.size === 0) {
-    return classSet
-  }
-  return new Set([
-    ...classSet,
-    ...generatorClassSet,
-  ])
-}
-
 async function collectRuntimeClassSet(
   tailwindRuntime: TailwindcssRuntimeLike,
   options: CollectRuntimeClassSetOptions = {},
@@ -292,9 +278,8 @@ async function collectRuntimeClassSet(
       const result = await activeRuntime.extract({ write: false })
       if (result?.classSet) {
         if (result.classSet.size > 0) {
-          const merged = await mergeTailwindV4GeneratorClassSet(activeRuntime, result.classSet)
-          debug('runtime class set resolved via extract() + tailwindcss v4 source scan, extract=%d merged=%d', result.classSet.size, merged.size)
-          return merged
+          debug('runtime class set resolved via extract(), size=%d', result.classSet.size)
+          return result.classSet
         }
         if (preferExtract) {
           debug('runtime class set from extract() is empty on force collect, fallback to generator/sync/async class set')

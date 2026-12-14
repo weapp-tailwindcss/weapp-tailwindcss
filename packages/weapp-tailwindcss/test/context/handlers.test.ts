@@ -102,7 +102,8 @@ describe('createHandlersFromContext', () => {
     expect(jsHandlerFactory).toHaveBeenCalledWith(expect.objectContaining({
       escapeMap: ctx.escapeMap,
       arbitraryValues: ctx.arbitraryValues,
-      experimentalJsFastPath: undefined,
+      experimentalJsFastPath: 'oxc',
+      generateMap: false,
     }))
 
     expect(templateHandlerFactory).toHaveBeenCalledWith(expect.objectContaining({

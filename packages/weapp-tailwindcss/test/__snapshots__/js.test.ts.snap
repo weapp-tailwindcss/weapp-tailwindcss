@@ -21,16 +21,6 @@ exports[`jsHandler > common "after:content-['对酒当歌，人生几何']" 1`] 
 exports[`jsHandler > empty case 0 1`] = `
 {
   "code": "const a = ''",
-  "map": SourceMap {
-    "file": undefined,
-    "mappings": "AAAA",
-    "names": [],
-    "sources": [
-      "",
-    ],
-    "sourcesContent": undefined,
-    "version": 3,
-  },
 }
 `;
 
@@ -55,16 +45,6 @@ eval('const b = \\'w-_b99px_B\\';\\nconsole.log(b)');"
 exports[`jsHandler > short case 0 1`] = `
 {
   "code": "const a = '1'",
-  "map": SourceMap {
-    "file": undefined,
-    "mappings": "AAAA",
-    "names": [],
-    "sources": [
-      "",
-    ],
-    "sourcesContent": undefined,
-    "version": 3,
-  },
 }
 `;
 
@@ -460,48 +440,18 @@ var inst = Page((0,_tarojs_runtime__WEBPACK_IMPORTED_MODULE_0__.createPageConfig
 /******/ }
 ]);
 //# sourceMappingURL=test.js.map",
-  "map": SourceMap {
-    "file": undefined,
-    "mappings": "AAAA;AACA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;AACA;AACA;AACA;;;;AAIA;AACA;AACA;AACA;;;AAGA;;AAEA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;;AAEA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;AACA;AACA;AACA;AACA;AACA;AACA;AACA,UAAU,iIAA0E;AACpF;AACA;AACA;AACA;;AAEA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;AACA;AACA;;;AAGA;;;AAGA;;;AAGA;;;AAGA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;AACA;AACA;AACA;AACA;;AAEA;;AAEA;AACA;AACA;AACA;AACA;AACA;AACA;AACA",
-    "names": [],
-    "sources": [
-      "",
-    ],
-    "sourcesContent": undefined,
-    "version": 3,
-  },
 }
 `;
 
 exports[`jsHandler > 中文字符产物 case 3 1`] = `
 {
   "code": ""use strict";(wx["webpackJsonp"]=wx["webpackJsonp"]||[]).push([[603],{422:function(n,e,t){var a=t(818),r=t(61),c={class:"w-1.5 h-[calc(100vh-100px)] bg-[#fafafa] after_ccontent-_b_au_x6211_u_x77e5_u_x9053_u_x6211_u_x5fc3__mu_x6c38_u_x6052_12we_ds_a_B"};function o(n,e,t,a,o,s){return(0,r.uX)(),(0,r.CE)("div",c,"123")}var s={},u=t(306);const f=(0,u.A)(s,[["render",o]]);var i=f,p={};Page((0,a.createPageConfig)(i,"pages/index/test",{root:{cn:[]}},p||{}))}},function(n){var e=function(e){return n(n.s=e)};n.O(0,[907,96],(function(){return e(422)}));n.O()}]);",
-  "map": SourceMap {
-    "file": undefined,
-    "mappings": "AAAA,yHAAyH,iIAA6G",
-    "names": [],
-    "sources": [
-      "",
-    ],
-    "sourcesContent": undefined,
-    "version": 3,
-  },
 }
 `;
 
 exports[`jsHandler > 中文字符产物 case 4 1`] = `
 {
   "code": "const a = "w-1.5 h-[calc(100vh-100px)] bg-[#fafafa] after_ccontent-_b_au_x6211_u_x77e5_u_x9053_u_x6211_u_x5fc3__mu_x6c38_u_x6052_12we_ds_a_B"",
-  "map": SourceMap {
-    "file": undefined,
-    "mappings": "AAAA,WAAW,iIAA6G",
-    "names": [],
-    "sources": [
-      "",
-    ],
-    "sourcesContent": undefined,
-    "version": 3,
-  },
 }
 `;
 
