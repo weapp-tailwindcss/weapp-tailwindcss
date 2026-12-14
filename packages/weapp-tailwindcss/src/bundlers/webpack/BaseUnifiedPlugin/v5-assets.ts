@@ -205,6 +205,7 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           getCssHandlerOptions,
           getCssUserHandlerOptions,
           hasConfiguredTailwindV4SourceRoots,
+          isIndependentPlainWebCssAsset,
           isSameWebpackSourceScope,
           resolveWebpackCssSourceFile,
         } = createWebpackCssSourceResolvers({
@@ -217,6 +218,7 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           directCssAssetResources,
           cssHandlerOptionsCache,
           cssSources,
+          generatedCssSources,
           cssUserHandlerOptionsCache,
           groupedCssEntriesLength: groupedEntries.css.length,
           singleCssAssetFile: groupedEntries.css[0]?.[0],
@@ -432,6 +434,9 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           watchMode,
         })
         for (const element of groupedEntries.css) {
+          if (isWebGeneratorTarget && isIndependentPlainWebCssAsset(element[0], element[1])) {
+            continue
+          }
           if (await processWebpackProcessedCssAsset(element, cssTaskContext)) {
             continue
           }
