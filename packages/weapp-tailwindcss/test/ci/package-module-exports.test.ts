@@ -11,6 +11,7 @@ interface PackageJson {
   main?: string
   module?: string
   devDependencies?: Record<string, string>
+  peerDependencies?: Record<string, string>
   exports?: Record<string, unknown>
   publishConfig?: {
     exports?: Record<string, unknown>
@@ -133,6 +134,14 @@ describe('package module metadata', () => {
     expect(rootPackage.devDependencies?.['@babel/core']).toBe('catalog:babel8')
     expect(rootPackage.devDependencies?.['babel-loader']).toBeUndefined()
     expect(mpxPackage.devDependencies?.['@babel/core']).toBe('catalog:babelCore7285')
+  })
+
+  it('declares the Vite 4 range used by the Taro Vite runner', async () => {
+    const packages = await readWorkspacePackages()
+    for (const packageName of ['weapp-tailwindcss', 'weapp-style-injector']) {
+      const pkg = packages.find(candidate => candidate.name === packageName)
+      expect(pkg?.peerDependencies?.vite, packageName).toContain('^4.5.0')
+    }
   })
 
   it('declares type module for every package workspace', async () => {

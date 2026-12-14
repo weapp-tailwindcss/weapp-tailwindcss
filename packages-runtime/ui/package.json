@@ -212,6 +212,7 @@
   },
   "devDependencies": {
     "@storybook/addon-a11y": "catalog:storybook",
+    "@storybook/addon-docs": "catalog:storybook",
     "@storybook/react": "catalog:storybook",
     "@storybook/react-vite": "catalog:storybook",
     "@types/react": "^18.3.31",

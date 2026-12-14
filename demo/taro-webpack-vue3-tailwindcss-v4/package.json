@@ -147,7 +147,7 @@
     "eslint-plugin-vue": "8.7.1",
     "metro-react-native-babel-preset": "catalog:metroReactNativeBabelPreset077",
     "postcss": "catalog:postcss85",
-    "stylelint": "catalog:stylelint1625",
+    "stylelint": "catalog:stylelint18",
     "tailwindcss": "catalog:tailwindcss4",
     "tailwindcss-patch": "catalog:tailwindcssPatch",
     "tsconfig-paths-webpack-plugin": "catalog:webpackTools",

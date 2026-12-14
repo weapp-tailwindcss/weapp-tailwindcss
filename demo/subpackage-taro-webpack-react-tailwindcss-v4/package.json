@@ -91,7 +91,7 @@
     "babel-preset-taro": "catalog:taro4",
     "metro-react-native-babel-preset": "catalog:metroReactNativeBabelPreset077",
     "postcss": "catalog:postcss85",
-    "react-refresh": "catalog:reactRefresh018",
+    "react-refresh": "catalog:reactRefresh014",
     "tailwindcss": "catalog:tailwindcss4",
     "tailwindcss-patch": "catalog:tailwindcssPatch",
     "tsconfig-paths-webpack-plugin": "catalog:webpackTools",

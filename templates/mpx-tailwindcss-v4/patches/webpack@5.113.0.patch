@@ -94,5 +94,5 @@ index 785dd33d46154a82e06a915787ea1f303c2b699e..819af7e7bf92aba0e004a891805878c8
 +					log("info", "[HMR] App is up to date.");
 +				}
  			})
- 			.catch(function (err) {
+ 			.catch(function (/** @type {Error} */ err) {
  				var status = module.hot.status();

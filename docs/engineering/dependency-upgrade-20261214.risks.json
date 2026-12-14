@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-14",
+  "baseline": "5dc0f2638e130a3ac4e095e241979fdd05a6c0be",
+  "commands": [
+    "pnpm outdated -r --format json",
+    "pnpm peers check --json",
+    "pnpm audit --json"
+  ],
+  "projects": [
+    {
+      "project": "root",
+      "audit": {
+        "info": 0,
+        "low": 21,
+        "moderate": 105,
+        "high": 126,
+        "critical": 6
+      },
+      "outdated": 8,
+      "peerIssues": [
+        {
+          "location": ".",
+          "bad": [
+            "tailwindcss"
+          ],
+          "missing": []
+        },
+        {
+          "location": "demo/issue-1144-uni-app-x-web",
+          "bad": [
+            "@nuxt/kit"
+          ],
+          "missing": []
+        },
+        {
+          "location": "demo/mpx-tailwindcss-v4",
+          "bad": [
+            "@rspack/core",
+            "react"
+          ],
+          "missing": []
+        },
+        {
+          "location": "demo/style-injector-taro-webpack-react",
+          "bad": [
+            "@rspack/core"
+          ],
+          "missing": []
+        },
+        {
+          "location": "demo/subpackage-taro-webpack-react-tailwindcss-v4",
+          "bad": [
+            "@rspack/core"
+          ],
+          "missing": []
+        },
+        {
+          "location": "demo/taro-vite-vue3-tailwindcss-v4",
+          "bad": [
+            "webpack-dev-server"
+          ],
+          "missing": []
+        },
+        {
+          "location": "demo/weapp-vite-tailwindcss-v4",
+          "bad": [
+            "@babel/core"
+          ],
+          "missing": []
+        },
+        {
+          "location": "e2e/issue-1241/fixture",
+          "bad": [
+            "vue"
+          ],
+          "missing": []
+        },
+        {
+          "location": "packages/weapp-tailwindcss",
+          "bad": [
+            "@babel/core"
+          ],
+          "missing": []
+        },
+        {
+          "location": "website",
+          "bad": [
+            "@rspack/core"
+          ],
+          "missing": []
+        }
+      ],
+      "auditSha256": "8004a9d8d0885471ff2cb360a4fe045b3b4799165d8e8501dedb9a31fa3baf3b",
+      "rawOutput": "dependency-upgrade-20261214-final-root-audit.json"
+    },
+    {
+      "project": "mpx-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 16,
+        "moderate": 63,
+        "high": 79,
+        "critical": 6
+      },
+      "outdated": 11,
+      "peerIssues": [],
+      "auditSha256": "8b0c19fa00854df1079dd26412e2dc973dbe502742dcda96fe593276eadf3c72",
+      "rawOutput": "dependency-upgrade-20261214-final-mpx-tailwindcss-v4-audit.json"
+    },
+    {
+      "project": "taro-vite-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 9,
+        "moderate": 48,
+        "high": 64,
+        "critical": 4
+      },
+      "outdated": 12,
+      "peerIssues": [
+        {
+          "location": ".",
+          "bad": [
+            "vite"
+          ],
+          "missing": []
+        }
+      ],
+      "auditSha256": "7d5d76311f046fd4c3ab5ad3a01544f7a5f87fe6eed5256fec7a2476b58e51c1",
+      "rawOutput": "dependency-upgrade-20261214-final-taro-vite-tailwindcss-v4-audit.json"
+    },
+    {
+      "project": "taro-webpack-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 17,
+        "moderate": 75,
+        "high": 93,
+        "critical": 28
+      },
+      "outdated": 11,
+      "peerIssues": [],
+      "auditSha256": "4a8a560c410bfcb88508ce9bbbc62477c6f0110f44219a2c1c3db0813bb01bb2",
+      "rawOutput": "dependency-upgrade-20261214-final-taro-webpack-tailwindcss-v4-audit.json"
+    },
+    {
+      "project": "uni-app-hbuilderx-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "outdated": 0,
+      "peerIssues": [],
+      "auditSha256": "5be6f4175986bf4b89f5a662546c1bc064880c3ee576cc4f714b6994853d0ac2",
+      "rawOutput": "dependency-upgrade-20261214-final-uni-app-hbuilderx-tailwindcss-v4-audit.json"
+    },
+    {
+      "project": "uni-app-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 12,
+        "moderate": 39,
+        "high": 36,
+        "critical": 2
+      },
+      "outdated": 10,
+      "peerIssues": [],
+      "auditSha256": "1c3ecfa96ac4a339e7332d660e45b6042bce4a18741753cbb79f346b05ad719c",
+      "rawOutput": "dependency-upgrade-20261214-final-uni-app-tailwindcss-v4-audit.json"
+    },
+    {
+      "project": "uni-app-webpack-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 22,
+        "moderate": 67,
+        "high": 85,
+        "critical": 13
+      },
+      "outdated": 6,
+      "peerIssues": [
+        {
+          "location": ".",
+          "bad": [
+            "webpack"
+          ],
+          "missing": []
+        }
+      ],
+      "auditSha256": "b30dc7a2cc79db242923a26efc568d9f40edeb5bc5473b1d7ff1770bb603ad33",
+      "rawOutput": "dependency-upgrade-20261214-final-uni-app-webpack-tailwindcss-v4-audit.json"
+    },
+    {
+      "project": "weapp-vite-tailwindcss-v4",
+      "audit": {
+        "info": 0,
+        "low": 2,
+        "moderate": 8,
+        "high": 2,
+        "critical": 1
+      },
+      "outdated": 0,
+      "peerIssues": [],
+      "auditSha256": "1d133bf018bcf210524db147955053e291097c942167391a7ad3510e912bb084",
+      "rawOutput": "dependency-upgrade-20261214-final-weapp-vite-tailwindcss-v4-audit.json"
+    }
+  ]
+}
