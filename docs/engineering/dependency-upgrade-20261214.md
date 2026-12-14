@@ -4,8 +4,8 @@
 
 ## 清单范围
 
-- 108 份 tracked npm manifest，1994 条依赖声明，506 个包身份。完整逐项清单见 [inventory TSV](dependency-upgrade-20261214.inventory.tsv)，项目汇总见 [projects TSV](dependency-upgrade-20261214.projects.tsv)。
-- 本轮结果为 314 条已升级，1575 条在最终锁和正式范围内，105 条因消费者配套、兼容夹具或实测回归保留。没有把 alpha 或 npm latest 当作正式编译器目标。
+- 108 份 tracked npm manifest，其中 92 份包含 1995 条依赖声明，506 个包身份。完整逐项清单见 [inventory TSV](dependency-upgrade-20261214.inventory.tsv)，项目汇总见 [projects TSV](dependency-upgrade-20261214.projects.tsv)。
+- 本轮结果为 643 条已升级，845 条在本轮正式配套范围内，507 条保留。保留项包含 170 条工作区链接、27 条消费端 peer 契约、39 条历史源码夹具声明，以及受框架和验证结果约束的依赖。按各自 importer 比较基线与最终锁版本，剔除 peer 哈希。保留主版本但更新补丁的项目归入保留，实际版本变化见清单末两列。没有把 alpha 或 npm latest 当作正式编译器目标。
 - DCloud UVM 逐项目输出见 [uvm JSON](dependency-upgrade-20261214.uvm.json)。风险、peer 和 outdated 摘要及原始审计 SHA256 见 [risks JSON](dependency-upgrade-20261214.risks.json)。
 
 ## 主要升级
@@ -31,6 +31,9 @@
 
 ## 保留和阻塞
 
+- 官网保留 PostCSS 8.5.33。根项目显式声明 sharp 0.35.6 以统一 Webpack 和 Mpx 模块实例，详见[升级后检查插件实例和跨机器基线](lessons/dependency-upgrade-peer-instances.md)。
+- Taro RN 的 issue-951 工程保留 Stylelint 16.10.0，规则依赖 16.11 移除的私有接口。Gulp demo 和 starter 继续精确使用 gulp-typescript 6.0.0-alpha.1，正式版 5 的路径大小写处理不满足现有管线，待正式版修复后复验。
+
 - `lilconfig@3.1.4` 与 `postcss-selector-parser@7.1.7` 保留此前 HMR 性能回归基线。`tailwindcss@4.3.4` 保留 issue-1241 旧版兼容夹具。
 - `cross-spawn@7.1.2` 保留给 Node 20 的 HBuilderX runner。Taro Webpack 继续使用 Webpack `5.91.0`，因为 Taro 4.3.3 的 webpack5 runner 和 prebundle 都是精确 peer。Taro Vite 继续使用 Vite 4、React 18 和 refresh 0.14。
 - Taro lint 保留 ESLint 8、React hooks 4、Vue plugin 8。Mpx workspace demo 使用 ESLint 9 legacy 配置，独立模板保留 ESLint 8.57.1 和 stylistic 插件 3.1.0，因为契约测试要求模板隔离地解析该组合，插件 4.x 要求 ESLint 9 及以上。TypeScript 保留 6，原因是当前 TypeScript ESLint parser 的 peer 上限为 `<6.1.0`。旧版 uni-app/Webpack 模板保留 Vue 2.6.14 和 compiler 2.6.14，满足 composition-api 的 peer。
@@ -42,14 +45,16 @@
 
 | 范围 | 结果 | 说明 |
 | --- | --- | --- |
+| Mpx 与官网 | 通过 | Mpx 单测 23 项，中英文官网构建通过 |
+| tar 8 和浏览器契约 | 通过 | 4 个测试文件合计 83 项，真实浏览器与设备结果另见 PR |
 | 根 `pnpm install --frozen-lockfile` | 通过 | Node 24.22.3，pnpm 12.29.0 |
 | 7 个独立模板 frozen install | 通过 | 每个模板在自身目录执行 |
 | Mpx demo lint | 通过 | `ESLINT_USE_FLAT_CONFIG=false pnpm --filter @weapp-tailwindcss-demo/mpx-tailwindcss-v4 lint` |
-| Taro 5 个 workspace demo 与 2 个独立模板 Stylelint | 通过 | Stylelint 18.2.0，空输入允许 |
+| Taro 4 个使用 Stylelint 18 的 workspace demo 与 2 个独立模板 Stylelint | 通过 | Stylelint 18.2.0，空输入允许 |
 | Storybook 11 build、UI 定向测试、Rust cargo test | 通过 | 受影响闭包的定向验证已完成 |
 | 模板 build smoke | 通过 | `pnpm e2e:templates`，52 项通过 |
 | canonical template build smoke | 通过 | `pnpm e2e:canonical-templates`，4 项通过 |
-| static 快照 | 已更新并复验 | `pnpm e2e:apps-generator`，12 项通过，uni-app Vite 输出基线随工具链变更更新 |
+| static 快照 | 已更新并复验 | `pnpm e2e:apps-generator`，12 项通过，uni-app Vite 输出基线随工具链变更更新。对 uni-app-vite-tailwindcss-v4 的 web 和 web-compact 单独执行 `pnpm e2e:apps-generator:u` 和 `CI=1 pnpm e2e:apps-generator --update=none`，复验通过，归一化后只改变标记路径和字节数 |
 | peer 兼容性检查与依赖漏洞审计 | 非零 | 结果和 SHA256 见 risks JSON，未伪造为通过 |
 | 全端预检 | 阻塞 | 本轮忽略目录 `e2e/.artifacts/preflight/7eba6e5e-6f1b-416e-bc71-befbdda797b8/report.md` 中记录微信 IDE、HBuilderX、模拟器和 computer-use 缺证 |
 

@@ -3,6 +3,7 @@ import type { DemoCoverageEntry } from './demoCoverageMatrix'
 import type { ProjectEntry } from './shared'
 import { Buffer } from 'node:buffer'
 import fs from 'node:fs/promises'
+import { win32 } from 'node:path'
 import process from 'node:process'
 import { readCssSourceTraceComment } from '@weapp-tailwindcss/postcss/transform'
 import { execa } from 'execa'
@@ -944,6 +945,11 @@ function normalizeGeneratedCssSourceMarkers(css: string) {
   return css.replace(GENERATED_CSS_SOURCE_MARKER_RE, (match, prefix, encodedSource, suffix) => {
     try {
       const source = decodeURIComponent(encodedSource).replaceAll('\\', '/')
+      // 只在快照标记内保留依赖包名和包内路径，移除机器目录和 pnpm peer 哈希。
+      const moduleIndex = source.lastIndexOf('/node_modules/')
+      if (moduleIndex >= 0) {
+        return `${prefix}${encodeURIComponent(source.slice(moduleIndex + 1))}${suffix}`
+      }
       const demoIndex = source.lastIndexOf('/demo/')
       if (demoIndex < 0) {
         return match
@@ -1193,6 +1199,15 @@ describe('demo generator mode output', () => {
     ]) {
       const marker = `/*! weapp-tailwindcss vite-generated-css${suffix}:${encodeURIComponent(absoluteSource)} */`
       expect(normalizeGeneratedCssSourceMarkers(marker)).toBe(expected)
+    }
+
+    const dependency = 'node_modules/@scope/package/style/base.css'
+    const nested = `node_modules/.pnpm/pkg@1.0.0_hash/${dependency}`
+    for (const file of [dependency, nested, `/${nested}`, `/checkout/demo/app/${nested}`, win32.join('D:\\', nested)]) {
+      const marker = `/*! weapp-tailwindcss vite-generated-css${suffix}:${encodeURIComponent(file)} */`
+      expect(normalizeGeneratedCssSourceMarkers(marker)).toBe(
+        `/*! weapp-tailwindcss vite-generated-css${suffix}:${encodeURIComponent(dependency)} */`,
+      )
     }
 
     expect(normalizeGeneratedCssSourceMarkers('/*! weapp-tailwindcss vite-generated-css:%E0%A4%A */'))

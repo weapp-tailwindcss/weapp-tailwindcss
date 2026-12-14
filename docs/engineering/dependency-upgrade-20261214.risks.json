@@ -16,7 +16,7 @@
         "high": 126,
         "critical": 6
       },
-      "outdated": 8,
+      "outdated": 11,
       "peerIssues": [
         {
           "location": ".",
@@ -62,23 +62,9 @@
           "missing": []
         },
         {
-          "location": "demo/weapp-vite-tailwindcss-v4",
-          "bad": [
-            "@babel/core"
-          ],
-          "missing": []
-        },
-        {
           "location": "e2e/issue-1241/fixture",
           "bad": [
             "vue"
-          ],
-          "missing": []
-        },
-        {
-          "location": "packages/weapp-tailwindcss",
-          "bad": [
-            "@babel/core"
           ],
           "missing": []
         },
@@ -90,7 +76,7 @@
           "missing": []
         }
       ],
-      "auditSha256": "8004a9d8d0885471ff2cb360a4fe045b3b4799165d8e8501dedb9a31fa3baf3b",
+      "auditSha256": "0578eaddd22e40c9f12de7eda4b917d132312e0d82ba48cb0fbf946fe679f621",
       "rawOutput": "dependency-upgrade-20261214-final-root-audit.json"
     },
     {

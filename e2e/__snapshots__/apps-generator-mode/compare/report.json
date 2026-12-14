@@ -25385,7 +25385,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 128930,
+      "bytes": 128532,
       "selectors": [
         "#app",
         "*",
@@ -25763,7 +25763,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 122951,
+      "bytes": 122553,
       "selectors": [
         "#app",
         "*",

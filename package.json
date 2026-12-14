@@ -454,6 +454,7 @@
     "sass-true": "^10.1.0",
     "semver": "7.8.6",
     "set-value": "^4.1.0",
+    "sharp": "0.35.6",
     "style-loader": "^4.0.0",
     "stylelint": "catalog:stylelint18",
     "tailwindcss": "catalog:tailwindcss4",

@@ -399,8 +399,9 @@ catalogs:
     playwright: ^1.66.0
   websiteTooling:
     dotenv: ^18.0.10
+  # 官网直依赖与 Docusaurus 传递链保持一致，避免拆分 docs context 模块实例。
   docusaurusPostcss:
-    postcss: 8.5.35
+    postcss: 8.5.33
   lynxFixture:
     '@lynx-js/react': 0.130.0
     '@lynx-js/react-rsbuild-plugin': 0.22.7

@@ -1,4 +1,4 @@
-/*! weapp-tailwindcss vite-generated-css:%2FUsers%2Ficebreaker%2F.codex%2Fworktrees%2Fdependency-upgrade-20261214%2Fweapp-tailwindcss%2Fnode_modules%2F.pnpm%2F%40dcloudio%2Buni-h5%403.0.0-5030920261208003_c63dd13f8a09567964303ca6bbb92526%2Fnode_modules%2F%40dcloudio%2Funi-h5%2Fstyle%2Fframework%2Fbase.css */
+/*! weapp-tailwindcss vite-generated-css:node_modules%2F%40dcloudio%2Funi-h5%2Fstyle%2Fframework%2Fbase.css */
 @layer uni-field-selection;
 .uni-loading,
 uni-button[loading]::before {
@@ -102,7 +102,7 @@ html {
 }
 uni-page[data-type] uni-page-body {
   background-color: transparent;
-} /*! weapp-tailwindcss vite-generated-css-end:%2FUsers%2Ficebreaker%2F.codex%2Fworktrees%2Fdependency-upgrade-20261214%2Fweapp-tailwindcss%2Fnode_modules%2F.pnpm%2F%40dcloudio%2Buni-h5%403.0.0-5030920261208003_c63dd13f8a09567964303ca6bbb92526%2Fnode_modules%2F%40dcloudio%2Funi-h5%2Fstyle%2Fframework%2Fbase.css */
+} /*! weapp-tailwindcss vite-generated-css-end:node_modules%2F%40dcloudio%2Funi-h5%2Fstyle%2Fframework%2Fbase.css */
 body::after {
   position: fixed;
   content: '';
