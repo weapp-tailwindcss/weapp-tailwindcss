@@ -3,6 +3,7 @@ status: partial
 issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/pull/1385
 baseline: 5d87be945f78dea02e14d6128c162e852b930866
 regressions:
+  - scripts/ci/demo-matrix/mpx-webpack-compat.test.mjs
   - packages/weapp-tailwindcss/test/js/babel-unchanged.test.ts
   - packages/weapp-tailwindcss/test/shared/mpx.test.ts
   - e2e/apps-generator-mode-compare.test.ts
@@ -35,6 +36,16 @@ regressions:
 生产路径解析后会为没有可改写字面量的脚本分配整棵树的 NodePath。复用 Babel AST，按同一候选分词、Unicode 解码和类名集合判断是否可能产生改写，无法排除时仍走完整路径。未更改生产解析器、性能门槛或类名集合。回归覆盖大输入、重复类名、模板、转义、eval、图和自定义选项。
 
 Node 24.22.3 下在 Mpx demo 目录设置 WEAPP_TW_HMR_TIMING=1 和 NODE_ENV=production，分别在优化前后执行三次独立冷启动的 `node node_modules/@mpxjs/mpx-cli-service/bin/mpx-cli-service.js build`，无进程内预热。JS 产物合计 359392 字节，已有文件内容一致。插件计时 389、403、397 ms 降至 322、319、324 ms，JS 任务中位数 153 ms 降至 84 ms。JS、Webpack 和 Mpx 定向测试 662 项通过。设置 E2E_PROJECT_FILTER 匹配 mpx-tailwindcss-v4 后执行 `pnpm e2e:apps-generator:u`，基线无差异，`CI=1 pnpm e2e:apps-generator --update=none` 复验 12 项通过。远端 HMR 和内存门禁以新提交的基准为准。
+
+## Mpx 开发态模块复用
+
+[第一次运行](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49314582202/job/151746893025) 和[同提交复测](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49314582202/job/151768972684) 都在反向确认后报告 HMR RSS 超标。复测峰值 1945 → 2064 MiB，反向为 1699 → 1855 MiB。单独回退 PostCSS、Webpack 或 Mpx 版本的本地对照没有稳定降低两组峰值与稳态内存，保留升级版本。
+
+Mpx demo 曾为避免文件系统快照故障关闭所有缓存。开发时同一个编译器无法复用未变化的模块。现在只在非生产模式启用 Webpack 内存缓存，maxGenerations 设为 1。Mpx 的开发模式包含 none。生产态仍禁用缓存，不使用持久化目录。
+
+macOS arm64、Node 22.23.4 下，用 run-matrix.mjs 对 demo-mpx-tailwindcss-v4__mp-weixin 独立采集两轮，每轮一次构建和三次真实 watch 更新，间隔 30 ms，未主动触发 GC。开发态修改前峰值 1931、1954 MiB，稳态 1702、1717 MiB。修改后峰值 1143、1143 MiB，稳态 1086、1084 MiB。该结果只说明 demo 配置调整后的整体收益。
+
+Node 24 下分别对 wx、ali、swan、tt、dd 执行 `pnpm e2e:demo:matrix mpx-tailwindcss-v4:<目标> --update` 并去掉更新参数复验，五个目标的替换、新增、恢复均通过，静态产物无差异。Mpx Webpack 契约 7 项通过。
 
 ## 适用边界
 

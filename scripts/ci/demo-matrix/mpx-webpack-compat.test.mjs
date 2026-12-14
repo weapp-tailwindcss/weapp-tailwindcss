@@ -33,6 +33,19 @@ it.each(consumers)('Mpx 完整插件从 %s 消费同一个 Webpack 模块身份'
   expect(result.stdout).toContain('mpx-webpack-compat-ready')
 })
 
+it('Mpx 开发态仅在当前编译器内缓存，生产态不使用文件系统快照', async () => {
+  const result = await execa(process.execPath, ['-e', `
+    const assert = require('node:assert/strict')
+    const { configureWebpack } = require('./mpx.config.js')
+    for (const mode of ['none', 'development', 'production']) {
+      const config = { mode, plugins: [], cache: { type: 'filesystem' } }
+      configureWebpack(config)
+      assert.deepEqual(config.cache, mode === 'production' ? false : { type: 'memory', maxGenerations: 1 })
+    }
+  `], { cwd: path.join(repo, 'demo', 'mpx-tailwindcss-v4'), reject: false, timeout: 15_000 })
+  expect(result.exitCode, result.stderr).toBe(0)
+})
+
 it('Mpx 入口导出保护兼容真实旧版 Webpack 并传播模块加载错误', () => {
   const project = createRequire(path.join(repo, 'demo', 'mpx-tailwindcss-v4', 'package.json'))
   const plugin = createRequire(project.resolve('@mpxjs/webpack-plugin/package.json'))
