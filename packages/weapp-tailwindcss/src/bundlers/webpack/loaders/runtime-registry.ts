@@ -1,4 +1,5 @@
 import type { TailwindV4CssSource } from '@weapp-tailwindcss/engine'
+import type { WebpackSourceCandidateScanCache } from '../BaseUnifiedPlugin/v5-assets/source-candidate-cache'
 import type { TailwindRuntimeState } from '@/tailwindcss/runtime'
 import type { AppType, InternalUserDefinedOptions } from '@/types'
 
@@ -42,6 +43,7 @@ export interface WebpackCssImportRewriteRuntimeOptions {
   compilerOptions?: InternalUserDefinedOptions
   runtimeState?: TailwindRuntimeState
   registerCssSource?: (source: TailwindV4CssSource) => Promise<void> | void
+  scanSources?: WebpackSourceCandidateScanCache['resolve']
   getRuntimeSet?: () => Promise<Set<string>> | Set<string>
   markGeneratedCssSource?: (file: string) => void
   registerGeneratedCss?: (source: WebpackGeneratedCssRegistration) => void

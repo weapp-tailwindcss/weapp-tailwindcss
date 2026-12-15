@@ -135,21 +135,42 @@ const createWeappTailwindcssGenerator = () => { throw new Error('fixture must su
     expect(() => verifyServiceEvidence(malformedMatch)).toThrow('已释放或退役')
   })
 
-  it('真实扫描函数的无分号原文插桩后保持独立语句，并使用原有读取结果', async () => {
-    const relative = mpxTargets.find(([kind]) => kind === 'scan')[1]
-    const source = await fs.readFile(new URL(`../../../${relative}`, import.meta.url), 'utf8')
-    const transformed = instrumentMpxSource(source, 'scan', relative)
+  it('旧版扫描快照继续使用原有读取结果，查找仍位于 resolve', async () => {
+    const source = `
+export async function resolveScanFileSnapshot(file) {
+  const source = await readSourceCandidateFile(file)
+  return { meta: { contentHash: md5Hash(source) }, source }
+}
+function resolve({ root, outDir }) {
+  const nextSignature = createSourceCandidateScanSignature({ root, outDir })
+  const nextSignatureHash = md5Hash(nextSignature)
+  return scans.get(nextSignatureHash)
+}`
+    const transformed = instrumentMpxSource(source, 'scan', 'baseline.ts')
     const seen = []
     globalThis[Symbol.for(diagnosticSymbol)] = { operations: { source(file, text) {
       seen.push({ file, text })
     } } }
-    const module = await load(`${transformed.source}\nexport { resolveScanFileSnapshot };`, `
-const stat = async () => ({ mtimeMs: 1, size: 4 });
+    const module = await load(transformed.source, `
 const readSourceCandidateFile = async () => 'a{}';
 const md5Hash = value => 'hash:' + value;
 `)
-    expect(await module.resolveScanFileSnapshot('fixture.mpx')).toEqual({ meta: { contentHash: 'hash:a{}', mtimeMs: 1, size: 4 }, source: 'a{}' })
+    expect(await module.resolveScanFileSnapshot('fixture.mpx')).toEqual({ meta: { contentHash: 'hash:a{}' }, source: 'a{}' })
     expect(seen).toEqual([{ file: 'fixture.mpx', text: 'a{}' }])
+    expect(() => instrumentMpxSource(source.replace('scans.get', 'other.get'), 'scan', 'broken.ts')).toThrow('唯一')
+  })
+
+  it('增量扫描拒绝损坏的读取、删除和缓存锚点', async () => {
+    const relative = mpxTargets.find(([kind]) => kind === 'scan')[1]
+    const source = await fs.readFile(new URL(`../../../${relative}`, import.meta.url), 'utf8')
+    for (const [before, after] of [
+      ['readSourceCandidateFile(file)', 'other(file)'],
+      ['await readScanFile(file)', 'await readScanFile(other)'],
+      ['source === undefined', '!source'],
+      ['scans.get', 'other.get'],
+    ]) {
+      expect(() => instrumentMpxSource(source.replace(before, after), 'scan', relative)).toThrow('锚点')
+    }
   })
 
   it('受控执行真实服务、生成器与原生池源码，facade、engine、pool 和 session 身份闭环', async () => {

@@ -1,6 +1,7 @@
 import path from 'node:path'
 import ts from 'typescript'
 import { afterEach, expect, it, vi } from 'vitest'
+import { sha256 } from '../scripts/diagnostics/evidence.mjs'
 import { createObserver, observerKey } from './helpers/mpx-observer.mjs'
 import { actualSource, findNodes, loadSource } from './helpers/mpx-source.mjs'
 
@@ -12,7 +13,6 @@ it('真实扫描缓存的 source、signature 与 lookup 支持无观察器及动
   const read = vi.fn(() => '.a{}')
   const module = await loadSource(await actualSource('scan'), `
 const path = fixture.path;
-const stat = () => ({ mtimeMs: 1, size: 4 });
 const readSourceCandidateFile = fixture.read;
 const md5Hash = value => value;
 const resolveSourceScanPath = value => value;
@@ -23,6 +23,7 @@ const forEachSourceCandidateFile = async (files, visit) => { for (const file of 
 `, { path, read })
   const collector = {
     clearScan: vi.fn(),
+    remove: vi.fn(),
     syncInline: vi.fn(),
     sync: vi.fn(),
     restore: vi.fn(),
@@ -44,9 +45,18 @@ const forEachSourceCandidateFile = async (files, visit) => { for (const file of 
   const failure = new Error('original read error')
   read.mockRejectedValueOnce(failure)
   await expect(invoke()).rejects.toBe(failure)
+  globalThis[observerKey] = observer
+  read.mockRejectedValueOnce(Object.assign(new Error('deleted'), { code: 'ENOENT' }))
+  await invoke()
+  expect(collector.remove).toHaveBeenCalledWith('source.vue')
+  const sources = observer.events.filter(event => event.name === 'scan.source')
+  expect(sources.map(event => event.details.source.text.sha256)).toEqual([sha256('.a{}')])
+  const observerError = Object.assign(new Error('observer'), { code: 'ENOENT' })
+  globalThis[observerKey] = { operations: { ...observer.operations, source() { throw observerError } } }
+  await expect(invoke()).rejects.toBe(observerError)
   for (const broken of [null, {}, { operations: {} }]) {
     globalThis[observerKey] = broken
-    await expect(invoke()).rejects.toThrow()
+    expect(invoke).toThrow()
   }
 })
 

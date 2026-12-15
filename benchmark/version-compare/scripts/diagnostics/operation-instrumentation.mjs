@@ -70,20 +70,40 @@ export function instrumentOperationSource(source, kind, relative) {
     insert(statement.end, `;\nawait ${observer}.webpackCompleted(compilation, { sourceCandidates: webpackSourceCandidateSet ?? [], runtime: runtimeSet, transformRuntime: transformRuntimeSet, generatorRuntime: generatorRuntimeSet });\n`)
   }
   else if (kind === 'scan') {
-    const fn = named('resolveScanFileSnapshot')
-    const read = call(fn, 'readSourceCandidateFile')
-    const declaration = read.parent.parent
-    if (!ts.isVariableDeclaration(declaration) || declaration.name.getText(ast) !== 'source') {
+    const reader = unique(ast, node => ts.isFunctionDeclaration(node)
+      && ['resolveScanFileSnapshot', 'readScanFile'].includes(node.name?.text), 'scan reader')
+    const incremental = reader.name.text === 'readScanFile'
+    const read = call(reader, 'readSourceCandidateFile')
+    if (!ts.isAwaitExpression(read.parent) || read.arguments[0]?.getText(ast) !== 'file'
+      || (incremental && !ts.isReturnStatement(read.parent.parent))) {
       throw new Error('扫描源码读取锚点改变')
     }
-    insert(declaration.parent.parent.end, `;\n${operations}.source(file, source);\n`)
+    // 新版在读取函数外观测，避免将观察器异常误判为文件已删除。
+    const value = incremental ? call(named('syncChangedScanFiles'), 'readScanFile') : read
+    const declaration = value.parent.parent
+    if (!ts.isAwaitExpression(value.parent) || value.arguments[0]?.getText(ast) !== 'file'
+      || !ts.isVariableDeclaration(declaration) || declaration.name.getText(ast) !== 'source') {
+      throw new Error('扫描源码赋值锚点改变')
+    }
+    const statement = declaration.parent.parent
+    let position = statement.end
+    if (incremental) {
+      const statements = statement.parent.statements
+      const guard = statements[statements.indexOf(statement) + 1]
+      if (!guard || !ts.isIfStatement(guard) || guard.expression.getText(ast) !== 'source === undefined'
+        || !ts.isBlock(guard.thenStatement) || guard.thenStatement.statements.at(-1)?.kind !== ts.SyntaxKind.ReturnStatement) {
+        throw new Error('扫描文件删除锚点改变')
+      }
+      position = guard.end
+    }
+    insert(position, `;\n${operations}.source(file, source);\n`)
     const signature = call(named('resolve'), 'createSourceCandidateScanSignature')
     const signatureDeclaration = signature.parent
     if (!ts.isVariableDeclaration(signatureDeclaration) || signatureDeclaration.name.getText(ast) !== 'nextSignature') {
       throw new Error('扫描签名锚点改变')
     }
     insert(signatureDeclaration.parent.parent.end, `;\n${operations}.emit('scan.signature', { signature: JSON.parse(nextSignature), root, outDir });\n`)
-    const cache = call(named('resolve'), 'scans.get')
+    const cache = call(named(incremental ? 'scan' : 'resolve'), 'scans.get')
     wrapCall(cache, 'scan.lookup', '{ signatureHash: nextSignatureHash }')
   }
   else if (kind === 'generator') {

@@ -88,6 +88,21 @@ view,text,::after,::before {
     expect(result.map).toBeUndefined()
   }, 120_000)
 
+  it.each([true, 'oxc'] as const)('respects the per-call fast path %s and explicit source map requests', async (experimentalJsFastPath) => {
+    const ctx = createFixtureContext()
+    const source = "const className = 'mb-[1.5rem]'"
+    const options = { experimentalJsFastPath, runtimeSet: new Set(['mb-[1.5rem]']) }
+    const fast = await ctx.transformJs(source, options)
+    expect(fast.code).toContain('mb-_b1_d5rem_B')
+    expect(fast.map).toBeUndefined()
+    const mapped = await ctx.transformJs(source, { ...options, generateMap: true })
+    expect(mapped.code).toBe(fast.code)
+    expect(mapped.map?.mappings).toBeTruthy()
+    expect((await ctx.transformJs(source)).map).toBeDefined()
+    const plain = await ctx.transformJs('const count = 1', { experimentalJsFastPath, generateMap: true })
+    expect(plain.map?.mappings).toBeTruthy()
+  })
+
   it('scss usage case 1', async () => {
     const ctx = createFixtureContext()
     const wxml = await ctx.transformWxml('<view class="mt-[8px]" wx:if="{{ xxx.length > 0 }}">')

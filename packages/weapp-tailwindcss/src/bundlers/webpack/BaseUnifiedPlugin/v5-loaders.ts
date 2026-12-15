@@ -1,6 +1,6 @@
 import type { TailwindV4CssSource } from '@weapp-tailwindcss/engine'
 import type { Compiler } from 'webpack'
-import type { WebpackCssSourceRegistration, WebpackGeneratedCssRegistration } from '../loaders/runtime-registry'
+import type { WebpackCssImportRewriteRuntimeOptions, WebpackCssSourceRegistration, WebpackGeneratedCssRegistration } from '../loaders/runtime-registry'
 import type { WebpackCssImportRewriteExtension } from '../shared/css-import-rewrite'
 import type { LoaderAnchorFinders } from '../shared/loader-anchors'
 import type { TailwindRuntimeState } from '@/tailwindcss/runtime'
@@ -27,6 +27,7 @@ interface SetupWebpackV5LoadersOptions {
   registerAutoCssSource?: ((source: TailwindV4CssSource) => Promise<void> | void) | undefined
   runtimeState: TailwindRuntimeState
   getClassSetInLoader: () => Promise<void>
+  scanSources?: WebpackCssImportRewriteRuntimeOptions['scanSources']
   getRuntimeSetInLoader: () => Promise<Set<string>>
   markWebpackProcessedCssSource?: ((file: string) => void) | undefined
   markWebpackCssSourceModule?: ((file: string) => void) | undefined
@@ -110,6 +111,7 @@ export function setupWebpackV5Loaders(options: SetupWebpackV5LoadersOptions) {
         ...(appType === undefined ? {} : { appType }),
         ...(registerAutoCssSource === undefined ? {} : { registerCssSource: registerAutoCssSource }),
         ...(registerWebpackCssSourceFile === undefined ? {} : { registerCssSourceFile: registerWebpackCssSourceFile }),
+        ...(options.scanSources ? { scanSources: options.scanSources } : {}),
         getRuntimeSet: getRuntimeSetInLoader,
         ...(markWebpackProcessedCssSource === undefined ? {} : { markGeneratedCssSource: markWebpackProcessedCssSource }),
         ...(registerWebpackGeneratedCss === undefined ? {} : { registerGeneratedCss: registerWebpackGeneratedCss }),

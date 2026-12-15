@@ -7,11 +7,13 @@ interface RuntimePreparationEntry {
 export function createWebpackLoaderRuntimePreparation(
   prepare: (isCurrent: () => boolean) => Promise<Set<string>>,
 ) {
+  let prepared = false
   let revision = 0
   let entry: RuntimePreparationEntry | undefined
   let settled: Promise<void> = Promise.resolve()
 
   function invalidate() {
+    prepared = false
     revision++
     entry = undefined
   }
@@ -34,6 +36,7 @@ export function createWebpackLoaderRuntimePreparation(
       if (current.revision !== revision || result === undefined) {
         return getRuntimeSet()
       }
+      prepared = true
       return result
     }, (error) => {
       if (entry === current) {
@@ -43,5 +46,5 @@ export function createWebpackLoaderRuntimePreparation(
     })
   }
 
-  return { getRuntimeSet, invalidate }
+  return { getRuntimeSet, invalidate, isPrepared: () => prepared }
 }

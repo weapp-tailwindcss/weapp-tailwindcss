@@ -26,6 +26,7 @@ describe('Webpack loader preparation revisions', () => {
     const preparation = createWebpackLoaderRuntimePreparation(prepare)
     const oldLoader = preparation.getRuntimeSet()
     await firstStarted.promise
+    expect(preparation.isPrepared()).toBe(false)
     preparation.invalidate()
     const newLoader = preparation.getRuntimeSet()
     expect(prepare).toHaveBeenCalledTimes(1)
@@ -36,6 +37,9 @@ describe('Webpack loader preparation revisions', () => {
     expect(results[0]).toBe(results[1])
     expect(prepare).toHaveBeenCalledTimes(2)
     expect(currentChecks[1]()).toBe(true)
+    expect(preparation.isPrepared()).toBe(true)
+    preparation.invalidate()
+    expect(preparation.isPrepared()).toBe(false)
   })
 
   it('skips obsolete queued preparations without releasing callers with stale data', async () => {
@@ -61,7 +65,9 @@ describe('Webpack loader preparation revisions', () => {
       { status: 'rejected', reason: failure },
       { status: 'rejected', reason: failure },
     ])
+    expect(preparation.isPrepared()).toBe(false)
     expect(await preparation.getRuntimeSet()).toBe(next)
+    expect(preparation.isPrepared()).toBe(true)
     expect(prepare).toHaveBeenCalledTimes(2)
   })
 })
