@@ -78,7 +78,7 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
   const isWebGeneratorTarget = generatorOptions.target === 'web'
   const cssHandlerOptionsCache = new Map<string, WebpackCssHandlerOptions>()
   const cssUserHandlerOptionsCache = new Map<string, WebpackCssHandlerOptions>()
-  const webpackSourceCandidateScanCache = createWebpackSourceCandidateScanCache()
+  const webpackSourceCandidateScanCache = options.sourceCandidateScanCache ?? createWebpackSourceCandidateScanCache()
   const bundleBuildState = createRuntimeCompilationBuildState()
   const bundleRuntimeClassSetManager = runtimeClassSetManager ?? createRuntimeClassSetManager()
   const escapeFragments = createEscapeFragments(MappingChars2String)
@@ -166,7 +166,8 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
             cssMatcher: compilerOptions.cssMatcher,
           }),
         )
-        const changedFiles = getWatchChangedFiles?.()
+        const reported = getWatchChangedFiles?.()
+        const changedFiles = reported === undefined ? undefined : new Set(reported)
         const watchChangedFiles = changedFiles === undefined
           ? undefined
           : new Set([...changedFiles].map(file => path.resolve(file)))
@@ -239,10 +240,11 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
               outputDir,
               runtimeState,
               scanCache: webpackSourceCandidateScanCache,
-              watchChangedFiles,
+              watchChangedFiles: changedFiles,
               watchMode,
             })
           : undefined
+        webpackSourceCandidateScanCache.endCompilation()
         const webpackSourceCandidateValueSignature = webpackSourceCandidates
           ? createCandidateSignature(webpackSourceCandidates.getSourceCandidatesForEntries(undefined))
           : 'source-candidates:0'
@@ -294,16 +296,13 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
             await bundleRuntimeClassSetManager.reset()
             resetRuntimeCompilationBuildState(bundleBuildState)
           }
+          // 只复用本轮 loader 成功准备的完整集合，保留运行时签名校验和强制失效。
+          const prepared = !forceRuntimeRefresh && options.isLoaderRuntimePrepared?.() === true
           runtimeSet = await ensureRuntimeClassSet(runtimeState, {
             forceRefresh: forceRuntimeRefresh,
-            // In watch mode the runtime-classset loader may have already
-            // refreshed the class set for this compilation. Reuse that cached
-            // result unless webpack reported a runtime dependency change;
-            // otherwise webpack can do a second full content scan in
-            // processAssets for the same rebuild.
-            forceCollect: !watchMode || forceRuntimeRefresh,
+            forceCollect: !prepared,
             clearCache: forceRuntimeRefresh,
-            allowEmpty: false,
+            allowEmpty: prepared,
           })
         }
         await refreshRuntimeMetadata(forceRuntimeRefresh)

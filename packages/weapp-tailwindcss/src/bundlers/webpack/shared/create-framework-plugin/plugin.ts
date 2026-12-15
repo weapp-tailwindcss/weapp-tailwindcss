@@ -23,6 +23,7 @@ import { normalizeTailwindConfigDirectives } from '../../../../generation/direct
 import { hasTailwindGeneratedCss, hasTailwindGeneratedCssMarkers } from '../../../../generation/index'
 import { isWatchFileInRuntimeDependencies } from '../../BaseUnifiedPlugin/shared'
 import { setupWebpackV5ProcessAssetsHook } from '../../BaseUnifiedPlugin/v5-assets'
+import { createWebpackSourceCandidateScanCache } from '../../BaseUnifiedPlugin/v5-assets/source-candidate-cache'
 import { setupWebpackV5Loaders } from '../../BaseUnifiedPlugin/v5-loaders'
 import { resolveWebpackSourceContexts } from '../../loaders/watch-dependencies'
 import { collectWebpackWatchChangedFiles } from '../watch-changed-files'
@@ -251,9 +252,12 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
           || hasRuntimeDependencyChanges(changedFiles ?? [])
       }
 
+      const sourceCandidateScanCache = createWebpackSourceCandidateScanCache()
+      const isWatchMode = () => watchRunObserved || compiler.options?.watch === true
       const resetRuntimePreparation = () => {
         ensureCompilerOwnerActive(runtimeState)
         loaderRuntimePreparation.invalidate()
+        sourceCandidateScanCache.beginCompilation()
         syncRuntimeRefreshRequirement()
         const changes = createCompilationDependencyChanges(collectWatchChangedFiles() ?? [])
         // loader 会消费生成会话，必须在它执行前失效；processAssets 只复用本轮记录。
@@ -428,6 +432,11 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
         runtimeState,
         getClassSetInLoader,
         getRuntimeSetInLoader,
+        scanSources: request => sourceCandidateScanCache.resolve({
+          ...request,
+          changedFiles: collectWatchChangedFiles(),
+          watchMode: isWatchMode(),
+        }),
         markWebpackProcessedCssSource,
         markWebpackCssSourceModule,
         registerWebpackCssSourceFile,
@@ -449,6 +458,8 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
         options: opts,
         appType,
         runtimeState,
+        sourceCandidateScanCache,
+        isLoaderRuntimePrepared: loaderRuntimePreparation.isPrepared,
         getRuntimeRefreshRequirement: () => runtimeRefreshRequiredForCompilation,
         refreshRuntimeMetadata: ensureRuntimeMetadata,
         isKnownWebpackProcessedCssAsset(file, metadata) {
@@ -465,7 +476,7 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
         consumeRuntimeRefreshRequirement() {
           runtimeRefreshRequiredForCompilation = false
         },
-        isWatchMode: () => watchRunObserved || compiler.options?.watch === true,
+        isWatchMode,
         getWatchChangedFiles: collectWatchChangedFiles,
         getCompilationChangeRecord: () => compilationChangeRecord,
         runtimeClassSetManager: (opts as any).__internalWebpackRuntimeClassSetManager,

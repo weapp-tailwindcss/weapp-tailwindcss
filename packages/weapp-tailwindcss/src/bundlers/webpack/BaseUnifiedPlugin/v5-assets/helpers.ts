@@ -2,6 +2,7 @@ import type { Compilation, Compiler, sources as WebpackSources } from 'webpack'
 import type { RuntimeClassSetManager } from '../../../shared/runtime-class-set'
 import type { WebpackGeneratedCssRegistration } from '../../loaders/runtime-registry'
 import type { WebpackAssetCompilationLike, WebpackSourceLike } from './asset-emission-plan'
+import type { WebpackSourceCandidateScanCache } from './source-candidate-cache'
 import type { createCompilationDependencyChanges, RuntimeCompilationBuildState, RuntimeCompilationSnapshot, RuntimeSnapshotEntry } from '@/compiler'
 import type { AppType, InternalUserDefinedOptions } from '@/types'
 import path from 'node:path'
@@ -27,6 +28,8 @@ export interface SetupWebpackV5ProcessAssetsHookOptions {
     tailwindRuntime: InternalUserDefinedOptions['tailwindRuntime']
     readyPromise: Promise<void>
   }
+  sourceCandidateScanCache?: WebpackSourceCandidateScanCache
+  isLoaderRuntimePrepared?: () => boolean
   getRuntimeRefreshRequirement: () => boolean
   refreshRuntimeMetadata: (force: boolean) => Promise<void>
   isKnownWebpackProcessedCssAsset?: ((file: string, metadata?: { isMainCssChunk?: boolean | undefined }) => boolean) | undefined

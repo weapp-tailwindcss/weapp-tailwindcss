@@ -144,6 +144,11 @@ export function createContext(options: UserDefinedOptions = {}) {
       return getDefaultJsHandlerOptions()
     }
 
+    // 单次覆盖快路径时，按本次解析器选择默认映射，显式 generateMap 始终优先。
+    if (options.experimentalJsFastPath !== undefined && options.generateMap === undefined) {
+      options = { ...options, generateMap: options.experimentalJsFastPath === false }
+    }
+
     let hasHandlerOption = false
     let runtimeSetProvided = false
     for (const key in options) {
@@ -152,7 +157,6 @@ export function createContext(options: UserDefinedOptions = {}) {
         continue
       }
       hasHandlerOption = true
-      break
     }
 
     if (!hasHandlerOption) {
@@ -262,7 +266,7 @@ export function createContext(options: UserDefinedOptions = {}) {
       })
     }
     const resolvedOptions = resolveTransformJsOptions(options)
-    if (shouldSkipJsTransform(rawJs, resolvedOptions)) {
+    if (!resolvedOptions?.generateMap && shouldSkipJsTransform(rawJs, resolvedOptions)) {
       return { code: rawJs }
     }
     const startedAt = performance.now()

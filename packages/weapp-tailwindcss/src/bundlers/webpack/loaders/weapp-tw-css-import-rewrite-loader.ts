@@ -14,12 +14,11 @@ import { normalizeStyleHandlerMajorVersion } from '@/context/style-options'
 import { hasTailwindApplyDirective, hasTailwindRootDirectives, hasTailwindRootImportDirectives, normalizeTailwindSourceForGenerator, removeTailwindSourceDirectives } from '@/generation/directives'
 import { resolveContextGeneratorConfiguration } from '@/generator/context-options'
 import { resolveTailwindV4EntriesFromCssCached } from '@/project-sources'
-import { createSourceCandidateStore, isSourceCandidateRequest } from '@/project-sources/candidates'
+import { createSourceCandidateStore } from '@/project-sources/candidates'
 import { forEachSourceCandidateFile } from '@/project-sources/candidates/file-io'
-import { resolveSourceCandidateScanFiles } from '@/project-sources/candidates/scan-root'
 import { resolveTailwindcssOptions } from '@/tailwindcss/runtime-options'
-import { resolveSourceScanPath } from '@/tailwindcss/source-scan'
 import { collectWebpackBareSelectorUserCss } from '../BaseUnifiedPlugin/v5-assets/pipeline-helpers'
+import { createWebpackSourceCandidateScanCache } from '../BaseUnifiedPlugin/v5-assets/source-candidate-cache'
 import { resolveWebpackLoaderRuntime } from './runtime-registry'
 import { registerWebpackSourceContexts, registerWebpackWatchFile } from './watch-dependencies'
 
@@ -125,35 +124,28 @@ export async function resolveWebpackLoaderSourceCandidates(
     customAttributesEntities: compilerOptions.customAttributesEntities,
     disabledDefaultTemplateHandler: compilerOptions.disabledDefaultTemplateHandler,
   })
-  collector.syncInline(resolved.inlineCandidates)
   const outDir = loaderContext._compiler?.options.output.path
   await registerWebpackSourceContexts(loaderContext, { ...resolved, root })
   for (const dependency of resolved.dependencies) {
     await registerWebpackWatchFile(loaderContext, dependency)
   }
-  const scanFiles = await resolveSourceCandidateScanFiles({
-    entries: resolved.entries,
-    explicit: resolved.explicit,
-    filter: isSourceCandidateRequest,
+  const scanSources = options?.tailwindcssImportRewrite?.scanSources ?? createWebpackSourceCandidateScanCache().resolve
+  const scan = await scanSources({
+    collector,
     outDir,
     root,
+    sourceScan: resolved,
+    watchMode: false,
   })
-  await forEachSourceCandidateFile(scanFiles, async (file) => {
-    const normalizedFile = resolveSourceScanPath(file)
-    await registerWebpackWatchFile(loaderContext, normalizedFile)
-    await collector.syncFile(normalizedFile)
-  })
-  // 没有 @source/@config 来源时，空 entries 表示 Tailwind 默认扫描范围，
-  // 应保留本轮扫描到的全部候选；显式空来源仍代表不扫描任何文件。
-  const candidates = resolved.entries.length === 0 && !resolved.explicit
-    ? collector.values()
-    : collector.valuesForEntries(resolved.entries)
+  // 每个 loader 独立登记依赖，扫描结果仅共享同一来源范围的候选。
+  await forEachSourceCandidateFile(scan.files, async file => registerWebpackWatchFile(loaderContext, file))
+  const candidates = scan.getSourceCandidatesForEntries(resolved.entries.length === 0 && !resolved.explicit ? undefined : resolved.entries)
   if (candidates.size === 0) {
     return undefined
   }
   return {
     candidates,
-    getSourceCandidatesForEntries: collector.valuesForEntries,
+    getSourceCandidatesForEntries: scan.getSourceCandidatesForEntries,
   }
 }
 

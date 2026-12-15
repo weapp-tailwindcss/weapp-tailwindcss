@@ -2,16 +2,16 @@ import type { SourceCandidateCollectorSnapshot, SourceCandidateStore } from '../
 import type { SourceCandidateScanRoot } from '../../../shared/source-candidate-scan-signature'
 import type { ResolvedSourceScan } from '../../../shared/source-scan'
 import type { TailwindSourceEntry } from '@/tailwindcss/source-scan'
-import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { md5Hash } from '@/cache/md5'
-import { resolveSourceScanPath } from '@/tailwindcss/source-scan'
+import { resolveSourceScanPath, sourcePathApi } from '@/tailwindcss/source-scan'
 import { isSourceCandidateRequest } from '../../../../project-sources/candidates'
 import { forEachSourceCandidateFile, readSourceCandidateFile } from '../../../../project-sources/candidates/file-io'
 import { resolveSourceCandidateScanFiles } from '../../../../project-sources/candidates/scan-root'
 import { createSourceCandidateScanSignature } from '../../../shared/source-candidate-scan-signature'
 
 export interface WebpackSourceCandidateCacheRecord {
+  files: ReadonlySet<string>
   getSourceCandidatesForEntries: SourceCandidateStore['valuesForEntries']
   signatureHash: string
   tokenSources: ReturnType<SourceCandidateStore['sourcesForEntries']>
@@ -25,29 +25,19 @@ export interface WebpackSourceCandidateScanMemoryStats {
   snapshots: number
 }
 
-interface CachedScanFileMeta {
-  contentHash: string
-  mtimeMs: number
-  size: number
-}
-
 interface CachedScan {
-  files: Map<string, CachedScanFileMeta>
+  revision: number
+  files: Map<string, string>
   snapshot: SourceCandidateCollectorSnapshot
 }
 
 interface ResolveWebpackSourceCandidateCacheOptions {
   changedFiles?: Iterable<string> | undefined
   collector: SourceCandidateStore
-  outDir: string
+  outDir: string | undefined
   root: string
   sourceScan: ResolvedSourceScan | undefined
   watchMode: boolean
-}
-
-interface ResolvedScanFileSnapshot {
-  meta: CachedScanFileMeta
-  source?: string | undefined
 }
 
 const WEBPACK_SOURCE_CANDIDATE_SCAN_CACHE_MAX = 2
@@ -109,8 +99,10 @@ function createWebpackSourceCandidateCacheRecord(
   collector: SourceCandidateStore,
   sourceScan: ResolvedSourceScan | undefined,
   signatureHash: string,
+  files: ReadonlySet<string>,
 ): WebpackSourceCandidateCacheRecord {
   return {
+    files,
     getSourceCandidatesForEntries: (entries, options) => collector.valuesForEntries(entries, options),
     signatureHash,
     tokenSources: collector.sourcesForEntries(sourceScan?.entries),
@@ -129,80 +121,39 @@ function compactSnapshot(snapshot: SourceCandidateCollectorSnapshot): SourceCand
   }
 }
 
-function normalizeChangedFiles(changedFiles: Iterable<string> | undefined) {
+function normalizeChangedFiles(changedFiles: Iterable<string> | undefined, root: string) {
   return changedFiles === undefined
     ? undefined
-    : new Set([...changedFiles].map(file => resolveSourceScanPath(file)))
+    : new Set([...changedFiles].map(file => resolveSourceScanPath(sourcePathApi(root, file).resolve(root, file))))
 }
 
-async function resolveScanFileStats(file: string) {
+/** 构建器可能只报告目录，目录中的已缓存文件也要重新校验。 */
+export function hasReportedChange(file: string, changes: ReadonlySet<string>) {
+  const api = sourcePathApi(file)
+  let current = file
+  while (!changes.has(current)) {
+    const parent = api.dirname(current)
+    if (parent === current) {
+      return false
+    }
+    current = parent
+  }
+  return true
+}
+
+async function readScanFile(file: string) {
   try {
-    return await stat(file)
+    return await readSourceCandidateFile(file)
   }
   catch (error) {
-    const code = typeof error === 'object' && error !== null && 'code' in error
-      ? (error as { code?: unknown }).code
-      : undefined
-    if (code === 'ENOENT') {
+    if ((error as NodeJS.ErrnoException)?.code === 'ENOENT') {
       return undefined
     }
     throw error
   }
 }
 
-async function resolveScanFileSnapshot(
-  file: string,
-  resolvedStats?: Awaited<ReturnType<typeof stat>>,
-): Promise<ResolvedScanFileSnapshot | undefined> {
-  const stats = resolvedStats ?? await resolveScanFileStats(file)
-  if (!stats) {
-    return undefined
-  }
-  const source = await readSourceCandidateFile(file)
-  return {
-    meta: {
-      contentHash: md5Hash(source),
-      mtimeMs: stats.mtimeMs,
-      size: stats.size,
-    },
-    source,
-  }
-}
-
-/*
- * 当 webpack 明确提供本轮变更文件集合时，未变文件可通过元数据命中缓存。
- * 未提供集合时仍读取内容并校验 hash，以发现 mtime 和 size 未变化的编辑。
- */
-async function resolveChangedScanFileSnapshot(
-  file: string,
-  previousMeta: CachedScanFileMeta | undefined,
-  changedFiles: Set<string> | undefined,
-): Promise<ResolvedScanFileSnapshot | undefined> {
-  const stats = await resolveScanFileStats(file)
-  if (!stats) {
-    return undefined
-  }
-  if (
-    changedFiles !== undefined
-    && previousMeta
-    && !changedFiles.has(file)
-    && previousMeta.mtimeMs === stats.mtimeMs
-    && previousMeta.size === stats.size
-  ) {
-    return {
-      meta: previousMeta,
-    }
-  }
-  return resolveScanFileSnapshot(file, stats)
-}
-
-function isSameFileMeta(left: CachedScanFileMeta | undefined, right: CachedScanFileMeta | undefined) {
-  return left?.contentHash === right?.contentHash
-    && left?.mtimeMs === right?.mtimeMs
-    && left?.size === right?.size
-}
-
-async function resolveScanFiles(roots: SourceCandidateScanRoot[], outDir: string) {
+async function resolveScanFiles(roots: SourceCandidateScanRoot[], outDir: string | undefined) {
   const files = new Set<string>()
   await Promise.all(roots.map(async (root) => {
     const rootFiles = await resolveSourceCandidateScanFiles({
@@ -221,7 +172,7 @@ async function resolveScanFiles(roots: SourceCandidateScanRoot[], outDir: string
 
 async function syncChangedScanFiles(
   collector: SourceCandidateStore,
-  files: Map<string, CachedScanFileMeta>,
+  files: Map<string, string>,
   scanFiles: Set<string>,
   changedFiles: Set<string> | undefined,
 ) {
@@ -233,42 +184,36 @@ async function syncChangedScanFiles(
     files.delete(file)
   }
 
-  await forEachSourceCandidateFile(scanFiles, async (file) => {
-    const previousMeta = files.get(file)
-    const nextSnapshot = await resolveChangedScanFileSnapshot(file, previousMeta, changedFiles)
-    if (!nextSnapshot) {
+  // 变更清单只对相邻的成功扫描有效。新文件和已报告的文件始终读内容，不能按时间戳跳过。
+  const pending = changedFiles === undefined
+    ? scanFiles
+    : [...scanFiles].filter(file => !files.has(file) || hasReportedChange(file, changedFiles))
+  await forEachSourceCandidateFile(pending, async (file) => {
+    const source = await readScanFile(file)
+    if (source === undefined) {
       collector.remove(file)
       files.delete(file)
       return
     }
-    if (nextSnapshot.source === undefined) {
-      return
+    const hash = md5Hash(source)
+    if (hash !== files.get(file)) {
+      await collector.sync(file, source)
+      files.set(file, hash)
     }
-    if (
-      previousMeta
-      && isSameFileMeta(previousMeta, nextSnapshot.meta)
-      && (changedFiles === undefined || !changedFiles.has(file))
-    ) {
-      return
-    }
-    await collector.sync(file, nextSnapshot.source)
-    files.set(file, nextSnapshot.meta)
   })
 }
 
 export function createWebpackSourceCandidateScanCache() {
   const scans = new Map<string, CachedScan>()
+  // 仅在同一次 compilation 中合并来源签名相同的 loader 和 processAssets 请求。
+  const requests = new Map<string, Promise<WebpackSourceCandidateCacheRecord>>()
+  let revision = 0
+  let compiling = false
   let lastHit = false
   let lastSignatureHash: string | undefined
 
-  async function resolve({
-    changedFiles,
-    collector,
-    outDir,
-    root,
-    sourceScan,
-    watchMode,
-  }: ResolveWebpackSourceCandidateCacheOptions): Promise<WebpackSourceCandidateCacheRecord> {
+  function resolve(options: ResolveWebpackSourceCandidateCacheOptions) {
+    const { root, sourceScan, outDir } = options
     const explicit = sourceScan?.explicit ?? false
     const roots = collectWebpackSourceCandidateScanRoots(root, sourceScan?.entries, explicit)
     const nextSignature = createSourceCandidateScanSignature({
@@ -278,52 +223,55 @@ export function createWebpackSourceCandidateScanCache() {
       scanAllSources: !explicit,
     })
     const nextSignatureHash = md5Hash(nextSignature)
+    if (!compiling) {
+      return scan(options, roots, nextSignatureHash, ++revision)
+    }
+    let task = requests.get(nextSignatureHash)
+    if (!task) {
+      task = scan(options, roots, nextSignatureHash, revision)
+      requests.set(nextSignatureHash, task)
+      task.catch(() => {
+        if (requests.get(nextSignatureHash) === task) {
+          requests.delete(nextSignatureHash)
+        }
+      })
+    }
+    return task
+  }
+
+  async function scan(
+    { changedFiles, collector, outDir, root, sourceScan, watchMode }: ResolveWebpackSourceCandidateCacheOptions,
+    roots: SourceCandidateScanRoot[],
+    nextSignatureHash: string,
+    current: number,
+  ) {
     const scanFiles = await resolveScanFiles(roots, outDir)
     const cachedScan = watchMode ? scans.get(nextSignatureHash) : undefined
     if (cachedScan) {
       collector.restore(cachedScan.snapshot)
-      collector.syncInline(sourceScan?.inlineCandidates)
-      // 失败扫描不能提前发布新元数据，否则重试会把未发布的候选误判为缓存命中。
-      const files = new Map(cachedScan.files)
-      await syncChangedScanFiles(
-        collector,
-        files,
-        scanFiles,
-        normalizeChangedFiles(changedFiles),
-      )
-      scans.set(nextSignatureHash, { files, snapshot: compactSnapshot(collector.snapshot()) })
-      lastHit = true
-      lastSignatureHash = nextSignatureHash
-      return createWebpackSourceCandidateCacheRecord(collector, sourceScan, nextSignatureHash)
     }
-
-    collector.clearScan()
+    else {
+      collector.clearScan()
+    }
     collector.syncInline(sourceScan?.inlineCandidates)
-    const files = new Map<string, CachedScanFileMeta>()
-    await forEachSourceCandidateFile(scanFiles, async (file) => {
-      const nextSnapshot = await resolveScanFileSnapshot(file)
-      if (!nextSnapshot) {
-        return
-      }
-      if (nextSnapshot.source === undefined) {
-        return
-      }
-      await collector.sync(file, nextSnapshot.source)
-      files.set(file, nextSnapshot.meta)
-    })
+    const files = new Map(cachedScan?.files)
+    // 失败、切换扫描范围或间隔一轮后不能只应用本轮增量。
+    const consecutive = cachedScan?.revision === current - 1
+    await syncChangedScanFiles(collector, files, scanFiles, consecutive ? normalizeChangedFiles(changedFiles, root) : undefined)
+    const record = createWebpackSourceCandidateCacheRecord(collector, sourceScan, nextSignatureHash, scanFiles)
+    if (current !== revision) {
+      return record
+    }
     if (watchMode) {
-      scans.set(nextSignatureHash, {
-        files,
-        snapshot: compactSnapshot(collector.snapshot()),
-      })
+      scans.set(nextSignatureHash, { revision: current, files, snapshot: compactSnapshot(collector.snapshot()) })
       trimScanCache(scans)
     }
     else {
       scans.clear()
     }
-    lastHit = false
+    lastHit = Boolean(cachedScan)
     lastSignatureHash = nextSignatureHash
-    return createWebpackSourceCandidateCacheRecord(collector, sourceScan, nextSignatureHash)
+    return record
   }
 
   function getMemoryStats(): WebpackSourceCandidateScanMemoryStats {
@@ -338,7 +286,19 @@ export function createWebpackSourceCandidateScanCache() {
   }
 
   return {
+    beginCompilation() {
+      revision++
+      compiling = true
+      requests.clear()
+    },
+    endCompilation() {
+      compiling = false
+      requests.clear()
+    },
     clear() {
+      revision++
+      compiling = false
+      requests.clear()
       scans.clear()
       lastHit = false
       lastSignatureHash = undefined

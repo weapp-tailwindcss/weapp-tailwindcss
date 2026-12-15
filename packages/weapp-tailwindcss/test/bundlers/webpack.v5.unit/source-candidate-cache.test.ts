@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, realpath, rm, stat, unlink, utimes, writeFile } from 'n
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createWebpackSourceCandidateScanCache } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/source-candidate-cache'
+import { createWebpackSourceCandidateScanCache, hasReportedChange } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/source-candidate-cache'
 import { createSourceCandidateCollector } from '@/project-sources/candidates'
 import * as sourceCandidateFileIo from '@/project-sources/candidates/file-io'
 
@@ -30,6 +30,42 @@ describe('bundlers/webpack source candidate scan cache', () => {
       root,
     }
   }
+
+  it('shares matching requests within a compilation and isolates different sources and later builds', async () => {
+    const { pageA, pageB, root } = await createFixture()
+    const cache = createWebpackSourceCandidateScanCache()
+    const request = (pattern: string, changedFiles: string[] = []) => cache.resolve({
+      changedFiles,
+      collector: createSourceCandidateCollector(),
+      outDir: path.join(root, 'dist'),
+      root,
+      sourceScan: { entries: [{ base: path.dirname(pageA), negated: false, pattern }], explicit: true },
+      watchMode: true,
+    })
+    const read = vi.spyOn(sourceCandidateFileIo, 'readSourceCandidateFile')
+    cache.beginCompilation()
+    const [loader, asset, sibling] = await Promise.all([request('a.tsx'), request('a.tsx'), request('b.tsx')])
+    expect(loader).toBe(asset)
+    expect(read).toHaveBeenCalledTimes(2)
+    expect(loader.files).toEqual(new Set([pageA]))
+    expect(sibling.files).toEqual(new Set([pageB]))
+    expect(sibling.getSourceCandidatesForEntries(undefined)).toEqual(new Set(['w-2']))
+    cache.endCompilation()
+
+    await writeFile(pageA, 'export const a = "w-4"')
+    cache.beginCompilation()
+    const next = await request('a.tsx', [path.join('src', 'a.tsx')])
+    expect(next.getSourceCandidatesForEntries(undefined)).toEqual(new Set(['w-4']))
+    expect(loader.getSourceCandidatesForEntries(undefined)).toEqual(new Set(['w-1']))
+    expect(read).toHaveBeenCalledTimes(3)
+    cache.endCompilation()
+
+    cache.beginCompilation()
+    read.mockRejectedValueOnce(new Error('临时读取失败'))
+    await expect(request('a.tsx', [pageA])).rejects.toThrow('临时读取失败')
+    expect((await request('a.tsx', [pageA])).files).toEqual(new Set([pageA]))
+    cache.clear()
+  })
 
   it('reuses watch scan snapshots and syncs changed source files incrementally', async () => {
     const { pageA, pageB, root } = await createFixture()
@@ -180,10 +216,53 @@ describe('bundlers/webpack source candidate scan cache', () => {
     expect(secondSync).toHaveBeenCalledWith(pageA, 'export const a = "w-3"')
     expect(secondSync).not.toHaveBeenCalledWith(pageB, expect.any(String))
     expect(readSourceCandidateFile).toHaveBeenCalledTimes(1)
+    expect(readSourceCandidateFile).toHaveBeenCalledWith(pageA)
     expect(second.getSourceCandidatesForEntries(sourceScan.entries)).toEqual(new Set(['w-2', 'w-3']))
   })
 
-  it('syncs same-size source updates even when file timestamps are unchanged', async () => {
+  it.each([
+    ['/repo/src/view.tsx', '/repo/src', true],
+    ['/repo/src/view.tsx', '/', true],
+    ['/repo/src/view.tsx', '/repo/s', false],
+    ['D:\\repo\\src\\view.tsx', 'D:\\repo\\src', true],
+    ['D:\\repo\\src\\view.tsx', 'D:\\', true],
+    ['D:\\repo\\src\\view.tsx', 'C:\\', false],
+    ['src/view.tsx', 'src', true],
+  ] as const)('checks changed parents of %s under %s', (file, directory, expected) => {
+    expect(hasReportedChange(file, new Set([directory]))).toBe(expected)
+  })
+
+  it('does not stat or read unchanged cached files when webpack explicitly reports no changes', async () => {
+    const { root } = await createFixture()
+    const cache = createWebpackSourceCandidateScanCache()
+    const sourceScan = {
+      entries: [{ base: path.join(root, 'src'), negated: false, pattern: '**/*.tsx' }],
+      explicit: true,
+    }
+
+    const initial = await cache.resolve({
+      collector: createSourceCandidateCollector(),
+      outDir: path.join(root, 'dist'),
+      root,
+      sourceScan,
+      watchMode: true,
+    })
+    const readSourceCandidateFile = vi.spyOn(sourceCandidateFileIo, 'readSourceCandidateFile')
+    const next = await cache.resolve({
+      changedFiles: [],
+      collector: createSourceCandidateCollector(),
+      outDir: path.join(root, 'dist'),
+      root,
+      sourceScan,
+      watchMode: true,
+    })
+
+    expect(readSourceCandidateFile).not.toHaveBeenCalled()
+    expect(next.getSourceCandidatesForEntries(sourceScan.entries)).toEqual(initial.getSourceCandidatesForEntries(sourceScan.entries))
+    expect(next.getSourceCandidatesForEntries(sourceScan.entries)).toEqual(new Set(['w-1', 'w-2']))
+  })
+
+  it.each(['unknown', 'file', 'directory', 'revisited'] as const)('syncs same-size edits with equal timestamps and %s changes', async (mode) => {
     const { pageA, root } = await createFixture()
     const cache = createWebpackSourceCandidateScanCache()
     const sourceScan = {
@@ -198,6 +277,8 @@ describe('bundlers/webpack source candidate scan cache', () => {
     }
 
     await writeFile(pageA, 'export const a = "bg-[#123]"', 'utf8')
+    const fixedTime = new Date('2025-01-01T00:00:00Z')
+    await utimes(pageA, fixedTime, fixedTime)
     const originalStats = await stat(pageA)
     const originalModifiedAt = originalStats.mtime
 
@@ -213,10 +294,21 @@ describe('bundlers/webpack source candidate scan cache', () => {
     await writeFile(pageA, 'export const a = "bg-[#124]"', 'utf8')
     await utimes(pageA, originalStats.atime, originalModifiedAt)
 
+    if (mode === 'revisited') {
+      await cache.resolve({
+        changedFiles: [pageA],
+        collector: createSourceCandidateCollector(),
+        outDir: path.join(root, 'dist'),
+        root,
+        sourceScan: { ...sourceScan, entries: [] },
+        watchMode: true,
+      })
+    }
     const secondCollector = createSourceCandidateCollector()
     const secondSync = vi.spyOn(secondCollector, 'sync')
     const secondSyncFile = vi.spyOn(secondCollector, 'syncFile')
     const second = await cache.resolve({
+      changedFiles: { unknown: undefined, file: [pageA], directory: [path.dirname(pageA)], revisited: [] }[mode],
       collector: secondCollector,
       outDir: path.join(root, 'dist'),
       root,
