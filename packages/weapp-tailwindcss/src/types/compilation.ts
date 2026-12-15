@@ -1,6 +1,7 @@
 import type { ParseError, ParserOptions } from '@babel/parser'
 import type { SourceMap } from 'magic-string'
 import type { TailwindContentTokenReport, TailwindcssExtractOptions, TailwindcssExtractResult, TailwindCssRuntimeOptions, TailwindPackageInfo } from '../tailwindcss/runtime-types'
+import type { TailwindSourceEntry } from '../tailwindcss/source-scan'
 import type { IArbitraryValues, ICustomAttributesEntities } from './shared'
 
 export interface LinkedJsModuleResult {
@@ -17,12 +18,18 @@ export interface JsHandlerResult {
   linked?: Record<string, LinkedJsModuleResult>
 }
 
+export interface TailwindcssRuntimeSourceMetadata {
+  files: string[]
+  sources: TailwindSourceEntry[]
+}
+
 export interface TailwindcssRuntimeLike {
   packageInfo: TailwindPackageInfo
   majorVersion?: number | undefined
   getClassSet: () => Promise<Set<string>> | Set<string>
   getClassSetSync?: (() => Set<string>) | undefined
   extract: (options?: TailwindcssExtractOptions) => Promise<TailwindcssExtractResult> | TailwindcssExtractResult
+  collectSourceMetadata?: (() => TailwindcssRuntimeSourceMetadata) | undefined
   collectContentTokens?: (() => Promise<TailwindContentTokenReport> | TailwindContentTokenReport) | undefined
   options?: TailwindCssRuntimeOptions | undefined
 }

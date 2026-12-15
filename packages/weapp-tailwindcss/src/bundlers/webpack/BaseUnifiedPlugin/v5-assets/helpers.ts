@@ -33,7 +33,7 @@ export interface SetupWebpackV5ProcessAssetsHookOptions {
   isWebpackProcessedCssAsset?: ((file: string, rawSource: string, metadata?: { isMainCssChunk?: boolean | undefined }) => boolean) | undefined
   consumeRuntimeRefreshRequirement: () => void
   isWatchMode?: (() => boolean) | undefined
-  getWatchChangedFiles?: (() => Iterable<string>) | undefined
+  getWatchChangedFiles?: (() => Iterable<string> | undefined) | undefined
   runtimeClassSetManager?: RuntimeClassSetManager | undefined
   getWebpackCssSources?: (() => Iterable<[string, { css: string | undefined, processed?: boolean | undefined }]>) | undefined
   getWebpackGeneratedCssSources?: (() => Iterable<[string, WebpackGeneratedCssRegistration]>) | undefined

@@ -11,6 +11,10 @@ const pluginRequire = createRequire(projectRequire.resolve('@mpxjs/vue-cli-plugi
 const moduleFile = pluginRequire.resolve('./utils/symlink')
 const directories = []
 
+function lstatBigInt(file) {
+  return fs.lstatSync(file, { bigint: true })
+}
+
 // 直接执行安装产物，确保遗漏 pnpm patch 或安装旧依赖时回归会失败。
 function load(overrides) {
   const module = { exports: {} }
@@ -73,8 +77,8 @@ it.each([
 ])('%s 首轮创建硬链接，连续编译保留 inode 和 ctime', (mode, name) => {
   const context = fixture({ mode, name })
   context.run()
-  const sourceStat = fs.lstatSync(context.source, { bigint: true })
-  const outputStat = fs.lstatSync(context.output, { bigint: true })
+  const sourceStat = lstatBigInt(context.source)
+  const outputStat = lstatBigInt(context.output)
   expect(sourceStat.ino).not.toBe(0n)
   expect([outputStat.dev, outputStat.ino]).toEqual([sourceStat.dev, sourceStat.ino])
   expect(context.filesystem.linkSync).toHaveBeenCalledExactlyOnceWith(context.source, context.output)
@@ -84,7 +88,7 @@ it.each([
   expect(context.filesystem.unlinkSync).not.toHaveBeenCalled()
   expect(context.filesystem.linkSync).not.toHaveBeenCalled()
   expect(context.filesystem.copyFileSync).not.toHaveBeenCalled()
-  expect(fs.lstatSync(context.source, { bigint: true }).ctimeNs).toBe(sourceStat.ctimeNs)
+  expect(lstatBigInt(context.source).ctimeNs).toBe(sourceStat.ctimeNs)
 })
 
 it.each(['wx', 'ali'].flatMap(mode => ['mpx-cloud-func', 'mpx-plugin-mode'].map(plugin => [mode, plugin])))('%s 的 %s 仍链接到父输出目录', (mode, plugin) => {
@@ -113,19 +117,19 @@ it('来源原子替换后重新链接到新 inode', () => {
   const replacement = path.join(path.dirname(context.source), 'replacement.json')
   fs.writeFileSync(replacement, '{"appid":"replacement"}')
   fs.renameSync(replacement, context.source)
-  expect(fs.lstatSync(context.output, { bigint: true }).ino).not.toBe(fs.lstatSync(context.source, { bigint: true }).ino)
+  expect(lstatBigInt(context.output).ino).not.toBe(lstatBigInt(context.source).ino)
   context.clearCalls()
   context.run()
   expect(context.filesystem.unlinkSync).toHaveBeenCalledExactlyOnceWith(context.output)
   expect(context.filesystem.linkSync).toHaveBeenCalledExactlyOnceWith(context.source, context.output)
   expect(fs.readFileSync(context.output, 'utf8')).toBe('{"appid":"replacement"}')
-  expect(fs.lstatSync(context.output, { bigint: true }).ino).toBe(fs.lstatSync(context.source, { bigint: true }).ino)
+  expect(lstatBigInt(context.output).ino).toBe(lstatBigInt(context.source).ino)
 })
 
 it('相同内容的独立输出文件仍须替换成硬链接', () => {
   const context = fixture()
   fs.copyFileSync(context.source, context.output)
-  expect(fs.lstatSync(context.output, { bigint: true }).ino).not.toBe(fs.lstatSync(context.source, { bigint: true }).ino)
+  expect(lstatBigInt(context.output).ino).not.toBe(lstatBigInt(context.source).ino)
   context.run()
   expect(context.filesystem.unlinkSync).toHaveBeenCalledExactlyOnceWith(context.output)
   expect(context.filesystem.linkSync).toHaveBeenCalledExactlyOnceWith(context.source, context.output)
@@ -139,7 +143,7 @@ it.each(['EXDEV', 'EPERM'])('创建链接失败 %s 时保留复制回退', (code
   context.run()
   expect(context.filesystem.copyFileSync).toHaveBeenCalledExactlyOnceWith(context.source, context.output)
   expect(fs.readFileSync(context.output, 'utf8')).toBe(fs.readFileSync(context.source, 'utf8'))
-  expect(fs.lstatSync(context.output, { bigint: true }).ino).not.toBe(fs.lstatSync(context.source, { bigint: true }).ino)
+  expect(lstatBigInt(context.output).ino).not.toBe(lstatBigInt(context.source).ino)
 })
 
 it.each(['zero-inode', 'different-device', 'source-symlink', 'output-symlink', 'rounded-inodes'])('元数据为 %s 时不误判为正规硬链接', (kind) => {

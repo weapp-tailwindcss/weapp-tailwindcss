@@ -105,7 +105,7 @@ function createCssHandlerOptions(
   }
 }
 
-async function resolveWebpackLoaderSourceCandidates(
+export async function resolveWebpackLoaderSourceCandidates(
   source: string,
   loaderContext: webpack.LoaderContext<CssImportRewriteLoaderOptions>,
   options: CssImportRewriteLoaderOptions | undefined,
@@ -143,7 +143,11 @@ async function resolveWebpackLoaderSourceCandidates(
     await registerWebpackWatchFile(loaderContext, normalizedFile)
     await collector.syncFile(normalizedFile)
   })
-  const candidates = collector.valuesForEntries(resolved.entries)
+  // 没有 @source/@config 来源时，空 entries 表示 Tailwind 默认扫描范围，
+  // 应保留本轮扫描到的全部候选；显式空来源仍代表不扫描任何文件。
+  const candidates = resolved.entries.length === 0 && !resolved.explicit
+    ? collector.values()
+    : collector.valuesForEntries(resolved.entries)
   if (candidates.size === 0) {
     return undefined
   }

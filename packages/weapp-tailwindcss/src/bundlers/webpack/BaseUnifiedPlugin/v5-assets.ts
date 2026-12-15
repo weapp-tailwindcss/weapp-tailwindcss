@@ -166,7 +166,10 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
             cssMatcher: compilerOptions.cssMatcher,
           }),
         )
-        const watchChangedFiles = new Set([...getWatchChangedFiles?.() ?? []].map(file => path.resolve(file)))
+        const changedFiles = getWatchChangedFiles?.()
+        const watchChangedFiles = changedFiles === undefined
+          ? undefined
+          : new Set([...changedFiles].map(file => path.resolve(file)))
         const recordedChanges = getCompilationChangeRecord?.()
         const compilationChanges = recordedChanges?.changes ?? createCompilationDependencyChanges(watchChangedFiles)
         const affectedCompilationScopes = recordedChanges?.affectedScopes ?? recordCompilationDependencyChanges(runtimeState, compilationChanges)
@@ -202,6 +205,7 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           getCssHandlerOptions,
           getCssUserHandlerOptions,
           hasConfiguredTailwindV4SourceRoots,
+          isIndependentPlainWebCssAsset,
           isSameWebpackSourceScope,
           resolveWebpackCssSourceFile,
         } = createWebpackCssSourceResolvers({
@@ -214,6 +218,7 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           directCssAssetResources,
           cssHandlerOptionsCache,
           cssSources,
+          generatedCssSources,
           cssUserHandlerOptionsCache,
           groupedCssEntriesLength: groupedEntries.css.length,
           singleCssAssetFile: groupedEntries.css[0]?.[0],
@@ -429,6 +434,9 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           watchMode,
         })
         for (const element of groupedEntries.css) {
+          if (isWebGeneratorTarget && isIndependentPlainWebCssAsset(element[0], element[1])) {
+            continue
+          }
           if (await processWebpackProcessedCssAsset(element, cssTaskContext)) {
             continue
           }

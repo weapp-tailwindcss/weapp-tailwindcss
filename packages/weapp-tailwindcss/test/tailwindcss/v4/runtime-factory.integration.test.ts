@@ -2,13 +2,57 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { MappingChars2String } from '@weapp-tailwindcss/escape'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { transformLiteralText } from '@/js'
 import { collectRuntimeClassSet } from '@/tailwindcss/runtime'
 import { createTailwindcssRuntimeForBase } from '@/tailwindcss/v4'
 import { createTemplateHandler } from '@/wxml'
 
 describe('tailwindcss/v4 runtime integration with @config + cssEntries', () => {
+  it('collects standard utilities from the default CSS source scan', async () => {
+    const workspaceRoot = path.resolve(__dirname, '../../../../..')
+    const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'weapp-tw-v4-default-scan-'))
+    const cssEntry = path.resolve(fixtureRoot, 'src/app.css')
+    const page = path.resolve(fixtureRoot, 'src/pages/index/index.tsx')
+
+    try {
+      await fs.mkdir(path.dirname(page), { recursive: true })
+      await fs.writeFile(cssEntry, '@import "tailwindcss";\n', 'utf8')
+      await fs.writeFile(
+        page,
+        '<view className="flex text-slate-500 mt-2 h-8 h-20 h-50">default source scan</view>',
+        'utf8',
+      )
+
+      const runtime = createTailwindcssRuntimeForBase(fixtureRoot, [cssEntry], {
+        tailwindcss: {
+          packageName: 'tailwindcss4',
+          version: 4,
+          resolve: {
+            paths: [path.resolve(workspaceRoot, 'node_modules')],
+          },
+        },
+        tailwindcssRuntimeOptions: undefined,
+        supportCustomLengthUnits: true,
+        appType: 'taro',
+      } as any)
+
+      const classSet = await runtime.extract({ write: false })
+
+      expect([...classSet.classSet]).toEqual(expect.arrayContaining([
+        'flex',
+        'text-slate-500',
+        'mt-2',
+        'h-8',
+        'h-20',
+        'h-50',
+      ]))
+    }
+    finally {
+      await fs.rm(fixtureRoot, { force: true, recursive: true })
+    }
+  })
+
   it('preserves entry base, collects class set, and escapes runtime literals', async () => {
     const workspaceRoot = path.resolve(__dirname, '../../../../..')
     const fixtureRoot = path.resolve(__dirname, '../../fixtures/tailwind-v4-config-import')
@@ -137,7 +181,7 @@ describe('tailwindcss/v4 runtime integration with @config + cssEntries', () => {
     }
   })
 
-  it('falls back to generator source scan when runtime extract returns an empty class set', async () => {
+  it('uses the populated sync cache when a runtime wrapper returns an empty class set', async () => {
     const workspaceRoot = path.resolve(__dirname, '../../../../..')
     const fixtureRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'weapp-tw-v4-runtime-fallback-'))
     const cssEntry = path.resolve(fixtureRoot, 'src/app.css')
@@ -200,6 +244,22 @@ describe('tailwindcss/v4 runtime integration with @config + cssEntries', () => {
     finally {
       await fs.rm(fixtureRoot, { force: true, recursive: true })
     }
+  })
+
+  it('does not rescan v4 sources after extract returns a non-empty class set', async () => {
+    const runtime = {
+      packageInfo: { name: 'tailwindcss', version: '4.0.0' },
+      majorVersion: 4,
+      extract: vi.fn(async () => ({ classList: ['text-red-500'], classSet: new Set(['text-red-500']) })),
+      collectContentTokens: vi.fn(async () => ({ entries: [], sources: [] })),
+      getClassSet: vi.fn(async () => new Set(['text-red-500'])),
+    } as any
+
+    const classSet = await collectRuntimeClassSet(runtime, { force: true, clearCache: true })
+
+    expect(classSet).toEqual(new Set(['text-red-500']))
+    expect(runtime.extract).toHaveBeenCalledTimes(1)
+    expect(runtime.collectContentTokens).not.toHaveBeenCalled()
   })
 
   it('collects custom variant conditional comment candidates from css entries', async () => {

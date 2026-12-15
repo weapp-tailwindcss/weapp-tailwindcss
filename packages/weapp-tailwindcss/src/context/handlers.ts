@@ -46,7 +46,7 @@ export function createHandlersFromContext(
     escapeMap,
     arbitraryValues,
     jsPreserveClass,
-    generateMap: true,
+    generateMap: !(experimentalJsFastPath === true || experimentalJsFastPath === 'oxc'),
     babelParserOptions,
     experimentalJsFastPath,
     ignoreCallExpressionIdentifiers,

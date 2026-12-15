@@ -5,8 +5,9 @@ import { createContext } from '@/core'
 
 const fixtureRoot = fileURLToPath(new URL('./fixtures/core-api/', import.meta.url))
 
-function createFixtureContext() {
+function createFixtureContext(experimentalJsFastPath?: boolean | 'oxc') {
   return createContext({
+    ...(experimentalJsFastPath === undefined ? {} : { experimentalJsFastPath }),
     tailwindcssBasedir: fixtureRoot,
     tailwindcss: {
       v4: {
@@ -65,6 +66,26 @@ view,text,::after,::before {
     const { code, map } = await ctx.transformJs(content, { runtimeSet })
     expect(code).toBe(`const className = 'mb-[1.5rem]'`)
     expect(map).toMatchSnapshot()
+  }, 120_000)
+
+  it('returns a source map when JS conversion explicitly enables it', async () => {
+    const ctx = createFixtureContext()
+    const result = await ctx.transformJs('const className = \'mb-[1.5rem]\'', {
+      runtimeSet: new Set(['mb-[1.5rem]']),
+      generateMap: true,
+    })
+
+    expect(result.map).toBeDefined()
+  }, 120_000)
+
+  it('uses the explicitly enabled OXC fast path without requiring a per-call map override', async () => {
+    const ctx = createFixtureContext('oxc')
+    const result = await ctx.transformJs('const className = \'mb-[1.5rem]\'', {
+      runtimeSet: new Set(['mb-[1.5rem]']),
+    })
+
+    expect(result.code).toBe(`const className = 'mb-_b1_d5rem_B'`)
+    expect(result.map).toBeUndefined()
   }, 120_000)
 
   it('scss usage case 1', async () => {

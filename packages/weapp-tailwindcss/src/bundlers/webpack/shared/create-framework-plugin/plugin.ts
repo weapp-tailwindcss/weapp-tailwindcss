@@ -24,6 +24,8 @@ import { hasTailwindGeneratedCss, hasTailwindGeneratedCssMarkers } from '../../.
 import { isWatchFileInRuntimeDependencies } from '../../BaseUnifiedPlugin/shared'
 import { setupWebpackV5ProcessAssetsHook } from '../../BaseUnifiedPlugin/v5-assets'
 import { setupWebpackV5Loaders } from '../../BaseUnifiedPlugin/v5-loaders'
+import { resolveWebpackSourceContexts } from '../../loaders/watch-dependencies'
+import { collectWebpackWatchChangedFiles } from '../watch-changed-files'
 import { collectConfiguredCssSourceFiles } from './configured-css-sources'
 import { createWebpackContext, releaseWebpackContext } from './context-ownership'
 import { createWebpackLoaderRuntimePreparation } from './runtime-preparation'
@@ -165,6 +167,22 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
           }
         }
 
+        if (typeof runtimeState.tailwindRuntime.collectSourceMetadata === 'function') {
+          try {
+            const metadata = runtimeState.tailwindRuntime.collectSourceMetadata()
+            for (const file of metadata.files) {
+              runtimeWatchDependencyFiles.add(file)
+            }
+            for (const root of await resolveWebpackSourceContexts(metadata.sources)) {
+              runtimeWatchDependencyContexts.add(root)
+            }
+            return
+          }
+          catch (error) {
+            debug('collect runtime source metadata failed: %O', error)
+          }
+        }
+
         if (typeof runtimeState.tailwindRuntime.collectContentTokens !== 'function') {
           return
         }
@@ -202,14 +220,10 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
       }
 
       const collectWatchChangedFiles = () => {
-        const compilerLike = compiler as Compiler & {
+        return collectWebpackWatchChangedFiles(compiler as Compiler & {
           modifiedFiles?: Set<string>
           removedFiles?: Set<string>
-        }
-        return new Set([
-          ...(compilerLike.modifiedFiles ?? []),
-          ...(compilerLike.removedFiles ?? []),
-        ])
+        })
       }
 
       const hasRuntimeDependencyChanges = (files: Iterable<string>) => {
@@ -231,17 +245,17 @@ export class WebpackFrameworkPlugin implements IBaseWebpackPlugin {
         }
         const changedFiles = collectWatchChangedFiles()
         if (markWatchRun && debug.enabled) {
-          debug('webpack watch changed files=%O', [...changedFiles])
+          debug('webpack watch changed files=%O', changedFiles ? [...changedFiles] : undefined)
         }
         runtimeRefreshRequiredForCompilation = runtimeRefreshRequiredForCompilation
-          || hasRuntimeDependencyChanges(changedFiles)
+          || hasRuntimeDependencyChanges(changedFiles ?? [])
       }
 
       const resetRuntimePreparation = () => {
         ensureCompilerOwnerActive(runtimeState)
         loaderRuntimePreparation.invalidate()
         syncRuntimeRefreshRequirement()
-        const changes = createCompilationDependencyChanges(collectWatchChangedFiles())
+        const changes = createCompilationDependencyChanges(collectWatchChangedFiles() ?? [])
         // loader 会消费生成会话，必须在它执行前失效；processAssets 只复用本轮记录。
         compilationChangeRecord = { changes, affectedScopes: recordCompilationDependencyChanges(runtimeState, changes) }
       }

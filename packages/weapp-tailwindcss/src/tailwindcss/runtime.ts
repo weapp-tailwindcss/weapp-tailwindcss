@@ -3,9 +3,6 @@ import type {
   TailwindcssRuntimeLike,
 } from '@/types'
 import { createDebug } from '@/debug'
-import { createTailwindV4Engine, loadTailwindV4DesignSystem, resolveTailwindV4SourceFromRuntime, resolveValidTailwindV4Candidates } from '@/tailwindcss/v4-engine'
-import { resolveCssMacroTailwindV4Source } from '@/tailwindcss/v4-engine/css-macro-source'
-import { resolveRuntimeBareArbitraryValues } from './runtime-options'
 import {
   getRuntimeClassSetCacheEntry,
   getRuntimeClassSetSignatureWithSources,
@@ -183,15 +180,15 @@ export async function ensureRuntimeClassSet(
   }
 }
 
-function tryGetRuntimeClassSetSync(tailwindRuntime: TailwindcssRuntimeLike) {
+function tryGetRuntimeClassSetSync(tailwindRuntime: TailwindcssRuntimeLike, extracted?: Set<string>) {
   if (typeof tailwindRuntime.getClassSetSync !== 'function') {
     return undefined
   }
 
   try {
     const set = tailwindRuntime.getClassSetSync()
-    if (set && set.size === 0) {
-      // 空集合通常意味着运行时尚未真正执行提取，继续走异步路径
+    if (set && set.size === 0 && set !== extracted) {
+      // 当前提取已写入的空集合也是有效结果。独立的空缓存仍需走异步路径。
       return undefined
     }
     return set
@@ -200,46 +197,6 @@ function tryGetRuntimeClassSetSync(tailwindRuntime: TailwindcssRuntimeLike) {
     debug('getClassSetSync() unavailable for tailwindcss v4, fallback to async getClassSet(): %O', error)
     return undefined
   }
-}
-
-async function collectTailwindV4GeneratorClassSet(tailwindRuntime: TailwindcssRuntimeLike) {
-  if (typeof tailwindRuntime.collectContentTokens !== 'function') {
-    return undefined
-  }
-
-  try {
-    const source = resolveCssMacroTailwindV4Source(await resolveTailwindV4SourceFromRuntime(tailwindRuntime))
-    const bareArbitraryValues = resolveRuntimeBareArbitraryValues(tailwindRuntime.options)
-    const generated = await createTailwindV4Engine(source).generate({
-      ...(bareArbitraryValues === undefined ? {} : { bareArbitraryValues }),
-      scanSources: true,
-      target: 'web',
-    })
-    const designSystem = await loadTailwindV4DesignSystem(source)
-    const classSet = resolveValidTailwindV4Candidates(designSystem, generated.classSet, {
-      ...(bareArbitraryValues === undefined ? {} : { bareArbitraryValues }),
-    })
-    debug('runtime class set resolved via tailwindcss v4 generator source scan, raw=%d valid=%d', generated.classSet.size, classSet.size)
-    return classSet
-  }
-  catch (error) {
-    debug('tailwindcss v4 generator source scan failed, continuing fallback chain: %O', error)
-    return undefined
-  }
-}
-
-async function mergeTailwindV4GeneratorClassSet(
-  tailwindRuntime: TailwindcssRuntimeLike,
-  classSet: Set<string>,
-) {
-  const generatorClassSet = await collectTailwindV4GeneratorClassSet(tailwindRuntime).catch(() => undefined)
-  if (!generatorClassSet || generatorClassSet.size === 0) {
-    return classSet
-  }
-  return new Set([
-    ...classSet,
-    ...generatorClassSet,
-  ])
 }
 
 async function collectRuntimeClassSet(
@@ -283,37 +240,21 @@ async function collectRuntimeClassSet(
   }
 
   const task = (async () => {
-    // 强制收集时优先走 extract()：
-    // 在多构建/热更新场景下，sync class set 可能受上轮缓存影响而滞后，
-    // 先用 extract() 能拿到更接近当前源码状态的类集合。
-    const preferExtract = options.force === true
-
+    // 热更新时同步缓存可能仍属于上一轮，先提取当前源码中的类名。
+    let extracted: Set<string> | undefined
     try {
       const result = await activeRuntime.extract({ write: false })
-      if (result?.classSet) {
-        if (result.classSet.size > 0) {
-          const merged = await mergeTailwindV4GeneratorClassSet(activeRuntime, result.classSet)
-          debug('runtime class set resolved via extract() + tailwindcss v4 source scan, extract=%d merged=%d', result.classSet.size, merged.size)
-          return merged
-        }
-        if (preferExtract) {
-          debug('runtime class set from extract() is empty on force collect, fallback to generator/sync/async class set')
-        }
-        else {
-          debug('runtime class set from extract() is empty, fallback to sync/async class set')
-        }
+      extracted = result?.classSet
+      if (extracted?.size) {
+        debug('runtime class set resolved via extract(), size=%d', extracted.size)
+        return extracted
       }
     }
     catch (error) {
       debug('extract() failed, fallback to getClassSet(): %O', error)
     }
 
-    const generatorClassSet = await collectTailwindV4GeneratorClassSet(activeRuntime)
-    if (generatorClassSet && generatorClassSet.size > 0) {
-      return generatorClassSet
-    }
-
-    const syncSet = tryGetRuntimeClassSetSync(activeRuntime)
+    const syncSet = tryGetRuntimeClassSetSync(activeRuntime, extracted)
     if (syncSet) {
       debug('runtime class set resolved via getClassSetSync(), size=%d', syncSet.size)
       return syncSet

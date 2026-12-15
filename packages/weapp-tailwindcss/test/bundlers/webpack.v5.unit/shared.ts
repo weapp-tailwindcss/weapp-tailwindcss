@@ -86,6 +86,7 @@ interface TestContext {
     extract: ReturnType<typeof vi.fn>
     majorVersion: number
     options?: unknown
+    collectSourceMetadata?: ReturnType<typeof vi.fn>
     collectContentTokens?: ReturnType<typeof vi.fn>
   }
   mainCssChunkMatcher: ReturnType<typeof vi.fn>

@@ -10,7 +10,7 @@ export async function refreshWebpackSourceCandidates(options: {
   outputDir: string
   runtimeState: SetupWebpackV5ProcessAssetsHookOptions['runtimeState']
   scanCache: ReturnType<typeof createWebpackSourceCandidateScanCache>
-  watchChangedFiles: ReadonlySet<string>
+  watchChangedFiles: ReadonlySet<string> | undefined
   watchMode: boolean
 }) {
   const root = options.compilerOptions.tailwindcssBasedir ?? process.cwd()
