@@ -4,9 +4,9 @@ catalogs:
   tailwindcss4:
     tailwindcss: ^4.3.5
   weappTailwindcss:
-    weapp-tailwindcss: ^5.7.8
+    weapp-tailwindcss: ^5.8.0
   weappVite:
-    weapp-vite: 7.13.0
+    weapp-vite: 7.14.0
 packageExtensions:
   'weapp-vite@7.13.0':
     dependencies:
@@ -20,8 +20,8 @@ allowBuilds:
   esbuild: true
 minimumReleaseAge: 0
 minimumReleaseAgeExclude:
-  - weapp-tailwindcss@5.7.8
-  - "@weapp-tailwindcss/postcss@4.0.8"
+  - weapp-tailwindcss@5.8.0
+  - "@weapp-tailwindcss/postcss@4.1.0"
   - weapp-vite
   - wevu
   - "@weapp-vite/*"

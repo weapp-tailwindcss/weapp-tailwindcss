@@ -33,6 +33,34 @@ it.each(consumers)('Mpx 完整插件从 %s 消费同一个 Webpack 模块身份'
   expect(result.stdout).toContain('mpx-webpack-compat-ready')
 })
 
+it('Mpx 开发态仅在当前编译器内缓存，生产态不使用文件系统快照', () => {
+  // 矩阵枚举早于包构建，配置测试隔离插件注册和 Webpack 全局序列化表。
+  const root = path.join(repo, 'demo', 'mpx-tailwindcss-v4')
+  const filename = path.join(root, 'mpx.config.js')
+  const modules = new Map([
+    ['@vue/cli-service', { defineConfig: config => config }],
+    ['weapp-tailwindcss/webpack', { WeappTailwindcss: class {} }],
+    ['weapp-tailwindcss/framework', { resolveMpxPlatform: () => ({ normalized: 'wx' }) }],
+    ['path', path],
+    ['../official-postcss-parity-plugin.cjs', {
+      createOfficialPostcssParityPlugins: () => [],
+      createOfficialPostcssParityPostcssOptions: () => ({}),
+    }],
+    ['webpack/lib/serialization/ObjectMiddleware', { register() {} }],
+  ])
+  const module = { exports: {} }
+  compileFunction(readFileSync(filename, 'utf8'), ['require', 'module', '__dirname'], { filename })(
+    id => modules.get(id),
+    module,
+    root,
+  )
+  for (const mode of ['none', 'development', 'production']) {
+    const config = { mode, plugins: [], cache: { type: 'filesystem' } }
+    module.exports.configureWebpack(config)
+    expect(config.cache).toEqual(mode === 'production' ? false : { type: 'memory', maxGenerations: 1 })
+  }
+})
+
 it('Mpx 入口导出保护兼容真实旧版 Webpack 并传播模块加载错误', () => {
   const project = createRequire(path.join(repo, 'demo', 'mpx-tailwindcss-v4', 'package.json'))
   const plugin = createRequire(project.resolve('@mpxjs/webpack-plugin/package.json'))
@@ -60,8 +88,8 @@ it('Mpx 入口导出保护兼容真实旧版 Webpack 并传播模块加载错误
 })
 
 it('独立 Mpx 模板携带同一兼容补丁与注册', () => {
-  const patch = 'patches/@mpxjs__webpack-plugin@2.11.1.patch'
+  const patch = 'patches/@mpxjs__webpack-plugin@2.11.3.patch'
   const template = path.join(repo, 'templates', 'mpx-tailwindcss-v4')
   expect(readFileSync(path.join(template, patch), 'utf8')).toBe(readFileSync(path.join(repo, patch), 'utf8'))
-  expect(readFileSync(path.join(template, 'pnpm-workspace.yaml'), 'utf8')).toContain(`'@mpxjs/webpack-plugin@2.11.1': ${patch}`)
+  expect(readFileSync(path.join(template, 'pnpm-workspace.yaml'), 'utf8')).toContain(`'@mpxjs/webpack-plugin@2.11.3': ${patch}`)
 })

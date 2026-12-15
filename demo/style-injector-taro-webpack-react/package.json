@@ -42,7 +42,7 @@
     "babel-preset-taro": "catalog:taro4",
     "cross-env": "catalog:crossEnv",
     "postcss": "catalog:postcss85",
-    "react-refresh": "catalog:reactRefresh018",
+    "react-refresh": "catalog:reactRefresh014",
     "tsconfig-paths-webpack-plugin": "catalog:webpackTools",
     "typescript": "catalog:typescript59",
     "weapp-style-injector": "workspace:*",

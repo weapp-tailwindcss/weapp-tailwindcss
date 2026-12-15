@@ -48,8 +48,8 @@ module.exports = defineConfig({
    * 可以将configureWebpack.snap.managedPaths修改为 []
    */
   configureWebpack(config) {
-    // Node 24 + Mpx/Webpack 5 的 filesystem cache 快照 hash 会命中 undefined 输入。
-    config.cache = false
+    // 避免 Node 24 下的文件系统快照问题，开发态只在当前编译器内复用模块。
+    config.cache = config.mode === 'production' ? false : { type: 'memory', maxGenerations: 1 }
     config.plugins.push(
       new WeappTailwindcss({
         appType: 'mpx',

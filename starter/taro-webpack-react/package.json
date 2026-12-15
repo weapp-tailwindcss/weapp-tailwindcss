@@ -40,7 +40,7 @@
     "@types/webpack-env": "catalog:webpackTools",
     "babel-preset-taro": "catalog:taro4",
     "postcss": "catalog:postcss85",
-    "react-refresh": "catalog:reactRefresh018",
+    "react-refresh": "catalog:reactRefresh014",
     "tailwindcss": "catalog:tailwindcss4",
     "tsconfig-paths-webpack-plugin": "catalog:webpackTools",
     "typescript": "catalog:typescript59",

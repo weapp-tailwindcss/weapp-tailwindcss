@@ -20,6 +20,12 @@ const declarations = ['normalizeMatcher', 'externals$1'].map((name) => {
   }
   return source.slice(node.start, node.end)
 })
+const uriSchemeDeclaration = ast.program.body.find(node => node.type === 'VariableDeclaration'
+  && node.declarations.some(declaration => declaration.id.type === 'Identifier' && declaration.id.name === 'URI_SCHEME_RE'))
+if (!uriSchemeDeclaration) {
+  throw new Error('Nitro URI scheme declaration missing: URI_SCHEME_RE')
+}
+declarations.unshift(source.slice(uriSchemeDeclaration.start, uriSchemeDeclaration.end))
 // 执行发行包的真实 resolver；文件有效性由桩提供，跨系统重现 Windows module ID。
 const createExternals = runInNewContext(`${declarations.join('\n')}\nexternals$1`, {
   ...nitroRequire('pathe'),

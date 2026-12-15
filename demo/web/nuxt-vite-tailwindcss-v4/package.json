@@ -13,7 +13,7 @@
     "prebuild": "node ../../../scripts/ensure-weapp-tailwindcss-built.mjs"
   },
   "dependencies": {
-    "nuxt": "4.6.4",
+    "nuxt": "4.7.1",
     "vue": "catalog:vue3"
   },
   "devDependencies": {

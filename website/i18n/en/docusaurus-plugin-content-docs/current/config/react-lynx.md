@@ -28,7 +28,7 @@ All `@property` registrations, descriptors, and variable dependencies are preser
 - [Published core versions](https://www.npmjs.com/package/weapp-tailwindcss); dependency-chain Node.js `^22.18.0 || >=24.11.0`
 - `@lynx-js/rspeedy` `>=0.16.0`
 - Tailwind CSS `4.x`
-- The repository fixture pins Rspeedy `0.19.0`, ReactLynx plugin `0.22.4`, ReactLynx runtime `0.129.4`, Tailwind CSS `4.3.5`, Lynx Engine `4.0.1`, bundle `engineVersion: '3.9'`, and `css-defines` `0.0.18`
+- The repository fixture pins Rspeedy `0.19.3`, ReactLynx plugin `0.22.7`, ReactLynx runtime `0.130.0`, Tailwind CSS `4.3.5`, Lynx Engine `4.0.1`, bundle `engineVersion: '3.9'`, and `css-defines` `0.0.18`
 - ReactLynx + Rspeedy native builds only; Rspeedy Web, non-React Lynx, and React Native are out of scope
 
 ## Minimal configuration
@@ -218,7 +218,7 @@ The example and committed dual-platform baseline use Tailwind CSS `4.3.5`; the c
 
 The previous static baseline used Tailwind CSS `4.3.4`; it remains historical evidence only.
 
-CI defaults to Android API 30 on a Pixel 2 x86_64 runner and iOS 18.5 on an iPhone 16 Pro simulator. The committed native reports come from Android `sdk_phone_x86_64` (Android 11/API 30, x86_64) and `LynxCompatibility` (iPhone 16 Pro, iOS 18.5, arm64), with baseline `verifiedAt` `2026-11-25T07:02:07.027Z` and `catalogHash` `7d848cc03c0faf590a18e5c4e1f15c17738debebde27c81315d94766445e4c9e`. The reports were captured by [PR CI run 45560653557](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/45560653557) at source `bd9c599390e4e44968c214af32f3963cdf8fa075`: Android runtime run `565619da-2eb3-4ef9-8df8-53e97435c9a2` and iOS runtime run `cd5a57b4-fb9f-475b-95a7-e93332ad7466`. Complete original artifacts passed validation, archiving, and replay, and the runtime conclusions were reviewed before refreshing the baseline; this CI evidence does not replace complete local dual-platform acceptance.
+CI defaults to Android API 30 on a Pixel 2 x86_64 runner and iOS 18.5 on an iPhone 16 Pro simulator. The committed native reports come from Android `sdk_phone_x86_64` (Android 11/API 30, x86_64) and `LynxCompatibility` (iPhone 16 Pro, iOS 18.5, arm64), with baseline `verifiedAt` `2026-12-14T14:32:53.799Z` and `catalogHash` `b04e134b446dc0efbf6560381be50c5fd9b921f1f3d77ef44a3223c2c6c60c90`. The reports were captured by [PR CI run 49299752073](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49299752073) at source `b80eb3ca6a2ef6d2e07cefb7bb2d0f5c25942b0b`: Android runtime run `cb41f008-eb0a-47e2-8303-20912c4dc10d` and iOS runtime run `5682ca56-d1b7-4a35-8d0f-b0f587fc8033`. Complete original artifacts passed validation, archiving, and replay, and the runtime conclusions were reviewed before refreshing the baseline; this CI evidence does not replace complete local dual-platform acceptance.
 
 `--capture-only` captures screenshots/video only after an explicit bundle and target device are supplied. It does not write a native support report or update the committed baseline.
 

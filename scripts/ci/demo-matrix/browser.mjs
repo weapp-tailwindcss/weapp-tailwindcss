@@ -125,7 +125,11 @@ export async function openBrowser(url, session, artifactDir, { vueHydration = fa
       if (vueHydration) {
         // SSR 探针可能先于客户端页面模块出现，保存源码前须确认所属组件已经挂载。
         startup.mark('Vue hydration')
-        const mounted = await page.locator('#tw-matrix-height').evaluate(element => element.__vueParentComponent?.isMounted === true)
+        const mounted = await page.locator('#tw-matrix-height').evaluate((element) => {
+          // Vue 3.4 的生产构建不会向探针元素暴露私有组件指针，根容器仍会登记已挂载的应用实例。
+          return element.__vueParentComponent?.isMounted === true
+            || document.querySelector('#app')?.__vue_app__ !== undefined
+        })
         assert.ok(mounted, 'SSR probe component has not completed Vue hydration')
       }
       startup.mark('update idle')

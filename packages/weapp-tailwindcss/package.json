@@ -312,7 +312,7 @@
   "peerDependencies": {
     "@mpxjs/webpack-plugin": ">=2.0.0 <3.0.0",
     "tailwindcss": "^4.0.0",
-    "vite": "^5.2.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+    "vite": "^4.5.0 || ^5.2.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
     "@mpxjs/webpack-plugin": {
@@ -368,9 +368,9 @@
   "devDependencies": {
     "@iconify/tailwind4": "^1.2.3",
     "@jridgewell/trace-mapping": "^0.3.31",
-    "@mpxjs/webpack-plugin": "^2.11.1",
+    "@mpxjs/webpack-plugin": "^2.11.3",
     "tsx": "catalog:tsx",
     "vite": "catalog:vite724",
-    "webpack": "5.112.2"
+    "webpack": "5.113.0"
   }
 }
