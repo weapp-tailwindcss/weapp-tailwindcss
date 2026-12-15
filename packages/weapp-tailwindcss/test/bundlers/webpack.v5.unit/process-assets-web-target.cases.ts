@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { readFile, rm } from 'node:fs/promises'
 import { setupWebpackV5UnitTest, FakeConcatSource, createAssetsFromStore, createContext, createCompilerContextMock, getWebpackLoaderRuntime, isCssImportRewriteLoader, mkdir, mkdtemp, os, path, testState, WeappTailwindcss, writeFile } from './shared'
+import { createHookHarness } from './v5-assets.hook-harness'
 
 async function runFinalWebCssAssetRegenerationCase(options: {
   assetCss: string[]
@@ -126,6 +127,45 @@ async function runFinalWebCssAssetRegenerationCase(options: {
 
 describe('bundlers/webpack WeappTailwindcss / process assets web target', () => {
   setupWebpackV5UnitTest()
+
+  it.each(['/print.css', 'C:\\print.css', 'D:\\assets\\print.css', './print.css'])('保留独立 Web 入口 %s 的普通 CSS 和原始 Source，不继承另一入口的 Tailwind 样式', async (plain) => {
+    const context = createContext({ generator: { target: 'web' } })
+    const root = context.tailwindcssBasedir!
+    const theme = path.resolve(root, 'palette.css')
+    const directives = '@import "tailwindcss" source(none); @source inline("flex");'
+    context.tailwindRuntime.options = {
+      projectRoot: root,
+      tailwindcss: {
+        v4: { cssSources: [{ file: theme, css: directives, base: root }] },
+      },
+    }
+    const userCss = '.paper{color:black}'
+    const harness = createHookHarness({
+      context,
+      assetStore: { 'a.css': directives, 'b.css': userCss },
+      chunks: [
+        { id: 'a', files: ['a.css'], hasRuntime: () => true, resource: theme },
+        { id: 'b', files: ['b.css'], hasRuntime: () => true, resource: plain },
+      ],
+      chunkGraph: {
+        getChunkModulesIterable: ({ resource }: { resource: string }) => [{ resource, context: root }],
+      },
+      hookOptions: {
+        getWebpackCssSources: () => [[theme, { css: directives }]],
+      },
+    })
+
+    await harness.processAssets()
+
+    expect(harness.assetStore['a.css']).toContain('.flex')
+    expect(harness.assetStore['b.css']).toBe(userCss)
+    expect(harness.compilation.updateAsset.mock.calls.map(([file]) => file)).not.toContain('b.css')
+
+    harness.assetStore['b.css'] = '@import "tailwindcss" source(none); @source inline("grid");'
+    await harness.processAssets()
+    expect(harness.assetStore['b.css']).toContain('.grid')
+  })
+
   it('skips html and js transforms and preserves final css for web generator target', async () => {
     testState.currentContext = createContext({
       generator: {

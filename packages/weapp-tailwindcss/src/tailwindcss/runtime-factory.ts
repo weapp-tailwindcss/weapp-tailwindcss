@@ -5,11 +5,12 @@ import type {
   TailwindcssExtractResult,
   TailwindCssRuntimeOptions,
 } from './runtime-types'
-import type { TailwindcssRuntimeLike } from '@/types'
+import type { TailwindV4ResolvedSource } from './v4-engine'
+import type { TailwindcssRuntimeLike, TailwindcssRuntimeSourceMetadata } from '@/types'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import process from 'node:process'
-import { extractProjectCandidatesWithPositions, resolveValidTailwindV4Candidates } from '@weapp-tailwindcss/engine'
+import { extractProjectCandidatesWithPositions, resolveValidTailwindV4Candidates, scanProjectCandidates } from '@weapp-tailwindcss/engine'
 import { logger } from '@weapp-tailwindcss/logger'
 import { collectRuntimeApplyCandidates } from '@weapp-tailwindcss/postcss/transform'
 import { defuOverrideArray } from '@weapp-tailwindcss/shared'
@@ -150,6 +151,7 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
   const packageInfo = createPackageInfo(tailwindOptions)
   const majorVersion = resolveMajorVersion(tailwindOptions, packageInfo)
   let classSetCache: Set<string> | undefined
+  let sourceMetadata: TailwindcssRuntimeSourceMetadata = { files: [], sources: [] }
   let runtime: TailwindcssRuntimeLike
 
   function applyClassSetFilter(classSet: Set<string>) {
@@ -159,23 +161,32 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
     return new Set([...classSet].filter(className => options.filter?.(className) !== false))
   }
 
+  function scanOptions(source: TailwindV4ResolvedSource) {
+    return {
+      base: source.base,
+      baseFallbacks: source.baseFallbacks,
+      css: source.css,
+      cwd: source.projectRoot,
+      ...(source.sources === undefined ? {} : { sources: source.sources }),
+    }
+  }
+
   async function collectClassSet() {
-    const report = await collectContentTokens()
-    const rawCandidates = new Set((report.entries as Array<{ rawCandidate?: string } | string>).map((entry) => {
-      return typeof entry === 'string' ? entry : entry.rawCandidate
-    }).filter((entry): entry is string => typeof entry === 'string' && entry.length > 0))
     const source = resolveCssMacroTailwindV4Source(await resolveTailwindV4SourceFromRuntime(runtime))
     const bareArbitraryValues = resolveRuntimeBareArbitraryValues(runtime.options)
+    const candidateOptions = bareArbitraryValues === undefined ? {} : { bareArbitraryValues }
+    const report = await scanProjectCandidates({ ...scanOptions(source), ...candidateOptions })
+    sourceMetadata = { files: report.files, sources: report.sources }
     const designSystem = await loadTailwindV4DesignSystem(source)
-    const candidates = new Set(resolveValidTailwindV4Candidates(designSystem, rawCandidates, {
-      ...(bareArbitraryValues === undefined ? {} : { bareArbitraryValues }),
-    }))
-    await collectTailwindV4CssCandidates(candidates)
+    const candidates = resolveValidTailwindV4Candidates(designSystem, report.candidates, candidateOptions)
+    collectTailwindV4CssCandidates(candidates, source)
     return applyClassSetFilter(candidates)
   }
 
-  async function collectTailwindV4CssCandidates(candidates: Set<string>) {
-    const source = resolveCssMacroTailwindV4Source(await resolveTailwindV4SourceFromRuntime(runtime))
+  function collectTailwindV4CssCandidates(
+    candidates: Set<string>,
+    source: TailwindV4ResolvedSource,
+  ) {
     const cssList = [
       source.css,
       ...(source.cssSources ?? []).map(cssSource => cssSource.css).filter((css): css is string => typeof css === 'string'),
@@ -189,13 +200,7 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
 
   async function collectContentTokens(): Promise<TailwindContentTokenReport> {
     const source = resolveCssMacroTailwindV4Source(await resolveTailwindV4SourceFromRuntime(runtime))
-    const report = await extractProjectCandidatesWithPositions({
-      base: source.base,
-      baseFallbacks: source.baseFallbacks,
-      css: source.css,
-      cwd: source.projectRoot,
-      ...(source.sources === undefined ? {} : { sources: source.sources }),
-    })
+    const report = await extractProjectCandidatesWithPositions(scanOptions(source))
     return {
       entries: report.entries,
       filesScanned: report.filesScanned,
@@ -226,6 +231,12 @@ function createEngineTailwindcssRuntime(options: TailwindCssRuntimeOptions): Tai
     packageInfo,
     majorVersion,
     options,
+    collectSourceMetadata() {
+      return {
+        files: [...sourceMetadata.files],
+        sources: sourceMetadata.sources.map(item => ({ ...item })),
+      }
+    },
     async getClassSet() {
       return (await extract({ write: false })).classSet
     },

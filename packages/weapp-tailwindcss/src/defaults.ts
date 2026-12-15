@@ -1,5 +1,5 @@
 import type { CssPreflightOptions, UserDefinedOptions } from './types'
-import { isAllowedClassName, MappingChars2String } from '@weapp-tailwindcss/escape'
+import { MappingChars2String } from '@weapp-tailwindcss/escape'
 import { DEFAULT_PARSE_CACHE_MAX_ENTRIES, DEFAULT_PARSE_CACHE_MAX_SOURCE_LENGTH } from './js/babel/cache-options'
 import { defaultJsPreserveClass } from './js/default-preserve'
 import { noop } from './utils'
@@ -122,11 +122,7 @@ export function getDefaultOptions(): UserDefinedOptions {
     rewriteCssImports: false,
     generator: {},
     cssSourceTrace: false,
-    tailwindcssRuntimeOptions: {
-      filter(className: string) {
-        return !isAllowedClassName(className)
-      },
-    },
+    tailwindcssRuntimeOptions: {},
     logLevel: 'info',
   }
 }

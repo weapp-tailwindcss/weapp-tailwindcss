@@ -47,7 +47,7 @@ interface ResolveWebpackSourceCandidateCacheOptions {
 
 interface ResolvedScanFileSnapshot {
   meta: CachedScanFileMeta
-  source: string
+  source?: string | undefined
 }
 
 const WEBPACK_SOURCE_CANDIDATE_SCAN_CACHE_MAX = 2
@@ -130,24 +130,14 @@ function compactSnapshot(snapshot: SourceCandidateCollectorSnapshot): SourceCand
 }
 
 function normalizeChangedFiles(changedFiles: Iterable<string> | undefined) {
-  return new Set(
-    [...(changedFiles ?? [])]
-      .map(file => resolveSourceScanPath(file)),
-  )
+  return changedFiles === undefined
+    ? undefined
+    : new Set([...changedFiles].map(file => resolveSourceScanPath(file)))
 }
 
-async function resolveScanFileSnapshot(file: string): Promise<ResolvedScanFileSnapshot | undefined> {
+async function resolveScanFileStats(file: string) {
   try {
-    const stats = await stat(file)
-    const source = await readSourceCandidateFile(file)
-    return {
-      meta: {
-        contentHash: md5Hash(source),
-        mtimeMs: stats.mtimeMs,
-        size: stats.size,
-      },
-      source,
-    }
+    return await stat(file)
   }
   catch (error) {
     const code = typeof error === 'object' && error !== null && 'code' in error
@@ -158,6 +148,52 @@ async function resolveScanFileSnapshot(file: string): Promise<ResolvedScanFileSn
     }
     throw error
   }
+}
+
+async function resolveScanFileSnapshot(
+  file: string,
+  resolvedStats?: Awaited<ReturnType<typeof stat>>,
+): Promise<ResolvedScanFileSnapshot | undefined> {
+  const stats = resolvedStats ?? await resolveScanFileStats(file)
+  if (!stats) {
+    return undefined
+  }
+  const source = await readSourceCandidateFile(file)
+  return {
+    meta: {
+      contentHash: md5Hash(source),
+      mtimeMs: stats.mtimeMs,
+      size: stats.size,
+    },
+    source,
+  }
+}
+
+/*
+ * 当 webpack 明确提供本轮变更文件集合时，未变文件可通过元数据命中缓存。
+ * 未提供集合时仍读取内容并校验 hash，以发现 mtime 和 size 未变化的编辑。
+ */
+async function resolveChangedScanFileSnapshot(
+  file: string,
+  previousMeta: CachedScanFileMeta | undefined,
+  changedFiles: Set<string> | undefined,
+): Promise<ResolvedScanFileSnapshot | undefined> {
+  const stats = await resolveScanFileStats(file)
+  if (!stats) {
+    return undefined
+  }
+  if (
+    changedFiles !== undefined
+    && previousMeta
+    && !changedFiles.has(file)
+    && previousMeta.mtimeMs === stats.mtimeMs
+    && previousMeta.size === stats.size
+  ) {
+    return {
+      meta: previousMeta,
+    }
+  }
+  return resolveScanFileSnapshot(file, stats)
 }
 
 function isSameFileMeta(left: CachedScanFileMeta | undefined, right: CachedScanFileMeta | undefined) {
@@ -187,7 +223,7 @@ async function syncChangedScanFiles(
   collector: SourceCandidateStore,
   files: Map<string, CachedScanFileMeta>,
   scanFiles: Set<string>,
-  changedFiles: Set<string>,
+  changedFiles: Set<string> | undefined,
 ) {
   for (const file of files.keys()) {
     if (scanFiles.has(file)) {
@@ -198,14 +234,21 @@ async function syncChangedScanFiles(
   }
 
   await forEachSourceCandidateFile(scanFiles, async (file) => {
-    const nextSnapshot = await resolveScanFileSnapshot(file)
+    const previousMeta = files.get(file)
+    const nextSnapshot = await resolveChangedScanFileSnapshot(file, previousMeta, changedFiles)
     if (!nextSnapshot) {
       collector.remove(file)
       files.delete(file)
       return
     }
-    const previousMeta = files.get(file)
-    if (previousMeta && isSameFileMeta(previousMeta, nextSnapshot.meta) && !changedFiles.has(file)) {
+    if (nextSnapshot.source === undefined) {
+      return
+    }
+    if (
+      previousMeta
+      && isSameFileMeta(previousMeta, nextSnapshot.meta)
+      && (changedFiles === undefined || !changedFiles.has(file))
+    ) {
       return
     }
     await collector.sync(file, nextSnapshot.source)
@@ -260,6 +303,9 @@ export function createWebpackSourceCandidateScanCache() {
     await forEachSourceCandidateFile(scanFiles, async (file) => {
       const nextSnapshot = await resolveScanFileSnapshot(file)
       if (!nextSnapshot) {
+        return
+      }
+      if (nextSnapshot.source === undefined) {
         return
       }
       await collector.sync(file, nextSnapshot.source)

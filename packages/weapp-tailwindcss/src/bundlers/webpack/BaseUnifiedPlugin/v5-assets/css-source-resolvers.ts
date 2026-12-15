@@ -1,14 +1,14 @@
+import type { sources } from 'webpack'
 import type { SetupWebpackV5ProcessAssetsHookOptions } from './helpers'
 import type { WebpackCssHandlerOptions } from './pipeline-helpers'
 import path from 'node:path'
 import { collectCssTokenSourcePaths } from '@weapp-tailwindcss/postcss/transform'
 import { normalizeStyleHandlerMajorVersion } from '@/context/style-options'
 import { resolveTailwindcssOptions } from '@/tailwindcss/runtime-options'
-import { hasTailwindApplyDirective, hasTailwindRootDirectives } from '../../../../generation/directives'
-import { hasTailwindGeneratedCss, hasTailwindGeneratedCssMarkers, hasTailwindSourceDirectives } from '../../../../generation/index'
 import { scoreTailwindV4CssSourceFileMatch } from '../../../../generation/source-resolver/matching'
+import { hasBundlerGeneratedCssMarker } from '../../../shared/generated-css-marker'
 import { inferWebpackMainCssFiles, resolveSingleActiveWebpackCssResource } from '../shared'
-import { createWebpackGeneratorCssSource, isSameWebpackCssSourceScope, isWebpackCssSourceRepresentedInAsset, removeWebpackGeneratorNonTailwindImports } from './pipeline-helpers'
+import { createWebpackGeneratorCssSource, hasWebpackTailwindSourceDirectives, isSameWebpackCssSourceScope, isWebpackCssSourceRepresentedInAsset, removeWebpackGeneratorNonTailwindImports } from './pipeline-helpers'
 
 function normalizeWebpackCssSourceRef(file: string) {
   return file.replaceAll('\\', '/')
@@ -95,6 +95,7 @@ export function createWebpackCssSourceResolvers(options: {
   directCssAssetResources: ReadonlyMap<string, ReadonlySet<string>>
   cssHandlerOptionsCache: Map<string, WebpackCssHandlerOptions>
   cssSources: Map<string, { css: string | undefined, processed?: boolean | undefined }>
+  generatedCssSources: ReadonlyMap<string, unknown>
   cssUserHandlerOptionsCache: Map<string, WebpackCssHandlerOptions>
   groupedCssEntriesLength: number
   singleCssAssetFile?: string | undefined
@@ -112,6 +113,7 @@ export function createWebpackCssSourceResolvers(options: {
     directCssAssetResources,
     cssHandlerOptionsCache,
     cssSources,
+    generatedCssSources,
     cssUserHandlerOptionsCache,
     groupedCssEntriesLength,
     singleCssAssetFile,
@@ -135,6 +137,22 @@ export function createWebpackCssSourceResolvers(options: {
     return [...new Set(entries)]
   })()
   const configuredMainCssEntryFiles = configuredCssEntryFiles.slice(0, 1)
+  const hasActiveWebTailwindEntry = isWebGeneratorTarget && groupedCssEntriesLength > 1
+    && [...cssSources].some(([file, source]) => activeWebpackAssetResourceFiles.has(file)
+      && (generatedCssSources.has(file) || hasWebpackTailwindSourceDirectives(source.css)))
+  // 多个 Web 入口都可能是主 chunk。只有构建图明确绑定到独立普通样式时才跳过共享生成器。
+  const isIndependentPlainWebCssAsset = (file: string, source: Pick<sources.Source, 'source'>) => {
+    const resources = directCssAssetResources.get(file)
+    if (!hasActiveWebTailwindEntry || resources?.size !== 1) {
+      return false
+    }
+    const sourceFile = resolveSingleActiveWebpackCssResource(resources, activeWebpackAssetResourceFiles)
+    if (sourceFile === undefined || configuredCssEntryFiles.includes(sourceFile) || cssSources.has(sourceFile) || generatedCssSources.has(sourceFile)) {
+      return false
+    }
+    const css = source.source().toString()
+    return !hasBundlerGeneratedCssMarker(css) && !hasWebpackTailwindSourceDirectives(css)
+  }
   const scoreCssSourceOutputMatch = (file: string, sourceFile: string) => scoreTailwindV4CssSourceFileMatch(file, sourceFile, {
     outputRoot: outputDir,
     projectRoot: compilerOptions.tailwindcssBasedir,
@@ -236,17 +254,7 @@ export function createWebpackCssSourceResolvers(options: {
       activeWebpackCssSourceFiles.add(sourceFile!)
       return sourceFile
     }
-    const tailwindSourceMatches = resourceMatches.filter((sourceFile) => {
-      const sourceCss = cssSources.get(sourceFile)?.css
-      return sourceCss
-        && (
-          hasTailwindRootDirectives(sourceCss, { importFallback: true })
-          || hasTailwindSourceDirectives(sourceCss, { importFallback: true })
-          || hasTailwindApplyDirective(sourceCss)
-          || hasTailwindGeneratedCss(sourceCss)
-          || hasTailwindGeneratedCssMarkers(sourceCss)
-        )
-    })
+    const tailwindSourceMatches = resourceMatches.filter(sourceFile => hasWebpackTailwindSourceDirectives(cssSources.get(sourceFile)?.css))
     if (tailwindSourceMatches.length === 1) {
       const sourceFile = tailwindSourceMatches[0]
       activeWebpackCssSourceFiles.add(sourceFile!)
@@ -396,6 +404,7 @@ export function createWebpackCssSourceResolvers(options: {
     getCssHandlerOptions,
     getCssUserHandlerOptions,
     hasConfiguredTailwindV4SourceRoots,
+    isIndependentPlainWebCssAsset,
     isSameWebpackSourceScope,
     resolveWebpackCssSourceFile,
   }

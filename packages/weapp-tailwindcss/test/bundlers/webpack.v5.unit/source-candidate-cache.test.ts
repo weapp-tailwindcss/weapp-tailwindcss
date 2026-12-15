@@ -4,11 +4,13 @@ import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createWebpackSourceCandidateScanCache } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/source-candidate-cache'
 import { createSourceCandidateCollector } from '@/project-sources/candidates'
+import * as sourceCandidateFileIo from '@/project-sources/candidates/file-io'
 
 describe('bundlers/webpack source candidate scan cache', () => {
   const createdDirs: string[] = []
 
   afterEach(async () => {
+    vi.restoreAllMocks()
     await Promise.all(createdDirs.map(dir => rm(dir, { recursive: true, force: true })))
     createdDirs.length = 0
   })
@@ -144,6 +146,41 @@ describe('bundlers/webpack source candidate scan cache', () => {
 
     expect(secondSync).toHaveBeenCalledWith(pageA, 'export const a = "bg-[#111111]"')
     expect(second.getSourceCandidatesForEntries(sourceScan.entries)).toEqual(new Set(['bg-[#111111]', 'w-2']))
+  })
+
+  it('skips reading unchanged files when webpack reports the changed set', async () => {
+    const { pageA, pageB, root } = await createFixture()
+    const cache = createWebpackSourceCandidateScanCache()
+    const sourceScan = {
+      entries: [{ base: path.join(root, 'src'), negated: false, pattern: '**/*.tsx' }],
+      explicit: true,
+    }
+
+    await cache.resolve({
+      collector: createSourceCandidateCollector(),
+      outDir: path.join(root, 'dist'),
+      root,
+      sourceScan,
+      watchMode: true,
+    })
+
+    await writeFile(pageA, 'export const a = "w-3"', 'utf8')
+    const readSourceCandidateFile = vi.spyOn(sourceCandidateFileIo, 'readSourceCandidateFile')
+    const secondCollector = createSourceCandidateCollector()
+    const secondSync = vi.spyOn(secondCollector, 'sync')
+    const second = await cache.resolve({
+      changedFiles: [pageA],
+      collector: secondCollector,
+      outDir: path.join(root, 'dist'),
+      root,
+      sourceScan,
+      watchMode: true,
+    })
+
+    expect(secondSync).toHaveBeenCalledWith(pageA, 'export const a = "w-3"')
+    expect(secondSync).not.toHaveBeenCalledWith(pageB, expect.any(String))
+    expect(readSourceCandidateFile).toHaveBeenCalledTimes(1)
+    expect(second.getSourceCandidatesForEntries(sourceScan.entries)).toEqual(new Set(['w-2', 'w-3']))
   })
 
   it('syncs same-size source updates even when file timestamps are unchanged', async () => {

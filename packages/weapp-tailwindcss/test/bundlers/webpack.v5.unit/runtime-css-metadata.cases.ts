@@ -63,6 +63,49 @@ describe('bundlers/webpack WeappTailwindcss / runtime css metadata', () => {
     ])
   })
 
+  it('uses scan metadata from the class-set extraction without rescanning source files', async () => {
+    testState.currentContext.tailwindRuntime.options = {
+      tailwindcss: {
+        config: '/workspace/tailwind.config.ts',
+        v4: { cssEntries: ['/workspace/src/app.css'] },
+      },
+    } as any
+    testState.currentContext.tailwindRuntime.collectSourceMetadata = vi.fn(() => ({
+      files: ['/workspace/src/pages/home.wxml'],
+      sources: [
+        { base: '/workspace', pattern: 'src/pages/**/*.wxml', negated: false },
+        { base: '/workspace', pattern: 'dist/**/*', negated: true },
+      ],
+    }))
+    testState.currentContext.tailwindRuntime.collectContentTokens = vi.fn(async () => ({
+      entries: [],
+      sources: [],
+    }))
+    const { compiler, getLoaderHandler } = createCompilerWithLoaderTracking()
+    const plugin = new WeappTailwindcss()
+    plugin.apply(compiler as any)
+
+    const module: LoaderModule = {
+      resource: '/workspace/src/app.css',
+      loaders: [{ loader: '/path/postcss-loader.js' }],
+    }
+    getLoaderHandler()?.({}, module)
+
+    const classSetLoaderEntry = module.loaders.find(entry => entry.loader === testState.currentContext.runtimeLoaderPath)
+    const loaderRuntime = getWebpackLoaderRuntime(classSetLoaderEntry?.options?.weappTailwindcssRuntimeKey)
+    await loaderRuntime?.classSet?.getClassSet?.()
+
+    expect(testState.currentContext.tailwindRuntime.collectSourceMetadata).toHaveBeenCalledTimes(1)
+    expect(testState.currentContext.tailwindRuntime.collectContentTokens).not.toHaveBeenCalled()
+    const dependencies = loaderRuntime?.classSet?.getWatchDependencies?.()
+    expect([...dependencies.files]).toEqual([
+      '/workspace/tailwind.config.ts',
+      '/workspace/src/app.css',
+      '/workspace/src/pages/home.wxml',
+    ])
+    expect([...dependencies.contexts]).toEqual([path.resolve('/workspace/src/pages')])
+  })
+
   it('reuses webpack runtime metadata across unrelated watch compilations', async () => {
     testState.currentContext.tailwindRuntime.majorVersion = 4
     testState.currentContext.tailwindRuntime.getClassSet = vi.fn(async () => new Set(['w-[2px]']))

@@ -59,6 +59,13 @@ describe('tailwindcss runtime class set collection', () => {
     expect(runtime.getClassSetSync).not.toHaveBeenCalled()
   })
 
+  it('does not rescan an empty set already cached by the current extraction', async () => {
+    const empty = new Set<string>()
+    const runtime = createMockRuntime({ syncSet: empty, extractedSet: empty })
+    expect(await collectRuntimeClassSet(runtime, { force: true })).toBe(empty)
+    expect(runtime.getClassSet).not.toHaveBeenCalled()
+  })
+
   it('falls back when force collecting v4 returns an empty extract result', async () => {
     const syncSet = new Set(['bg-[length:200rpx_100rpx]'])
     const extractedSet = new Set<string>()

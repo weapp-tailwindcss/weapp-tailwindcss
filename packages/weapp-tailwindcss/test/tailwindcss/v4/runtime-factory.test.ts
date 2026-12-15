@@ -692,6 +692,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
       majorVersion: 4,
       options: {} as any,
       getClassSet: vi.fn(async () => new Set(['a'])),
+      collectSourceMetadata: () => ({ files: ['a.ts', 'common.ts'], sources: [] }),
       getClassSetSync: vi.fn(() => new Set(['a'])),
       extract: vi.fn(async () => ({
         classList: ['a'],
@@ -704,6 +705,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
       majorVersion: 4,
       options: {} as any,
       getClassSet: vi.fn(async () => new Set(['b'])),
+      collectSourceMetadata: () => ({ files: ['b.ts', 'common.ts'], sources: [{ base: 'b', pattern: '*.ts', negated: false }] }),
       getClassSetSync: vi.fn(() => undefined),
       extract: vi.fn(async () => ({
         classList: ['b'],
@@ -717,6 +719,10 @@ describe('tailwindcss/v4/runtime helpers', () => {
 
     expect([...await merged.getClassSet()]).toEqual(['a', 'b'])
     expect(merged.getClassSetSync?.()).toEqual(new Set(['a']))
+    expect(merged.collectSourceMetadata?.()).toEqual({
+      files: ['a.ts', 'common.ts', 'b.ts'],
+      sources: [{ base: 'b', pattern: '*.ts', negated: false }],
+    })
 
     const extracted = await merged.extract({})
     expect(extracted.filename).toBe('a.css')
