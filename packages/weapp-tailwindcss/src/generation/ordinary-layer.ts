@@ -2,10 +2,11 @@ import { hasTailwindApplyDirective, hasTailwindRootDirectives, hasTailwindSource
 import { hasTailwindGeneratedCss, hasTailwindGeneratedCssMarkers } from './markers'
 
 /**
- * 只含普通 CSS `@layer` 的样式。它不是 Tailwind 生成源，不能借共享入口再编译整仓。
+ * 确认真实的普通 CSS 图层，由原资产处理自身样式。
  */
 export function isOrdinaryCssLayerSource(source: string) {
   return /(?:^|[^\w-])@layer\b/.test(source)
+    && hasTailwindSourceDirectives(source, { importFallback: true })
     && !hasTailwindApplyDirective(source)
     && !hasTailwindRootDirectives(source, { importFallback: true })
     && !hasTailwindSourceDirectives(source, { ignoreLayer: true, importFallback: true })

@@ -6,6 +6,7 @@ regressions:
   - packages/postcss/test/directive-source-analysis-cache.test.ts
   - packages/weapp-tailwindcss/test/bundlers/vite-sfc-style-source.unit.test.ts
   - packages/weapp-tailwindcss/test/bundlers/vite-skyline-finalize.test.ts
+  - packages/weapp-tailwindcss/test/generation/ordinary-layer-generator.test.ts
   - e2e/apps-generator-mode-compare.test.ts
 verification:
   - claim: 普通命名 CSS 图层不再建立 Tailwind 生成所有权，Tailwind 入口和 @apply 仍被识别。
@@ -47,6 +48,20 @@ uni-app H5 框架 CSS 含有标准 CSS 命名图层，例如 `@layer uni-field-s
 - uni-app H5 构建通过。`web` 与 `web-compact` 的 CSS 输出基线已更新并在 `--update=none` 模式复验。
 - PostCSS 与 `weapp-tailwindcss` 包构建、`pnpm agents:check`、`pnpm release status` 和改动文件 ESLint 检查通过。
 - PR 最新提交的 GitHub Actions 尚待验证，因此本记录保持 `partial`。合并前必须以最新 head 确认所有必需检查通过。
+
+## 普通图层与生成回退的后续排查
+
+`9c7f7f08cb69e9cfb1a15ff28067dea71a9e6c3b` 的正式 Benchmark 在 Taro Webpack 和 weapp-vite 的 HMR RSS 指标失败，独立反向复测仍失败。输入诊断的操作次数相同，尚不能据此解释内存差异。没有调整性能阈值，也没有把诊断工作流当作正式门禁。
+
+后续提交 `93db34bf60958da083426f0921856fd4b82eb38d` 阻止普通图层借用共享 Tailwind 入口启动生成，并保留资产隔离。该提交的正式性能结果仍待确认。审查时发现其普通图层判断仅按文本匹配，会把注释、`content` 和自定义属性字符串中的 `@layer` 当作真实图层，进而压过显式生成决策。三个持久回归均在修复前失败。修复复用共享 PostCSS 指令分析确认真实 at-rule，正则只用于排除不含图层文本的输入。
+
+本地在 macOS arm64、Node 24.22.3、pnpm 12.29.0 环境中，以该提交加上述修复验证生成、Webpack、Vite 归属和资产收尾，共 419 项通过。另有 Vite 插件、HMR、生成所有权和 watch 会话 268 项通过，核心包构建通过。uni-app 与 Taro Webpack Vue3 的 `web`、`web-compact` 基线按以下命令复验通过，产物无变更。
+
+```sh
+CI=1 E2E_PROJECT_FILTER='^(uni-app-vite-tailwindcss-v4|taro-webpack-vue3-tailwindcss-v4)$' E2E_GENERATOR_PLATFORM_FILTER='^(web|web-compact)$' pnpm exec vitest run -c ./e2e/vitest.e2e.config.ts e2e/apps-generator-mode-compare.test.ts --update=none --coverage.enabled=false
+```
+
+这些结果不代表正式性能门禁已经通过。原始日志归档在任务的 private-validation 目录。`pnpm agents:check` 通过，发布范围检查曾遇到 npm registry 的 TLS 握手中断，需要重试确认。
 
 ## 适用边界
 
