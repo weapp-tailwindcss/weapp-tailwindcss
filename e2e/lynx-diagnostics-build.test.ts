@@ -80,8 +80,9 @@ describe('正式 Rspeedy hook 的业务诊断', () => {
     expect(Boolean(failure)).toBe(strict)
     const report = reports.find(item => item.evidence?.outputName === 'main.lynx.bundle')!
     expect(report).toBeTruthy()
-    const builderRequire = createRequire(exampleRequire.resolve('@lynx-js/react-rsbuild-plugin/package.json'))
-    const templateRequire = createRequire(builderRequire.resolve('@lynx-js/template-webpack-plugin/package.json'))
+    const rspeedyRequire = createRequire(exampleRequire.resolve('@lynx-js/rspeedy/package.json'))
+    const rsbuildRequire = createRequire(rspeedyRequire.resolve('@lynx-js/rsbuild-plugin/package.json'))
+    const templateRequire = createRequire(rsbuildRequire.resolve('@lynx-js/template-webpack-plugin/package.json'))
     const encoder = JSON.parse(readFileSync(templateRequire.resolve('@lynx-js/tasm/package.json'), 'utf8'))
     expect(report.versions).toMatchObject({ encoder: encoder.version, engine: 'unknown', targetSdk: '3.9' })
     expect(report.versionEvidence.encoder).toContain('@lynx-js/tasm')
