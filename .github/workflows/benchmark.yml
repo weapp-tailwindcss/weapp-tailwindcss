@@ -1,4 +1,4 @@
-name: PR1387 Identical Source Diagnostic
+name: PR1387 Repeated Memory Diagnostic
 
 on:
   workflow_dispatch:
@@ -12,17 +12,17 @@ concurrency:
 
 jobs:
   identical-source:
-    name: PR1387 identical source pair ${{ matrix.pair }}
+    name: PR1387 base-current pair ${{ matrix.pair }}
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        pair: [1, 2, 3]
+        pair: [1, 2, 3, 4, 5]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       CI: '1'
-      BASE_SHA: a46d6214b9fa4277bc8f3944064827ca762e3aa5
+      BASE_SHA: b0810018f1884a41c50dc9b99e9501a9ea7b8b1c
       CURRENT_SHA: a46d6214b9fa4277bc8f3944064827ca762e3aa5
       WEAPP_TW_BENCH_GC_DIAGNOSTICS: '0'
     steps:
@@ -58,7 +58,7 @@ jobs:
       - name: Install controller dependencies
         working-directory: measured
         run: pnpm install --frozen-lockfile
-      - name: Compare identical frozen source without instrumentation
+      - name: Compare frozen source pair without instrumentation
         working-directory: measured
         run: |
           mkdir -p "$GITHUB_WORKSPACE/result"
@@ -68,7 +68,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: pr1387-identical-source-${{ matrix.pair }}
+          name: pr1387-base-current-${{ matrix.pair }}
           path: result/**
           if-no-files-found: error
           retention-days: 14
