@@ -172,7 +172,7 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           ? undefined
           : new Set([...changedFiles].map(file => path.resolve(file)))
         const recordedChanges = getCompilationChangeRecord?.()
-        const compilationChanges = recordedChanges?.changes ?? createCompilationDependencyChanges(watchChangedFiles)
+        const compilationChanges = recordedChanges?.changes ?? createCompilationDependencyChanges(watchChangedFiles ?? [])
         const affectedCompilationScopes = recordedChanges?.affectedScopes ?? recordCompilationDependencyChanges(runtimeState, compilationChanges)
         const getCompilationDependencyRevision = (scopeId: string) => getCompilationScopeDependencyRevision(runtimeState, scopeId)
         const taskConcurrency = watchMode ? resolveTaskConcurrency(1) : undefined
