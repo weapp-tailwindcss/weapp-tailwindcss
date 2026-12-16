@@ -48,13 +48,13 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: nightly-publication-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/nightly-publication
-      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         if: matrix.image == ''
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: matrix.image == ''
         with:
           node-version: 24
@@ -72,7 +72,7 @@ jobs:
           -v "$RUNNER_TEMP:/evidence" -e RUNNER_TEMP=/evidence
           -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e NIGHTLY_EXPECTED_SUFFIX -e CI=true -e LEFTHOOK=0
           "${{ matrix.image }}" sh scripts/release-nightly/consumer-linux.sh install
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: matrix.image == ''
         with:
           node-version: 22.18.0
@@ -86,7 +86,7 @@ jobs:
           -v "$RUNNER_TEMP:/evidence" -e RUNNER_TEMP=/evidence
           -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e NIGHTLY_EXPECTED_SUFFIX -e CI=true -e LEFTHOOK=0
           node:22.18.0-alpine node scripts/release-nightly/consumer.mjs
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: matrix.image == ''
         with:
           node-version: 20.19.0

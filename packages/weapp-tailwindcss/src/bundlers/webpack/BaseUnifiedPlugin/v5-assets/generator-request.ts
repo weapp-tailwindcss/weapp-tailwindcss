@@ -6,6 +6,11 @@ import { normalizeWebpackGeneratorCssSources } from './pipeline-helpers/sources'
 
 type WebpackGeneratorSourceOptions = Partial<Pick<InternalUserDefinedOptions, 'cssEntries' | 'tailwindcss'>>
 type WebpackGeneratorStyleHandlerOptions = GenerationStyleHandlerOptions & Pick<WebpackCssHandlerOptions, 'sourceOptions'>
+interface WebpackGeneratorRequestOptions<T extends WebpackGeneratorSourceOptions> {
+  opts: T
+  cssHandlerOptions: WebpackGeneratorStyleHandlerOptions
+  cssSources?: ReturnType<typeof normalizeWebpackGeneratorCssSources>
+}
 
 function selectCssEntries(
   compilerOptions: WebpackGeneratorSourceOptions,
@@ -33,7 +38,7 @@ export function createWebpackGeneratorRequestOptions<T extends WebpackGeneratorS
   cssHandlerOptions: WebpackGeneratorStyleHandlerOptions,
   sourceFile: string | undefined,
   options: { disableUnmatchedCssEntries?: boolean | undefined } = {},
-) {
+): WebpackGeneratorRequestOptions<T> {
   const cssEntries = cssHandlerOptions.sourceOptions?.cssEntries?.slice()
     ?? selectCssEntries(compilerOptions, sourceFile, options.disableUnmatchedCssEntries === true)
   const cssSources = normalizeWebpackGeneratorCssSources(cssHandlerOptions.sourceOptions?.cssSources)

@@ -25,13 +25,13 @@ jobs:
       head: ${{ steps.target.outputs.head }}
       base: ${{ steps.target.outputs.base }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           check-latest: true
@@ -56,13 +56,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           check-latest: true
@@ -152,7 +152,7 @@ jobs:
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: node -e 'const results=JSON.parse(process.env.NEEDS_JSON); for (const [name, job] of Object.entries(results)) { if (job.result !== "success") { throw new Error(name + " result=" + job.result) } }'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
@@ -175,7 +175,7 @@ jobs:
           APPROVAL_RESULT: ${{ needs.approve.result }}
           PR_GATE_RESULT: ${{ needs.pr-gate.result }}
         run: test "$VALIDATE_RESULT" = success && test "$APPROVAL_RESULT" = success && test "$PR_GATE_RESULT" = success
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0

@@ -30,8 +30,8 @@
     "vue-router": "^3.6.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.19",
-    "@babel/plugin-transform-runtime": "^7.29.18",
+    "@babel/core": "^7.29.20",
+    "@babel/plugin-transform-runtime": "^7.29.20",
     "@babel/preset-env": "catalog:babelPresetEnv",
     "@babel/runtime-corejs3": "catalog:babelRuntimeCorejs3",
     "@mpxjs/babel-plugin-inject-page-events": "^2.11.3",
@@ -57,7 +57,7 @@
     "stylus-loader": "^9.1.1",
     "tailwindcss": "catalog:tailwindcss4",
     "typescript": "^6.0.3",
-    "weapp-ide-cli": "^6.4.9",
+    "weapp-ide-cli": "^5.4.12",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
     "webpack": "^5.113.0"
   },

@@ -11,7 +11,7 @@
   "dependencies": {
     "@lynx-js/react": "catalog:lynxFixture",
     "@lynx-js/react-rsbuild-plugin": "catalog:lynxFixture",
-    "@lynx-js/types": "4.4.2",
+    "@lynx-js/types": "4.5.0",
     "@weapp-tailwindcss/lynx": "workspace:*",
     "react": "catalog:react19"
   },

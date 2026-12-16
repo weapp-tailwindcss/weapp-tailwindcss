@@ -3,9 +3,9 @@ packages:
 
 catalogs:
   babelPresetEnv:
-    '@babel/preset-env': ^7.29.17
+    '@babel/preset-env': ^7.29.20
   babelRuntimeCorejs3:
-    '@babel/runtime-corejs3': ^7.29.19
+    '@babel/runtime-corejs3': ^7.29.20
   tailwindcss4:
     tailwindcss: ^4.3.5
   weappTailwindcss:

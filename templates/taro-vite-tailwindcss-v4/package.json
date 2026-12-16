@@ -69,7 +69,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.19",
+    "@babel/core": "^7.29.20",
     "@babel/preset-react": "^7.29.17",
     "@tarojs/cli": "4.3.3",
     "@tarojs/vite-runner": "4.3.3",
@@ -90,7 +90,7 @@
     "terser": "^5.51.4",
     "typescript": "^6.0.3",
     "vite": "^4.5.14",
-    "weapp-ide-cli": "^6.4.9",
+    "weapp-ide-cli": "^5.4.12",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
     "css-tree": "^3.2.1"
   },

@@ -49,7 +49,7 @@ jobs:
     env:
       HOME: /root
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - name: Trust container workspace
@@ -97,16 +97,16 @@ jobs:
 
       - name: Check out code
         if: needs.detect-website-changes.outputs.website == 'true'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: needs.detect-website-changes.outputs.website == 'true'
 
       - name: Setup Node.js environment
         if: needs.detect-website-changes.outputs.website == 'true'
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           check-latest: true
