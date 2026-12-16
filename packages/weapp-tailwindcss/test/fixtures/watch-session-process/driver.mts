@@ -1,6 +1,5 @@
 import type { ProcessIdentity } from '../../../../../scripts/demo-e2e-workflow/process-table'
 import { strict as assert } from 'node:assert'
-import { writeFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import process from 'node:process'
@@ -12,6 +11,7 @@ import { createMemorySampler } from '../../../../../tools/weapp-tailwindcss-scri
 import { createWatchProcessController } from '../../../../../tools/weapp-tailwindcss-scripts/src/watch-hmr-regression/process-controller'
 import { createWatchCommandSession } from '../../../../../tools/weapp-tailwindcss-scripts/src/watch-hmr-regression/session'
 import { cleanupFixture } from './cleanup.mts'
+import { isIncompleteJsonError, writeJsonFileSync } from './json-file.mjs'
 
 async function main() {
   const [mode, directory, token] = process.argv.slice(2) as [
@@ -48,7 +48,7 @@ async function main() {
     return current.filter(row => registered.some(previous => previous.pid === row.pid && previous.started === row.started) && !row.zombie)
   }
   try {
-    await writeFile(path.join(directory, 'package.json'), JSON.stringify({ private: true, type: 'module' }))
+    writeJsonFileSync(path.join(directory, 'package.json'), { private: true, type: 'module' })
     const root = fileURLToPath(new URL('./root.mjs', import.meta.url))
     const worker = fileURLToPath(new URL('./worker.mjs', import.meta.url))
     session = await createWatchCommandSession(directory, ['--config.verifyDepsBeforeRun=false', 'exec', process.execPath, root, directory, token, worker], { quietSass: true }, {}, {
@@ -60,7 +60,7 @@ async function main() {
           : options)
       },
       controller(child) {
-        writeFileSync(path.join(directory, 'spawned.json'), JSON.stringify({ pid: child.pid, token }))
+        writeJsonFileSync(path.join(directory, 'spawned.json'), { pid: child.pid, token })
         child.once('close', () => {
           didClose = true
         })
@@ -82,10 +82,10 @@ async function main() {
         return Number(await readFile(path.join(directory, 'heartbeat'), 'utf8')) > 0
       }
       catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+        // 身份文件通过临时文件改名发布；改名前后都可能短暂读到缺失或半截 JSON。
+        if (isIncompleteJsonError(error)) {
           return false
         }
-        ;
         throw error
       }
     }, 'fixture ready')
@@ -95,7 +95,7 @@ async function main() {
       return [session!.child.pid, rootPid, workerPid].every(pid => registered.some(row => row.pid === pid))
     }, 'production capture barrier')
     receipt.registered = registered
-    await writeFile(path.join(directory, 'manifest.json'), JSON.stringify({ token, registered }))
+    writeJsonFileSync(path.join(directory, 'manifest.json'), { token, registered })
     if (mode.startsWith('root-exited')) {
       await writeFile(path.join(directory, 'release'), token)
       await wait(async () => didClose, 'pnpm close')
@@ -181,7 +181,7 @@ async function main() {
     if (receipt.cleanupVerified !== true) {
       process.exitCode = 1
     }
-    await writeFile(path.join(directory, 'receipt.json'), JSON.stringify(receipt, null, 2))
+    writeJsonFileSync(path.join(directory, 'receipt.json'), receipt)
   }
 }
 

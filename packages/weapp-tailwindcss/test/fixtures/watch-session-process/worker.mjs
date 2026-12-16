@@ -1,10 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import { writeJsonFileSync } from './json-file.mjs'
 
 const [directory, token] = process.argv.slice(2)
 const cleanup = path.join(directory, 'cleanup')
-writeFileSync(path.join(directory, 'worker.json'), JSON.stringify({ pid: process.pid, token }))
+writeJsonFileSync(path.join(directory, 'worker.json'), { pid: process.pid, token })
 let count = 0
 const started = Date.now()
 setInterval(() => {

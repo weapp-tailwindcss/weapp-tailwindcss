@@ -2,11 +2,12 @@ import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
+import { writeJsonFileSync } from './json-file.mjs'
 
 const [directory, token, worker] = process.argv.slice(2)
 const child = spawn(process.execPath, [worker, directory, token], { detached: true, windowsHide: true, stdio: 'ignore' })
 child.unref()
-writeFileSync(path.join(directory, 'root.json'), JSON.stringify({ pid: process.pid, token }))
+writeJsonFileSync(path.join(directory, 'root.json'), { pid: process.pid, token })
 let announced = false
 const started = Date.now()
 setInterval(() => {
