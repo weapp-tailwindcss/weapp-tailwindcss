@@ -38,6 +38,8 @@
 | 核心包 `build` 与 Webpack generator 相关三组测试 | 构建和 ESLint 通过，34 项回归通过 |
 | 两个 Lynx demo 的 `test --update=none` | 23 个文件 247 项和 promo 2 项通过 |
 | `pnpm e2e:lynx:static:update` 与两个静态证据回归 | 118 项重新生成，81 项通过 |
+| PR head `4bfaaea` 的 Lynx 原生双端报告审查 | Android 54 项 supported、64 项 unsupported；iOS 53 项 supported、65 项 unsupported。结论与上一份报告一致，仅更新到 `rspeedy` 0.19.4、`lynxTypes` 4.5.0 的版本身份与原始证据引用，已使用 `pnpm e2e:lynx:update` 成对刷新 `e2e/lynx/reports` 与兼容基线 |
+| `e2e/react-native-ios-capture-readiness.test.ts` | 改用实际的临时文件加 rename 发布认证 context，避免 CI 轮询读到半写入 JSON；相关 context/readiness 30 项定向测试通过 |
 | 七个独立模板各自在目录执行 `pnpm install --frozen-lockfile` | 全部通过 |
 | 按本轮受影响模板筛选的 `pnpm e2e:templates` | 50 项通过，覆盖 Mpx、Taro Vite/Webpack、uni-app 与 uni-app Webpack 构建 |
 | `pnpm agents:check` 与 `git diff --check` | 通过 |

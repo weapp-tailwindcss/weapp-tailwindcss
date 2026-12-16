@@ -5,6 +5,7 @@ import { PNG } from 'pngjs'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { syntheticRuntimeInstallation } from './react-native/installation-fixture'
 import { awaitIosCaptureReadiness } from './react-native/ios-capture-readiness'
+import { createIosContextRequestPublisher } from './react-native/ios-context-request'
 import { createIosLaunchPublication } from './react-native/ios-launch-publication'
 import { headers, pair, withReporter } from './react-native/reporter-fixture'
 
@@ -51,8 +52,13 @@ async function diagnostic() {
 
 it('应用仍在打包且未请求认证 context 时不能提前探测截图吞吐', async () => {
   const file = path.join(directory, 'ios-capture-startup', 'context-requested.json')
-  const request = await fs.readFile(file)
   await fs.rm(file)
+  const requestPublisher = createIosContextRequestPublisher(path.dirname(file), {
+    runId: 'owned-run',
+    invocationId: 'owned-invocation',
+    device: 'owned-device',
+    bundleId: 'com.weapptailwindcss.rncompat',
+  })
   let requested = false
   let capturedBeforeRequest = false
   const capture = vi.fn(async (filename: string) => {
@@ -62,7 +68,7 @@ it('应用仍在打包且未请求认证 context 时不能提前探测截图吞�
   const work = awaitIosCaptureReadiness(options(capture))
   await new Promise(resolve => setTimeout(resolve, 100))
   requested = true
-  await fs.writeFile(file, request)
+  await requestPublisher.publish(new AbortController().signal)
   await work
   expect(capturedBeforeRequest).toBe(false)
   expect(capture).toHaveBeenCalledTimes(2)
