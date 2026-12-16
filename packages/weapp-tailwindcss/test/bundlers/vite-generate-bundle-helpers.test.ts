@@ -94,6 +94,10 @@ describe('vite generate-bundle helper modules', () => {
     expect(createCssTransformShareScope('pages/index.wxss', '@import "./dep.wxss";')).toBe('dir:pages')
     expect(createCssTransformShareScopeKey(opts, 'app.wxss', '.root{}')).toBe('main:app.wxss')
     expect(createCssTransformShareScopeKey(opts, 'pages/index.wxss', '@import "tailwindcss";')).toBe('source:pages/index.wxss')
+    expect(createCssTransformShareScopeKey(opts, 'pages/a.wxss', '@layer framework;')).toBe('layer:pages/a.wxss')
+    expect(createCssTransformShareScopeKey(opts, 'pages/b.wxss', '@layer framework;')).toBe('layer:pages/b.wxss')
+    expect(createCssTransformShareScopeKey(opts, 'pages/index.wxss', '@layer components { .button { color: red; } }')).toBe('layer:pages/index.wxss')
+    expect(createCssTransformShareScopeKey(opts, 'pages/index.wxss', '@import "tailwindcss";\n@layer components { .button { color: red; } }')).toBe('source:pages/index.wxss')
     expect(createCssRuntimeSignature('runtime', 'candidates')).toBe('runtime:candidates')
   })
 
