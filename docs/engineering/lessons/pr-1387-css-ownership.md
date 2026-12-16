@@ -65,6 +65,10 @@ CI=1 E2E_PROJECT_FILTER='^(uni-app-vite-tailwindcss-v4|taro-webpack-vue3-tailwin
 
 这些结果不代表正式性能门禁已经通过。原始日志归档在任务的 private-validation 目录。`pnpm agents:check` 通过。发布范围检查首次遇到 npm registry 的 TLS 握手中断，随后 `pnpm release status` 重试成功，未执行实际发布。
 
+最新性能诊断显示 Taro Vite 的 HMR 插件耗时主要增加在 `tasks.css`。CSS 源码分析缓存原先将 `ignoreLayer` 与 `importFallback` 策略放入缓存键，策略切换会为同一份 CSS 建立多份缓存并重复解析 PostCSS AST。缓存现按完整源码复用策略无关的布尔事实，再按需投影最多四种策略结果。回归测试覆盖四种组合、`@import`/`@use`/`@forward`/`@reference`、`#` package import、嵌套 `@apply`、LRU 和源码字符预算。
+
+针对 68 KB CSS、每轮七份变体和四种策略的交替顺序微基准，21 轮中位数由旧缓存键实现的 44.09 ms 降至新实现的 11.04 ms。该测试隔离源码分析缓存，不等同于真实框架 HMR 或正式性能门禁。已生成产物先根据生成标记排除图层分析的独立优化由 PR 后续提交完成。正式 Taro Vite Benchmark 与其他性能分片仍需在最终 PR head 上验证。
+
 ## 适用边界
 
 本变更不按 HTML 页面间的链接关系删 CSS，也不改变 Mini Program CSS 覆盖清理策略。普通 `@layer` 不再单独触发 Tailwind 生成，显式 Tailwind 指令和已生成标记仍保留原有识别行为。

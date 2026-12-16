@@ -13,6 +13,57 @@ import {
 import { hasTailwindRootDirectives } from '@/generator-plugin/directives'
 
 describe('tailwind css directive analysis', () => {
+  const directiveFixtures: Array<{
+    css: string
+    apply?: boolean
+    fallback?: boolean
+    generation?: boolean
+    layer?: boolean
+    local?: boolean
+    nonRoot?: boolean
+    root?: boolean
+    rootImport?: boolean
+  }> = [
+    { css: '.plain { color: red }' },
+    { css: '/* @layer fake; @import "weapp-tailwindcss"; */.plain::before { content: "@apply flex;" }' },
+    { css: '@layer components;', layer: true },
+    { css: '@layer components { .button { @apply flex } }', layer: true, apply: true, generation: true },
+    { css: '@import "./local.css";', local: true },
+    { css: '@import url("tailwindcss/utilities") layer(utilities);', root: true, rootImport: true, generation: true },
+    { css: '@use "tailwindcss4";', root: true, rootImport: true, generation: true },
+    { css: '@forward "tailwindcss/theme";', root: true, rootImport: true, generation: true },
+    { css: '@tailwind utilities;', root: true, rootImport: true, generation: true },
+    { css: '@import "weapp-tailwindcss";', fallback: true },
+    { css: '@use "weapp-tailwindcss/theme";', fallback: true },
+    { css: '@forward "weapp-tailwindcss/utilities";', fallback: true },
+    { css: '@import "weapp-tailwindcss/theme"; @layer components;', fallback: true, layer: true },
+    { css: '@import "#theme";', root: true, generation: true, nonRoot: true },
+    { css: '@config "#config";', root: true, generation: true, nonRoot: true },
+    { css: '@plugin "#plugin";', root: true, generation: true, nonRoot: true },
+    { css: '@reference "#theme";', generation: true, nonRoot: true },
+    { css: '@reference "./theme.css";' },
+    { css: '@theme { --color-test: red }', root: true },
+  ]
+
+  it.each(directiveFixtures)('四种查询策略保持指令语义 $css', (fixture) => {
+    const expected = { layer: false, fallback: false, local: false, apply: false, root: false, rootImport: false, generation: false, nonRoot: false, ...fixture }
+    const root = postcss.parse(fixture.css)
+    for (const importFallback of [false, true]) {
+      for (const ignoreLayer of [false, true]) {
+        const fallback = importFallback && expected.fallback
+        const layer = !ignoreLayer && expected.layer
+        expect(analyzeTailwindCssDirectives(root, { importFallback, ignoreLayer })).toEqual({
+          hasLocalCssImport: expected.local,
+          hasTailwindApplyDirective: expected.apply,
+          hasTailwindNonRootGenerationDirectives: expected.nonRoot || expected.apply || layer,
+          hasTailwindRootDirectives: expected.root || fallback,
+          hasTailwindRootImportDirectives: expected.rootImport || fallback,
+          hasTailwindSourceDirectives: expected.generation || fallback || layer,
+        })
+      }
+    }
+  })
+
   it('collects Tailwind generation directive signals from one PostCSS root', () => {
     const css = [
       '@import "./local.css";',

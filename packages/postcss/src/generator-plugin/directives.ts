@@ -108,8 +108,17 @@ export function hasTailwindApplyDirective(css: string) {
   return /@apply\b/.test(css)
 }
 
-export function analyzeTailwindCssDirectives(root: Root, options: TailwindCssDirectiveAnalysisOptions = {}) {
+export interface TailwindCssDirectiveFacts {
+  analysis: TailwindCssDirectiveAnalysis
+  hasLayerDirective: boolean
+  hasTailwindFallbackImport: boolean
+}
+
+/** 单次遍历收集与调用方策略无关的指令事实，不保留 AST。 */
+export function collectTailwindCssDirectiveFacts(root: Root): TailwindCssDirectiveFacts {
   const analysis = createEmptyDirectiveAnalysis()
+  let hasLayerDirective = false
+  let hasTailwindFallbackImport = false
 
   root.walk((node) => {
     if (node.type !== 'atrule') {
@@ -124,7 +133,13 @@ export function analyzeTailwindCssDirectives(root: Root, options: TailwindCssDir
       }
     }
 
-    const isTailwindImport = isTailwindCssImportAtRule(atRule, options)
+    const isTailwindImport = isTailwindCssImportAtRule(atRule)
+    if (atRule.name === 'layer') {
+      hasLayerDirective = true
+    }
+    if (atRule.name === 'import' || atRule.name === 'use' || atRule.name === 'forward') {
+      hasTailwindFallbackImport ||= isWeappTailwindcssImportRequest(parseTailwindCssDirectiveRequest(atRule.params))
+    }
     if (isTailwindImport) {
       analysis.hasTailwindRootImportDirectives = true
       analysis.hasTailwindRootDirectives = true
@@ -141,7 +156,7 @@ export function analyzeTailwindCssDirectives(root: Root, options: TailwindCssDir
       analysis.hasTailwindApplyDirective = true
     }
 
-    if (isTailwindCssGenerationDirective(atRule, options)) {
+    if (isTailwindCssGenerationDirective(atRule, { ignoreLayer: true })) {
       analysis.hasTailwindSourceDirectives = true
       if (!isTailwindImport) {
         analysis.hasTailwindNonRootGenerationDirectives = true
@@ -149,7 +164,24 @@ export function analyzeTailwindCssDirectives(root: Root, options: TailwindCssDir
     }
   })
 
-  return analysis
+  return { analysis, hasLayerDirective, hasTailwindFallbackImport }
+}
+
+/** 按策略投影布尔结果，图层和导入别名的开关不改变源码解析身份。 */
+export function resolveTailwindCssDirectiveAnalysis(facts: TailwindCssDirectiveFacts, options: TailwindCssDirectiveAnalysisOptions = {}): TailwindCssDirectiveAnalysis {
+  const fallbackImport = options.importFallback === true && facts.hasTailwindFallbackImport
+  const layer = options.ignoreLayer !== true && facts.hasLayerDirective
+  return {
+    ...facts.analysis,
+    hasTailwindNonRootGenerationDirectives: facts.analysis.hasTailwindNonRootGenerationDirectives || layer,
+    hasTailwindRootDirectives: facts.analysis.hasTailwindRootDirectives || fallbackImport,
+    hasTailwindRootImportDirectives: facts.analysis.hasTailwindRootImportDirectives || fallbackImport,
+    hasTailwindSourceDirectives: facts.analysis.hasTailwindSourceDirectives || fallbackImport || layer,
+  }
+}
+
+export function analyzeTailwindCssDirectives(root: Root, options: TailwindCssDirectiveAnalysisOptions = {}) {
+  return resolveTailwindCssDirectiveAnalysis(collectTailwindCssDirectiveFacts(root), options)
 }
 
 export function hasTailwindRootDirectives(root: Root, options: { importFallback?: boolean | undefined } = {}) {
