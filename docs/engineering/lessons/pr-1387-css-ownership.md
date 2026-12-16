@@ -61,7 +61,9 @@ uni-app H5 框架 CSS 含有标准 CSS 命名图层，例如 `@layer uni-field-s
 CI=1 E2E_PROJECT_FILTER='^(uni-app-vite-tailwindcss-v4|taro-webpack-vue3-tailwindcss-v4)$' E2E_GENERATOR_PLATFORM_FILTER='^(web|web-compact)$' pnpm exec vitest run -c ./e2e/vitest.e2e.config.ts e2e/apps-generator-mode-compare.test.ts --update=none --coverage.enabled=false
 ```
 
-这些结果不代表正式性能门禁已经通过。原始日志归档在任务的 private-validation 目录。`pnpm agents:check` 通过，发布范围检查曾遇到 npm registry 的 TLS 握手中断，需要重试确认。
+核心包完整单测在 `3e8295300f82c70cc7039886eba2e78f4c0286d4` 上通过，共 699 个测试文件、7600 项测试成功，另有 4 个文件、36 项测试按原有条件跳过。命令为 `CI=1 pnpm --filter weapp-tailwindcss exec vitest run --update=none --coverage.enabled=false`。这次验证仅覆盖核心包，不代表本地全端验收。
+
+这些结果不代表正式性能门禁已经通过。原始日志归档在任务的 private-validation 目录。`pnpm agents:check` 通过。发布范围检查首次遇到 npm registry 的 TLS 握手中断，随后 `pnpm release status` 重试成功，未执行实际发布。
 
 ## 适用边界
 
