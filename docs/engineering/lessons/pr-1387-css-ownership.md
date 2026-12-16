@@ -1,0 +1,57 @@
+---
+status: partial
+issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/pull/1387
+baseline: d55be3fd13decb56146ce8d709d12030cb2f27aa
+regressions:
+  - packages/postcss/test/directive-source-analysis-cache.test.ts
+  - packages/weapp-tailwindcss/test/bundlers/vite-sfc-style-source.unit.test.ts
+  - packages/weapp-tailwindcss/test/bundlers/vite-skyline-finalize.test.ts
+  - e2e/apps-generator-mode-compare.test.ts
+verification:
+  - claim: 普通命名 CSS 图层不再建立 Tailwind 生成所有权，Tailwind 入口和 @apply 仍被识别。
+    kind: unit
+    status: passed
+    sha: 0b8a83a22691343cb3c9408a6389abf0a22fac13
+    environment: macOS arm64，Node 24.22.3，pnpm 12.29.0。
+    command: CI=1 pnpm --filter @weapp-tailwindcss/postcss exec vitest run test/directive-source-analysis-cache.test.ts test/generator-directives.test.ts --update=none --coverage.enabled=false
+  - claim: 生成收尾不再因另一页面或 print 样式表移除本页级联规则。
+    kind: integration
+    status: passed
+    sha: 0b8a83a22691343cb3c9408a6389abf0a22fac13
+    environment: macOS arm64，Node 24.22.3，pnpm 12.29.0。
+    command: CI=1 pnpm --filter weapp-tailwindcss exec vitest run test/bundlers/vite-skyline-finalize.test.ts test/bundlers/vite-processed-css-assets.unit.test.ts --update=none --coverage.enabled=false
+  - claim: uni-app H5 web 与 web-compact 输出基线已按新 CSS 所有权生成并在禁止更新模式复验。
+    kind: integration
+    status: passed
+    sha: 0b8a83a22691343cb3c9408a6389abf0a22fac13
+    environment: macOS arm64，Node 24.22.3，pnpm 12.29.0，DCloud 编译器 5.39，Tailwind CSS 4.3.5。
+    command: CI=1 E2E_PROJECT_FILTER='^uni-app-vite-tailwindcss-v4$' E2E_GENERATOR_PLATFORM_FILTER='^(web|web-compact)$' pnpm exec vitest run -c ./e2e/vitest.e2e.config.ts e2e/apps-generator-mode-compare.test.ts --update=none --coverage.enabled=false
+---
+
+# Tailwind CSS 所有权与跨页面样式清理
+
+## 症状
+
+PR #1387 原先根据 HTML 文档中链接的样式表建立一份全局覆盖集合，再从其他样式表删除命中规则。这样会把不同页面的样式当成同一层级处理，也会忽略 `<link media>` 的适用范围。入口中先后声明的相同选择器可能因此丢失最后生效的声明。
+
+## 根因与纠正
+
+uni-app H5 框架 CSS 含有标准 CSS 命名图层，例如 `@layer uni-field-selection;`。源码分析把普通 `@layer` 当作 Tailwind 生成指令，于是框架样式被误判为生成源，随后使用项目配置的 Tailwind 入口处理。这个生成所有权错误促成了后置的跨 HTML CSS 删除逻辑。
+
+修复在源码所有权判断中忽略普通 CSS 图层，同时继续识别 Tailwind root 指令与 `@apply`。`@layer` 内含 `@apply` 时仍进入生成。收尾阶段移除了按 HTML 链接集合删除规则的逻辑，CSS 保留在其构建资产中，由原有资产关系和浏览器级联决定应用范围。H5 基线现在显示 Tailwind 输出归属入口资产，uni-app 全局资产保留框架样式。
+
+## 验证
+
+- 修复前新增的命名图层回归在 `@layer uni-field-selection;` 处失败，确认普通图层曾被误判为生成源。
+- PostCSS 指令分析、Vite 源归属、资产收尾和 CSS 生成测试均通过，覆盖普通图层、Tailwind 入口、`@apply`、级联顺序、print 媒体和两个 HTML 页面。
+- uni-app H5 构建通过。`web` 与 `web-compact` 的 CSS 输出基线已更新并在 `--update=none` 模式复验。
+- PostCSS 与 `weapp-tailwindcss` 包构建、`pnpm agents:check`、`pnpm release status` 和改动文件 ESLint 检查通过。
+- PR 最新提交的 GitHub Actions 尚待验证，因此本记录保持 `partial`。合并前必须以最新 head 确认所有必需检查通过。
+
+## 适用边界
+
+本变更不按 HTML 页面间的链接关系删 CSS，也不改变 Mini Program CSS 覆盖清理策略。普通 `@layer` 不再单独触发 Tailwind 生成，显式 Tailwind 指令和已生成标记仍保留原有识别行为。
+
+## 规则评估
+
+不新增 AGENTS。现有构建图所有权、持久回归、CSS 级联边界和 PR 最新 head 验证要求已覆盖此类风险。
