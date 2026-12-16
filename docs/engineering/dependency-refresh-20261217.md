@@ -6,7 +6,7 @@
 
 | 范围 | 依赖变化 | 验证结果 |
 | --- | --- | --- |
-| workspace 通用依赖 | `magic-string` `^1.4.5` → `^1.5.0`，`@oxc-project/types` 与 `oxc-parser` `^0.162.0` → `^0.163.0` | workspace 构建与核心包测试通过 |
+| workspace 通用依赖 | `magic-string` `^1.4.5` → `^1.5.0` | workspace 构建与核心包测试通过 |
 | workspace 工具 | `tar` `^8.1.8` → `^8.1.9`，`turbo` `^2.11.14` → `^2.11.16` | 根目录 frozen install 与 workspace 构建通过 |
 | 图标和样式元数据 | `@iconify-json/lucide` `^1.2.166` → `^1.2.167`，`mdn-data` `2.38.1` → `2.39.0` | CSS compat 新映射及 135 项测试通过 |
 | Storybook | `@storybook/addon-a11y`、`@storybook/addon-docs`、`@storybook/react`、`@storybook/react-vite`、`storybook` `^11.0.5` → `^11.0.7` | UI 64 项测试和静态构建通过，Storybook CLI 生成的 `.storybook/storybook.lock` 已纳入 |
@@ -19,6 +19,7 @@
 
 ## 有依据的版本保留
 
+- `@oxc-project/types` 与 `oxc-parser` 保留 `^0.162.0`。升级到 `0.163.0` 后，Taro Vite 基准的插件 HMR 中位数相对基线增加 29.4%，P95 增加 31.6%，超过 5% 性能门禁，见 [Benchmark run 49870456391](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49870456391)。回到 `0.162.0` 的诊断 run 中，插件 HMR 中位数相对基线下降 10.4%，性能门禁通过，见 [Benchmark run 49879080982](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49879080982)。后续在同一基准和性能门禁通过后再评估升级。
 - `@lynx-js/react-rsbuild-plugin` 保留 `0.22.7`。`0.22.8` 引入的 `template-webpack-plugin@0.16.13` 会导致 Tailwind `@reference` 静态生成回归。待上游修复后重新生成 118 个静态用例并通过 Lynx 构建回归，再评估升级。
 - 五个 Taro、Mpx 和 uni-app 独立模板将 `weapp-ide-cli` 对齐到 `5.4.12`。仓库模板升级脚本明确以主版本 5 解析此工具。npm 当前 `latest` 为 `6.4.9`，其 Node 要求提高到 `^22.23.4 || ^24.22.1 || >=26.12.1`，而 `5.4.12` 支持 `^20.19.0 || >=22.12.0`。保留主版本 5 以维持模板当前 Node 工具链范围，只有模板统一提升最低 Node 版本并验证各构建后才重新评估。版本信息见 [npm 发布记录](https://www.npmjs.com/package/weapp-ide-cli?activeTab=versions) 和 [`scripts/update-template-deps.ts`](../../scripts/update-template-deps.ts)。
 - 其余旧版本 fixture、框架 peer 和工具链锁定沿用上一轮审计，未静默移除或改写。

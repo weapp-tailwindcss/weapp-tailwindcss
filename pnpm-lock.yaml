@@ -281,14 +281,14 @@ catalogs:
       version: 2.1.1
   compilerUtilities:
     '@oxc-project/types':
-      specifier: ^0.163.0
-      version: 0.163.0
+      specifier: ^0.162.0
+      version: 0.162.0
     comment-json:
       specifier: ^5.0.0
       version: 5.0.0
     oxc-parser:
-      specifier: ^0.163.0
-      version: 0.163.0
+      specifier: ^0.162.0
+      version: 0.162.0
     oxc-walker:
       specifier: ^1.1.1
       version: 1.1.1
@@ -978,7 +978,7 @@ importers:
         version: 1.2.4
       '@oxc-project/types':
         specifier: catalog:compilerUtilities
-        version: 0.163.0
+        version: 0.162.0
       '@swc/core':
         specifier: catalog:swc
         version: 1.16.31(@swc/helpers@0.5.24)
@@ -5491,10 +5491,10 @@ importers:
         version: 4.0.8
       oxc-parser:
         specifier: catalog:compilerUtilities
-        version: 0.163.0
+        version: 0.162.0
       oxc-walker:
         specifier: catalog:compilerUtilities
-        version: 1.1.1(@oxc-project/types@0.163.0)(oxc-parser@0.163.0)(rolldown@1.3.4)
+        version: 1.1.1(@oxc-project/types@0.162.0)(oxc-parser@0.162.0)(rolldown@1.3.4)
       rollup:
         specifier: ^4.65.1
         version: 4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf)
