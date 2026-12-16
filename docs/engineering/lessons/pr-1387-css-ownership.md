@@ -9,6 +9,12 @@ regressions:
   - packages/weapp-tailwindcss/test/generation/ordinary-layer-generator.test.ts
   - e2e/apps-generator-mode-compare.test.ts
 verification:
+  - claim: 指令分析缓存重构后 PostCSS 全包 2316 项测试通过，3 项按原有条件跳过。
+    kind: unit
+    status: passed
+    sha: f8fd316ab59b63ece287ce00bc53fcc8a1d94342
+    environment: macOS arm64，Node 24.22.3，pnpm 12.29.0，已整合 main 的 b0810018f1884a41c50dc9b99e9501a9ea7b8b1c。
+    command: CI=1 pnpm --filter @weapp-tailwindcss/postcss exec vitest run --update=none --coverage.enabled=false
   - claim: 普通命名 CSS 图层不再建立 Tailwind 生成所有权，Tailwind 入口和 @apply 仍被识别。
     kind: unit
     status: passed
@@ -68,6 +74,8 @@ CI=1 E2E_PROJECT_FILTER='^(uni-app-vite-tailwindcss-v4|taro-webpack-vue3-tailwin
 最新性能诊断显示 Taro Vite 的 HMR 插件耗时主要增加在 `tasks.css`。CSS 源码分析缓存原先将 `ignoreLayer` 与 `importFallback` 策略放入缓存键，策略切换会为同一份 CSS 建立多份缓存并重复解析 PostCSS AST。缓存现按完整源码复用策略无关的布尔事实，再按需投影最多四种策略结果。回归测试覆盖四种组合、`@import`/`@use`/`@forward`/`@reference`、`#` package import、嵌套 `@apply`、LRU 和源码字符预算。
 
 针对 68 KB CSS、每轮七份变体和四种策略的交替顺序微基准，21 轮中位数由旧缓存键实现的 44.09 ms 降至新实现的 11.04 ms。该测试隔离源码分析缓存，不等同于真实框架 HMR 或正式性能门禁。已生成产物先根据生成标记排除图层分析的独立优化由 PR 后续提交完成。正式 Taro Vite Benchmark 与其他性能分片仍需在最终 PR head 上验证。
+
+在 `f8fd316ab59b63ece287ce00bc53fcc8a1d94342` 上，PostCSS 全包 195 个文件、2316 项测试通过，3 项按原有条件跳过。生成和 Vite 核心回归 4 个文件、62 项测试通过，PostCSS 包构建通过。类型检查首次与构建并行运行时遇到尚未生成的 `dist` 声明，构建结束后串行重跑 `pnpm typecheck` 通过。上述结果属于定向包验证，不代表本地全端验收。
 
 ## 适用边界
 
