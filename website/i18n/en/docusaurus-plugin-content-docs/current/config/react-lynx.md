@@ -28,7 +28,7 @@ All `@property` registrations, descriptors, and variable dependencies are preser
 - [Published core versions](https://www.npmjs.com/package/weapp-tailwindcss); dependency-chain Node.js `^22.18.0 || >=24.11.0`
 - `@lynx-js/rspeedy` `>=0.16.0`
 - Tailwind CSS `4.x`
-- The repository fixture pins Rspeedy `0.19.3`, ReactLynx plugin `0.22.7`, ReactLynx runtime `0.130.0`, Tailwind CSS `4.3.5`, Lynx Engine `4.0.1`, bundle `engineVersion: '3.9'`, and `css-defines` `0.0.18`
+- The repository fixture pins Rspeedy `0.19.4`, ReactLynx plugin `0.22.7`, ReactLynx runtime `0.130.0`, Tailwind CSS `4.3.5`, Lynx Engine `4.0.1`, bundle `engineVersion: '3.9'`, and `css-defines` `0.0.18`
 - ReactLynx + Rspeedy native builds only; Rspeedy Web, non-React Lynx, and React Native are out of scope
 
 ## Minimal configuration
