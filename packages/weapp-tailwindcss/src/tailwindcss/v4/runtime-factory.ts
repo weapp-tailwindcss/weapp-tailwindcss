@@ -5,7 +5,6 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { logger } from '@weapp-tailwindcss/logger'
 import { createTailwindcssRuntime } from '@/tailwindcss/runtime-factory'
-import { readInstalledPackageMajorVersion } from '@/tailwindcss/version'
 import { defuOverrideArray } from '@/utils'
 import { omitUndefined } from '@/utils/object'
 import { createMultiTailwindcssRuntime } from './multi-runtime'
@@ -133,11 +132,6 @@ export function createTailwindcssRuntimeForBase(
     || mergedTailwindOptions.version
   const explicitTailwindVersion = resolveExplicitTailwindVersion(configuredVersion, configuredPackageName)
 
-  const packageNameForVersionDetection = configuredPackageName ?? mergedTailwindOptions.packageName ?? 'tailwindcss'
-  const installedTailwindVersion = readInstalledPackageMajorVersion(packageNameForVersionDetection, baseDir)
-  const resolvedTailwindVersion = installedTailwindVersion ?? explicitTailwindVersion
-  const supportedResolvedTailwindVersion = resolvedTailwindVersion === 4 ? resolvedTailwindVersion : undefined
-
   const tailwindOptionsForPackage: TailwindUserOptions = {
     ...mergedTailwindOptions,
     packageName: configuredPackageName
@@ -145,8 +139,8 @@ export function createTailwindcssRuntimeForBase(
       ?? readPackageNameFromBaseDir(baseDir)
       ?? 'tailwindcss',
   }
-  if (supportedResolvedTailwindVersion) {
-    tailwindOptionsForPackage.version = supportedResolvedTailwindVersion
+  if (explicitTailwindVersion === 4) {
+    tailwindOptionsForPackage.version = explicitTailwindVersion
   }
 
   return createTailwindcssRuntime(omitUndefined({
