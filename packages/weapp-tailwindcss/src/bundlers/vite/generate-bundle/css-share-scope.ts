@@ -26,11 +26,14 @@ export function createCssTransformShareScopeKey(
     return `main:${normalizeOutputPathKey(file)}`
   }
   const generatorOptions = resolveContextGeneratorConfiguration(opts).options
-  if (
-    hasTailwindGeneratedCssMarkers(rawSource)
-    || hasTailwindSourceDirectives(rawSource, { importFallback: generatorOptions.importFallback })
-  ) {
+  const directiveOptions = { importFallback: generatorOptions.importFallback }
+  const hasTailwindGenerationSource = hasTailwindSourceDirectives(rawSource, { ...directiveOptions, ignoreLayer: true })
+  if (hasTailwindGeneratedCssMarkers(rawSource) || hasTailwindGenerationSource) {
     return `source:${normalizeOutputPathKey(file)}`
+  }
+  // CSS cascade layer 本身不代表 Tailwind 生成来源，但其顺序属于单个资产。
+  if (hasTailwindSourceDirectives(rawSource, directiveOptions)) {
+    return `layer:${normalizeOutputPathKey(file)}`
   }
   return createCssTransformShareScope(file, rawSource)
 }

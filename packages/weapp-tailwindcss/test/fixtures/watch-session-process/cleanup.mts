@@ -2,8 +2,9 @@ import type { ProcessCommandOwner } from '../../../../../scripts/demo-e2e-workfl
 import { readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { readProcessSubset } from '../../../../../scripts/demo-e2e-workflow/process-table'
+import { isIncompleteJsonError } from './json-file.mjs'
 /** fixture 只用本轮 UUID 文件请求自行退出；查询失败或元数据缺失都不能算空集。 */
-export async function cleanupFixture(directory: string, token: string, requestCleanup: boolean, rootClosed: (() => boolean) | undefined, owner: ProcessCommandOwner) {
+export async function cleanupFixture(directory: string, token: string, requestCleanup: boolean, rootClosed: (() => boolean) | undefined, owner: ProcessCommandOwner, options?: { deadlineMs?: number }) {
   const errors: string[] = []
   const result = { verified: false, errors, pids: [] as number[], live: [] as number[] }
   if (requestCleanup) {
@@ -14,7 +15,7 @@ export async function cleanupFixture(directory: string, token: string, requestCl
       errors.push(String(error))
     }
   }
-  const deadline = Date.now() + 10000
+  const deadline = Date.now() + (options?.deadlineMs ?? 10000)
   while (Date.now() < deadline) {
     let complete = true
     const pids: number[] = []
@@ -28,7 +29,8 @@ export async function cleanupFixture(directory: string, token: string, requestCl
       }
       catch (error) {
         complete = false
-        if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+        // 半截 JSON 说明写入尚未完成，不能把它当成身份损坏并放弃清理。
+        if (!isIncompleteJsonError(error)) {
           errors.push(String(error))
           return result
         }
@@ -43,7 +45,7 @@ export async function cleanupFixture(directory: string, token: string, requestCl
     }
     catch (error) {
       complete = false
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      if (!isIncompleteJsonError(error)) {
         errors.push(String(error))
         return result
       }

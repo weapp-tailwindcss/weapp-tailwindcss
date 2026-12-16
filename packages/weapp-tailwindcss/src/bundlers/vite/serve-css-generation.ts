@@ -92,7 +92,7 @@ function isViteCssHmrModule(code: string, id: string, command: string | undefine
 
 function hasViteCssGenerationDirective(code: string) {
   return hasTailwindRootDirectives(code)
-    || hasTailwindSourceDirectives(code, { importFallback: true })
+    || hasTailwindSourceDirectives(code, { ignoreLayer: true, importFallback: true })
     || hasTailwindApplyDirective(code)
 }
 

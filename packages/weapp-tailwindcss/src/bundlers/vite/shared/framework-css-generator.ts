@@ -20,6 +20,7 @@ import process from 'node:process'
 import { getCompilationScopeDependencyRevision, getRegisteredCompilationScopeDependencyRevision, getRegisteredCompilationScopeVersion } from '@/compiler'
 import { generateTailwindV4Css } from '@/context/generation'
 import { hasTailwindApplyDirective, hasTailwindRootDirectives, hasTailwindSourceDirectives } from '@/generation/directives'
+import { isOrdinaryCssLayerSource } from '@/generation/ordinary-layer'
 import { normalizeEmptyTailwindCustomVariants } from '@/generation/user-css'
 import { filterUnsupportedMiniProgramTailwindV4Candidates } from '@/tailwindcss/v4-engine/candidates'
 import { normalizeMiniProgramGeneratorCssSource } from '../../../generation/output-import-shell'
@@ -185,7 +186,21 @@ ${previousTracedCss}`
     const sourceCssHandlerOptions = transformCssHandlerOptions.getCssHandlerOptions(requestFile)
     const outputCssHandlerOptions = transformCssHandlerOptions.getCssHandlerOptions(outputFile)
     const cssHandlerOptions = { ...sourceCssHandlerOptions, isMainChunk: outputCssHandlerOptions.isMainChunk }
-    const transientCssSource = transientAutoCssSources.get(file) ?? (hasTailwindRootDirectives(generatorTransformCode, { importFallback: currentGeneratorOptions.importFallback }) || hasTailwindSourceDirectives(generatorTransformCode, { importFallback: currentGeneratorOptions.importFallback }) || hasTailwindApplyDirective(generatorTransformCode) ? { base: path.dirname(path.resolve(file)), css: generatorTransformCode, file: path.resolve(file) } : void 0)
+    const importFallback = currentGeneratorOptions.importFallback
+    const ownsTailwindGeneration = hasTailwindRootDirectives(generatorTransformCode, { importFallback })
+      || hasTailwindSourceDirectives(generatorTransformCode, { ignoreLayer: true, importFallback })
+      || hasTailwindApplyDirective(generatorTransformCode)
+    // 普通图层保持原样式。继续生成会失去文件范围，watch 里留下第二份整仓编译器。
+    if (!transientAutoCssSources.has(file) && isOrdinaryCssLayerSource(generatorTransformCode)) {
+      if (pendingHmrChange) {
+        hmrCandidateState.finishTarget(file)
+      }
+      else if (!hmrCandidateState.hasPendingChange()) {
+        hmrCandidateState.clear()
+      }
+      return undefined
+    }
+    const transientCssSource = transientAutoCssSources.get(file) ?? (ownsTailwindGeneration ? { base: path.dirname(path.resolve(file)), css: generatorTransformCode, file: path.resolve(file) } : void 0)
     const shouldDeferEmptyScopedCssSource = transientCssSource == null && (frameworkCssPipelineStrategy?.generation?.shouldDeferEmptyScopedCssSource?.(extendFrameworkCssContext(cssPipelineContext, { cssHandlerOptions, generatorCode: generatorTransformCode })) ?? true)
     const previousCss = pendingHmrChange && !forceFullHmrCssRegeneration ? cleanGeneratedCssByFile.get(fileKey) : void 0
     const previousGeneratorCss = previousCss && !currentGeneratorBranch.isWeb ? normalizeMiniProgramGeneratorCssSource(previousCss, outputFile) : previousCss

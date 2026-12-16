@@ -228,7 +228,7 @@ export function removeTailwindSourceDirectives(rawSource: string, options: Tailw
   }
 }
 
-export function hasTailwindSourceDirectives(rawSource: string, options: TailwindDirectiveOptions = {}) {
+export function hasTailwindSourceDirectives(rawSource: string, options: TailwindGenerationDirectiveOptions = {}) {
   if (GENERATOR_PLACEHOLDER_MARKER_RE.test(rawSource)) {
     return true
   }
@@ -236,7 +236,7 @@ export function hasTailwindSourceDirectives(rawSource: string, options: Tailwind
     ?? extractTailwindDirectiveLines(rawSource, options).length > 0
 }
 
-export function hasTailwindNonRootGenerationDirectives(rawSource: string, options: TailwindDirectiveOptions = {}) {
+export function hasTailwindNonRootGenerationDirectives(rawSource: string, options: TailwindGenerationDirectiveOptions = {}) {
   if (GENERATOR_PLACEHOLDER_MARKER_RE.test(rawSource)) {
     return true
   }

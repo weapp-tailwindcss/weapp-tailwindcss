@@ -15323,6 +15323,8 @@ ${utilities}
     expect(createCssTransformShareScopeKey(opts, 'pages/b.wxss', generatedCss)).toBe('source:pages/b.wxss')
     expect(createCssTransformShareScopeKey(opts, 'pages/a.wxss', '.card{color:red}')).toBe('global')
     expect(createCssTransformShareScopeKey(opts, 'pages/b.wxss', '.card{color:red}')).toBe('global')
+    expect(createCssTransformShareScopeKey(opts, 'pages/a.wxss', '@layer components { .card{color:red} }')).toBe('layer:pages/a.wxss')
+    expect(createCssTransformShareScopeKey(opts, 'pages/b.wxss', '@layer components { .card{color:red} }')).toBe('layer:pages/b.wxss')
   })
 
   it('runs Tailwind v4 Vite css tasks serially by default', async () => {

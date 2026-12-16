@@ -2,6 +2,7 @@ import type { IStyleHandlerOptions } from '@weapp-tailwindcss/postcss/types'
 import type { CompilerGenerateResult, CompilerSnapshot } from '@/core/compiler/types'
 import { hasTailwindApplyDirective, hasTailwindRootDirectives, hasTailwindSourceDirectives } from '../directives'
 import { splitGeneratorPlaceholderCssBySourceOrder, splitTailwindGeneratedCssByBanner, splitTailwindV4GeneratedCssBySourceOrder } from '../markers'
+import { isOrdinaryCssLayerSource } from '../ordinary-layer'
 import { deduplicateGeneratedCssRules } from './source-order'
 
 export function shouldFinalizeMarkedUserLayerComponentsCss(file: string) {
@@ -35,11 +36,15 @@ export function shouldUseGeneratorForCurrentCss(
   },
 ) {
   const hasApplyDirectives = hasTailwindApplyDirective(options.rawSource)
+  // 普通图层不拥有 Tailwind 生成。forceGenerator、主 chunk 和共享 sourceCss 都不能再为它启动整仓编译器。
+  if (isOrdinaryCssLayerSource(options.rawSource)) {
+    return false
+  }
   const sourceCss = (cssHandlerOptions as { sourceOptions?: { sourceCss?: string | undefined } | undefined }).sourceOptions?.sourceCss
   const hasSourceCssDirectives = typeof sourceCss === 'string'
     && (
       hasTailwindRootDirectives(sourceCss, { importFallback: true })
-      || hasTailwindSourceDirectives(sourceCss, { importFallback: true })
+      || hasTailwindSourceDirectives(sourceCss, { ignoreLayer: true, importFallback: true })
       || hasTailwindApplyDirective(sourceCss)
     )
   return options.forceGenerator === true

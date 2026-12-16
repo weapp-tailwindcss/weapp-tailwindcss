@@ -237,6 +237,7 @@ async function generateCssByGeneratorWithOwner(
 
   const hasGeneratedCss = hasTailwindGeneratedCss(generatorRawSource)
   const hasSourceDirectives = hasTailwindSourceDirectives(generatorRawSource, {
+    ignoreLayer: true,
     importFallback: generatorOptions.importFallback,
   })
   const hasGeneratedMarkers = hasTailwindGeneratedCssMarkers(generatorRawSource)

@@ -709,7 +709,7 @@ describe('vite processed css assets', () => {
     expect(bundle['app.css']).toBeDefined()
     expect(bundle['main.css']).toBeUndefined()
     expect(bundle['chunk.js']).toBeDefined()
-    expect(bundle['pages/index.css']).toBeDefined()
+    expect(String((bundle['pages/index.css'] as OutputAsset).source)).toContain('.page')
   })
 
   it.each([false, true])('仅注释不注入，重复规则迁移真实来源且保持幂等：hasRule=%s', (hasRule) => {

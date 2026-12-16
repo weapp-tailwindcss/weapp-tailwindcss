@@ -172,7 +172,7 @@ export function canResolveSourceSideCssEntry(
 export function shouldResolveSourceSideCssEntry(rawSource: string) {
   return rawSource.includes('@apply')
     || hasTailwindRootDirectives(rawSource, { importFallback: true })
-    || hasTailwindSourceDirectives(rawSource, { importFallback: true })
+    || hasTailwindSourceDirectives(rawSource, { ignoreLayer: true, importFallback: true })
     || hasTailwindGeneratedCss(rawSource)
     || hasTailwindGeneratedCssMarkers(rawSource)
 }
