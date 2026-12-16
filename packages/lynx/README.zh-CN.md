@@ -148,7 +148,7 @@ pnpm e2e:lynx
 
 历史静态基线使用 Tailwind CSS `4.3.4`，仅作为依赖升级前的证据保留。
 
-当前已提交的原生报告基线记录 `verifiedAt: 2026-12-14T14:32:53.799Z`、`catalogHash: b04e134b446dc0efbf6560381be50c5fd9b921f1f3d77ef44a3223c2c6c60c90`，Android 为 `sdk_phone_x86_64`（Android 11/API 30，x86_64），iOS 为 `LynxCompatibility`（iPhone 16 Pro，iOS 18.5，arm64）。报告来自 [PR CI run 49299752073](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49299752073) 的源码 `b80eb3ca6a2ef6d2e07cefb7bb2d0f5c25942b0b`，Android runtime run 为 `cb41f008-eb0a-47e2-8303-20912c4dc10d`，iOS runtime run 为 `5682ca56-d1b7-4a35-8d0f-b0f587fc8033`。完整原始工件已通过验证、归档和重放，审查运行时结论后刷新了双端基线。只有与相同 catalog 和 Lynx Engine 版本匹配的完整双端报告才能更新基线。
+当前已提交的原生报告基线记录 `verifiedAt: 2026-12-16T20:33:14.446Z`、`catalogHash: fa3ba6558309facb17b756c96caa8e1eca9b889ced8d614bfa27e88dbeab49a2`，Android 为 `sdk_phone_x86_64`（Android 11/API 30，x86_64），iOS 为 `LynxCompatibility`（iPhone 16 Pro，iOS 18.5，arm64）。报告来自 [PR CI run 49884537980](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49884537980) 的源码 `4bfaaea095b83087446933f9f577181a4d0f821b`，Android runtime run 为 `6f85a495-323a-4814-9c6e-6f8cf6910ea1`，iOS runtime run 为 `f62daa33-b266-4add-94d9-39701d64b2b0`。完整原始工件已通过验证、归档和重放，审查运行时结论后刷新了双端基线。只有与相同 catalog 和 Lynx Engine 版本匹配的完整双端报告才能更新基线。
 
 `--capture-only` 是显式指定 bundle 和目标设备后的采集模式，只保存截图/视频用于观察，不生成或更新原生支持报告，也不能替代 CI runner 或已提交基线设备的验收。
 
