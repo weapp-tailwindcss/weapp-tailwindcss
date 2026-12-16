@@ -20,6 +20,19 @@ describe('普通 CSS 图层不触发整仓生成', () => {
     })).toBe(true)
   })
 
+  it('已生成样式里的图层仍按生成结果处理', () => {
+    const rawSource = '/*! tailwindcss v4.1.0 */\n@layer utilities { .flex { display: flex; } }'
+    expect(isOrdinaryCssLayerSource(rawSource)).toBe(false)
+    expect(shouldUseGeneratorForCurrentCss(4, { isMainChunk: false } as IStyleHandlerOptions, {
+      forceGenerator: false,
+      hasGeneratedCss: true,
+      hasGeneratedMarkers: true,
+      hasSourceDirectives: false,
+      rawSource,
+      target: 'weapp',
+    })).toBe(true)
+  })
+
   it('主 chunk 上的普通图层不会因为共享 sourceCss 再生成', () => {
     const cssHandlerOptions = {
       isMainChunk: true,
