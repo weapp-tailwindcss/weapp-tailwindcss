@@ -9,6 +9,7 @@ import { omitUndefined } from '@/utils/object'
 import { prependConfigDirective } from '../config-directive'
 import { hasTailwindApplyDirective, hasTailwindRootDirectives, hasTailwindSourceDirectives, resolveCssEntrySource } from '../directives'
 import { hasTailwindGeneratedCss, hasTailwindGeneratedCssMarkers } from '../markers'
+import { isOrdinaryCssLayerSource } from '../ordinary-layer'
 import { resolveSourceSideCssEntrySource } from '../source-files'
 import { canResolveSourceSideCssEntry, hasConfiguredTailwindV4CssSource, mergeCssSources, normalizeResolvedTailwindV4SourceConfig, normalizeTailwindV4CssSourceConfigs, resolveTailwindV4CssEntrySource } from './configuration'
 import { createGeneratorSourceRecord, getGeneratorSourceMetadata, withGeneratorSourceMetadata } from './metadata'
@@ -180,6 +181,10 @@ async function resolveGeneratorResolvedSources(
     && !rawSource.includes('weapp-tailwindcss generator-placeholder')
     && !hasConfiguredTailwindV4CssSource(sourceOptions)
   ) {
+    // 只含普通图层时不解析生成源，避免主 chunk 落到整仓扫描。
+    if (isOrdinaryCssLayerSource(rawSource)) {
+      return []
+    }
     const resolved = await resolveGeneratorSource(majorVersion, runtimeState, rawSource, file, cssHandlerOptions, generatorOptions, selectionOptions)
     return resolved ? [resolved] : []
   }

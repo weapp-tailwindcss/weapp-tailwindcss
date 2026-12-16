@@ -328,7 +328,7 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
             || sourceCss.includes('@config')
           )
         const currentAssetHasTailwindDirectives = hasTailwindRootDirectives(generatorRawSource, { importFallback: true })
-          || hasTailwindSourceDirectives(generatorRawSource, { importFallback: true })
+          || hasTailwindSourceDirectives(generatorRawSource, { ignoreLayer: true, importFallback: true })
           || hasTailwindApplyDirective(generatorRawSource)
         const shouldForceTailwindV4Generation = hasConfiguredTailwindV4SourceRoots()
           && (

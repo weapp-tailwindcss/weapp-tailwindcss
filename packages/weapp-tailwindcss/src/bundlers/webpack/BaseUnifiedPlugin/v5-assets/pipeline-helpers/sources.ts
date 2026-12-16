@@ -3,6 +3,7 @@ import type { WebpackCssHandlerOptions } from './preflight-runtime'
 import { collectRawSourceClassSelectors } from '../../../../../generation/class-selectors'
 import { hasTailwindApplyDirective, hasTailwindRootDirectives } from '../../../../../generation/directives'
 import { hasTailwindGeneratedCss, hasTailwindGeneratedCssMarkers, hasTailwindSourceDirectives } from '../../../../../generation/index'
+import { isOrdinaryCssLayerSource } from '../../../../../generation/ordinary-layer'
 import { hasAdditionalWebpackAssetUserCssMarkers, isOnlyWebpackTailwindGeneratedPreflightCss } from './generated-css'
 import { hasMissingRuntimeCandidates, hasStaleRuntimeCandidates } from './preflight-runtime'
 import { collectWebpackAssetUserCssMarkers } from './user-css-markers'
@@ -14,6 +15,10 @@ export function resolveWebpackGeneratorRawSource(
   cssHandlerOptions: WebpackCssHandlerOptions,
 ) {
   const sourceCss = cssHandlerOptions.sourceOptions?.sourceCss
+  // 当前资产只是普通图层时，保留它自己的样式，不要换成共享 Tailwind 入口。
+  if (isOrdinaryCssLayerSource(rawSource)) {
+    return rawSource
+  }
   if (
     sourceCss
     && (

@@ -204,6 +204,13 @@ describe('bundlers/webpack v5-assets helpers', () => {
         sourceCss: '/*! tailwindcss v4.0.0 */ .bg-red-500{color:red}',
       },
     })).toBe('/*! tailwindcss v4.0.0 */ .bg-red-500{color:red}')
+    expect(resolveWebpackGeneratorRawSource('@layer base { button { display: block; } }', {
+      isMainChunk: true,
+      postcssOptions: { options: { from: 'app-user.wxss' } },
+      sourceOptions: {
+        sourceCss: '@import "tailwindcss";',
+      },
+    })).toBe('@layer base { button { display: block; } }')
   })
 
   it('regenerates explicit Tailwind v4 source css in watch when loader output misses fresh candidates', () => {
