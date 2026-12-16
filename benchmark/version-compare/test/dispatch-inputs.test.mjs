@@ -134,7 +134,7 @@ describe('Benchmark 工作流诊断装配', () => {
     })
     expect(validation.env.BENCH_DISPATCH_CURRENT_REF).toBe(`\${{ inputs.current_ref }}`)
     const shard = workflow.jobs['benchmark-shard']
-    const node = shard.steps.find(step => step.uses === 'actions/setup-node@v6').with['node-version']
+    const node = shard.steps.find(step => step.uses?.startsWith('actions/setup-node@')).with['node-version']
     // 仅求值仓库中的布尔表达式；外部输入始终作为变量传入，不拼接进代码。
     const evaluate = (expression, event, inputs, project) => runInNewContext(`(${expression.slice(3, -2)})`, { github: { event_name: event }, inputs, matrix: { bench_only: project } }, { timeout: 100 })
     const inputs = { baseline_ref: 'a'.repeat(40), gc_diagnostics: true }
