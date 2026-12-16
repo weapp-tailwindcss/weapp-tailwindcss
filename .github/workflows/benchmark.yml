@@ -1,4 +1,4 @@
-name: PR1387 Repeated Memory Diagnostic
+name: PR1387 Exact Runtime Memory Diagnostic
 
 on:
   workflow_dispatch:
@@ -12,17 +12,23 @@ concurrency:
 
 jobs:
   identical-source:
-    name: PR1387 base-current pair ${{ matrix.pair }}
+    name: PR1387 Node22.24 ${{ matrix.kind }} pair ${{ matrix.pair }}
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
-        pair: [1, 2, 3, 4, 5]
+        include:
+          - {kind: identical, pair: 1, baseline: a46d6214b9fa4277bc8f3944064827ca762e3aa5}
+          - {kind: actual, pair: 1, baseline: b0810018f1884a41c50dc9b99e9501a9ea7b8b1c}
+          - {kind: identical, pair: 2, baseline: a46d6214b9fa4277bc8f3944064827ca762e3aa5}
+          - {kind: actual, pair: 2, baseline: b0810018f1884a41c50dc9b99e9501a9ea7b8b1c}
+          - {kind: identical, pair: 3, baseline: a46d6214b9fa4277bc8f3944064827ca762e3aa5}
+          - {kind: actual, pair: 3, baseline: b0810018f1884a41c50dc9b99e9501a9ea7b8b1c}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       CI: '1'
-      BASE_SHA: b0810018f1884a41c50dc9b99e9501a9ea7b8b1c
+      BASE_SHA: ${{ matrix.baseline }}
       CURRENT_SHA: a46d6214b9fa4277bc8f3944064827ca762e3aa5
       WEAPP_TW_BENCH_GC_DIAGNOSTICS: '0'
     steps:
@@ -43,7 +49,7 @@ jobs:
           version: 12.29.0
       - uses: actions/setup-node@v6
         with:
-          node-version: 22.23.4
+          node-version: 22.24.0
           cache: pnpm
           cache-dependency-path: measured/pnpm-lock.yaml
       - name: Verify source and platform identities
@@ -51,7 +57,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$CURRENT_SHA"
           test "$(git rev-parse "$BASE_SHA")" = "$BASE_SHA"
-          node -e "if (process.platform !== 'linux' || process.arch !== 'x64' || process.version !== 'v22.23.4') process.exit(1)"
+          node -e "if (process.platform !== 'linux' || process.arch !== 'x64' || process.version !== 'v22.24.0') process.exit(1)"
           git status --short
           node --version
           pnpm --version
@@ -68,7 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: pr1387-base-current-${{ matrix.pair }}
+          name: pr1387-node2224-${{ matrix.kind }}-${{ matrix.pair }}
           path: result/**
           if-no-files-found: error
           retention-days: 14
