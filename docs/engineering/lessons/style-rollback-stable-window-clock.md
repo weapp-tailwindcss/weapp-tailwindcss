@@ -8,8 +8,8 @@ verification:
   - claim: 改写时间戳早于写入后，稳定窗口断言不再因产物 mtime 早 1ms 而失败
     kind: unit
     status: passed
-    sha: f6b90224565086f29e08d098952977bb1ce28de8
-    environment: Linux x64，Node v22.24.0，工作区含未提交测试修正
+    sha: ebb8c74571c453ea13f325cc36f91e04a751b6de
+    environment: Linux x64，Node v22.24.0；命令在随后提交为该 SHA 的工作区上执行
     command: CI=1 pnpm --filter weapp-tailwindcss exec vitest run test/watch-hmr-style-rollback.unit.test.ts --update=none
 ---
 

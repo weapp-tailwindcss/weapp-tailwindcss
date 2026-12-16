@@ -8,8 +8,8 @@ verification:
   - claim: 没有监听变更清单时，Webpack 产物阶段按空依赖变更通过严格类型检查，并完成可选钩子默认路径
     kind: unit
     status: passed
-    sha: f6b90224565086f29e08d098952977bb1ce28de8
-    environment: Linux x64，Node v22.24.0，工作区含未提交修复
+    sha: 5ccd57b769e2ca0f312915928bbe7b05478459c5
+    environment: Linux x64，Node v22.24.0；命令在随后提交为该 SHA 的工作区上执行
     command: CI=1 pnpm typecheck && CI=1 pnpm --filter weapp-tailwindcss exec vitest run test/bundlers/webpack.v5.unit.test.ts -t "optional hook defaults" --update=none
 ---
 

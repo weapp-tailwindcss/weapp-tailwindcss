@@ -8,8 +8,8 @@ verification:
   - claim: 未声明 Tailwind 版本时，运行时工厂不再把祖先安装的 Tailwind CSS 4 写成显式 version
     kind: unit
     status: passed
-    sha: f6b90224565086f29e08d098952977bb1ce28de8
-    environment: Linux x64，Node v22.24.0，工作区含未提交修复
+    sha: 7a8fad08f2efd79f2b6ed1e1ac28b7094339048e
+    environment: Linux x64，Node v22.24.0；命令在随后提交为该 SHA 的工作区上执行
     command: CI=1 pnpm --filter weapp-tailwindcss exec vitest run test/tailwindcss/v4/runtime-factory.test.ts --update=none
 ---
 
