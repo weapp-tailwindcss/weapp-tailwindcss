@@ -128,8 +128,9 @@ describe('Style 回滚的真实产物清理边界', () => {
     vi.spyOn(shared, 'waitForCompileSettled').mockImplementation(async (...args) => {
       const elapsed = await settle(...args)
       if (++settled === 2) {
-        await writeFile(secondary, original)
+        // 时间戳必须早于写入，产物 mtime 才会落在稳定窗口起点之后。
         rewrittenAt = Date.now()
+        await writeFile(secondary, original)
       }
       return elapsed
     })
