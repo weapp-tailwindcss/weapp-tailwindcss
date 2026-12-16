@@ -141,7 +141,7 @@ export function resolveViteCssCompositionPlan<HandlerOptions extends CssComposit
   const restoredGenerationSource = restoreRememberedGenerationSource ? rememberedSource : undefined
   const resolvedGeneratorRawSource = restoredGenerationSource?.rawSource ?? options.rawSource
   const generatorRawSource = options.normalizeGeneratorSource(resolvedGeneratorRawSource, outputFile)
-  const hasCurrentTailwindGenerationDirective = hasTailwindSourceDirectives(options.rawSource, { importFallback: true })
+  const hasCurrentTailwindGenerationDirective = hasTailwindSourceDirectives(options.rawSource, { ignoreLayer: true, importFallback: true })
     || hasTailwindRootDirectives(options.rawSource, { importFallback: true })
     || hasTailwindApplyDirective(options.rawSource)
   const preserveImportedCssShell = options.shouldKeepImportedCssShell

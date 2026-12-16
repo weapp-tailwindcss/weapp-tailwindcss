@@ -1,5 +1,6 @@
 ---
 "weapp-tailwindcss": patch
+"@weapp-tailwindcss/postcss": patch
 ---
 
-修复 uni-app H5 将同一份 Tailwind 组件样式同时写入全局样式和入口 chunk 的问题。入口样式只保留全局样式中没有的规则，分包独有的 utility 仍留在各自的样式文件中。
+修复 Tailwind 源检测将普通 CSS `@layer` 误判为生成指令的问题，避免 uni-app H5 框架样式触发项目 Tailwind 入口生成。移除跨 HTML 页面汇总样式并删除重复规则的收尾处理，保留入口级联、媒体范围和独立页面各自的样式。

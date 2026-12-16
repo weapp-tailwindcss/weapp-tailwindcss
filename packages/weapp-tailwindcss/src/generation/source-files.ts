@@ -291,7 +291,7 @@ function extractStyleDirectiveSourcesDeep(
   isCss = false,
 ): Array<{ source: string, file: string }> {
   const styleSources = getStyleSources(source, sourceFile, isCss)
-  const ownSources = styleSources.filter(styleSource => hasTailwindSourceDirectives(styleSource, { importFallback: true }))
+  const ownSources = styleSources.filter(styleSource => hasTailwindSourceDirectives(styleSource, { ignoreLayer: true, importFallback: true }))
   if (ownSources.some(styleSource => hasTailwindRootDirectives(styleSource, { importFallback: true }))) {
     return ownSources.map(styleSource => ({ source: styleSource, file: sourceFile }))
   }

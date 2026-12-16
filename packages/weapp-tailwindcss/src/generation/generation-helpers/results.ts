@@ -39,7 +39,7 @@ export function shouldUseGeneratorForCurrentCss(
   const hasSourceCssDirectives = typeof sourceCss === 'string'
     && (
       hasTailwindRootDirectives(sourceCss, { importFallback: true })
-      || hasTailwindSourceDirectives(sourceCss, { importFallback: true })
+      || hasTailwindSourceDirectives(sourceCss, { ignoreLayer: true, importFallback: true })
       || hasTailwindApplyDirective(sourceCss)
     )
   return options.forceGenerator === true

@@ -102,8 +102,8 @@ export function hasTailwindGenerationSource(
   options: { allowRootDirectives?: boolean | undefined } = {},
 ) {
   const allowRootDirectives = options.allowRootDirectives !== false
-  return hasTailwindNonRootGenerationDirectives(source, { importFallback: true })
-    || (allowRootDirectives && hasTailwindSourceDirectives(source, { importFallback: true }))
+  return hasTailwindNonRootGenerationDirectives(source, { ignoreLayer: true, importFallback: true })
+    || (allowRootDirectives && hasTailwindSourceDirectives(source, { ignoreLayer: true, importFallback: true }))
     || (allowRootDirectives && hasTailwindRootDirectives(source, { importFallback: true }))
     || hasTailwindApplyDirective(source)
 }

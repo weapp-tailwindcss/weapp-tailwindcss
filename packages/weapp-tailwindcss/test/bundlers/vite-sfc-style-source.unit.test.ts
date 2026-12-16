@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
-import { resolveSfcStyleRequestFromKnownSource, resolveSfcStyleSourceFromOutputFile } from '@/bundlers/vite/generate-bundle/sfc-style-source'
+import { hasTailwindGenerationSource, resolveSfcStyleRequestFromKnownSource, resolveSfcStyleSourceFromOutputFile } from '@/bundlers/vite/generate-bundle/sfc-style-source'
 
 describe('bundlers/vite sfc style source resolver', () => {
+  it('does not infer Tailwind generation ownership from ordinary CSS layers', () => {
+    expect(hasTailwindGenerationSource('@layer uni-field-selection;')).toBe(false)
+    expect(hasTailwindGenerationSource('@layer framework { .field { user-select: none; } }')).toBe(false)
+    expect(hasTailwindGenerationSource('@layer components { .button { @apply inline-flex; } }')).toBe(true)
+    expect(hasTailwindGenerationSource('@import "tailwindcss";')).toBe(true)
+  })
+
   it('keeps scoped Vue style metadata on inferred remembered css sources', async () => {
     const sourceFile = '/project/src/components/HelloWorld.vue'
     const snapshot = {

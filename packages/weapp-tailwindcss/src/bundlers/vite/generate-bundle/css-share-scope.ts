@@ -28,7 +28,7 @@ export function createCssTransformShareScopeKey(
   const generatorOptions = resolveContextGeneratorConfiguration(opts).options
   if (
     hasTailwindGeneratedCssMarkers(rawSource)
-    || hasTailwindSourceDirectives(rawSource, { importFallback: generatorOptions.importFallback })
+    || hasTailwindSourceDirectives(rawSource, { ignoreLayer: true, importFallback: generatorOptions.importFallback })
   ) {
     return `source:${normalizeOutputPathKey(file)}`
   }

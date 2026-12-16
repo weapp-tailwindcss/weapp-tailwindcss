@@ -25385,7 +25385,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 96590,
+      "bytes": 89786,
       "selectors": [
         "#app",
         "*",
@@ -25554,7 +25554,6 @@
         ".uni-icon_toast.uni-loading",
         ".uni-input-form",
         ".uni-input-input",
-        ".uni-input-input.uni-field-selection[data-uni-selection]::-moz-selection",
         ".uni-input-input.uni-field-selection[data-uni-selection]::selection",
         ".uni-input-input::-webkit-inner-spin-button",
         ".uni-input-input::-webkit-outer-spin-button",
@@ -25763,7 +25762,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 92911,
+      "bytes": 85563,
       "selectors": [
         "#app",
         "*",
@@ -25932,7 +25931,6 @@
         ".uni-icon_toast.uni-loading",
         ".uni-input-form",
         ".uni-input-input",
-        ".uni-input-input.uni-field-selection[data-uni-selection]::-moz-selection",
         ".uni-input-input.uni-field-selection[data-uni-selection]::selection",
         ".uni-input-input::-webkit-inner-spin-button",
         ".uni-input-input::-webkit-outer-spin-button",

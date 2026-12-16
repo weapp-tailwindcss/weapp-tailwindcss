@@ -2,6 +2,7 @@ import { stripGeneratorPlaceholderMarkers } from '../markers'
 
 interface TailwindDirectiveOptions {
   importFallback?: boolean | undefined
+  ignoreLayer?: boolean | undefined
 }
 
 const TAILWIND_EXTRACTABLE_DIRECTIVE_RE = /^\s*@(?:import|use|forward|tailwind|config|source|reference|plugin)\b[\s\S]*?(?:;|$)/
@@ -80,7 +81,7 @@ export function extractTailwindDirectiveLines(
       continue
     }
     const directive = TAILWIND_EXTRACTABLE_DIRECTIVE_RE.exec(line)?.[0]
-      ?? TAILWIND_EXTRACTABLE_LAYER_STATEMENT_RE.exec(line)?.[0]
+      ?? (!options.ignoreLayer ? TAILWIND_EXTRACTABLE_LAYER_STATEMENT_RE.exec(line)?.[0] : undefined)
     if (!directive) {
       continue
     }
@@ -177,7 +178,7 @@ function countBlockBraceDelta(line: string) {
   return delta
 }
 
-function extractTailwindFallbackBlocks(rawSource: string) {
+function extractTailwindFallbackBlocks(rawSource: string, options: TailwindDirectiveOptions = {}) {
   const blocks: string[] = []
   let current: string[] | undefined
   let depth = 0
@@ -189,7 +190,7 @@ function extractTailwindFallbackBlocks(rawSource: string) {
     }
 
     if (!current) {
-      if (!TAILWIND_EXTRACTABLE_BLOCK_START_RE.test(line)) {
+      if ((options.ignoreLayer && /^\s*@layer\b/.test(line)) || !TAILWIND_EXTRACTABLE_BLOCK_START_RE.test(line)) {
         continue
       }
       current = [line]
@@ -220,7 +221,7 @@ export function extractTailwindSourceForPostcssFallback(
 ) {
   const directives = [
     ...extractTailwindDirectiveLines(rawSource, options),
-    ...extractTailwindFallbackBlocks(rawSource),
+    ...extractTailwindFallbackBlocks(rawSource, options),
   ]
   return directives.length > 0 ? directives.join('\n') : undefined
 }

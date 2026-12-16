@@ -27,6 +27,9 @@ describe('生成指令的源码分析复用', () => {
     const layer = '@layer theme{page{--cache-layer:1}}'
     expect(hasTailwindSourceDirectives(layer)).toBe(true)
     expect(hasTailwindSourceDirectives(`/*! tailwindcss v4.3.3 */${layer}`)).toBe(false)
+    expect(hasTailwindSourceDirectives(layer, { ignoreLayer: true })).toBe(false)
+    expect(hasTailwindNonRootGenerationDirectives(layer, { ignoreLayer: true })).toBe(false)
+    expect(hasTailwindSourceDirectives('@layer components { .button { @apply inline-flex; } }', { ignoreLayer: true })).toBe(true)
   })
 
   it('保留解析失败后的预处理器 fallback，以及无指令的占位标记语义', () => {

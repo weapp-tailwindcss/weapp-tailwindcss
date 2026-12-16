@@ -174,6 +174,7 @@ async function resolveGeneratorResolvedSources(
     && !hasTailwindGeneratedCss(rawSource)
     && !hasTailwindGeneratedCssMarkers(rawSource)
     && !hasTailwindSourceDirectives(rawSource, {
+      ignoreLayer: true,
       importFallback: generatorOptions?.importFallback ?? false,
     })
     && !rawSource.includes('weapp-tailwindcss generator-placeholder')
