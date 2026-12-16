@@ -331,13 +331,13 @@ taro-input-core:where([type='button'], [type='reset'], [type='submit']) {
 [hidden]:where(:not([hidden='until-found'])) {
   display: none !important;
 }
- /*! tokens: bg-independent-subpackage-marker <= src/sub-independent/pages/index.vue */
-.bg-independent-subpackage-marker {
-  background-color: #dc2626;
+ /*! tokens: bg-normal-subpackage-marker <= src/sub-normal/pages/index.vue */
+.bg-normal-subpackage-marker {
+  background-color: #2563eb;
 }
- /*! tokens: before:content-['independent_subpackage_taro-webpack-vue3-tailwindcss-v4'] <= src/sub-independent/pages/index.vue */
-.before\:content-\[\'independent_subpackage_taro-webpack-vue3-tailwindcss-v4\'\]::before {
-  --tw-content: 'independent subpackage taro-webpack-vue3-tailwindcss-v4';
+ /*! tokens: before:content-['normal_subpackage_taro-webpack-vue3-tailwindcss-v4'] <= src/sub-normal/pages/index.vue */
+.before\:content-\[\'normal_subpackage_taro-webpack-vue3-tailwindcss-v4\'\]::before {
+  --tw-content: 'normal subpackage taro-webpack-vue3-tailwindcss-v4';
   content: var(--tw-content);
 }
 @property --tw-content {

@@ -97,6 +97,9 @@ export const uniAppCssPipelineStrategy: ViteFrameworkCssPipelineStrategy = {
     shouldRemoveDuplicateUnlinkedRootCssAssetsReferencedByHtml(context) {
       return context.isWebGeneratorTarget && isUniAppWebviewAppBundle(context.bundleFiles)
     },
+    shouldRemoveHtmlLinkedCssCoveredByLeadingTailwindSheet(context) {
+      return context.isWebGeneratorTarget && !isUniAppWebviewAppBundle(context.bundleFiles)
+    },
   },
 }
 

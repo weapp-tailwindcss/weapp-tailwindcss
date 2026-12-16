@@ -3,7 +3,7 @@ import type { FinalizeGenerateBundleOptions } from './root-import-shell'
 import { assertSkylineTypographyAsset } from '@/context/skyline-typography'
 import { runWithConcurrency } from '../../../../utils/run-tasks'
 import { updateBundleBuildState } from '../../bundle-state'
-import { removeCssCoveredByRootStyleAssets, removeDuplicateUnlinkedRootCssAssetsReferencedByHtml } from '../../processed-css-assets'
+import { removeCssCoveredByRootStyleAssets, removeDuplicateUnlinkedRootCssAssetsReferencedByHtml, removeHtmlLinkedCssCoveredByLeadingTailwindSheet } from '../../processed-css-assets'
 import { extendFrameworkCssContext } from '../../shared/framework-css-context'
 import { createFrameworkStyleAssetContext } from '../../shared/framework-style-assets'
 import { normalizeBundleFileNameKeysForTest } from '../bundle-file-names'
@@ -157,6 +157,20 @@ export async function finalizeGenerateBundle(options: FinalizeGenerateBundleOpti
     })) === true
   ) {
     removeDuplicateUnlinkedRootCssAssetsReferencedByHtml(bundle, { debug })
+  }
+  if (
+    finalizeCssPipelineContext !== undefined
+    && cssPipelineStrategy?.assets?.shouldRemoveHtmlLinkedCssCoveredByLeadingTailwindSheet?.(extendFrameworkCssContext(finalizeCssPipelineContext, {
+      bundleFiles: Object.keys(bundle),
+      isWebGeneratorTarget,
+      outDir,
+    })) === true
+  ) {
+    removeHtmlLinkedCssCoveredByLeadingTailwindSheet(bundle, {
+      debug,
+      onUpdate,
+      recordCssAssetResult,
+    })
   }
   recordTimingDetail('finalize.rootCss', rootCssStartedAt)
   const finalCssAssetsStartedAt = performance.now()

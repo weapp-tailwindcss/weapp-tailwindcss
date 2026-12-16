@@ -18152,7 +18152,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 640291,
+      "bytes": 335718,
       "selectors": [
         "*",
         ".\\!bg-\\[gray\\]",
@@ -19970,7 +19970,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 637212,
+      "bytes": 333290,
       "selectors": [
         "*",
         ".\\!bg-\\[gray\\]",
@@ -25385,7 +25385,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 128532,
+      "bytes": 96590,
       "selectors": [
         "#app",
         "*",
@@ -25763,7 +25763,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 122553,
+      "bytes": 92911,
       "selectors": [
         "#app",
         "*",

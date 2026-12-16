@@ -3,7 +3,7 @@ import type { FrameworkAssets } from '../shared/framework-assets'
 import type { ViteFrameworkCssPipelineContext, ViteFrameworkCssPipelineStrategy } from '../shared/framework-strategy'
 import type { ViteProcessedCssAssetOutputsReplacer } from './output-ownership'
 import type { InternalUserDefinedOptions } from '@/types'
-import { collectImportedCssFiles, isStyleImportRequest, normalizeInjectableCssWithImports } from '@weapp-tailwindcss/postcss/transform'
+import { collectImportedCssFiles, collectRootScopedComparableCssCoverage, isStyleImportRequest, normalizeInjectableCssWithImports, removeCssCoveredByRootStyleSources } from '@weapp-tailwindcss/postcss/transform'
 import path from 'pathe'
 import { parseBundlerGeneratedCssMarkerBlocks, stripBundlerGeneratedCssMarkers } from '../../shared/generated-css-marker'
 import { normalizeOutputPathKey } from '../../shared/module-graph'
@@ -328,4 +328,88 @@ export function removeDuplicateUnlinkedRootCssAssetsReferencedByHtml(
     removed++
   }
   return removed
+}
+
+function collectHtmlLinkedCssPaths(bundle: OutputBundle) {
+  const linkedFiles = new Set<string>()
+  const linkHrefRE = /<link\s[^>]*href\s*=\s*(["'])([^"']+)\1[^>]*>/gi
+  for (const [bundleFile, output] of Object.entries(bundle)) {
+    if (output.type !== 'asset') {
+      continue
+    }
+    const htmlFile = getAssetFile(bundleFile, output)
+    if (!isHtmlOutputFile(htmlFile)) {
+      continue
+    }
+    const html = readAssetSource(output)
+    for (const match of html.matchAll(linkHrefRE)) {
+      const href = match[2]
+      if (!href) {
+        continue
+      }
+      const linkedFile = resolveHtmlLinkedStyleFile(htmlFile, href)
+      if (!linkedFile || !isCssOutputFile(linkedFile) || isMiniProgramStyleOutputFile(linkedFile)) {
+        continue
+      }
+      linkedFiles.add(linkedFile)
+    }
+  }
+  return linkedFiles
+}
+
+function isLeadingTailwindStylesheet(css: string) {
+  return /^\/\*! tailwindcss v\d/i.test(css.trim())
+}
+
+/**
+ * H5 会把同一份 Tailwind 样式同时放进全局样式和入口 chunk。
+ * 全局样式以 Tailwind banner 开头；入口 chunk 只保留根样式里没有的规则。
+ */
+export function removeHtmlLinkedCssCoveredByLeadingTailwindSheet(
+  bundle: OutputBundle,
+  options: {
+    debug?: ((format: string, ...args: unknown[]) => void) | undefined
+    onUpdate?: ((file: string, original: string, generated: string) => void) | undefined
+    recordCssAssetResult?: ((file: string, css: string) => void) | undefined
+  } = {},
+) {
+  const linkedFiles = collectHtmlLinkedCssPaths(bundle)
+  if (linkedFiles.size < 2) {
+    return 0
+  }
+  const linkedAssets: Array<{ file: string, output: OutputAsset, source: string }> = []
+  for (const [bundleFile, output] of Object.entries(bundle)) {
+    if (output.type !== 'asset') {
+      continue
+    }
+    const file = normalizeOutputPathKey(getAssetFile(bundleFile, output))
+    if (!linkedFiles.has(file)) {
+      continue
+    }
+    linkedAssets.push({ file, output, source: readAssetSource(output) })
+  }
+  const rootSources = linkedAssets
+    .filter(asset => isLeadingTailwindStylesheet(asset.source))
+    .map(asset => stripBundlerGeneratedCssMarkers(asset.source).trim())
+    .filter(source => source.length > 0)
+  if (rootSources.length === 0) {
+    return 0
+  }
+  const coverage = collectRootScopedComparableCssCoverage(rootSources, { exactOnly: true })
+  let updated = 0
+  for (const asset of linkedAssets) {
+    if (isLeadingTailwindStylesheet(asset.source)) {
+      continue
+    }
+    const nextCss = removeCssCoveredByRootStyleSources(asset.source, rootSources, coverage)
+    if (nextCss === asset.source) {
+      continue
+    }
+    asset.output.source = nextCss
+    options.onUpdate?.(asset.file, asset.source, nextCss)
+    options.recordCssAssetResult?.(asset.file, nextCss)
+    options.debug?.('remove html-linked css covered by the leading tailwind sheet: %s', asset.file)
+    updated++
+  }
+  return updated
 }

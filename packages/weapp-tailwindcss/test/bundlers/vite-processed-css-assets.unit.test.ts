@@ -10,6 +10,7 @@ import {
   isCssImportOnlyBundleAsset,
   removeCssCoveredByRootStyleAssets,
   removeDuplicateUnlinkedRootCssAssetsReferencedByHtml,
+  removeHtmlLinkedCssCoveredByLeadingTailwindSheet,
   removeScopedTailwindPreflightCss,
 } from '@/bundlers/vite/processed-css-assets'
 
@@ -709,7 +710,38 @@ describe('vite processed css assets', () => {
     expect(bundle['app.css']).toBeDefined()
     expect(bundle['main.css']).toBeUndefined()
     expect(bundle['chunk.js']).toBeDefined()
-    expect(bundle['pages/index.css']).toBeDefined()
+    expect(String((bundle['pages/index.css'] as OutputAsset).source)).toContain('.page')
+  })
+
+  it('drops entry rules already shipped by the html-linked tailwind sheet and keeps order-only css', () => {
+    const shared = [
+      '/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */',
+      '@layer components {',
+      '  .layer-card-v4 { display: flex; color: var(--color-midnight); }',
+      '}',
+    ].join('\n')
+    const entry = [
+      '/*! weapp-tailwindcss vite-generated-css:framework/base.css */',
+      '.uni-page-head { display: block; }',
+      '/*! weapp-tailwindcss vite-generated-css-end:framework/base.css */',
+      shared,
+      '.reset-button { display: block; }',
+    ].join('\n')
+    const bundle: OutputBundle = {
+      'index.html': asset('index.html', '<link rel="stylesheet" href="/assets/uni.abc.css"><link rel="stylesheet" crossorigin href="/assets/index-abc.css">'),
+      'assets/uni.abc.css': asset('assets/uni.abc.css', shared),
+      'assets/index-abc.css': asset('assets/index-abc.css', entry),
+      'assets/index-order.css': asset('assets/index-order.css', '.mt-8 { margin-top: calc(var(--spacing) * 8); }'),
+    }
+
+    expect(removeHtmlLinkedCssCoveredByLeadingTailwindSheet(bundle)).toBe(1)
+
+    const indexCss = String((bundle['assets/index-abc.css'] as OutputAsset).source)
+    expect(indexCss).not.toContain('.layer-card-v4')
+    expect(indexCss).toContain('.uni-page-head')
+    expect(indexCss).toContain('.reset-button')
+    expect(String((bundle['assets/uni.abc.css'] as OutputAsset).source)).toContain('.layer-card-v4')
+    expect(String((bundle['assets/index-order.css'] as OutputAsset).source)).toContain('.mt-8')
   })
 
   it.each([false, true])('仅注释不注入，重复规则迁移真实来源且保持幂等：hasRule=%s', (hasRule) => {

@@ -80,6 +80,11 @@ export interface ViteFrameworkAssetsStrategy {
     isWebGeneratorTarget: boolean
     outDir: string
   }) => boolean
+  shouldRemoveHtmlLinkedCssCoveredByLeadingTailwindSheet?: (context: ViteFrameworkCssPipelineContext & {
+    bundleFiles: string[]
+    isWebGeneratorTarget: boolean
+    outDir: string
+  }) => boolean
   transformEmittedWebCss?: (css: string, context: ViteFrameworkCssPipelineContext) => string
   shouldRehashEmittedWebCssAsset?: (file: { fileName?: string, name?: string }) => boolean
 }
