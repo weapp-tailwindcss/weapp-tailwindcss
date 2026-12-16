@@ -1,4 +1,4 @@
-name: PR1387 Passive Memory Diagnostic
+name: PR1387 Identical Source Diagnostic
 
 on:
   workflow_dispatch:
@@ -11,13 +11,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  passive-memory:
-    name: PR1387 Linux x64 natural GC observation
+  identical-source:
+    name: PR1387 identical source pair ${{ matrix.pair }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        pair: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       CI: '1'
-      BASE_SHA: b0810018f1884a41c50dc9b99e9501a9ea7b8b1c
+      BASE_SHA: a46d6214b9fa4277bc8f3944064827ca762e3aa5
       CURRENT_SHA: a46d6214b9fa4277bc8f3944064827ca762e3aa5
       WEAPP_TW_BENCH_GC_DIAGNOSTICS: '0'
     steps:
@@ -53,18 +58,17 @@ jobs:
       - name: Install controller dependencies
         working-directory: measured
         run: pnpm install --frozen-lockfile
-      - name: Observe frozen comparison without requesting GC
+      - name: Compare identical frozen source without instrumentation
         working-directory: measured
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/result/passive-memory"
-          export NODE_OPTIONS="--import=$GITHUB_WORKSPACE/observation/.github/scripts/pr-1387-passive-memory.mjs"
-          export PR1387_MEMORY_DIRECTORY="$GITHUB_WORKSPACE/result/passive-memory"
+          mkdir -p "$GITHUB_WORKSPACE/result"
+          test -z "${NODE_OPTIONS:-}"
           pnpm bench:ci -- --baseline-ref "$BASE_SHA" --build-runs 3 --hmr-runs 3 --timeout 180000 --poll-interval 30 --only demo-weapp-vite-tailwindcss-v4__mp-weixin --result-dir "$GITHUB_WORKSPACE/result"
       - name: Upload diagnostic evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: pr1387-passive-memory-linux-x64
+          name: pr1387-identical-source-${{ matrix.pair }}
           path: result/**
           if-no-files-found: error
           retention-days: 14
