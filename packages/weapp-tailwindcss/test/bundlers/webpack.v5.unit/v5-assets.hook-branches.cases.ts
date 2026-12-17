@@ -704,6 +704,7 @@ describe('bundlers/webpack v5-assets hook branch coverage', () => {
         majorVersion: 4,
         getClassSet: vi.fn(async () => new Set(['bg-[#123456]'])),
         getClassSetSync: vi.fn(() => new Set(['bg-[#123456]'])),
+        extract: vi.fn(async () => ({ classSet: new Set(['bg-[#123456]']) })),
       },
     })
     const harness = createHookHarness({

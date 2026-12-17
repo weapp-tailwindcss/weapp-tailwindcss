@@ -9,7 +9,7 @@ import {
 export * from './pipeline-helpers'
 
 export async function enqueueWebpackHtmlAndJsTasks(context: any) {
-  const { ConcatSource, applyWebpackLinkedJsResults, assetHashByChunk, compilation, compilerOptions, debug, defaultTemplateHandlerOptions, enqueueTask, groupedEntries, isWebGeneratorTarget, jsAssets, moduleGraphOptions, outputDir, rememberProcessCacheKey, rememberTransformedRuntimeCandidates, runtimeState, transformRuntimeSet, updateAssetIfChanged, watchMode } = context
+  const { ConcatSource, applyWebpackLinkedJsResults, assetHashByChunk, compilation, compilerOptions, debug, defaultTemplateHandlerOptions, enqueueTask, groupedEntries, isWebGeneratorTarget, jsAssets, moduleGraphOptions, outputDir, rememberProcessCacheKey, rememberTransformedRuntimeCandidates, runtimeState, transformRuntimeSet, updateAssetIfChanged } = context
   const transformRuntimeSetHash = isWebGeneratorTarget ? '' : compilerOptions.cache.computeHash(JSON.stringify([...transformRuntimeSet].sort()))
   const htmlTaskFactories: Array<() => Promise<void>> = []
   if (!isWebGeneratorTarget && Array.isArray(groupedEntries.html)) {
@@ -102,7 +102,7 @@ export async function enqueueWebpackHtmlAndJsTasks(context: any) {
             const handlerOptions = {
               tailwindcssMajorVersion: runtimeState.tailwindRuntime.majorVersion,
               generateMap: false,
-              experimentalJsFastPath: compilerOptions.experimentalJsFastPath ?? (watchMode ? 'oxc' : false),
+              experimentalJsFastPath: compilerOptions.experimentalJsFastPath ?? 'oxc',
               filename: absoluteFile,
               moduleGraph: outputModuleGraphOptions,
               babelParserOptions: {

@@ -95,6 +95,7 @@ interface TestContext {
   jsMatcher: (file: string) => boolean
   wxsMatcher: (file: string) => boolean
   runtimeLoaderPath: string
+  experimentalJsFastPath?: boolean | 'oxc' | undefined
   appType?: string
   tailwindcss?: any
   tailwindcssBasedir?: string
