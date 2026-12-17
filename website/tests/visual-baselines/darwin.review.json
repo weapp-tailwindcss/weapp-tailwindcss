@@ -1,30 +1,23 @@
 {
   "version": 1,
-  "manifestSha256": "c6a6d12cbff802b5789d499e73aa8b6f6158479a63686f843390a2d95bca10d7",
-  "reviewer": "Codex 根代理",
-  "notes": "当前 main 提交 de9607a2d 的三浏览器完整候选已通过 1204 项截图与 602 项既有移动条件跳过，零失败、零重试。已实际查看 Chromium、Firefox、WebKit 英文展示页桌面截图，Chromium 中文展示页桌面截图和 Chromium 英文展示页移动截图，确认新增 Worth Calculating、Hanzi Pai、17 个案例、二维码、截图组、响应式单列布局及页面底部均正常。候选绑定当前 HEAD、锁文件、生产构建、截图合同及渲染环境。",
-  "reviewedAt": "2026-11-30T12:24:08.050Z",
+  "manifestSha256": "170aafc2e30a52bd8b6f9415613d7964a15f8328211ab7c652a6bb881e540ead",
+  "reviewer": "Codex",
+  "notes": "基于 707cd359d 的生产构建与 Playwright 1.66.0。首次采集 1204 项通过，602 项移动端按既有条件跳过。与旧清单相比文件集合不变，856 项摘要相同。已查看三引擎桌面及 Chromium 移动端的英文通用配置和中文案例展示整页对照。Oxc 选项、18 个案例、图片与页脚均可见，移动端表格有较多折行，未见覆盖。未验证二维码扫码功能。",
+  "reviewedAt": "2026-12-17T16:22:36.265Z",
   "evidence": [
     {
       "file": "review-1.png",
-      "bytes": 3301401,
-      "sha256": "7bb6e33fdb554eb11ea06632145037d8d90cac7276dde0ab71a7fec0105fce5e",
-      "width": 1280,
-      "height": 6772
+      "bytes": 724042,
+      "sha256": "1b376ebe3718898f9956d70e0c4dfe83055f72de6592f1d569273623b688ee65",
+      "width": 1306,
+      "height": 1920
     },
     {
       "file": "review-2.png",
-      "bytes": 3098234,
-      "sha256": "50d754aec7e5d5097a1b04de33d39a74ba0f30ceda2e126edd3ba4226df496a7",
-      "width": 1280,
-      "height": 6442
-    },
-    {
-      "file": "review-3.png",
-      "bytes": 3619907,
-      "sha256": "6014defcbbcc04835f8d310cf3ce34dbcaa3b06e177b6b22d8bf24d34ccadda4",
-      "width": 390,
-      "height": 17149
+      "bytes": 1287059,
+      "sha256": "04215488cb9e124bffa1046274da0fc06364f561b6efced3736ccfa998a4081a",
+      "width": 1114,
+      "height": 1920
     }
   ]
 }
