@@ -1,0 +1,12 @@
+diff --git a/build/src/start/platforms/android/adb.js b/build/src/start/platforms/android/adb.js
+--- a/build/src/start/platforms/android/adb.js
++++ b/build/src/start/platforms/android/adb.js
+@@ -261,7 +261,7 @@ async function getAttachedDevicesAsync() {
+             isBooted,
+             connectionType
+         };
+-    }).filter(({ props: [pid] })=>!!pid);
++    }).filter(({ type, props: [pid, status] })=>!!pid && !(type === 'emulator' && status === 'offline'));
+     const devicePromises = attachedDevices.map(async (props)=>{
+         const { type, props: [pid, ...deviceInfo], isAuthorized, isBooted } = props;
+         let name = null;
