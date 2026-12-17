@@ -26,8 +26,8 @@ jobs:
     if: inputs.mpx
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           check-latest: true
@@ -41,7 +41,7 @@ jobs:
       matrix:
         include: ${{ fromJSON(inputs.mpx && '[{"case":"mpx-tailwindcss-v4:wx","os":"windows-latest","node":22},{"case":"mpx-tailwindcss-v4:wx","os":"windows-latest","node":24},{"case":"mpx-tailwindcss-v4:ali","os":"windows-latest","node":22},{"case":"mpx-tailwindcss-v4:ali","os":"windows-latest","node":24}]' || '[{"case":"subpackage-taro-webpack-react-tailwindcss-v4:h5"},{"case":"taro-webpack-vue3-tailwindcss-v4:weapp"},{"case":"taro-vite-vue3-tailwindcss-v4:jd"},{"case":"taro-vite-vue3-tailwindcss-v4:h5"},{"case":"subpackage-taro-webpack-react-tailwindcss-v4:tt"},{"case":"gulp-tailwindcss-v4:tt"},{"case":"mpx-tailwindcss-v4:wx","os":"windows-latest","node":22},{"case":"mpx-tailwindcss-v4:wx","os":"windows-latest","node":24},{"case":"uni-app-vite-tailwindcss-v4:mp-weixin","os":"ubuntu-latest"}]') }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm

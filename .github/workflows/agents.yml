@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm

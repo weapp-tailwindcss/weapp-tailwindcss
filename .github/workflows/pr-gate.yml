@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
@@ -69,11 +69,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pr-gate-package-build-${{ github.run_id }}
           path: .
@@ -115,11 +115,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pr-gate-package-build-${{ github.run_id }}
           path: .
@@ -150,11 +150,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: pr-gate-package-build-${{ github.run_id }}
           path: .
@@ -203,7 +203,7 @@ jobs:
             case_name: uni-app-vite-tailwindcss-v4
             web_only: '1'
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
@@ -248,7 +248,7 @@ jobs:
           - os: windows-latest
             runner_label: windows
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
@@ -281,7 +281,7 @@ jobs:
           - os: macos-15
             node: 24
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm

@@ -13,7 +13,7 @@ async function androidJob() {
 
 it('Lynx Android 在 Gradle 和原生验证前固定兼容的 Java 工具链', async () => {
   const { steps } = await androidJob()
-  const javaIndex = steps.findIndex((step: { uses?: string }) => step.uses === 'actions/setup-java@v5')
+  const javaIndex = steps.findIndex((step: { uses?: string }) => step.uses?.startsWith('actions/setup-java@'))
   const gradleIndex = steps.findIndex((step: { uses?: string }) => step.uses?.startsWith('gradle/actions/setup-gradle@'))
   const nativeIndex = steps.findIndex((step: { uses?: string }) => step.uses?.startsWith('reactivecircus/android-emulator-runner@'))
   expect(javaIndex).toBeGreaterThan(-1)

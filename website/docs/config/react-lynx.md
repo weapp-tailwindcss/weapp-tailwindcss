@@ -28,7 +28,7 @@ keywords:
 - [核心发布版本](https://www.npmjs.com/package/weapp-tailwindcss)；依赖链 Node.js `^22.18.0 || >=24.11.0`
 - `@lynx-js/rspeedy` `>=0.16.0`
 - Tailwind CSS `4.x`
-- 仓库示例固定 Rspeedy `0.19.3`、ReactLynx 插件 `0.22.7`、ReactLynx runtime `0.130.0`、Tailwind CSS `4.3.5`、Lynx Engine `4.0.1`、bundle `engineVersion: '3.9'` 与 `css-defines` `0.0.18`
+- 仓库示例固定 Rspeedy `0.19.4`、ReactLynx 插件 `0.22.7`、ReactLynx runtime `0.130.0`、Tailwind CSS `4.3.5`、Lynx Engine `4.0.1`、bundle `engineVersion: '3.9'` 与 `css-defines` `0.0.18`
 - 仅支持 ReactLynx + Rspeedy 原生构建，不覆盖 Rspeedy Web、非 React Lynx 或 React Native
 
 ## 最小配置
@@ -217,7 +217,7 @@ Lynx 推荐只引入 theme 和 utilities，避免浏览器 preflight 中的 `:ro
 
 历史静态基线使用 Tailwind CSS `4.3.4`，仅作为依赖升级前的证据保留。
 
-CI runner 默认使用 Android API 30、Pixel 2、x86_64，以及 iOS 18.5、iPhone 16 Pro。已提交的原生报告来自 Android `sdk_phone_x86_64`（Android 11/API 30，x86_64）和 `LynxCompatibility`（iPhone 16 Pro，iOS 18.5，arm64），基线 `verifiedAt` 为 `2026-12-14T14:32:53.799Z`，`catalogHash` 为 `b04e134b446dc0efbf6560381be50c5fd9b921f1f3d77ef44a3223c2c6c60c90`。当前报告由源码 `b80eb3ca6a2ef6d2e07cefb7bb2d0f5c25942b0b` 的 [PR CI run 49299752073](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49299752073) 采集：iOS runtime run `5682ca56-d1b7-4a35-8d0f-b0f587fc8033`、Android runtime run `cb41f008-eb0a-47e2-8303-20912c4dc10d`。设备采集及完整证据归档和重放均已完成，审查运行时结论后刷新了双端基线；此 CI 证据不替代本地完整双端验收。
+CI runner 默认使用 Android API 30、Pixel 2、x86_64，以及 iOS 18.5、iPhone 16 Pro。已提交的原生报告来自 Android `sdk_phone_x86_64`（Android 11/API 30，x86_64）和 `LynxCompatibility`（iPhone 16 Pro，iOS 18.5，arm64），基线 `verifiedAt` 为 `2026-12-16T20:33:14.446Z`，`catalogHash` 为 `fa3ba6558309facb17b756c96caa8e1eca9b889ced8d614bfa27e88dbeab49a2`。当前报告由源码 `4bfaaea095b83087446933f9f577181a4d0f821b` 的 [PR CI run 49884537980](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49884537980) 采集：iOS runtime run `f62daa33-b266-4add-94d9-39701d64b2b0`、Android runtime run `6f85a495-323a-4814-9c6e-6f8cf6910ea1`。设备采集及完整证据归档和重放均已完成，审查运行时结论后刷新了双端基线；此 CI 证据不替代本地完整双端验收。
 
 `--capture-only` 仅在显式指定 bundle 和目标设备时采集截图/视频，不写入 native support report，也不能更新已提交基线。
 

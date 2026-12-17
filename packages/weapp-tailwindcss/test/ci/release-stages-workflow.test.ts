@@ -133,7 +133,7 @@ describe('Release 分阶段执行与 native 缓存', () => {
 
   it('最低版本 Node 下载失败时有限重试并阻断失败验收', () => {
     const steps = readWorkflow('native.yml').jobs.native.steps
-    const setupNodeRef = 'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020'
+    const setupNodeRef = 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
     const cases = [
       {
         version: '22.18.0',

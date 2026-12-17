@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "catalogHash": "b04e134b446dc0efbf6560381be50c5fd9b921f1f3d77ef44a3223c2c6c60c90",
-  "verifiedAt": "2026-12-14T14:32:53.799Z",
+  "catalogHash": "fa3ba6558309facb17b756c96caa8e1eca9b889ced8d614bfa27e88dbeab49a2",
+  "verifiedAt": "2026-12-16T20:33:14.446Z",
   "versions": {
     "tailwindcss": "4.3.5",
     "reactLynx": "0.130.0",
     "reactRsbuildPlugin": "0.22.7",
-    "rspeedy": "0.19.3",
-    "lynxTypes": "4.4.2",
+    "rspeedy": "0.19.4",
+    "lynxTypes": "4.5.0",
     "templateWebpackPlugin": "0.16.12",
     "lynxEngine": "4.0.1",
     "engineVersion": "3.9",

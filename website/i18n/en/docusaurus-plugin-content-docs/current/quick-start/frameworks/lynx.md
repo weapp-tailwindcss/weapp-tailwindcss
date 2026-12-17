@@ -38,7 +38,7 @@ npm install -D @weapp-tailwindcss/lynx tailwindcss
 
 See the package metadata for published versions of [@weapp-tailwindcss/lynx](https://www.npmjs.com/package/@weapp-tailwindcss/lynx) and [weapp-tailwindcss](https://www.npmjs.com/package/weapp-tailwindcss). The adapter requires Node.js `^22.18.0 || >=24.11.0`; the core dependency chain requires Node.js `^22.18.0 || >=24.11.0`. The adapter peers on Rspeedy `>=0.16.0` and Tailwind CSS `>=4.0.0`, and supports only ReactLynx projects built with Rspeedy.
 
-The repository fixture and regression matrix pin Rspeedy `0.19.3`, ReactLynx plugin `0.22.7`, ReactLynx runtime `0.130.0`, Tailwind CSS `4.3.5`, Lynx Engine `4.0.1`, bundle `engineVersion: '3.9'`, and `@lynx-js/css-defines` `0.0.18`.
+The repository fixture and regression matrix pin Rspeedy `0.19.4`, ReactLynx plugin `0.22.7`, ReactLynx runtime `0.130.0`, Tailwind CSS `4.3.5`, Lynx Engine `4.0.1`, bundle `engineVersion: '3.9'`, and `@lynx-js/css-defines` `0.0.18`.
 
 ## Register the Rspeedy plugin
 
@@ -124,7 +124,7 @@ The example and committed dual-platform baseline use Tailwind CSS `4.3.5`; the c
 
 The previous static baseline used Tailwind CSS `4.3.4`; it remains historical evidence only.
 
-The static gate records Tailwind generation and Lynx encoder retention separately. CI defaults to Android API 30 on a Pixel 2 x86_64 runner and iOS 18.5 on an iPhone 16 Pro simulator. Each CI run and committed report carries its own run identity and original artifacts. The committed baseline has `verifiedAt` `2026-12-14T14:32:53.799Z` and `catalogHash` `b04e134b446dc0efbf6560381be50c5fd9b921f1f3d77ef44a3223c2c6c60c90`; its reports come from [PR CI run 49299752073](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49299752073) at source `b80eb3ca6a2ef6d2e07cefb7bb2d0f5c25942b0b`, Android `sdk_phone_x86_64` (Android 11/API 30, x86_64) and `LynxCompatibility` (iPhone 16 Pro, iOS 18.5, arm64). The Android runtime run is `cb41f008-eb0a-47e2-8303-20912c4dc10d` and the iOS runtime run is `5682ca56-d1b7-4a35-8d0f-b0f587fc8033`. Complete original artifacts passed validation, archiving, and replay, and the runtime conclusions were reviewed before refreshing the baseline. css-defines cannot replace runtime evidence.
+The static gate records Tailwind generation and Lynx encoder retention separately. CI defaults to Android API 30 on a Pixel 2 x86_64 runner and iOS 18.5 on an iPhone 16 Pro simulator. Each CI run and committed report carries its own run identity and original artifacts. The committed baseline has `verifiedAt` `2026-12-16T20:33:14.446Z` and `catalogHash` `fa3ba6558309facb17b756c96caa8e1eca9b889ced8d614bfa27e88dbeab49a2`; its reports come from [PR CI run 49884537980](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/49884537980) at source `4bfaaea095b83087446933f9f577181a4d0f821b`, Android `sdk_phone_x86_64` (Android 11/API 30, x86_64) and `LynxCompatibility` (iPhone 16 Pro, iOS 18.5, arm64). The Android runtime run is `6f85a495-323a-4814-9c6e-6f8cf6910ea1` and the iOS runtime run is `f62daa33-b266-4add-94d9-39701d64b2b0`. Complete original artifacts passed validation, archiving, and replay, and the runtime conclusions were reviewed before refreshing the baseline. css-defines cannot replace runtime evidence.
 
 `--capture-only` captures screenshots/video only after an explicit bundle and target device are supplied. It does not update a native support report or committed baseline.
 

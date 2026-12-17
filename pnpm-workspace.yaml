@@ -151,7 +151,7 @@ catalogs:
     local-pkg: 1.2.1
     lightningcss: ^1.33.0
     lru-cache: 11.6.0
-    magic-string: ^1.4.5
+    magic-string: ^1.5.0
     micromatch: ^4.0.8
     pathe: ^2.0.3
     picocolors: ^1.1.1
@@ -186,9 +186,9 @@ catalogs:
     del: ^9.0.1
     execa: ^9.6.1
     repoctl: ^6.6.15
-    tar: ^8.1.8
+    tar: ^8.1.9
     traverse: ^0.6.14
-    turbo: ^2.11.14
+    turbo: ^2.11.16
   babelCore7285:
     '@babel/core': ^7.29.7
   babel8:
@@ -242,7 +242,7 @@ catalogs:
     '@iconify-json/bi': ^1.2.7
     '@iconify-json/line-md': ^1.2.16
     '@iconify-json/logos': ^1.2.21
-    '@iconify-json/lucide': ^1.2.166
+    '@iconify-json/lucide': ^1.2.167
     '@iconify-json/mdi': ^1.2.3
     '@iconify-json/mdi-light': ^1.2.3
     '@iconify-json/svg-spinners': ^1.2.4
@@ -290,15 +290,15 @@ catalogs:
     sass: 1.109.0
     sass-embedded: 1.109.0
   storybook:
-    '@storybook/addon-a11y': ^11.0.5
-    '@storybook/addon-docs': ^11.0.5
-    '@storybook/react': ^11.0.5
-    '@storybook/react-vite': ^11.0.5
-    storybook: ^11.0.5
+    '@storybook/addon-a11y': ^11.0.7
+    '@storybook/addon-docs': ^11.0.7
+    '@storybook/react': ^11.0.7
+    '@storybook/react-vite': ^11.0.7
+    storybook: ^11.0.7
   stylelint18:
     stylelint: ^18.2.0
   swc:
-    '@swc/core': ^1.16.30
+    '@swc/core': ^1.16.31
   tailwindMerge:
     tailwind-merge: ^3.7.3
   tailwindMerge2:
@@ -404,10 +404,11 @@ catalogs:
     postcss: 8.5.33
   lynxFixture:
     '@lynx-js/react': 0.130.0
+    # react-rsbuild-plugin 0.22.8 带入 template-webpack-plugin 0.16.13 后会破坏 Tailwind @reference 静态生成，修复后再评估升级。
     '@lynx-js/react-rsbuild-plugin': 0.22.7
-    '@lynx-js/rspeedy': 0.19.3
+    '@lynx-js/rspeedy': 0.19.4
   lynxRspeedyRange:
-    '@lynx-js/rspeedy': ^0.19.3
+    '@lynx-js/rspeedy': ^0.19.4
   typescriptRecommended:
     '@tsconfig/recommended': ^1.0.14
   weappAutomation:
@@ -450,7 +451,7 @@ catalogs:
     webpack-cli: ^7.3.3
     webpack-dev-server: ^5.2.7
   wrangler:
-    wrangler: ^4.173.1
+    wrangler: ^4.174.0
   uniVite:
     vite: 5.2.8
   taroRnReact18:

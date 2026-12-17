@@ -54,7 +54,7 @@ jobs:
         os: [ubuntu-latest, macos-15, windows-latest]
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - uses: ./.github/actions/setup-pnpm
@@ -84,7 +84,7 @@ jobs:
     env:
       HOME: /root
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}
       - name: Trust container workspace

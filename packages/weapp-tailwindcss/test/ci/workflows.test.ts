@@ -781,8 +781,8 @@ describe('ci workflows', () => {
 
     expect(source).toContain('# repoctl-managed: release/v2')
     expect(checkoutStep.uses).toBe('actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1')
-    expect(pnpmSetupStep.uses).toBe('pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86')
-    expect(setupNodeStep.uses).toBe('actions/setup-node@820762786026740c76f36085b0efc47a31fe5020')
+    expect(pnpmSetupStep.uses).toBe('pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115')
+    expect(setupNodeStep.uses).toBe('actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce')
     expect(setupNodeStep.with['node-version']).toBe(24)
     expect(setupNodeStep.with['registry-url']).toBeUndefined()
     expect(workflow.concurrency.group).toContain(`&& 'prepare' || 'publish'`)
@@ -883,10 +883,10 @@ describe('ci workflows', () => {
     expect(publishedRuns).toContain('report-shard-failures.mjs')
     expect(publishedRuns).toContain('Benchmark matrix failed')
     expect(workflow.jobs['current-vs-published'].steps.some((step: Record<string, unknown>) => {
-      return step.uses === 'actions/checkout@v6'
+      return step.uses === 'actions/checkout@v7'
     })).toBe(true)
     expect(workflow.jobs['current-vs-published'].steps.some((step: Record<string, unknown>) => {
-      return step.uses === 'actions/download-artifact@v4'
+      return step.uses === 'actions/download-artifact@v8'
         && (step.with as Record<string, unknown>)?.pattern === 'benchmark-performance-*'
     })).toBe(true)
   })
@@ -904,7 +904,7 @@ describe('ci workflows', () => {
     })
     expect(workflow.permissions.issues).toBeUndefined()
     expect(commentStep).toMatchObject({
-      uses: 'actions/github-script@v7',
+      uses: 'actions/github-script@v9',
     })
     expect(String(commentStep.if)).toContain("steps.report.outcome == 'success'")
     expect(commentStep['continue-on-error']).not.toBe(true)

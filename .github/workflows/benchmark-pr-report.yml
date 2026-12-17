@@ -22,19 +22,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Check out trusted reporter code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           check-latest: true
 
       - name: Resolve PR and benchmark runs
         id: metadata
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -87,7 +87,7 @@ jobs:
       - name: Download Benchmark artifacts
         if: steps.metadata.outputs.stale != 'true' && steps.metadata.outputs.ready == 'true' && steps.metadata.outputs.pr_number != '' && steps.metadata.outputs.benchmark_run_id != ''
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
@@ -97,7 +97,7 @@ jobs:
       - name: Download E2E Watch artifacts
         if: steps.metadata.outputs.stale != 'true' && steps.metadata.outputs.ready == 'true' && steps.metadata.outputs.pr_number != '' && steps.metadata.outputs.watch_run_id != ''
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
@@ -143,7 +143,7 @@ jobs:
 
       - name: Update PR comment
         if: always() && steps.metadata.outputs.stale != 'true' && steps.metadata.outputs.ready == 'true' && steps.metadata.outputs.pr_number != '' && steps.report.outcome == 'success'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMENT_FILE: .tmp/benchmark-pr-report/output/comment.md
         with:

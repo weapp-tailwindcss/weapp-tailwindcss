@@ -90,7 +90,7 @@
     "postcss-selector-parser": "catalog:buildUtilities"
   },
   "devDependencies": {
-    "mdn-data": "2.38.1"
+    "mdn-data": "2.39.0"
   },
   "publishConfig": {
     "access": "public",
