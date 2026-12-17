@@ -149,7 +149,17 @@ export async function resolveWebpackLoaderSourceCandidates(
   }
 }
 
-export async function generateCssForWebpackPipeline(
+export function generateCssForWebpackPipeline(
+  source: string,
+  loaderContext: webpack.LoaderContext<CssImportRewriteLoaderOptions>,
+  options: CssImportRewriteLoaderOptions | undefined,
+) {
+  const run = options?.tailwindcssImportRewrite?.runCssGeneration
+  const generate = () => generateRegisteredCss(source, loaderContext, options)
+  return run ? run(generate) : generate()
+}
+
+async function generateRegisteredCss(
   source: string,
   loaderContext: webpack.LoaderContext<CssImportRewriteLoaderOptions>,
   options: CssImportRewriteLoaderOptions | undefined,

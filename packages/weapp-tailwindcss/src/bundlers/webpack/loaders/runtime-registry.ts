@@ -42,6 +42,7 @@ export interface WebpackCssImportRewriteRuntimeOptions {
   appType?: AppType
   compilerOptions?: InternalUserDefinedOptions
   runtimeState?: TailwindRuntimeState
+  runCssGeneration?: <T>(generate: () => Promise<T>) => Promise<T>
   registerCssSource?: (source: TailwindV4CssSource) => Promise<void> | void
   scanSources?: WebpackSourceCandidateScanCache['resolve']
   getRuntimeSet?: () => Promise<Set<string>> | Set<string>

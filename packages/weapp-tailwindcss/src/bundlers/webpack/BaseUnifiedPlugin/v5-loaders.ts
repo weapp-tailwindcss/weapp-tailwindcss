@@ -15,6 +15,7 @@ import { captureResolvedFrameworkPostcssOptions, collectFrameworkPostcssOptionsF
 import { deleteWebpackLoaderRuntime, setWebpackLoaderRuntime } from '../loaders/runtime-registry'
 import { createDefaultLoaderAnchorFinders, findCssPreprocessorIndex } from '../shared/loader-anchors'
 import { hasLoaderEntry, isCssLikeModuleResource } from './shared'
+import { createWebpackCssSourceCoordinator } from './v5-loaders/css-source-coordinator'
 import { injectWebRpxFinalizer } from './v5-loaders/web-rpx-finalizer'
 
 interface SetupWebpackV5LoadersOptions {
@@ -109,7 +110,7 @@ export function setupWebpackV5Loaders(options: SetupWebpackV5LoadersOptions) {
         compilerOptions,
         runtimeState,
         ...(appType === undefined ? {} : { appType }),
-        ...(registerAutoCssSource === undefined ? {} : { registerCssSource: registerAutoCssSource }),
+        ...(registerAutoCssSource === undefined ? {} : createWebpackCssSourceCoordinator(registerAutoCssSource)),
         ...(registerWebpackCssSourceFile === undefined ? {} : { registerCssSourceFile: registerWebpackCssSourceFile }),
         ...(options.scanSources ? { scanSources: options.scanSources } : {}),
         getRuntimeSet: getRuntimeSetInLoader,
