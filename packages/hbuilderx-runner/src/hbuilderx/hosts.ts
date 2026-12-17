@@ -11,7 +11,7 @@ export function stripAnsi(value: string) {
 
 /** CLI 的未启动协议响应因界面语言不同而变化，不能作为 host 名称解析。 */
 function isStoppedHostDiagnostic(line: string) {
-  return /^(?:HBuilderX is not detected running\. Please execute cli open.*|没有可用的命令[，,]尝试使用\s*cli open|未检测到已打开的\s*HBuilderX[，,]请先执行\s*cli open.*)$/i.test(line.trim())
+  return /^(?:missing command, please try cli open|HBuilderX is not detected running\. Please execute cli open.*|没有可用的命令[，,]尝试使用\s*cli open|未检测到已打开的\s*HBuilderX?[，,]请先执行\s*cli open.*)$/i.test(line.trim())
 }
 
 export function parseHBuilderXHosts(output: string) {

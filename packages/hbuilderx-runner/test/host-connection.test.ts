@@ -208,13 +208,17 @@ const stoppedDiagnostics = [
   '未检测到已打开的HBuilderX，请先执行cli open启动HBuilderX后再重试',
 ] as const
 
-it.each(stoppedDiagnostics)('识别中文未启动响应并启动目标 IDE：%s', async (output) => {
+it.each([
+  ...stoppedDiagnostics.map(output => ({ code: 1, output })),
+  { code: 0, output: 'missing command, please try cli open\r\n' },
+  { code: 1, output: '未检测到已打开的HBuilder，请先执行 cli open 启动后再重试' },
+])('识别未启动响应并启动目标 IDE：$output', async ({ code, output }) => {
   let opened = false
   onCommand = ({ args }) => {
     if (args[0] === 'open') {
       opened = true
     }
-    return opened ? {} : { code: 1, output }
+    return opened ? {} : { code, output }
   }
   await expect(createHBuilderXRunner({ hbuilderxCliPath: cli })).resolves.toMatchObject({ resolution: { host: 'host-a' } })
   expect(vi.mocked(runCommand).mock.calls.map(([options]) => options.args)).toEqual([
