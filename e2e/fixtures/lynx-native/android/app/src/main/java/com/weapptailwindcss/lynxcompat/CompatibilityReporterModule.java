@@ -320,8 +320,13 @@ public final class CompatibilityReporterModule extends LynxModule {
   }
 
   private static byte[] captureView(View view) {
-    Bitmap bitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
-    view.draw(new Canvas(bitmap));
+    Bitmap bitmap;
+    if (android.os.Build.VERSION.SDK_INT >= 31 && view.isHardwareAccelerated()) {
+      bitmap = HardwareViewCapture.capture(view);
+    } else {
+      bitmap = Bitmap.createBitmap(view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+      view.draw(new Canvas(bitmap));
+    }
     try {
       ByteArrayOutputStream output = new ByteArrayOutputStream();
       if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)) return null;

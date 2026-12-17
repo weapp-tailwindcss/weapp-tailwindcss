@@ -115,6 +115,12 @@ it.each(['missing-frame', 'missing-restored-probe', 'missing-restored-control', 
   await expect(readPixelReport(reportPath, 'android')).rejects.toThrow(/variant-dark|颜色模式/)
 })
 
+it('Android 模糊图层丢失时不能把与对照相同的截图判为支持', async () => {
+  const { crops, reportPath } = await fixture()
+  await fs.copyFile(path.join(crops, 'filter-blur-control.png'), path.join(crops, 'filter-blur-probe.png'))
+  await expect(readPixelReport(reportPath, 'android')).rejects.toThrow(/filter-blur/)
+})
+
 it('拒绝原始基线中仅多一列背景像素导致的支持结论', async () => {
   const { crops, reportPath } = await fixture()
   await fs.writeFile(path.join(crops, `${target}-probe.png`), screenshot(446, 171))
