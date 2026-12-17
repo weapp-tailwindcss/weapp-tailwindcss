@@ -144,7 +144,8 @@
     "micromatch": "catalog:buildUtilities"
   },
   "devDependencies": {
-    "tsx": "catalog:tsx"
+    "tsx": "catalog:tsx",
+    "vite": "catalog:vite724"
   },
   "publishConfig": {}
 }

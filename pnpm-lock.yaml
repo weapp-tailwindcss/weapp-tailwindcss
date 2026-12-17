@@ -5413,9 +5413,6 @@ importers:
       micromatch:
         specifier: catalog:buildUtilities
         version: 4.0.8
-      vite:
-        specifier: ^4.5.0 || ^5.2.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
-        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
       webpack:
         specifier: ^5.0.0
         version: 5.113.0(patch_hash=30c2d854f46674ce21328ed4de0a854f14f60ed08127b77669638329ff0dbc97)(@swc/core@1.16.31(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.3)(webpack-dev-server@5.2.7)
@@ -5423,6 +5420,9 @@ importers:
       tsx:
         specifier: catalog:tsx
         version: 4.23.16
+      vite:
+        specifier: catalog:vite724
+        version: 7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
 
   packages/weapp-tailwindcss:
     dependencies:
