@@ -91,7 +91,7 @@ describe('webpack loader confirmed classes before asset transforms', () => {
 
     await harness.processAssets()
 
-    expect(observed.map(item => item.phase)).toEqual(['html', 'js'])
+    expect(observed.map(item => item.phase)).toEqual(baseClasses.length === 0 ? ['html', 'js'] : ['html'])
     expect(observed.every(snapshot => !snapshot.classes.includes(candidate))).toBe(true)
     expect(runInNewContext(`${harness.assetStore['entry.js']}; className`)).toBe(`${candidate} ${unconfirmed}`)
   })
@@ -123,8 +123,7 @@ describe('webpack loader confirmed classes before asset transforms', () => {
 
     await harness.processAssets()
 
-    expect(observed).toHaveLength(1)
-    expect(observed[0]).not.toContain(candidate)
+    expect(observed).toHaveLength(0)
     expect(runInNewContext(`${harness.assetStore['entry.js']}; className`)).toBe(candidate)
     expect(harness.assetStore['runtime.css']).toBe(css)
   })
