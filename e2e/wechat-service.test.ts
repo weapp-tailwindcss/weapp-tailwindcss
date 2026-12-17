@@ -9,8 +9,9 @@ import { assertWechatLogin, ownedWechatEndpoint, ownedWechatPort, resetWechatSer
 import { readFreshDevToolsPageContent } from './frameworkIdeReopen'
 
 const cleanup: Array<() => Promise<void>> = []
-let lockDirectory: string
+let lockDirectory = ''
 beforeEach(async () => {
+  vi.stubEnv('NODE_ENV', 'test')
   resetWechatServiceStateForTests()
   lockDirectory = await mkdtemp(path.join(os.tmpdir(), 'weapp-wechat-service-test-'))
   vi.stubEnv('E2E_WECHAT_LOCK_DIRECTORY', lockDirectory)
@@ -19,7 +20,10 @@ afterEach(async () => {
   vi.restoreAllMocks()
   vi.unstubAllEnvs()
   await Promise.all(cleanup.splice(0).map(close => close()))
-  await rm(lockDirectory, { recursive: true, force: true })
+  if (lockDirectory) {
+    await rm(lockDirectory, { recursive: true, force: true })
+    lockDirectory = ''
+  }
 })
 
 async function server(handler: RequestListener) {
@@ -34,6 +38,11 @@ async function server(handler: RequestListener) {
 }
 
 describe('微信已有服务边界', () => {
+  it('生产模式始终拒绝测试专用状态重置', () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    expect(() => resetWechatServiceStateForTests()).toThrow('仅允许在测试环境')
+  })
+
   it.each([false, 401, 'network'])('服务环境事实 %s 通过错误类型传播，不依赖中文正则', async (fact) => {
     const port = await server((_req, res) => {
       if (fact === 'network') {
