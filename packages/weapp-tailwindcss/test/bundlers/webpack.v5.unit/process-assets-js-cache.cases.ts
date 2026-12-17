@@ -1,6 +1,8 @@
-import { describe, expect, it, vi } from 'vitest'
 import type { LoaderModule } from './shared'
-import { setupWebpackV5UnitTest, FakeConcatSource, createAssetsFromStore, createCompilerWithLoaderTracking, createContext, createCompilerContextMock, path, testState, WeappTailwindcss } from './shared'
+import { describe, expect, it, vi } from 'vitest'
+import { createAssetsFromStore, createCompilerContextMock, createCompilerWithLoaderTracking, createContext, FakeConcatSource, path, setupWebpackV5UnitTest, testState, WeappTailwindcss } from './shared'
+import { createHookHarness } from './v5-assets.hook-harness'
+
 describe('bundlers/webpack WeappTailwindcss / process assets js cache', () => {
   setupWebpackV5UnitTest()
   it('uses the CSS loader boundary when postcss loader is missing', () => {
@@ -93,8 +95,8 @@ describe('bundlers/webpack WeappTailwindcss / process assets js cache', () => {
     plugin.apply(compiler as any)
 
     const html = '<view class="foo"></view>'
-    const js = 'import { foo } from "./lib"'
-    const wxs = 'const x = require("./lib")'
+    const js = 'import { foo } from "./lib"; const cls = "beta"'
+    const wxs = 'const x = require("./lib"); const cls = "beta"'
     const css = '.foo { color: red; }'
 
     const assetStore = {
@@ -112,7 +114,7 @@ describe('bundlers/webpack WeappTailwindcss / process assets js cache', () => {
     expect(testState.currentContext.jsHandler).toHaveBeenCalledWith(
       js,
       expect.any(Set),
-      expect.objectContaining({ experimentalJsFastPath: false, moduleGraph: undefined }),
+      expect.objectContaining({ experimentalJsFastPath: 'oxc', moduleGraph: undefined }),
     )
 
     const assetStoreSecond = {
@@ -136,4 +138,28 @@ describe('bundlers/webpack WeappTailwindcss / process assets js cache', () => {
     expect(wxsUpdates[1][1].toString()).toBe(`js:${wxs}`)
   })
 
+  describe.each([false, true])('JS fast path with watchMode=%s', (watchMode) => {
+    it.each([
+      { configured: undefined, expected: 'oxc' },
+      { configured: false, expected: false },
+      { configured: true, expected: true },
+      { configured: 'oxc', expected: 'oxc' },
+    ] as const)('resolves $configured to $expected', async ({ configured, expected }) => {
+      const context = createContext({ experimentalJsFastPath: configured })
+      const js = 'const className = "beta"'
+      const harness = createHookHarness({
+        assetStore: { 'index.js': js },
+        context,
+        watchMode,
+      })
+
+      await harness.processAssets()
+
+      expect(context.jsHandler).toHaveBeenCalledWith(
+        js,
+        expect.any(Set),
+        expect.objectContaining({ experimentalJsFastPath: expected, generateMap: false }),
+      )
+    })
+  })
 })

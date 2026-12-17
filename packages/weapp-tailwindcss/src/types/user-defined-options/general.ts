@@ -198,7 +198,8 @@ export interface UserDefinedOptionsGeneralPart {
    * @group 3.一般配置
    * @experimental
    * @remarks
-   * bundler watch/serve 链路默认在关闭 source map，且没有模块图、模块替换或 ignore 调用语义时尝试 OXC；普通 build 默认使用 Babel，避免同时加载双解析器。核心 API 显式启用快路径时默认关闭 source map，逐次转换可传入 `generateMap: true` 使用 Babel 并返回 source map。配置了标签模板 ignore 且源码含标签模板时回退 Babel。
+   * Vite、Webpack 与 Rspack 的 watch/serve 和普通 build 链路默认尝试 OXC。快路径要求关闭 source map，并满足模块图、模块替换和 ignore 语义的兼容检查，不适用时自动回退 Babel。传入 `false` 可关闭，传入 `true` 或 `'oxc'` 可显式启用尝试。
+   * 核心 API 未显式启用快路径时仍保留 Babel 与 source map 默认行为。显式启用快路径时默认关闭 source map，逐次转换可传入 `generateMap: true` 使用 Babel 并返回 source map。配置了标签模板 ignore 且源码含标签模板时回退 Babel。
    * Babel 8 链路要求 Node `^22.18.0 || >=24.11.0`。OXC 加载失败时仍会自动回退到 Babel。
    */
   experimentalJsFastPath?: boolean | 'oxc' | undefined

@@ -82,7 +82,6 @@ function createCompiler(root: string, onStart: () => void) {
         tailwindcssBasedir: root,
         cssEntries: [path.join(root, 'theme.css')],
         generator: { target: 'weapp' },
-        experimentalJsFastPath: 'oxc',
         onStart,
       }),
     ],

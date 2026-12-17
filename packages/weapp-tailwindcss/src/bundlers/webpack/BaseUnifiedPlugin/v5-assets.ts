@@ -430,7 +430,6 @@ export function setupWebpackV5ProcessAssetsHook(options: SetupWebpackV5ProcessAs
           runtimeState,
           transformRuntimeSet,
           updateAssetIfChanged,
-          watchMode,
         })
         for (const element of groupedEntries.css) {
           if (isWebGeneratorTarget && isIndependentPlainWebCssAsset(element[0], element[1])) {
