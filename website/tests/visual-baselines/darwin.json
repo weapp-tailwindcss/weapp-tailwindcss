@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "capturedAt": "2026-12-18T05:10:10.876Z",
+  "capturedAt": "2026-12-18T08:59:57.450Z",
   "source": {
-    "head": "1e1158ff23f499ea0b301dcb5551e5ecd13c0347",
+    "head": "293cd16e90be21abf3b8dbffcd1853e9f731cc47",
     "lock": "41fe27d34656c383724dd52f80f7629d665291b936f9f2ad97060431f7a6bc53",
     "contract": "d9bb811c8d92fbb81692112a43b04a471324713c75f4af3186fc87a4c5fe94f7",
     "node": "v24.22.3",
-    "build": "7f7ad405ffda92c1a80567750e247fadcfa6b921dba40df6c2d4140435422e40"
+    "build": "f0131e88b7a9631079501d15faa8773874d71149b23ca42c3b0e20ced981136b"
   },
   "environment": {
     "platform": "darwin",
@@ -23,8 +23,8 @@
       "vips": "8.18.8"
     }
   },
-  "reportSha256": "cba8ecc73bb17f1f61b7ce7312ab061db3dc82b72c12df72713a394884e2c48a",
-  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/full-platform-cd5fe1a1c/candidate-homepage-cache/snapshots",
+  "reportSha256": "82c93727c1cbee213a2bc9907d057e29e0379f41bcf6743631c01257d3ceb981",
+  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/full-platform-cd5fe1a1c/website-visual-candidate-final/snapshots",
   "skipped": [
     "firefox:mobile / screenshot",
     "firefox:mobile /blog screenshot",
@@ -5065,8 +5065,8 @@
       "title": "desktop /docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1350680,
-      "sha256": "dc96f60ece4216f8d34dfa6c0cfb01a1774f1c03b8bbb0910ff6d34203c2e0e3",
+      "bytes": 1344949,
+      "sha256": "d719b515bae8b93238116e7a2c74d567f730f9ff00d5dd97d18a6cf5edb63afd",
       "width": 1280,
       "height": 4404
     },
@@ -5209,8 +5209,8 @@
       "title": "desktop /docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1831375,
-      "sha256": "e389616605a8e1a2b41e3498a88b5ad71ca0ae70340a175b309d0bf08bf9c778",
+      "bytes": 1826047,
+      "sha256": "e531d4ce349877283e24511c9a5d2e2b1c8d6c16aa3a9f3591e81587c71d04ca",
       "width": 1280,
       "height": 6667
     },
@@ -5317,8 +5317,8 @@
       "title": "desktop /docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 3589792,
-      "sha256": "96556552b50f81bd988e8edd0e5d976abb725f22a8092bb32e465918012b16ab",
+      "bytes": 3578334,
+      "sha256": "a423493cae25a64b6b4a6312f218cf41477f8cf5947d589c8bffd9f158bb4533",
       "width": 1280,
       "height": 14052
     },
@@ -6361,8 +6361,8 @@
       "title": "desktop /zh-cn/docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-ai-ai-coding-deployment-guide-screenshot-1-chromium-darwin.png",
-      "bytes": 7588592,
-      "sha256": "f4d1005189a8dc1116db16be4e1e82d768ffbd63558108cb83d9ed299384cc57",
+      "bytes": 7578982,
+      "sha256": "b86009bae1dbc7cc5557197f8b9d03ece30a6fa3c6bd7faf2333cd1abc0d4551",
       "width": 1280,
       "height": 34881
     },
@@ -10381,8 +10381,8 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-webkit-darwin.png",
-      "bytes": 2203575,
-      "sha256": "5197fe6553b45717fedf2ca9e6ed9c88d1e561f4ea1284c68d4a750b0573275f",
+      "bytes": 2203571,
+      "sha256": "3919f25c4362208ead4c737f53a70b1eedd169db43828ef4ed21201893fec079",
       "width": 1280,
       "height": 6990
     },
@@ -10609,8 +10609,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1072702,
-      "sha256": "21a6743e8274cbb832187cb1ae8283f9a29a057a9b25aef327581fbd47d86c82",
+      "bytes": 1068710,
+      "sha256": "8df9e78e2908af36b8993ffab733312f20e09aede8c50cda70cbff88d260a1f8",
       "width": 1280,
       "height": 3720
     },
@@ -10753,8 +10753,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1614072,
-      "sha256": "813d0004a2c936c75b712c4988afb942f270c4e04c1c9a85a78b95f99804e01e",
+      "bytes": 1609971,
+      "sha256": "45c67ce2a60f6229fa8c6b1331bda945498532a23936ea934a8de3eaa3eb9243",
       "width": 1280,
       "height": 6059
     },
@@ -10861,8 +10861,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 2887962,
-      "sha256": "74e1ad377112d956dde048033ed8d994de461f62dc2f28c55199fe29b3f48837",
+      "bytes": 2877800,
+      "sha256": "b116c2c995e4b5ff77a1120fe50481423fad6e399c73e1b73d8cf23688813779",
       "width": 1280,
       "height": 11796
     },
@@ -12889,8 +12889,8 @@
       "title": "mobile /docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-chromium-darwin.png",
-      "bytes": 1863785,
-      "sha256": "e24a1e882ea342b11be608d725a16aaf28d6c5f3b45f96d51c167ace5186cc98",
+      "bytes": 1854394,
+      "sha256": "bb93ed5b830664314899fe53fc8da83042d7eb1f4ce724680451b0496a5f4117",
       "width": 390,
       "height": 11876
     },
@@ -12949,8 +12949,8 @@
       "title": "mobile /docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1128447,
-      "sha256": "f64b60283fa7ec53f4ddde424a8697a4ee56e2c885ee8e53c7e61de60bc33341",
+      "bytes": 1122898,
+      "sha256": "2e2123a7cafce9836e18892493f4885ce520f85144f348b36496e4a03cf5f5ae",
       "width": 390,
       "height": 6854
     },
@@ -12961,8 +12961,8 @@
       "title": "mobile /docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-css-in-js-screenshot-1-chromium-darwin.png",
-      "bytes": 1855555,
-      "sha256": "2abfe321da37bec354993513eca34706732b65ac672a0ef6c50dbfe88152d9ca",
+      "bytes": 1854651,
+      "sha256": "31bd44d3581969184072260161902d7642e0976be3fa6f7a0337ecbe2c2109dc",
       "width": 390,
       "height": 15121
     },
@@ -12997,8 +12997,8 @@
       "title": "mobile /docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1441937,
-      "sha256": "0e613281b89d8674f963d19c673657c68c2f2f097d9450d8f2bf30fa0ac03899",
+      "bytes": 1436490,
+      "sha256": "b7006601711b3e576d33225b2ef213608b1f50442c90e9b9c1b1f861f2c6d5d4",
       "width": 390,
       "height": 9186
     },
@@ -13033,8 +13033,8 @@
       "title": "mobile /docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 3053128,
-      "sha256": "b6725a5a2b4f94e54a5c5fa6fcac8d08c645a174f21e92d1a06052b4b3305abd",
+      "bytes": 3042000,
+      "sha256": "0f7419f0f71b29ec5bc918be32d7c7af5899879518530172a0babdc8a918e8dd",
       "width": 390,
       "height": 19394
     },
@@ -13381,8 +13381,8 @@
       "title": "mobile /zh-cn/docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-ai-ai-coding-deployment-guide-screenshot-1-chromium-darwin.png",
-      "bytes": 7087947,
-      "sha256": "d0636a577ac0169f0a4697843c413b91e56956e2fa15edb795a55365548ca265",
+      "bytes": 7081229,
+      "sha256": "c33d3bc693f9934bcdab585241876fdd630c867529ae60675c53ec2a9b09f7b8",
       "width": 390,
       "height": 52978
     },
@@ -14737,8 +14737,8 @@
       "title": "mobile /zh-cn/docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-chromium-darwin.png",
-      "bytes": 1535450,
-      "sha256": "0a5888fe9e18746c049177c07c473e7e5fdf73c84e2888fa0f833aad60327756",
+      "bytes": 1530429,
+      "sha256": "43a00409ff50f409b0c2eb00a2ff83c8671d68dcbcfdf5bca3dc07022b07e445",
       "width": 390,
       "height": 9799
     },
@@ -14797,8 +14797,8 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 850759,
-      "sha256": "51088c429d856e564574dab347386bec070accbdb6ac5c7ed72de47c170727cf",
+      "bytes": 847564,
+      "sha256": "fc376a475628ecea5cdae6353a1d2ad5c2f7104ef3ce53911e6ea965dd355ae8",
       "width": 390,
       "height": 5288
     },
@@ -14809,8 +14809,8 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-css-in-js-screenshot-1-chromium-darwin.png",
-      "bytes": 1759391,
-      "sha256": "715145053157fb5fa11a4f54c2519a364f8a94aebcc1dd56271acb5b7835c606",
+      "bytes": 1758856,
+      "sha256": "a8c48af3de564f8e9a747e2d932cec94e6ae02e0ca29559031f22e6af1c9f720",
       "width": 390,
       "height": 14264
     },
@@ -14845,8 +14845,8 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1232366,
-      "sha256": "9edb3fc6452849c550968f386a9fd25cd4a137b07c56854eb1dec6d34f62f11d",
+      "bytes": 1229091,
+      "sha256": "185994797c274a79e49c64c5ae9ccfb46707c7f27842d70c874ec104899c76d5",
       "width": 390,
       "height": 8002
     },
@@ -14881,8 +14881,8 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 2379162,
-      "sha256": "17fe807979df25b9a4ab32f1606c01ec0fec4f1d95f7a4366acda989398fd2d0",
+      "bytes": 2367518,
+      "sha256": "5b4e570b41160c9850e6815d3fd0b71b663231f2f9b90a9d6f54afb78ed51543",
       "width": 390,
       "height": 15386
     },

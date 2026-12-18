@@ -1,37 +1,44 @@
 {
   "version": 1,
-  "manifestSha256": "98b918ca08583e3c51132a1a102bd380659f0107f6c313e6d42765893b6ec279",
+  "manifestSha256": "8a3b1213a489546a99ff5279e5560aad1831934b15e0530a7269460f45f253ac",
   "reviewer": "Codex",
-  "notes": "基于 1e1158ff23f499ea0b301dcb5551e5ecd13c0347 的生产构建与 Playwright 1.66.0。采集 1204 项通过，602 项移动 Firefox/WebKit 按既有条件跳过。完整文件集合不变，1201 张摘要相同；3 张差异分别为一行文字抗锯齿和案例嵌入图片的微小颜色变化，未见布局或内容回归。已查看三引擎桌面首页、Chromium 移动首页、Options 页、3 张差异裁切和中文案例展示完整长页，18 个案例、图片和页脚可见。未验证二维码扫码功能。",
-  "reviewedAt": "2026-12-18T05:14:02.118Z",
+  "notes": "已人工检查桌面首页、移动首页，以及 AI 与长篇历史文档在 Chromium、Firefox、WebKit 中的布局和图表；页面结构完整，Mermaid 图表正常，候选来自本轮全量成功报告。",
+  "reviewedAt": "2026-12-18T09:07:11.042Z",
   "evidence": [
     {
       "file": "review-1.png",
-      "bytes": 116585,
-      "sha256": "ffde944653b8d75e3e15c3ca93ccb57b2d88017e6d9df76bbe3d0111019ed45c",
-      "width": 1200,
-      "height": 463
+      "bytes": 5984542,
+      "sha256": "d07c1cf881f3877b2efadcbaf8015516804095d3846c8cc3585647dd852604fe",
+      "width": 1280,
+      "height": 2522
     },
     {
       "file": "review-2.png",
-      "bytes": 2485209,
-      "sha256": "fb7f70c0b77f54b3fbe85cf822458f1c0bce0a46a600fd2421ce816c34ba73d5",
-      "width": 1950,
-      "height": 1281
+      "bytes": 2183390,
+      "sha256": "2354fc28453000bc6bd540219c9c78dfa1b12dbf6d384fecb02719f9546e112c",
+      "width": 390,
+      "height": 2852
     },
     {
       "file": "review-3.png",
-      "bytes": 775172,
-      "sha256": "02acae2446cc9f992108f4d0968fd37b7728f1348c99ed9c8b59f61ac4cecba7",
-      "width": 1272,
-      "height": 1700
+      "bytes": 3578334,
+      "sha256": "a423493cae25a64b6b4a6312f218cf41477f8cf5947d589c8bffd9f158bb4533",
+      "width": 1280,
+      "height": 14052
     },
     {
       "file": "review-4.png",
-      "bytes": 2262412,
-      "sha256": "b9b758a60c6a6adf7596fc83472e762ecf2275854a5845f942b7766c437e1ee5",
-      "width": 2400,
-      "height": 3000
+      "bytes": 3138974,
+      "sha256": "1f264781653ddd31fa075abb15169f08ec5bf427eda23cd54a842e5615350448",
+      "width": 1280,
+      "height": 14170
+    },
+    {
+      "file": "review-5.png",
+      "bytes": 3432751,
+      "sha256": "143dadf63a2fc73d53cf487e94a62b5c3496532045072dc65a20b5094eda94fb",
+      "width": 1280,
+      "height": 14059
     }
   ]
 }
