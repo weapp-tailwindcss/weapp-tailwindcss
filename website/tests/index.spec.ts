@@ -4,6 +4,7 @@ import { devices, expect, test } from '@playwright/test'
 import routes from '../routes.json'
 import { expectFullPageScreenshot } from './helpers/full-page/screenshot'
 import { websiteTocPolicy } from './helpers/full-page/toc/site-policy'
+import { seedHomepageVisualCache } from './helpers/homepage-visual-cache'
 import { navigateWebsite, reloadWebsite } from './helpers/navigation'
 import { followWebsiteLink } from './helpers/navigation-link'
 import { visualTest } from './helpers/visual-test'
@@ -1086,6 +1087,10 @@ for (const viewport of viewports) {
 
     for (const route of routes) {
       visualTest(`${viewport.name} ${route} screenshot`, async ({ page }) => {
+        await seedHomepageVisualCache(page, {
+          githubStars: githubStarsCacheKey,
+          npmVersion: npmVersionCacheKey,
+        })
         const url = new URL(route, baseURL)
         await navigateWebsite(page, url.toString())
 
