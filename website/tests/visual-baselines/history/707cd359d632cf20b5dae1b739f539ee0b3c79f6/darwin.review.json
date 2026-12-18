@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "manifestSha256": "170aafc2e30a52bd8b6f9415613d7964a15f8328211ab7c652a6bb881e540ead",
+  "reviewer": "Codex",
+  "notes": "基于 707cd359d 的生产构建与 Playwright 1.66.0。首次采集 1204 项通过，602 项移动端按既有条件跳过。与旧清单相比文件集合不变，856 项摘要相同。已查看三引擎桌面及 Chromium 移动端的英文通用配置和中文案例展示整页对照。Oxc 选项、18 个案例、图片与页脚均可见，移动端表格有较多折行，未见覆盖。未验证二维码扫码功能。",
+  "reviewedAt": "2026-12-17T16:22:36.265Z",
+  "evidence": [
+    {
+      "file": "review-1.png",
+      "bytes": 724042,
+      "sha256": "1b376ebe3718898f9956d70e0c4dfe83055f72de6592f1d569273623b688ee65",
+      "width": 1306,
+      "height": 1920
+    },
+    {
+      "file": "review-2.png",
+      "bytes": 1287059,
+      "sha256": "04215488cb9e124bffa1046274da0fc06364f561b6efced3736ccfa998a4081a",
+      "width": 1114,
+      "height": 1920
+    }
+  ]
+}

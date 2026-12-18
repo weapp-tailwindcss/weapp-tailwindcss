@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "capturedAt": "2026-12-17T16:20:14.166Z",
+  "capturedAt": "2026-12-18T05:10:10.876Z",
   "source": {
-    "head": "707cd359d632cf20b5dae1b739f539ee0b3c79f6",
-    "lock": "abf8754a9bd59fb0591a5a02c95fca5a116e93b40e90a7dcef42af77317b71f1",
-    "contract": "947a48eaafddafbb59eacd6b3b1e201ec3ba8c0382596a038c24e7cb28d13227",
+    "head": "1e1158ff23f499ea0b301dcb5551e5ecd13c0347",
+    "lock": "41fe27d34656c383724dd52f80f7629d665291b936f9f2ad97060431f7a6bc53",
+    "contract": "d9bb811c8d92fbb81692112a43b04a471324713c75f4af3186fc87a4c5fe94f7",
     "node": "v24.22.3",
     "build": "7f7ad405ffda92c1a80567750e247fadcfa6b921dba40df6c2d4140435422e40"
   },
@@ -23,8 +23,8 @@
       "vips": "8.18.8"
     }
   },
-  "reportSha256": "e42b30da78619216846aeed2d06e7d52a93b3ac3cfa3073134a08628f10deaf4",
-  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/full-platform-cd5fe1a1c/candidate/snapshots",
+  "reportSha256": "cba8ecc73bb17f1f61b7ce7312ab061db3dc82b72c12df72713a394884e2c48a",
+  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/full-platform-cd5fe1a1c/candidate-homepage-cache/snapshots",
   "skipped": [
     "firefox:mobile / screenshot",
     "firefox:mobile /blog screenshot",
@@ -5665,8 +5665,8 @@
       "title": "desktop /docs/tailwindcss/unocss-compatibility screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-unocss-compatibility-screenshot-1-webkit-darwin.png",
-      "bytes": 610375,
-      "sha256": "dadbfde8bdd6bce0857d77a67d77d68bea299228330ea2e1d69567bd4a2fc349",
+      "bytes": 610336,
+      "sha256": "721a2058b1a165b57c73dcb093a17e7b4db37f427c7cae40f64412e80d1e6e3f",
       "width": 1280,
       "height": 3353
     },
@@ -10381,8 +10381,8 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-webkit-darwin.png",
-      "bytes": 2203571,
-      "sha256": "3919f25c4362208ead4c737f53a70b1eedd169db43828ef4ed21201893fec079",
+      "bytes": 2203575,
+      "sha256": "5197fe6553b45717fedf2ca9e6ed9c88d1e561f4ea1284c68d4a750b0573275f",
       "width": 1280,
       "height": 6990
     },
@@ -14713,8 +14713,8 @@
       "title": "mobile /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 3688805,
-      "sha256": "83b41dfa9b25d790ba40be6148bf406407496b5556a98098c5170083642428e0",
+      "bytes": 3690640,
+      "sha256": "2e6e4639f05bf0c230db1050fee0f9aa8b550450df13c06ee00b1196d480d4bd",
       "width": 390,
       "height": 17645
     },
