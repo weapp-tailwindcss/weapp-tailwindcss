@@ -17,3 +17,18 @@
 2026-10-21 的实现回归包含五份历史夹具单测及六份接线/清单回归，`CI=1 pnpm exec vitest run --config e2e/vitest.e2e.config.ts <对应文件> --maxWorkers=1 --update=none` 为 11 文件、192 项通过。`pnpm e2e:tailwind:static:update` 只新增 `history.css` 和对应索引，原 47 份 CSS 不变；随后以真实 ESM 入口调用 `fixtureBaseline` 的只读校验通过，ESLint 通过。严格 TypeScript 独立检查仍被共享 E2E 与脚本的既有类型错误阻断，不能登记为完整类型检查成功。
 
 这些结果验证合同及错误证据拒绝，不证明三引擎真实 visited 绘制通过。实际执行须在新的扩展预检、当前会话 computer use 和 verify 后，使用 `pnpm e2e:tailwind --target web-chromium,web-firefox,web-webkit --case history-visited-border --preflight-report <本轮报告>`；真实失败保留为失败，不自动改变支持预期。
+
+## macOS 上的 WebKit 宿主对照
+
+Playwright 1.66.0 的 macOS WebKit 2405 在本机使用独占持久化目录时，点击和返回均成功，候选和手写参考的四边却始终保持初始色。对照构建记录到 `WKWebsiteDataStore.persistent` 为真，`WKWebView._addsVisitedLinks` 为假。延长截图等待时间无法让宿主记录这次访问。
+
+在隔离目录复现时，使用 [Playwright 对应版本的宿主源码](https://github.com/microsoft/playwright/tree/3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4/browser_patches/webkit/embedder/Playwright)。在 `mac/AppDelegate.m` 的 `createHeadlessPage:withURL:` 创建视图成功后、加载首个 URL 前，仅对指定了独占目录的持久化视图启用真实访问记录。
+
+```objc
+if (_userDataDir.length && configuration.websiteDataStore.persistent)
+    webView._addsVisitedLinks = YES;
+```
+
+用 Xcode 的 Playwright Release 目标编译宿主，框架搜索路径指向该版 WebKit 目录。将应用放在任务专用浏览器目录的 `webkit-2405` 下，沿用相同版本的启动脚本、框架和其他引擎。不要覆盖默认浏览器缓存。仅在本任务中设置 `PLAYWRIGHT_BROWSERS_PATH`，从 extended 预检开始绑定该目录。保存宿主差异、可执行文件和框架摘要，运行上面的三引擎命令或完整矩阵。
+
+这项设置只允许 WebKit 记录真实导航。初始、访问、全新配置恢复三阶段、两秒预算、对照和四边断言保持不变。报告分别列出默认宿主失败和独立宿主结果。升级后先用默认宿主重测，能独立通过后移除本地对照构建。此操作仅适用于本地测试，不分发使用私有接口的应用。
