@@ -29,6 +29,6 @@ if (_userDataDir.length && configuration.websiteDataStore.persistent)
     webView._addsVisitedLinks = YES;
 ```
 
-用 Xcode 的 Playwright Release 目标编译宿主，框架搜索路径指向该版 WebKit 目录。将应用放在任务专用浏览器目录的 `webkit-2405` 下，沿用相同版本的启动脚本、框架和其他引擎。不要覆盖默认浏览器缓存。仅在本任务中设置 `PLAYWRIGHT_BROWSERS_PATH`，从 extended 预检开始绑定该目录。保存宿主差异、可执行文件和框架摘要，运行上面的三引擎命令或完整矩阵。
+用 Xcode 的 Playwright Release 目标编译宿主，框架搜索路径指向该版 WebKit 目录。将应用放在任务专用浏览器目录的 `webkit-2405` 下，保留相同版本的框架和其他引擎。任务启动脚本仅在参数中包含历史夹具的独占目录（`--user-data-dir=…weapp-tailwind-visited-webkit-…`）时调用该宿主，其余请求使用原装启动脚本。这样可以避免独立构建缺少普通页面所需的 `createNewPage:background:` 接口。两条路径应分别验证新建页面和真实历史导航。不要覆盖默认浏览器缓存。仅在本任务中设置 `PLAYWRIGHT_BROWSERS_PATH`，从 extended 预检开始绑定该目录。保存宿主差异、可执行文件和框架摘要，运行上面的三引擎命令或完整矩阵。
 
 这项设置只允许 WebKit 记录真实导航。初始、访问、全新配置恢复三阶段、两秒预算、对照和四边断言保持不变。报告分别列出默认宿主失败和独立宿主结果。升级后先用默认宿主重测，能独立通过后移除本地对照构建。此操作仅适用于本地测试，不分发使用私有接口的应用。
