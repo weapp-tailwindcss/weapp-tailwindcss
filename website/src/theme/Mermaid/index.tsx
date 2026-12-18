@@ -47,7 +47,7 @@ async function encodeForMermaidLive(code: string) {
 
 const WHITESPACE_RE = /\s+/
 
-export default function MermaidWithToolbar({ value, ...rest }: Props) {
+function MermaidDiagram({ value, ...rest }: Props) {
   const locale = useCurrentSiteLocale()
   const { siteConfig } = useDocusaurusContext()
   const wheelZoomEnabled = Boolean((siteConfig as any)?.customFields?.mermaidWheelZoom)
@@ -61,7 +61,6 @@ export default function MermaidWithToolbar({ value, ...rest }: Props) {
   const [isPanning, setIsPanning] = useState(false)
   const [isReady, setIsReady] = useState(false)
   const startRef = useRef<{ x: number, y: number, ox: number, oy: number } | null>(null)
-  const centeredRef = useRef(false)
   const readyRef = useRef(false)
   const liveHref = useRef<string>(MERMAID_LIVE)
   const markReady = useCallback(() => {
@@ -74,7 +73,7 @@ export default function MermaidWithToolbar({ value, ...rest }: Props) {
     const lines = value.split('\n').filter(line => line.trim().length > 0).length
     const height = lines * 26 + 140
     return Math.max(260, Math.min(height, 760))
-  }, [markReady, value])
+  }, [value])
 
   useEffect(() => {
     let cancelled = false
@@ -88,11 +87,22 @@ export default function MermaidWithToolbar({ value, ...rest }: Props) {
     }
   }, [value])
 
-  // Fallback: even在极慢渲染或观察失效时也确保展示内容
+  // 图表生成很慢或渲染出错时也要移除骨架屏。
   useEffect(() => {
     const timer = window.setTimeout(markReady, 800)
     return () => window.clearTimeout(timer)
   }, [markReady, value])
+
+  useEffect(() => {
+    const content = contentRef.current
+    if (!content) {
+      return
+    }
+    content.style.transform = `translate(${offset.x}px, ${offset.y}px) scale(${scale})`
+    content.style.transformOrigin = '0 0'
+    content.style.transition = isPanning || !isReady ? 'opacity 160ms ease' : 'opacity 160ms ease, transform 120ms ease'
+    content.style.cursor = isPanning ? 'grabbing' : 'grab'
+  }, [scale, offset, isPanning, isReady])
 
   useEffect(() => {
     const applySize = (content: HTMLDivElement, svg: SVGSVGElement) => {
@@ -116,101 +126,48 @@ export default function MermaidWithToolbar({ value, ...rest }: Props) {
       return false
     }
 
-    let cleanup: (() => void) | undefined
-    let observerCleanup: (() => void) | undefined
-    let fallbackTimer: number | undefined
-    const tryAttach = () => {
-      const content = contentRef.current
-      const svg = content?.querySelector('svg')
-      if (!content || !svg) {
-        return false
-      }
-      markReady()
-      const updated = applySize(content, svg)
-
-      if (!centeredRef.current && containerRef.current && diagramRef.current) {
-        requestAnimationFrame(() => {
-          if (centeredRef.current || !containerRef.current || !contentRef.current || !diagramRef.current) {
-            return
-          }
-          const viewport = diagramRef.current.getBoundingClientRect()
-          const contentRect = contentRef.current.getBoundingClientRect()
-
-          const nextX = 0
-          const nextY = contentRect.height < viewport.height ? (viewport.height - contentRect.height) / 2 : 0
-          setOffset({ x: nextX, y: nextY })
-
-          const scaledHeight = contentRect.height * scale
-          diagramRef.current.scrollLeft = 0
-          if (scaledHeight > viewport.height) {
-            diagramRef.current.scrollTop = (scaledHeight - viewport.height) / 2
-          }
-
-          centeredRef.current = true
-        })
-      }
-
-      const ro = new ResizeObserver(() => applySize(content, svg))
-      ro.observe(svg)
-      cleanup = () => ro.disconnect()
-      return updated
-    }
-
-    let attempts = 0
-    const timer = window.setInterval(() => {
-      attempts += 1
-      const ok = tryAttach()
-      if (ok || attempts > 25) {
-        window.clearInterval(timer)
-        // 如果定时探测未命中，在节点异步插入较慢时再用 MutationObserver 捕获
-        if (!ok && !readyRef.current) {
-          const content = contentRef.current
-          if (content) {
-            const mo = new MutationObserver(() => {
-              const ready = tryAttach()
-              if (ready) {
-                mo.disconnect()
-              }
-            })
-            mo.observe(content, { childList: true, subtree: true })
-            observerCleanup = () => mo.disconnect()
-            // 兜底：长时间仍未触发时也标记为 ready，避免永远透明
-            fallbackTimer = window.setTimeout(() => {
-              if (!readyRef.current) {
-                const ok2 = tryAttach()
-                if (!ok2) {
-                  markReady()
-                }
-              }
-            }, 4000)
-          }
-        }
-      }
-    }, 80)
-    return () => {
-      window.clearInterval(timer)
-      if (cleanup) {
-        cleanup()
-      }
-      if (observerCleanup) {
-        observerCleanup()
-      }
-      if (fallbackTimer) {
-        window.clearTimeout(fallbackTimer)
-      }
-    }
-  }, [value])
-
-  useEffect(() => {
     const content = contentRef.current
-    if (!content) {
+    const diagram = diagramRef.current
+    if (!content || !diagram) {
       return
     }
-    content.style.transform = `translate(${offset.x}px, ${offset.y}px) scale(${scale})`
-    content.style.transformOrigin = '0 0'
-    content.style.transition = isPanning ? 'opacity 160ms ease' : 'opacity 160ms ease, transform 120ms ease'
-    content.style.cursor = isPanning ? 'grabbing' : 'grab'
-  }, [scale, offset, isPanning])
+    let centered = false
+    let attachedSvg: SVGSVGElement | null = null
+    let sizeObserver: ResizeObserver
+    const updateLayout = () => {
+      const svg = content.querySelector('svg')
+      if (svg !== attachedSvg) {
+        sizeObserver.disconnect()
+        attachedSvg = svg
+        if (svg) {
+          sizeObserver.observe(svg)
+        }
+      }
+      if (!svg || !applySize(content, svg)) {
+        return
+      }
+      if (!centered) {
+        const viewport = diagram.getBoundingClientRect()
+        const contentRect = content.getBoundingClientRect()
+        const nextY = Math.max(0, (viewport.height - contentRect.height) / 2)
+        // SVG 插入的同一轮完成尺寸和变换，避免首帧使用轮询前的布局。
+        content.style.transform = `translate(0px, ${nextY}px) scale(1)`
+        setOffset({ x: 0, y: nextY })
+        diagram.scrollLeft = 0
+        diagram.scrollTop = Math.max(0, (contentRect.height - viewport.height) / 2)
+        centered = true
+      }
+      markReady()
+    }
+    sizeObserver = new ResizeObserver(updateLayout)
+    const mutationObserver = new MutationObserver(updateLayout)
+    mutationObserver.observe(content, { childList: true, subtree: true, attributes: true, attributeFilter: ['viewBox'] })
+    updateLayout()
+    return () => {
+      mutationObserver.disconnect()
+      sizeObserver.disconnect()
+    }
+  }, [markReady])
 
   const handleCopy = useCallback(async () => {
     const markDone = () => {
@@ -310,14 +267,6 @@ export default function MermaidWithToolbar({ value, ...rest }: Props) {
     [wheelZoomEnabled],
   )
 
-  useEffect(() => {
-    setScale(1)
-    setOffset({ x: 0, y: 0 })
-    centeredRef.current = false
-    readyRef.current = false
-    setIsReady(false)
-  }, [value])
-
   const renderToolbar = useMemo(
     () => (
       <div className={styles.toolbar}>
@@ -365,4 +314,8 @@ export default function MermaidWithToolbar({ value, ...rest }: Props) {
       </div>
     </div>
   )
+}
+
+export default function MermaidWithToolbar(props: Props) {
+  return <MermaidDiagram key={props.value} {...props} />
 }
