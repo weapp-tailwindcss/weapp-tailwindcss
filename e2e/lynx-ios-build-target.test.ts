@@ -184,7 +184,14 @@ it('准备文件不能覆盖已存在证据，损坏 JSON 与更换目标不能�
   await expect(readPreparedIosBuildTarget(path.resolve('host'), { ...env, LYNX_IOS_BUILD_TARGET_FILE: file, LYNX_IOS_DESTINATION: 'platform=iOS Simulator,id=selected,arch=arm64' })).rejects.toThrow('destination')
 })
 
-it.each(['build', 'readiness'])('原生 runner 的 %s 失败保留阶段，且绝不执行 install/launch', async (failureStage) => {
+const customPod = path.resolve('custom tools', 'pod')
+it.each([
+  ['build', undefined],
+  ['build', customPod],
+  ['readiness', undefined],
+  ['readiness', customPod],
+] as const)('原生 runner 的 %s 失败保留阶段，且绝不执行 install/launch（LYNX_POD=%s）', async (failureStage, pod) => {
+  vi.stubEnv('LYNX_POD', pod)
   vi.stubEnv('LYNX_IOS_SKIP_PROJECT_GENERATION', '')
   vi.stubEnv('LYNX_IOS_SKIP_POD_INSTALL', '')
   vi.stubEnv('LYNX_IOS_DEVICE_ID', 'selected')
@@ -203,7 +210,8 @@ it.each(['build', 'readiness'])('原生 runner 的 %s 失败保留阶段，且�
   const setStage = vi.fn()
   const options = { platform: 'ios' as const, bundlePath: undefined, captureOnly: false, captureScroll: false, outputDir: undefined, captureDurationSeconds: 15 }
   await expect(runIos(path.resolve('host'), path.resolve('artifact'), selectIosDevice(inventory('Booted'), env), {} as never, options, setStage)).rejects.toThrow()
-  expect(events).toEqual(failureStage === 'build' ? ['xcodegen', 'pod', 'xcodebuild'] : ['xcodegen', 'pod', 'xcodebuild', 'bootstatus', 'list'])
+  const build = ['xcodegen', pod ?? 'pod', 'xcodebuild']
+  expect(events).toEqual(failureStage === 'build' ? build : [...build, 'bootstatus', 'list'])
   expect(invoke.mock.calls.find(([file]) => file === 'xcodebuild')?.[1]).toEqual(expect.arrayContaining(['-jobs', '2']))
   expect(setStage).toHaveBeenLastCalledWith(failureStage === 'build' ? 'native-build' : 'device-readiness')
 })
