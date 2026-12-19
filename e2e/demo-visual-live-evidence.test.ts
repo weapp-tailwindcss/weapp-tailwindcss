@@ -1,3 +1,6 @@
+import fs from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { ensureMiniProgramLiveMarker, relaunchMiniProgramPage } from '../scripts/demo-visual-e2e-report/cases'
 import { isThemeTargetVisible } from '../scripts/demo-visual-e2e-report/theme-capture'
@@ -43,6 +46,31 @@ describe('mini-program visual live evidence', () => {
       miniProgram,
     })).rejects.toBe(failure)
     expect(miniProgram.close).not.toHaveBeenCalled()
+  })
+
+  it('reLaunches when the configured startup route has no live page yet', async () => {
+    const projectPath = await fs.mkdtemp(path.join(tmpdir(), 'visual-live-page-'))
+    const page = { path: 'pages/index/index', content: 'current-save-marker' }
+    const miniProgram = {
+      currentPage: vi.fn().mockResolvedValueOnce(undefined).mockResolvedValue(page),
+      reLaunch: vi.fn().mockResolvedValue(page),
+    }
+    try {
+      await fs.writeFile(path.join(projectPath, 'project.config.json'), '{}')
+      await fs.writeFile(path.join(projectPath, 'app.json'), JSON.stringify({ pages: ['pages/index/index'] }))
+
+      const result = await relaunchMiniProgramPage({
+        ...options(undefined, 1000),
+        miniProgram,
+        projectPath,
+      })
+
+      expect(miniProgram.reLaunch).toHaveBeenCalledExactlyOnceWith('/pages/index/index')
+      expect(result.page).toBe(page)
+    }
+    finally {
+      await fs.rm(projectPath, { recursive: true, force: true })
+    }
   })
 
   it.each([undefined, { content: 'previous-save-marker' }])('rejects missing or stale runtime evidence', async (page) => {

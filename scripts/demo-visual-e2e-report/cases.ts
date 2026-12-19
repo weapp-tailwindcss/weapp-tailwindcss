@@ -735,7 +735,7 @@ export async function relaunchMiniProgramPage({
     Math.min(getDevToolsRelaunchTimeoutMs(options), 5000),
     miniProgram?.currentPage?.({ timeout: 5000 }) ?? Promise.resolve(undefined),
   ).catch(() => undefined)
-  if (miniProgramPageMatchesRoute(currentPage, route) || (startsAtRoute && typeof currentPage?.path !== 'string')) {
+  if (miniProgramPageMatchesRoute(currentPage, route) || (currentPage != null && startsAtRoute && typeof currentPage.path !== 'string')) {
     process.stdout.write(`[weapp-hmr] ${name}: current page already matches ${route}\n`)
     return {
       miniProgram,

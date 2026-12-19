@@ -43,6 +43,7 @@ import { findMissingRuntimeLogs, resolveAppRuntimeLogContract } from './render-m
 import { createRuntimeStructureProbe } from './runtime-structure'
 import { appendHmrSourceMutation, createHmrOutputSnapshot, haveHmrOutputsChanged } from './source-mutations'
 import { createSourceOnlyRuntime, resolveSourceOnlyFiles } from './source-only'
+import { hasNativeHBuilderXVersionLog } from './version-log'
 import { runWebHmr } from './web'
 
 const repoRoot = path.resolve(__dirname, '../..')
@@ -783,7 +784,7 @@ export async function verifyWebHmr(item: WebCase, attached?: AttachedWebServer) 
     expect(css, `${item.name} HMR CSS 不应保留 Tailwind 原始指令`).not.toMatch(rawTailwindDirectiveRE)
   }
   if (item.nativeIdeVersionRequired && !attached) {
-    expect(result.serverLogs, `${item.name} CLI 应提供原生 IDE 版本`).toMatch(/HBuilderX Version:\s*5\./)
+    expect(hasNativeHBuilderXVersionLog(result.serverLogs), `${item.name} CLI 应提供原生 IDE 5.x 版本日志`).toBe(true)
   }
   expectContent(result.serverLogs, item.serverLogContains ?? [], `${item.name} Web HBuilderX 服务日志`)
   expectNoContent(result.serverLogs, item.serverLogNotContains, `${item.name} Web Vite 服务日志`)
