@@ -1,5 +1,15 @@
 # @weapp-tailwindcss/cli
 
+## 5.8.1
+
+### Patch Changes
+
+- 将原生 JavaScript AST 解析器升级到 Oxc 0.161.0，并迁移对象字面量属性节点访问逻辑，保持 class context 判定与 JavaScript 回退行为一致。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/engine@0.1.10
+  - weapp-tailwindcss@5.8.1
+
 ## 5.8.0
 
 ### Patch Changes
