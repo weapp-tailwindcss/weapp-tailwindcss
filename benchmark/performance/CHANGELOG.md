@@ -1,5 +1,14 @@
 # benchmark-performance
 
+## 0.0.16
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/engine@0.1.10
+  - @weapp-tailwindcss/postcss@4.1.1
+  - weapp-tailwindcss@5.8.1
+
 ## 0.0.15
 
 ### Patch Changes

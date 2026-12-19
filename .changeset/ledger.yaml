@@ -29,6 +29,10 @@
   dir: packages/cli
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/cli@5.8.1":
+  dir: packages/cli
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/cn@0.1.1":
   dir: packages-runtime/cn
   intents:
@@ -71,6 +75,11 @@
   dir: packages/css-compat
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+"@weapp-tailwindcss/css-compat@0.1.6":
+  dir: packages/css-compat
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+    - steady-cats-refresh
 "@weapp-tailwindcss/cva@0.1.12":
   dir: packages-runtime/cva
   intents:
@@ -92,6 +101,10 @@
   dir: packages/debug-uni-app-x
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+"@weapp-tailwindcss/debug-uni-app-x@1.0.13":
+  dir: packages/debug-uni-app-x
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
 "@weapp-tailwindcss/debug-uni-app-x@1.0.5":
   dir: packages/debug-uni-app-x
   intents:
@@ -123,6 +136,11 @@
     - ancient-cats-peel
     - great-emus-refuse
     - tidy-sources-survive-deletion
+"@weapp-tailwindcss/engine@0.1.10":
+  dir: packages/engine
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+    - quiet-oxc-watch
 "@weapp-tailwindcss/engine@0.1.2":
   dir: packages/engine
   intents:
@@ -208,6 +226,10 @@
   dir: packages/experimental
   intents:
     - tame-monkeys-travel
+"@weapp-tailwindcss/hbuilderx-runner@0.1.10":
+  dir: packages/hbuilderx-runner
+  intents:
+    - hbuilderx-stopped-host
 "@weapp-tailwindcss/hbuilderx-runner@0.1.3":
   dir: packages/hbuilderx-runner
   intents:
@@ -321,6 +343,11 @@
   dir: packages/lynx
   intents:
     - tame-monkeys-travel
+"@weapp-tailwindcss/lynx@0.5.10":
+  dir: packages/lynx
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+    - steady-cats-refresh
 "@weapp-tailwindcss/lynx@0.5.6":
   dir: packages/lynx
   intents:
@@ -355,6 +382,10 @@
   dir: packages-native/darwin-arm64
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-darwin-arm64@5.8.1":
+  dir: packages-native/darwin-arm64
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-darwin-x64@5.7.0":
   dir: packages-native/darwin-x64
   intents:
@@ -364,6 +395,10 @@
   dir: packages-native/darwin-x64
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-darwin-x64@5.8.1":
+  dir: packages-native/darwin-x64
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-arm64-gnu@5.7.0":
   dir: packages-native/linux-arm64-gnu
   intents:
@@ -373,6 +408,10 @@
   dir: packages-native/linux-arm64-gnu
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-arm64-gnu@5.8.1":
+  dir: packages-native/linux-arm64-gnu
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-arm64-musl@5.7.0":
   dir: packages-native/linux-arm64-musl
   intents:
@@ -382,6 +421,10 @@
   dir: packages-native/linux-arm64-musl
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-arm64-musl@5.8.1":
+  dir: packages-native/linux-arm64-musl
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-x64-gnu@5.7.0":
   dir: packages-native/linux-x64-gnu
   intents:
@@ -391,6 +434,10 @@
   dir: packages-native/linux-x64-gnu
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-x64-gnu@5.8.1":
+  dir: packages-native/linux-x64-gnu
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-linux-x64-musl@5.7.0":
   dir: packages-native/linux-x64-musl
   intents:
@@ -400,6 +447,10 @@
   dir: packages-native/linux-x64-musl
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-linux-x64-musl@5.8.1":
+  dir: packages-native/linux-x64-musl
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-win32-arm64-msvc@5.7.0":
   dir: packages-native/win32-arm64-msvc
   intents:
@@ -409,6 +460,10 @@
   dir: packages-native/win32-arm64-msvc
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-win32-arm64-msvc@5.8.1":
+  dir: packages-native/win32-arm64-msvc
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/native-win32-x64-msvc@5.7.0":
   dir: packages-native/win32-x64-msvc
   intents:
@@ -418,6 +473,10 @@
   dir: packages-native/win32-x64-msvc
   intents:
     - native-toolchain-upgrade-20261125
+"@weapp-tailwindcss/native-win32-x64-msvc@5.8.1":
+  dir: packages-native/win32-x64-msvc
+  intents:
+    - native-oxc-161-migrate
 "@weapp-tailwindcss/postcss-calc@1.0.10":
   dir: packages/postcss-calc
   intents:
@@ -450,6 +509,10 @@
   dir: packages/postcss-calc
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+"@weapp-tailwindcss/postcss-calc@1.0.17":
+  dir: packages/postcss-calc
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
 "@weapp-tailwindcss/postcss-calc@1.0.5":
   dir: packages/postcss-calc
   intents:
@@ -625,6 +688,11 @@
   dir: packages/postcss
   intents:
     - web-css-compat-policy
+"@weapp-tailwindcss/postcss@4.1.1":
+  dir: packages/postcss
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+    - h5-linked-css-dedupe
 "@weapp-tailwindcss/react-native@0.2.19":
   dir: packages/react-native
   intents:
@@ -656,6 +724,10 @@
   dir: packages/react-native
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+"@weapp-tailwindcss/react-native@0.3.15":
+  dir: packages/react-native
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
 "@weapp-tailwindcss/react-native@0.3.4":
   dir: packages/react-native
   intents:
@@ -735,6 +807,10 @@
   dir: packages-runtime/typography
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+"@weapp-tailwindcss/typography@1.0.12":
+  dir: packages-runtime/typography
+  intents:
+    - steady-cats-refresh
 "@weapp-tailwindcss/typography@1.0.4":
   dir: packages-runtime/typography
   intents:
@@ -802,6 +878,10 @@
   dir: packages-runtime/ui
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+"@weapp-tailwindcss/ui@0.0.24":
+  dir: packages-runtime/ui
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
 "@weapp-tailwindcss/variants@0.2.10":
   dir: packages-runtime/variants
   intents:
@@ -893,6 +973,10 @@ tailwindcss-injector@1.0.30:
   dir: packages/tailwindcss-injector
   intents:
     - sharp-boxes-raise
+tailwindcss-injector@1.0.38:
+  dir: packages/tailwindcss-injector
+  intents:
+    - steady-cats-refresh
 theme-transition@2.1.0:
   dir: packages-runtime/theme-transition
   intents:
@@ -914,6 +998,10 @@ weapp-style-injector@1.0.10:
   dir: packages/weapp-style-injector
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+weapp-style-injector@1.0.11:
+  dir: packages/weapp-style-injector
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
 weapp-style-injector@1.0.4:
   dir: packages/weapp-style-injector
   intents:
@@ -1193,6 +1281,20 @@ weapp-tailwindcss@5.8.0:
     - warm-maps-add
     - web-css-compat-policy
     - web-official-css-parity
+weapp-tailwindcss@5.8.1:
+  dir: packages/weapp-tailwindcss
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+    - h5-linked-css-dedupe
+    - native-oxc-161-migrate
+    - oxc-default-build
+    - polite-knives-compare
+    - quiet-oxc-watch
+    - runtime-explicit-tailwind-version
+    - steady-cats-refresh
+    - weapp-vite-7130
+    - webpack-concurrent-css-sources
+    - webpack-empty-watch-changes
 weapp-tw@0.0.3:
   dir: packages/weapp-tw
   intents:
@@ -1213,6 +1315,10 @@ wetw@0.1.11:
   dir: packages/wetw
   intents:
     - dependency-update-1cc37594-b21a-468a-b2c1-74ccee8f3d2e
+wetw@0.1.12:
+  dir: packages/wetw
+  intents:
+    - dependency-update-97455311-6e8d-4398-874c-99303ff98565
 wetw@0.1.6:
   dir: packages/wetw
   intents:
