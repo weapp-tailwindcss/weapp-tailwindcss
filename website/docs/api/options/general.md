@@ -66,6 +66,7 @@ false
 #### 备注
 
 Vite、Webpack 与 Rspack 的 watch/serve 和普通 build 链路默认尝试 OXC。快路径要求关闭 source map，并满足模块图、模块替换和 ignore 语义的兼容检查，不适用时自动回退 Babel。传入 `false` 可关闭，传入 `true` 或 `'oxc'` 可显式启用尝试。
+Webpack 5 与 Rspack 的小程序 JS chunk 默认先尝试 Rust 内核。缺少可选平台包时继续使用 OXC，原生内核返回不支持时交给 Babel。设置 `WEAPP_TW_NATIVE=off` 可单独关闭原生内核。独立 JS 文件和 WXS 不受此默认策略影响。
 核心 API 未显式启用快路径时仍保留 Babel 与 source map 默认行为。显式启用快路径时默认关闭 source map，逐次转换可传入 `generateMap: true` 使用 Babel 并返回 source map。配置了标签模板 ignore 且源码含标签模板时回退 Babel。
 Babel 8 链路要求 Node `^22.18.0 || >=24.11.0`。OXC 加载失败时仍会自动回退到 Babel。
 

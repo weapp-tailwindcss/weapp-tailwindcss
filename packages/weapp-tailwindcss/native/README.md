@@ -2,7 +2,9 @@
 
 跨平台包布局、版本联动与发布门禁见 [Rust 内核分发与发布](./DISTRIBUTION.md)。
 
-当前内核通过 Node-API 提供 WXML 属性值 tokenizer、JavaScript 字面量分析/完整转换与运行时签名。公开 TypeScript API 不变，默认沿用 JavaScript/Oxc/Babel 兼容路径。完整构建收益尚不稳定，因此 JS/WXML 与 CSS 内核均默认关闭；在启动进程前设置 `WEAPP_TW_NATIVE=auto` 显式尝试加载，`off` 强制回退，`required` 在缺失 binding 时失败，供原生验收使用。局部内核的收益不能用作默认启用或完整项目加速的证据。
+当前内核通过 Node-API 提供 WXML 属性值 tokenizer、JavaScript 字面量分析/完整转换与运行时签名。Webpack 5 与 Rspack 的小程序 JS chunk 在通过快路径检查后默认尝试原生完整转换。缺少平台包、平台不支持或加载失败时继续尝试 Oxc。独立 JS、WXS、Vite、Core API、WXML 和 CSS 的原生路径仍需显式启用。
+
+在启动进程前设置 `WEAPP_TW_NATIVE=off` 可关闭全部原生路径，`auto` 允许各消费方尝试加载，`required` 在缺少所需 binding 时失败，供原生验收使用。`experimentalJsFastPath: false` 同时关闭 JS 的原生与 Oxc 快路径。
 
 静态 WXML 属性值由 `createWxmlTransformer` 创建的实例完成扫描、精确匹配、转义与输出组装；动态表达式保留原流程。ABI、回调与自定义表边界见 [WXML 静态转换](WXML.md)。
 

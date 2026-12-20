@@ -1,6 +1,5 @@
 import type { CreateJsHandlerOptions, IJsHandlerOptions, JsHandler } from '../types'
 import process from 'node:process'
-import { nativeCompilerConfigured } from '../native'
 import { defuOverrideArray } from '../utils'
 import { jsHandler } from './babel'
 import { nativeJsHandler } from './fast-path/native'
@@ -192,10 +191,8 @@ export function createJsHandler(options: CreateJsHandlerOptions): JsHandler {
         return cached
       }
     }
-    // 原生实例自行缓存解析事实，先校验可变集合与映射，并执行 required 加载检查。
-    const nativeResult = nativeCompilerConfigured
-      ? nativeJsHandler(rawSource, fastPathOptions)
-      : undefined
+    // 原生实例自行缓存解析事实，先校验可变集合与映射，并尊重调用方的原生加载策略。
+    const nativeResult = nativeJsHandler(rawSource, fastPathOptions)
     if (nativeResult) {
       return process.env['WEAPP_TW_NATIVE'] === 'auto'
         ? resultCache.set(key, nativeResult)

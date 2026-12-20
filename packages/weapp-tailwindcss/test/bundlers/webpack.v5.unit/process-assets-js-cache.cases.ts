@@ -138,6 +138,27 @@ describe('bundlers/webpack WeappTailwindcss / process assets js cache', () => {
     expect(wxsUpdates[1][1].toString()).toBe(`js:${wxs}`)
   })
 
+  it('只对属于 chunk 的 JS 默认尝试原生转换，保留独立 JS 与 WXS 的处理方式', async () => {
+    const context = createContext({ wxsMatcher: (file: string) => file.endsWith('.wxs') })
+    const harness = createHookHarness({
+      context,
+      assetStore: {
+        'view.js': 'const view = { className: "beta" }',
+        'helper.js': 'const helper = { className: "beta" }',
+        'logic.wxs': 'const logic = { className: "beta" }',
+      },
+      chunkFiles: ['view.js', 'logic.wxs'],
+    })
+    await harness.processAssets()
+    for (const [name, nativeJsFastPath] of [['view', true], ['helper', false], ['logic', false]] as const) {
+      expect(context.jsHandler).toHaveBeenCalledWith(
+        `const ${name} = { className: "beta" }`,
+        expect.any(Set),
+        expect.objectContaining({ nativeJsFastPath }),
+      )
+    }
+  })
+
   describe.each([false, true])('JS fast path with watchMode=%s', (watchMode) => {
     it.each([
       { configured: undefined, expected: 'oxc' },
@@ -158,7 +179,7 @@ describe('bundlers/webpack WeappTailwindcss / process assets js cache', () => {
       expect(context.jsHandler).toHaveBeenCalledWith(
         js,
         expect.any(Set),
-        expect.objectContaining({ experimentalJsFastPath: expected, generateMap: false }),
+        expect.objectContaining({ experimentalJsFastPath: expected, nativeJsFastPath: expected !== false, generateMap: false }),
       )
     })
   })

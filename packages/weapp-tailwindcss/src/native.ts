@@ -18,7 +18,7 @@ const require = createRequire(import.meta.url)
 let compiler: NativeCompiler | false | undefined
 let loadError: unknown
 
-/** 原生模式在进程启动时确定；默认关闭时避免在每个片段上读取环境变量。 */
+/** 原生加载模式按调用场景解析，保持独立 JS/WXS 与其它内核消费方的默认策略。 */
 const configuredMode = process.env['WEAPP_TW_NATIVE']
 // 非空的错误配置也进入加载器校验，不能静默当作关闭。
 export const nativeCompilerConfigured = configuredMode !== undefined && configuredMode !== 'off'
@@ -30,9 +30,9 @@ function unavailable(mode: string) {
   return undefined
 }
 
-export function loadNativeCompiler(): NativeCompiler | undefined {
-  // 整体构建收益尚不稳定，只有显式启用时才改变现有 JS/Oxc 路径。
-  const mode = process.env['WEAPP_TW_NATIVE'] ?? 'off'
+export function loadNativeCompiler(defaultMode: 'off' | 'auto' = 'off'): NativeCompiler | undefined {
+  // 先判断本次调用的策略，再复用已加载的内核，避免局部启用影响其他消费者。
+  const mode = process.env['WEAPP_TW_NATIVE'] ?? defaultMode
   if (mode === 'off') {
     return undefined
   }

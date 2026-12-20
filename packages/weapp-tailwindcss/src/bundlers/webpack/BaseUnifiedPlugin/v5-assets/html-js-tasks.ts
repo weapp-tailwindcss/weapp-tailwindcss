@@ -1,3 +1,4 @@
+import type { NativeJsHandlerOptions } from '@/js/fast-path/native'
 import { shouldSkipJsTransform } from '@/js/precheck'
 import { processCachedTask } from '../../../shared/cache'
 import { toAbsoluteOutputPath } from '../../../shared/module-graph'
@@ -103,12 +104,14 @@ export async function enqueueWebpackHtmlAndJsTasks(context: any) {
               tailwindcssMajorVersion: runtimeState.tailwindRuntime.majorVersion,
               generateMap: false,
               experimentalJsFastPath: compilerOptions.experimentalJsFastPath ?? 'oxc',
+              // WXS 也可能出现在 chunk.files 中，只有 JS 产物默认尝试原生内核。
+              nativeJsFastPath: chunkHash !== undefined && compilerOptions.experimentalJsFastPath !== false && !compilerOptions.wxsMatcher(file),
               filename: absoluteFile,
               moduleGraph: outputModuleGraphOptions,
               babelParserOptions: {
                 sourceFilename: absoluteFile,
               },
-            }
+            } satisfies NativeJsHandlerOptions
             if (shouldSkipJsTransform(currentSource, {
               ...handlerOptions,
               classNameSet: transformRuntimeSet,
