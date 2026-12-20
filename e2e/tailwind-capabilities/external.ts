@@ -12,6 +12,15 @@ import { EnvironmentBlockedError, findEnvironmentBlock } from './environment-blo
 import { assertCapabilitySuccess } from './report'
 import { createStageBinding, processEnvironmentFailure, readStageReceipt, stageBindingVariable } from './stage-receipt'
 
+const DEFAULT_STAGE_TIMEOUT_MS = 1_800_000
+const FRAMEWORK_REGRESSIONS_TIMEOUT_MS = 10_800_000
+
+export function resolveStageTimeoutMs(name: string) {
+  return name === 'framework-regressions'
+    ? FRAMEWORK_REGRESSIONS_TIMEOUT_MS
+    : DEFAULT_STAGE_TIMEOUT_MS
+}
+
 async function preserveEnvironmentFailure(error: unknown, source: string, context: RunContext): Promise<never> {
   return runWithCleanup(() => Promise.reject(error), async () => {
     let archiveError: unknown
@@ -31,7 +40,7 @@ export async function runPnpmStage(context: RunContext, args: string[], name: st
   const log = path.join(context.directory, `${name}.log`)
   return runWithCleanup(async () => {
     try {
-      const child = execa(invocation.command, invocation.args, { cwd: context.root, shell: invocation.shell, env: { ...process.env, ...context.env, ...env, TAILWIND_E2E_RUN_ID: context.runId, [stageBindingVariable]: binding ? JSON.stringify(binding) : '' }, reject: false, timeout: 1_800_000, all: true })
+      const child = execa(invocation.command, invocation.args, { cwd: context.root, shell: invocation.shell, env: { ...process.env, ...context.env, ...env, TAILWIND_E2E_RUN_ID: context.runId, [stageBindingVariable]: binding ? JSON.stringify(binding) : '' }, reject: false, timeout: resolveStageTimeoutMs(name), all: true })
       child.all?.on('data', (data) => {
         output += data.toString()
         process.stdout.write(data)

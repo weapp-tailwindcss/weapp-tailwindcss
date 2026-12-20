@@ -31,6 +31,15 @@ it('POSIX 异步采样保留子树汇总与带空格命令，排除无关进程'
   expect(command.mock.calls[0]?.[2]).toBe(5000)
 })
 
+it('POSIX 采样复制命令前缀，不能让长 ps 输出缓冲区随样本保留', async () => {
+  Object.defineProperty(process, 'platform', { value: 'linux' })
+  const longCommand = `node ${'x'.repeat(4096)}`
+  command.mockResolvedValue(`100 1 1024 ${longCommand}`)
+  const sample = await sampleProcessTreeAsync(100)
+  expect(sample?.topProcesses?.[0]?.command).toHaveLength(240)
+  expect(sample?.topProcesses?.[0]?.command).toBe(longCommand.slice(0, 240))
+})
+
 it('Windows 异步采样保留既有 PowerShell 范围和结构化结果', async () => {
   Object.defineProperty(process, 'platform', { value: 'win32' })
   command.mockResolvedValue(JSON.stringify({ rssMb: 12, maxProcessRssMb: 10, processCount: 2, topProcesses: [] }))
