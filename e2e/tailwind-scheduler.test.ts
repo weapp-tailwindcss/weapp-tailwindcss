@@ -6,7 +6,7 @@ import path from 'node:path'
 import { expect, it, vi } from 'vitest'
 import { formatLynxHarnessFailure, LynxHarnessBlockedError } from './lynx/native-failure'
 import { EnvironmentBlockedError, environmentFailure, findEnvironmentBlock } from './tailwind-capabilities/environment-block'
-import { runPnpmStage } from './tailwind-capabilities/external'
+import { resolveStageTimeoutMs, runPnpmStage } from './tailwind-capabilities/external'
 import { scheduleTargets } from './tailwind-capabilities/scheduler'
 
 function fixture() {
@@ -18,6 +18,11 @@ function fixture() {
 function producerCommand(producer: 'react-native' | 'lynx-native' | 'weapp', body: string) {
   return ['exec', 'tsx', '-e', `import { runStageProducer } from './e2e/tailwind-capabilities/stage-receipt'; import { LynxHarnessBlockedError, formatLynxHarnessFailure } from './e2e/lynx/native-failure'; runStageProducer(${JSON.stringify(producer)}, async () => { ${body} }).catch(error => { console.error(formatLynxHarnessFailure(error) ?? String(error)); process.exitCode = 1 })`]
 }
+
+it('framework-regressions 使用足够覆盖完整多端工作流的超时，其它阶段保持默认值', () => {
+  expect(resolveStageTimeoutMs('framework-regressions')).toBe(10_800_000)
+  expect(resolveStageTimeoutMs('mini-builds')).toBe(1_800_000)
+})
 
 it.each([false, true])('微信终态协议超时跨进程回执后阻断，聚合=%s，不能启动后续小程序矩阵', async (nested) => {
   const directory = await mkdtemp(path.join(tmpdir(), 'tailwind-wechat-timeout-'))

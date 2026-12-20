@@ -1,4 +1,5 @@
 import type { WorkflowProcessObserver } from './demo-e2e-workflow/process-observer'
+import { Buffer } from 'node:buffer'
 import { spawnSync } from 'node:child_process'
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -75,6 +76,13 @@ interface WriteReportResult {
   markdownFile: string
 }
 
+const MAX_PROCESS_COMMAND_LENGTH = 240
+
+/** 复制进程命令的有限前缀，避免短字符串继续保留完整 ps 输出缓冲区。 */
+function copyProcessCommand(value: string) {
+  return Buffer.from(value.slice(0, MAX_PROCESS_COMMAND_LENGTH), 'utf8').toString('utf8')
+}
+
 function readPsToken(value: string, start: number) {
   let index = start
   while (index < value.length && value.charCodeAt(index) <= 32) {
@@ -111,7 +119,7 @@ function parseProcessRowLine(value: string): ProcessRow | undefined {
     pid,
     ppid,
     rssKb,
-    ...(command ? { command: command.slice(0, 240) } : {}),
+    ...(command ? { command: copyProcessCommand(command) } : {}),
   }
 }
 
