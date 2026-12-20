@@ -1,5 +1,52 @@
 # weapp-tailwindcss
 
+## 5.8.1
+
+### Patch Changes
+
+- 更新 PostCSS、Oxc、Lynx 和构建工具依赖，适配 Taro 4.3.3 与 Mpx 2.11.3，并在 weapp-tailwindcss 的 Vite 兼容范围中纳入 Taro 使用的 Vite 4。
+
+  优化生产环境 JS 处理。Babel 完成解析后，如果所有字符串与模板字面量都无需改写，省去后续的路径对象分配。涉及 eval、模块图、源码映射或自定义保留策略时仍执行完整分析。
+
+- 修复 Tailwind 源检测将普通 CSS `@layer` 误判为生成指令的问题，避免 uni-app H5 框架样式触发项目 Tailwind 入口生成。这类样式保持原样，不再借用共享入口启动整仓编译。移除跨 HTML 页面汇总样式并删除重复规则的收尾处理，保留入口级联、媒体范围和独立页面各自的样式。相同 CSS 在不同图层与导入回退策略下的分析共享一次 AST 解析，避免重复解析拖慢热更新。
+
+- 将原生 JavaScript AST 解析器升级到 Oxc 0.161.0，并迁移对象字面量属性节点访问逻辑，保持 class context 判定与 JavaScript 回退行为一致。
+
+- Webpack 与 Rspack 产物构建默认尝试 OXC JS 快路径，不适用时自动回退 Babel，并保留 `experimentalJsFastPath: false` 的显式关闭能力。
+
+- 修复 Webpack 和 Rspack 在产物阶段重复收集 Tailwind CSS v4 类名的问题。同轮构建共享相同来源的扫描结果，监听模式只读取新增或变更的候选文件，缺少变更清单时仍校验内容。核心 API 单次启用 Oxc 时默认关闭 source map，显式请求映射时使用 Babel。
+
+- Tailwind CSS v4 运行时在一次扫描中收集有效类名和监听依赖，保留普通工具类和内联来源，并修复 `source(none)` 在没有文件来源时意外扫描整个项目的问题。webpack watch 收到明确变更集合时跳过未变文件的读取。核心 API 显式启用 OXC 快路径时默认关闭 source map，仍可按次开启。
+
+  修复 Webpack 和 Rspack 多入口构建时，独立的普通 CSS 入口混入其他入口的 Tailwind 样式并丢失原始来源映射的问题。
+
+- 修复 Tailwind 运行时在用户未声明版本时，把祖先项目里已安装的 Tailwind CSS 4 写成显式版本约束的问题。只有用户显式指定版本，或包名本身是 Tailwind CSS 4 专用包时，才写入版本 4。
+
+- 更新 CSS 属性映射、运行时构建依赖与 Lynx 编码器版本来源。
+
+  - CSS compat 随 `mdn-data` 2.39.0 更新映射，新增 `text-autospace-size`、`text-decoration-skip-spaces` 和 `view-transition-group`。
+  - typography、tailwindcss-injector 与 weapp-tailwindcss 更新 `magic-string`；weapp-tailwindcss 同步更新 Oxc parser，并修复 Webpack generator request 的声明构建。
+  - Lynx 诊断从 Rspeedy 实际暴露的模板构建器依赖读取编码器版本，避免工具链多副本时误报 `unknown`。
+
+- 升级 canonical 模板和 starter 使用的 weapp-vite 至 7.13.0，并同步 Vite 8.4 与 Rolldown 1.3 的正式工具链。
+
+- 修复 Webpack 和 Rspack 并发加载多个 Tailwind CSS 入口时，后续来源登记使生成中的配置失效、导致 Lynx 产物偶发残留 `@apply` 的问题。
+
+- 修复 Webpack 产物阶段在没有监听变更清单时的类型错误。缺少变更记录时按空依赖变更继续处理，与已有的监听文件收集回退一致。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/engine@0.1.10
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.1
+  - @weapp-tailwindcss/native-darwin-x64@5.8.1
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.1
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.1
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.1
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.1
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.1
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.1
+  - @weapp-tailwindcss/postcss@4.1.1
+  - weapp-style-injector@1.0.11
+
 ## 5.8.0
 
 ### Minor Changes
