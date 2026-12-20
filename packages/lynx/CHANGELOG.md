@@ -1,5 +1,22 @@
 # @weapp-tailwindcss/lynx
 
+## 0.5.10
+
+### Patch Changes
+
+- 更新 PostCSS、Oxc、Lynx 和构建工具依赖，适配 Taro 4.3.3 与 Mpx 2.11.3，并在 weapp-tailwindcss 的 Vite 兼容范围中纳入 Taro 使用的 Vite 4。
+
+  优化生产环境 JS 处理。Babel 完成解析后，如果所有字符串与模板字面量都无需改写，省去后续的路径对象分配。涉及 eval、模块图、源码映射或自定义保留策略时仍执行完整分析。
+
+- 更新 CSS 属性映射、运行时构建依赖与 Lynx 编码器版本来源。
+
+  - CSS compat 随 `mdn-data` 2.39.0 更新映射，新增 `text-autospace-size`、`text-decoration-skip-spaces` 和 `view-transition-group`。
+  - typography、tailwindcss-injector 与 weapp-tailwindcss 更新 `magic-string`；weapp-tailwindcss 同步更新 Oxc parser，并修复 Webpack generator request 的声明构建。
+  - Lynx 诊断从 Rspeedy 实际暴露的模板构建器依赖读取编码器版本，避免工具链多副本时误报 `unknown`。
+
+- Updated dependencies:
+  - weapp-tailwindcss@5.8.1
+
 ## 0.5.9
 
 ### Patch Changes

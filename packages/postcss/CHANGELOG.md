@@ -1,5 +1,28 @@
 # @weapp-tailwindcss/postcss
 
+## 4.1.1
+
+### Patch Changes
+
+- 更新 PostCSS、Oxc、Lynx 和构建工具依赖，适配 Taro 4.3.3 与 Mpx 2.11.3，并在 weapp-tailwindcss 的 Vite 兼容范围中纳入 Taro 使用的 Vite 4。
+
+  优化生产环境 JS 处理。Babel 完成解析后，如果所有字符串与模板字面量都无需改写，省去后续的路径对象分配。涉及 eval、模块图、源码映射或自定义保留策略时仍执行完整分析。
+
+- 修复 Tailwind 源检测将普通 CSS `@layer` 误判为生成指令的问题，避免 uni-app H5 框架样式触发项目 Tailwind 入口生成。这类样式保持原样，不再借用共享入口启动整仓编译。移除跨 HTML 页面汇总样式并删除重复规则的收尾处理，保留入口级联、媒体范围和独立页面各自的样式。相同 CSS 在不同图层与导入回退策略下的分析共享一次 AST 解析，避免重复解析拖慢热更新。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/css-compat@0.1.6
+  - @weapp-tailwindcss/engine@0.1.10
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.1
+  - @weapp-tailwindcss/native-darwin-x64@5.8.1
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.1
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.1
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.1
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.1
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.1
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.1
+  - @weapp-tailwindcss/postcss-calc@1.0.17
+
 ## 4.1.0
 
 ### Minor Changes

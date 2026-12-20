@@ -1,5 +1,17 @@
 # @weapp-tailwindcss/engine
 
+## 0.1.10
+
+### Patch Changes
+
+- 更新 PostCSS、Oxc、Lynx 和构建工具依赖，适配 Taro 4.3.3 与 Mpx 2.11.3，并在 weapp-tailwindcss 的 Vite 兼容范围中纳入 Taro 使用的 Vite 4。
+
+  优化生产环境 JS 处理。Babel 完成解析后，如果所有字符串与模板字面量都无需改写，省去后续的路径对象分配。涉及 eval、模块图、源码映射或自定义保留策略时仍执行完整分析。
+
+- Tailwind CSS v4 运行时在一次扫描中收集有效类名和监听依赖，保留普通工具类和内联来源，并修复 `source(none)` 在没有文件来源时意外扫描整个项目的问题。webpack watch 收到明确变更集合时跳过未变文件的读取。核心 API 显式启用 OXC 快路径时默认关闭 source map，仍可按次开启。
+
+  修复 Webpack 和 Rspack 多入口构建时，独立的普通 CSS 入口混入其他入口的 Tailwind 样式并丢失原始来源映射的问题。
+
 ## 0.1.9
 
 ### Patch Changes
