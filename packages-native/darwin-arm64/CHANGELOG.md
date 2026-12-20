@@ -1,5 +1,7 @@
 # @weapp-tailwindcss/native-darwin-arm64
 
+## 5.8.2
+
 ## 5.8.1
 
 ### Patch Changes

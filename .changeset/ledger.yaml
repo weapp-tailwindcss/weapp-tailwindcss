@@ -1295,6 +1295,10 @@ weapp-tailwindcss@5.8.1:
     - weapp-vite-7130
     - webpack-concurrent-css-sources
     - webpack-empty-watch-changes
+weapp-tailwindcss@5.8.2:
+  dir: packages/weapp-tailwindcss
+  intents:
+    - rspack-native-js-chunks
 weapp-tw@0.0.3:
   dir: packages/weapp-tw
   intents:
