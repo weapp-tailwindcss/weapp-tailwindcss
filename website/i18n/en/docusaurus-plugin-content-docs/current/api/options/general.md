@@ -66,6 +66,7 @@ Experimental JS transpilation fast path.
 #### Remark
 
 Vite, Webpack, and Rspack attempt OXC by default in watch/serve and regular builds. The fast path requires source maps to be disabled and compatible module graph, module replacement, and ignore semantics. Unsupported cases automatically fall back to Babel. Pass `false` to disable it, or `true` or `'oxc'` to explicitly enable the attempt.
+For mini-program JS chunks, Webpack 5 and Rspack try the Rust compiler first. If the optional platform package is unavailable, processing continues with OXC. If Rust declines an input, Babel handles it. Set `WEAPP_TW_NATIVE=off` to disable native processing while keeping OXC available. Standalone JS files and WXS retain their existing defaults.
 The core API retains its Babel and source map defaults unless the fast path is explicitly enabled. Enabling it disables source maps by default. Pass `generateMap: true` for an individual transform to use Babel and return a source map. Configuring tagged-template ignore semantics also falls back to Babel when the source contains tagged templates.
 The Babel 8 pipeline requires Node `^22.18.0 || >=24.11.0`. OXC loading failures automatically fall back to Babel.
 

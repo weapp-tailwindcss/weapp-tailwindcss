@@ -68,15 +68,20 @@ function getTransformer(compiler: NativeCompiler, options: IJsHandlerOptions) {
   return transformer
 }
 
+export interface NativeJsHandlerOptions extends IJsHandlerOptions {
+  /** 由构建器按产物选择，仅在未设置 WEAPP_TW_NATIVE 时生效。 */
+  nativeJsFastPath?: boolean
+}
+
 /** 快速路径在原生实例内完成解析与替换，只把最终代码送回 JavaScript。 */
-export function nativeJsHandler(source: string, options: IJsHandlerOptions): JsHandlerResult | null | undefined {
-  if (!nativeCompilerConfigured
+export function nativeJsHandler(source: string, options: NativeJsHandlerOptions): JsHandlerResult | null | undefined {
+  if ((!nativeCompilerConfigured && !options.nativeJsFastPath)
     || !isPlainClassNameSet(options.classNameSet ?? emptyClasses)
     || !canAttemptOxcJsFastPath(options)
     || (options.jsPreserveClass && options.jsPreserveClass !== defaultJsPreserveClass)) {
     return undefined
   }
-  const compiler = loadNativeCompiler()
+  const compiler = loadNativeCompiler(options.nativeJsFastPath ? 'auto' : 'off')
   if (!compiler) {
     return undefined
   }
