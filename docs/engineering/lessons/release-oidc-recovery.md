@@ -23,7 +23,7 @@ regressions:
 
 ## 根因与纠正
 
-`pull_request_target` 仅负责调度：验证同仓库已合并 `release/pnpm-version → main`，从 API 再次核对 PR 编号、closed、merge SHA 以及 origin/main 祖先关系，调用原 `release.yml` 的 main dispatch。调度 job 只有读取源码/PR 和创建 Actions run 的权限，没有 id-token 或上传步骤，使用独立并发组，不占用正式发布队列。
+`pull_request` 的 `closed` 事件仅负责调度：验证同仓库已合并 `release/pnpm-version → main`，从 API 再次核对 PR 编号、closed、merge SHA 以及 origin/main 祖先关系，调用原 `release.yml` 的 main dispatch。调度 job 只有读取源码/PR 和创建 Actions run 的权限，没有 id-token 或上传步骤，使用独立并发组，不占用正式发布队列。
 
 dispatch 输入仅接受 `version_pr` 编号，不接受任意发布源码。plan 在可信工作流提交读取新路由，再 checkout API 确认的准确 merge SHA；native 与发布 job 消费同一 ref。main 前进时仍发布原版本源码，完整验证和每阶段 receipt 在新 run 重新生成。
 

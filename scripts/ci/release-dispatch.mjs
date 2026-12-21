@@ -73,7 +73,7 @@ export function buildReleaseDispatch(event, repository) {
   }
 }
 
-/** 普通关闭 PR 也走成功的只读分类 job，避免触发零 job 的 startup_failure。 */
+/** 普通关闭 PR 只做只读分类，受管版本 PR 才能进入写权限调度 job。 */
 export function shouldDispatchReleaseEvent(event, repository) {
   return event?.action === 'closed'
     && event.repository?.full_name === repository
@@ -87,8 +87,8 @@ async function main() {
   const args = process.argv.slice(2)
   const classify = args[0] === '--classify'
   if ((classify ? args.length !== 3 || args[1] !== '--github-output' : args.length !== 0)
-    || process.env.GITHUB_EVENT_NAME !== 'pull_request_target' || !process.env.GITHUB_EVENT_PATH) {
-    throw new Error('发布调度仅接受真实 pull_request_target 合并事件')
+    || process.env.GITHUB_EVENT_NAME !== 'pull_request' || !process.env.GITHUB_EVENT_PATH) {
+    throw new Error('发布调度仅接受真实 pull_request 合并事件')
   }
   const repository = process.env.GITHUB_REPOSITORY
   const event = JSON.parse(await readFile(path.resolve(process.env.GITHUB_EVENT_PATH), 'utf8'))

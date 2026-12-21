@@ -31,13 +31,21 @@ describe('已合并版本 PR 的受信任发布调度', () => {
   })
 
   it.each([
+    undefined,
+    {},
     { ...event, action: 'opened' },
+    { ...event, pull_request: { ...pullRequest, state: 'open' } },
+    { ...event, pull_request: { ...pullRequest, number: Number.MAX_SAFE_INTEGER + 1 } },
+    { ...event, pull_request: { ...pullRequest, merge_commit_sha: '0'.repeat(40) } },
+    { ...event, pull_request: { ...pullRequest, head: { ...pullRequest.head, repo: { full_name: 'attacker/repo' } } } },
+    { ...event, pull_request: { ...pullRequest, base: { ...pullRequest.base, repo: { full_name: 'other/repo' } } } },
     { ...event, repository: { full_name: 'other/repository' } },
     { ...event, pull_request: { ...pullRequest, merged: false } },
     { ...event, pull_request: { ...pullRequest, number: 0 } },
     { ...event, pull_request: { ...pullRequest, head: { ...pullRequest.head, ref: 'ordinary' } } },
     { ...event, pull_request: { ...pullRequest, base: { ...pullRequest.base, ref: 'next' } } },
   ])('非法 PR 不得创建发布请求 %#', (payload) => {
+    expect(shouldDispatchReleaseEvent(payload, repository)).toBe(false)
     expect(() => buildReleaseDispatch(payload, repository)).toThrow()
   })
 
