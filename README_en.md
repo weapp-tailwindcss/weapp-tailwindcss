@@ -28,7 +28,7 @@
   <a href="https://www.npmjs.com/package/weapp-tailwindcss"><img src="https://badgen.net/npm/license/weapp-tailwindcss" alt="license"></a>
   <a href="https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/workflows/ci.yml"><img src="https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://codecov.io/gh/weapp-tailwindcss/weapp-tailwindcss"><img src="https://codecov.io/gh/weapp-tailwindcss/weapp-tailwindcss/branch/main/graph/badge.svg?token=zn05qXYznt" alt="codecov"></a>
-  <a href="https://deepwiki.com/weapp-tailwindcss/weapp-tailwindcss"><img src="https://deepwiki.com/badge.svg" alt="DeepWiki"></a>
+  <a href="https://deepwiki.com/weapp-tailwindcss/weapp-tailwindcss"><img src="https://img.shields.io/badge/DeepWiki-Explore-6956e8?logo=readthedocs&amp;logoColor=white" alt="DeepWiki"></a>
   <a href="https://yesaas.com/github/weapp-tailwindcss/weapp-tailwindcss/?utm_medium=yesaas_widget&utm_source=Badge"><img src="https://yesaas.com/badge/github/weapp-tailwindcss/weapp-tailwindcss.svg?style=readme" alt="Yesaas rating"></a>
 </p>
 
