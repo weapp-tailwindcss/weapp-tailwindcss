@@ -1,5 +1,22 @@
 # weapp-tailwindcss
 
+## 5.8.2
+
+### Patch Changes
+
+- Webpack 5 与 Rspack 构建小程序时，符合条件的 JS chunk 默认尝试 Rust 内核，减少 watch 更新的转换开销。缺少可选平台包时沿用 Oxc 与 Babel 兼容路径。可通过 `WEAPP_TW_NATIVE=off` 关闭原生内核。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.2
+  - @weapp-tailwindcss/native-darwin-x64@5.8.2
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.2
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.2
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.2
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.2
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.2
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.2
+  - @weapp-tailwindcss/postcss@4.1.2
+
 ## 5.8.1
 
 ### Patch Changes

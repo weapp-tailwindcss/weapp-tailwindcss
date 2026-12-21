@@ -1,5 +1,19 @@
 # @weapp-tailwindcss/postcss
 
+## 4.1.2
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.2
+  - @weapp-tailwindcss/native-darwin-x64@5.8.2
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.2
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.2
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.2
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.2
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.2
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.2
+
 ## 4.1.1
 
 ### Patch Changes

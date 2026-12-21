@@ -1,5 +1,12 @@
 # @weapp-tailwindcss/cli
 
+## 5.8.2
+
+### Patch Changes
+
+- Updated dependencies:
+  - weapp-tailwindcss@5.8.2
+
 ## 5.8.1
 
 ### Patch Changes
