@@ -19,7 +19,7 @@ describe('utility 进程回归的真实平台门禁', () => {
       { os: 'windows-latest', node: 22 },
       { os: 'windows-latest', node: 24 },
       { os: 'ubuntu-latest', node: 24 },
-      { os: 'macos-15', node: 24 },
+      { os: 'macos-15-intel', node: 24 },
     ])
     expect(job['timeout-minutes']).toBe(25)
     const step = job.steps.find((item: { name?: string }) => item.name === name)
