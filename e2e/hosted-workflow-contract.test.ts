@@ -23,6 +23,14 @@ describe('hosted E2E workflow contract', () => {
   const quickGate = watch.jobs['pr-quick-gate']
   const suite = (job: { steps: Step[] }) => job.steps.find(step => step.run === 'pnpm e2e:watch')!
 
+  it('为平台 watch 测试预留启动和清理时间', () => {
+    const platformWatch = workflow('pr-gate').jobs['platform-watch']
+    const commandTimeoutMs = Number(suite(platformWatch).env?.E2E_WATCH_COMMAND_TIMEOUT_MS)
+    const jobTimeoutMs = Number(platformWatch['timeout-minutes']) * 60_000
+
+    expect(jobTimeoutMs).toBeGreaterThanOrEqual(commandTimeoutMs + 15 * 60_000)
+  })
+
   it('bounds browser setup before both portable catalog and demo execution', () => {
     const portable = workflow('demo-matrix')
     for (const job of [portable.jobs.catalog, portable.jobs.demos, workflow('demo-watch-diagnostic').jobs.watch]) {

@@ -181,7 +181,7 @@ jobs:
     needs: [scope]
     if: needs.scope.outputs.watch == 'true'
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
