@@ -14,11 +14,20 @@ const fields = ['dependencies', 'devDependencies', 'optionalDependencies']
 export const installationLayout = item => item.family === 'uni' ? 'hoisted' : 'isolated'
 export const hash = value => createHash('sha256').update(value).digest('hex')
 export function parseLock(text) {
+  return parseLockDocuments(text).lock
+}
+
+export function parseLockDocuments(text) {
   const documents = parseAllDocuments(text)
   for (const document of documents) if (document.errors.length) throw document.errors[0]
   const lock = documents.at(-1)?.toJSON()
   assert.ok(lock?.importers && lock?.packages && lock?.snapshots, '锁文件缺少依赖图')
-  return lock
+  return { bootDocuments: documents.slice(0, -1).map(document => document.toJSON()), lock }
+}
+
+export function stringifyLockDocuments(bootDocuments, lock) {
+  const documents = [...bootDocuments, lock]
+  return `---\n${documents.map(document => stringify(document).trimEnd()).join('\n---\n')}\n`
 }
 export const inside = (root, file, paths = path) => {
   const relative = paths.relative(paths.resolve(root), paths.resolve(file))

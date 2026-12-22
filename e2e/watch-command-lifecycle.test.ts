@@ -91,7 +91,7 @@ describe('watch command cancellation lifecycle', () => {
     const running = runWatchCommand({ command: process.execPath, args: ['-e', script], cwd: root, env: { ...process.env, E2E_WATCH_CANCEL_FILE: cancel, PROBE_SOURCE: source, PROBE_SEEN: seen }, timeoutMs: 2000, cleanupTimeoutMs: 200, quiet: true })
     const result = running.catch(error => error)
     await vi.waitFor(async () => expect(await fs.readFile(source, 'utf8')).toBe('mutated'))
-    expect(await fs.readFile(seen, 'utf8')).toBe(cancel)
+    await vi.waitFor(async () => expect(await fs.readFile(seen, 'utf8')).toBe(cancel))
     await fs.writeFile(cancel, 'parent cancellation')
     const before = await fs.stat(cancel)
     expect(await result).toBeUndefined()

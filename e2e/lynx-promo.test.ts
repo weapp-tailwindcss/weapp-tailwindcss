@@ -99,8 +99,16 @@ async function buildStageFixture(stage: typeof stages[number], rspeedyBin: strin
   await fs.mkdir(directory)
   await fs.cp(path.join(exampleDir, 'src'), path.join(directory, 'src'), { recursive: true })
   await Promise.all(['package.json', 'lynx.config.ts', 'tsconfig.json'].map(file => fs.copyFile(path.join(exampleDir, file), path.join(directory, file))))
-  // 仅复制到本轮临时目录，不改写最终态源码，也不依赖固定平台的临时路径。
-  await fs.symlink(path.join(exampleDir, 'node_modules'), path.join(directory, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir')
+  // Windows junction 会改变 pnpm 相对依赖链接的解析基准，因此为临时项目逐个链接实际依赖目录。
+  const manifest = JSON.parse(await fs.readFile(path.join(exampleDir, 'package.json'), 'utf8')) as { dependencies?: Record<string, string>, devDependencies?: Record<string, string> }
+  const moduleDirectory = path.join(directory, 'node_modules')
+  const linkType = process.platform === 'win32' ? 'junction' : 'dir'
+  for (const packageName of Object.keys({ ...manifest.dependencies, ...manifest.devDependencies })) {
+    const source = await fs.realpath(path.join(exampleDir, 'node_modules', packageName))
+    const destination = path.join(moduleDirectory, packageName)
+    await fs.mkdir(path.dirname(destination), { recursive: true })
+    await fs.symlink(source, destination, linkType)
+  }
   const source = await fs.readFile(path.join(directory, cardPath), 'utf8')
   const next = source
     .replace('p-[24px]', `p-[${stage.padding}]`)

@@ -2,9 +2,8 @@ import assert from 'node:assert/strict'
 import { constants } from 'node:fs'
 import { cp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { stringify } from 'yaml'
 import { repo } from '../../../scripts/ci/demo-matrix/catalog.mjs'
-import { consumerManifest, hash, inside, installationLayout, parseLock, withoutIntegration, writeConsumer } from './published.mjs'
+import { consumerManifest, hash, inside, installationLayout, parseLock, parseLockDocuments, stringifyLockDocuments, withoutIntegration, writeConsumer } from './published.mjs'
 import { run } from './process.mjs'
 import { assertRegistryGraph, pruneLock } from './lock.mjs'
 import { disableProfiling } from './profiling.mjs'
@@ -39,13 +38,15 @@ export async function createConsumer(item, published, directory, mode) {
 export async function prepareLock(consumer, store, logDir) {
   await run('pnpm', ['install', '--lockfile-only', '--no-frozen-lockfile', '--store-dir', store], { cwd: consumer.project, logFile: path.join(logDir, `${consumer.mode}-resolve.log`) })
   const file = path.join(consumer.project, 'pnpm-lock.yaml')
-  let parsed = parseLock(await readFile(file, 'utf8'))
+  let parsedDocuments = parseLockDocuments(await readFile(file, 'utf8'))
+  let parsed = parsedDocuments.lock
   const patches = await prepareFrameworkPatches(consumer.project, parsed)
   if (Object.keys(patches).length) {
     await run('pnpm', ['install', '--lockfile-only', '--no-frozen-lockfile', '--store-dir', store], { cwd: consumer.project, logFile: path.join(logDir, `${consumer.mode}-patched-resolve.log`) })
-    parsed = parseLock(await readFile(file, 'utf8'))
+    parsedDocuments = parseLockDocuments(await readFile(file, 'utf8'))
+    parsed = parsedDocuments.lock
   }
-  const source = stringify(pruneLock(parsed, parsed.importers['.']))
+  const source = stringifyLockDocuments(parsedDocuments.bootDocuments, pruneLock(parsed, parsed.importers['.']))
   await writeFile(file, source)
   assertRegistryGraph(parseLock(source))
   return { hash: hash(source), lock: parseLock(source) }
@@ -93,6 +94,6 @@ export async function keepLockEvidence(consumer, dir) {
   await cp(path.join(consumer.project, '.cost', 'framework-patches.json'), path.join(dir, `${consumer.mode}-framework-patches.json`))
   await cp(path.join(consumer.project, '.cost', 'framework-patches'), path.join(dir, `${consumer.mode}-framework-patches`), { recursive: true }).catch(error => { if (error.code !== 'ENOENT') throw error })
   // 已有快照的传递依赖可能不再可达，证据保留完整锁文件便于核查。
-  const lock = parseLock(await readFile(path.join(consumer.project, 'pnpm-lock.yaml'), 'utf8'))
-  await writeFile(path.join(dir, `${consumer.mode}-lock.yaml`), stringify(lock))
+  const lockDocuments = parseLockDocuments(await readFile(path.join(consumer.project, 'pnpm-lock.yaml'), 'utf8'))
+  await writeFile(path.join(dir, `${consumer.mode}-lock.yaml`), stringifyLockDocuments(lockDocuments.bootDocuments, lockDocuments.lock))
 }
