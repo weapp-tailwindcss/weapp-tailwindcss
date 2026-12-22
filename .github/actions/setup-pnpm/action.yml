@@ -22,9 +22,9 @@ runs:
           ~/.cache/ms-playwright
           ~/Library/Caches/ms-playwright
           ~\AppData\Local\ms-playwright
-        key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: |
-          playwright-${{ runner.os }}-
+          playwright-${{ runner.os }}-${{ runner.arch }}-
     - name: Install dependencies with timeout and retry
       shell: bash
       env:

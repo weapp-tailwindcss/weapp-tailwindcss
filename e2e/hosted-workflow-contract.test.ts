@@ -41,6 +41,7 @@ describe('hosted E2E workflow contract', () => {
     const action = parse(readFileSync(new URL('../.github/actions/setup-chromium/action.yml', import.meta.url), 'utf8'))
     const steps = action.runs.steps as Step[]
     expect(steps[0]?.env?.PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT).toBe('30000')
+    expect(steps[0]?.run).toBe('pnpm exec playwright install chromium chromium-headless-shell')
     expect(steps[1]?.id).toBe('probe')
     expect(steps[1]?.['continue-on-error']).toBe(true)
     expect(steps[2]?.if).toBe('steps.probe.outcome == \'failure\' && runner.os == \'Linux\'')
