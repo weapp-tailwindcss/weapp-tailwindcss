@@ -126,9 +126,8 @@ function createVariantsRuntime(options?: CreateOptions, runtimeConfig?: TVConfig
   const tailwindMergeRuntime = createMergeRuntime(options)
   const rpxTransform = createRpxLengthTransform()
   const customMergeFns = new WeakMap<TwMergeFn, typeof tailwindMergeRuntime.twMerge>()
-
-  let cachedConfig: TWMConfig['twMergeConfig']
-  let cachedMergeFn = tailwindMergeRuntime.twMerge
+  const mergeFns = new WeakMap<NonNullable<TWMConfig['twMergeConfig']>, typeof tailwindMergeRuntime.twMerge>()
+  const resolvedRuntimeConfig = mergeConfigs(runtimeConfig)
 
   const getMergeFn = (config?: TWMConfig) => {
     if (typeof config?.twMerge === 'function') {
@@ -150,13 +149,14 @@ function createVariantsRuntime(options?: CreateOptions, runtimeConfig?: TVConfig
       return tailwindMergeRuntime.twMerge
     }
 
-    if (twMergeConfig === cachedConfig) {
+    const cachedMergeFn = mergeFns.get(twMergeConfig)
+    if (cachedMergeFn) {
       return cachedMergeFn
     }
 
-    cachedConfig = twMergeConfig
-    cachedMergeFn = tailwindMergeRuntime.extendTailwindMerge(twMergeConfig)
-    return cachedMergeFn
+    const mergeFn = tailwindMergeRuntime.extendTailwindMerge(twMergeConfig)
+    mergeFns.set(twMergeConfig, mergeFn)
+    return mergeFn
   }
 
   const mergeClassList = (value: CnReturn, config?: TWMConfig): CnReturn => {
@@ -172,7 +172,13 @@ function createVariantsRuntime(options?: CreateOptions, runtimeConfig?: TVConfig
     return mergeFn(value)
   }
 
-  const resolveConfig = (...configs: (TVConfig | undefined)[]) => mergeConfigs(runtimeConfig, ...configs)
+  const resolveConfig = (...configs: (TVConfig | undefined)[]) => {
+    if (configs.every(config => !config)) {
+      return resolvedRuntimeConfig
+    }
+
+    return mergeConfigs(resolvedRuntimeConfig, ...configs)
+  }
 
   const cn: TailwindVariantsCn = (...classes) => {
     const aggregated = tailwindVariantsCx(...classes)
