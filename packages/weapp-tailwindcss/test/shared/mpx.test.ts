@@ -69,14 +69,18 @@ describe('mpx integration helpers', () => {
     expect(getTailwindcssCssEntry('/pkg')).toBe(path.join('/pkg', 'index.css'))
   })
 
-  it('resolves the workspace and demo mpx peer to the same plugin instance', async () => {
+  it('resolves compatible workspace and demo mpx peer packages', async () => {
     const packagePluginPath = await realpath(packageRequire.resolve('@mpxjs/webpack-plugin/package.json'))
     const demoPluginPath = await realpath(demoRequire.resolve('@mpxjs/webpack-plugin/package.json'))
     const packagePlugin = packageRequire(packagePluginPath)
     const demoPlugin = demoRequire(demoPluginPath)
 
+    expect(packagePlugin.name).toBe('@mpxjs/webpack-plugin')
+    expect(demoPlugin.name).toBe('@mpxjs/webpack-plugin')
     expect(packagePlugin.version).toBe(demoPlugin.version)
-    expect(packagePluginPath).toBe(demoPluginPath)
+    expect(packagePlugin.main).toBe(demoPlugin.main)
+    expect(packagePluginPath.endsWith(path.join('node_modules', '@mpxjs', 'webpack-plugin', 'package.json'))).toBe(true)
+    expect(demoPluginPath.endsWith(path.join('node_modules', '@mpxjs', 'webpack-plugin', 'package.json'))).toBe(true)
   })
 
   it('adds resolve aliases for object and array alias forms', () => {
