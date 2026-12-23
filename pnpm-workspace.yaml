@@ -188,7 +188,7 @@ catalogs:
     traverse: ^0.6.14
     turbo: ^2.11.17
   babelCore7285:
-    '@babel/core': ^7.29.21
+    '@babel/core': ^7.29.7
   babel8:
     '@babel/core': ^8.1.9
     '@babel/generator': ^8.1.9
@@ -196,11 +196,11 @@ catalogs:
     '@babel/traverse': ^8.1.8
     '@babel/types': ^8.1.8
   babelPresetReact7285:
-    '@babel/preset-react': ^7.29.17
+    '@babel/preset-react': ^7.29.7
   babelRuntime7284:
-    '@babel/runtime': ^7.29.20
+    '@babel/runtime': ^7.29.10
   babelRuntime7284tilde:
-    '@babel/runtime': ^7.29.20
+    '@babel/runtime': ^7.29.10
   baselineBrowserMapping:
     baseline-browser-mapping: ^2.11.46
   classVarianceAuthority:

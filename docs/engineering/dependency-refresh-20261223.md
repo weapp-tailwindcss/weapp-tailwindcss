@@ -5,7 +5,7 @@
 ## 覆盖范围
 
 - 覆盖根项目、workspace 包、全部 demo（含 Web、issue 复现和 style-injector）、starter、e2e fixture、examples、website 与 7 个独立模板。
-- 相对基线有 205 条直接依赖记录变化，覆盖 50 份 manifest；其中 200 条解析版本升级，5 条只调整声明范围并保留当前解析版本。锁文件中的 peer 上下文变化不计作独立依赖升级。
+- 逐项清单包含 205 条直接依赖记录，覆盖 50 份 manifest；其中 133 条保留为解析版本升级，72 条标记保留，涵盖性能/兼容性约束与只调整声明范围的情况。锁文件中的 peer 上下文变化不计作独立依赖升级。
 - 根锁文件和 7 个独立模板锁文件均在相应目录更新并通过 frozen install。未把 `submodules/tailwindcss-mangle` 加入 workspace、锁文件或发布流程。
 - 本轮仅准备一个源码依赖升级 PR，并为 8 个公开包的生产依赖变化添加中文 change intent。不会在本轮直接创建受管版本 PR或发布 npm；合并后由仓库流程生成版本 PR，再按审批流程处理。
 
@@ -31,12 +31,15 @@ Tailwind CSS 版本在 Lynx 诊断快照所涉路径中保持不变。升级后�
 - 独立模板此次随工具升级 `weapp-ide-cli` 至 6.4.10，Node engines 对齐根项目。Node 20 不在该 CLI 的支持范围，因此模板 `package.json` 现明确声明与根项目相同的 Node 范围。
 - 既有 HMR 性能锁定、旧版本兼容 fixture、框架 peer 和 UVM/HBuilderX 配套保留沿用此前审计，不因通用更新命令而解除。Mpx benchmark 观察到 `postcss-selector-parser` 7.2.1 的插件耗时相对 7.1.7 基线回归 9.3%，本轮恢复原有 7.1.7 override。TASM 与 Webpack 两个临时补丁均注明精确版本和移除条件。
 - Mpx 的 `webpack` 固定为 5.113.0。5.114.2 在 Windows Node 22/24 的 repeated watch 以及 benchmark 中稳定复现 `QueueStoppedError: Queue was stopped`，本地 macOS Node 24 使用 5.113.0 完成 production、initial、replace、add、restore 全流程。待上游 Mpx/webpack 修复并通过 Windows repeated watch 与 benchmark 后，再评估恢复升级。
+- Taro Vite 和 Taro Webpack 的 Babel 7.29.21 工具链在本轮 PR 基准中分别出现冷构建约 +11.22% 和 +5.48% 的回归。将 `@babel/core`、React preset 和 runtime catalog 恢复到 7.29.7/7.29.10，并同步 Taro Vite 与 issue-951 的直接 Babel 声明后，以 3 次 build、5 次 HMR 复测，Taro Vite 冷构建 +1.00%、HMR P95 +2.51%，插件 build -1.14%、HMR 插件 P95 0.00%；Taro Webpack 冷构建 +2.62%、HMR P95 -0.30%，插件 build -1.05%、HMR 插件 P95 -1.63%。两套性能门禁均通过。待上游 Babel 新正式版在这两套 Taro 基准中通过门禁后，再评估恢复升级。
 
 ## 验证
 
 | 范围 | 结果 | 说明 |
 | --- | --- | --- |
 | 根与模板依赖安装 | 通过 | `pnpm install --frozen-lockfile`，7 个独立模板分别通过 frozen install。 |
+| Babel 基线候选性能对照 | 通过 | Taro Vite 与 Webpack 各执行 3 次 build、5 次真实 watch HMR，运行 `benchmark/version-compare/scripts/run-matrix.mjs` 并以 `ci-report.mjs` 性能门禁复核，均 0 违规。 |
+| Babel 基线候选 Taro 构建 | 通过 | `TARO_BUILD_STRICT=1 pnpm --filter @weapp-tailwindcss-demo/taro-vite-react-tailwindcss-v4 build` 与对应 `taro-webpack-react` 命令均成功。 |
 | 包构建 | 通过 | `pnpm build:pkgs`，36/36。 |
 | demo 静态构建矩阵 | 通过 | 76 个文件，1,259 项。 |
 | 模板构建 smoke | 通过 | 52 项。 |
