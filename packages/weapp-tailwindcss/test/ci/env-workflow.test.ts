@@ -19,7 +19,7 @@ describe('独立环境识别包 CI 契约', () => {
     expect(job.strategy['fail-fast']).toBe(false)
     expect(job.strategy['max-parallel']).toBe(2)
     expect(job.strategy.matrix).toEqual({
-      os: ['ubuntu-latest', 'macos-15', 'windows-latest'],
+      os: ['ubuntu-latest', 'macos-15-intel', 'windows-latest'],
       node: [22, 24],
     })
     expect(job['runs-on']).toBe('${{ matrix.os }}')

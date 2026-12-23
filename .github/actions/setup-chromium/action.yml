@@ -7,7 +7,7 @@ runs:
       shell: bash
       env:
         PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '30000'
-      run: pnpm exec playwright install chromium
+      run: pnpm exec playwright install chromium chromium-headless-shell
     - name: Probe Chromium before system installation
       id: probe
       continue-on-error: true
