@@ -29,7 +29,7 @@ Tailwind CSS 版本在 Lynx 诊断快照所涉路径中保持不变。升级后�
 - DCloud UVM 0.3.1 的 `latest --manager manual` 在 11 个有效 uni-app CLI 项目中返回当前已配套的正式通道版本。现代 CLI 项目为 `3.0.0-5030920261208003`，旧 Webpack/Vue 2 模板为 `2.0.2-5030920261208001`。HBuilderX 实际内置版本单独核对为 5.39.2026120809，Vite 与 UTS 内置工具链分别为 5.39.2026120821.0734 和 5.39.2026120821.0739。
 - `e2e/issue-1241/fixture` 有意保留旧 DCloud 版本以覆盖兼容行为。UVM 将它判为 `Invalid project`，因为该目录只是测试 fixture，不是 UVM 可识别的独立 uni-app 工程；没有据此改写其历史版本。此项属于 UVM 不适用，不能记录为 UVM 通过。
 - 独立模板此次随工具升级 `weapp-ide-cli` 至 6.4.10，Node engines 对齐根项目。Node 20 不在该 CLI 的支持范围，因此模板 `package.json` 现明确声明与根项目相同的 Node 范围。
-- 既有 HMR 性能锁定、旧版本兼容 fixture、框架 peer 和 UVM/HBuilderX 配套保留沿用此前审计，不因通用更新命令而解除。TASM 与 Webpack 两个临时补丁均注明精确版本和移除条件。
+- 既有 HMR 性能锁定、旧版本兼容 fixture、框架 peer 和 UVM/HBuilderX 配套保留沿用此前审计，不因通用更新命令而解除。Mpx benchmark 观察到 `postcss-selector-parser` 7.2.1 的插件耗时相对 7.1.7 基线回归 9.3%，本轮恢复原有 7.1.7 override。TASM 与 Webpack 两个临时补丁均注明精确版本和移除条件。
 - Mpx 的 `webpack` 固定为 5.113.0。5.114.2 在 Windows Node 22/24 的 repeated watch 以及 benchmark 中稳定复现 `QueueStoppedError: Queue was stopped`，本地 macOS Node 24 使用 5.113.0 完成 production、initial、replace、add、restore 全流程。待上游 Mpx/webpack 修复并通过 Windows repeated watch 与 benchmark 后，再评估恢复升级。
 
 ## 验证

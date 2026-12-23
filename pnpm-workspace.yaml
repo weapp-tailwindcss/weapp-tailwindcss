@@ -110,6 +110,8 @@ versioning:
 
 overrides:
   jiti: 2.7.0
+  # postcss-selector-parser 7.2.x 在 Mpx HMR 插件耗时门禁中回归，恢复已验证的 7.1.7 基线。
+  postcss-selector-parser@^7.0.0: 7.1.7
   # 配置加载热路径需要把 lilconfig v3 的传递解析也固定到验收版本。
   lilconfig@^3.1.0: 3.1.4
   # 仅修补已审计消费者的传递依赖，保留其它工具链的较新版本。
