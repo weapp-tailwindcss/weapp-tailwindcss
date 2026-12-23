@@ -22,6 +22,7 @@ keywords:
 - Tailwind CSS `4.x`
 - Node.js `^22.18.0 || >=24.11.0`
 - HBuilderX `>=5.11`
+- uni-app x App 端使用蒸汽模式：鸿蒙 `>=5.0`、iOS `>=5.11`、Android `>=5.21`、Web `>=5.41`
 - HBuilderX Web、小程序、Android、iOS 与 HarmonyOS
 
 ## 最小配置

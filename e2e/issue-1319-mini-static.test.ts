@@ -10,7 +10,7 @@ import { withHBuilderXProjectCleanup } from '../scripts/hbuilderx-project-lifecy
 import { createLocalHBuilderXRunner } from './hbuilderx-local/process'
 import { assertIssue1319BorderEvidence, collectIssue1319BorderDeclarations } from './issue-1319-border-evidence'
 
-const project = 'uni-app-x-vdom-tailwindcss-v4'
+const project = 'uni-app-x-tailwindcss-v4'
 const filter = process.env['E2E_PROJECT_FILTER']
 const enabled = process.env['E2E_ISSUE_1319_MINI'] === '1' && (!filter || new RegExp(filter).test(project))
 

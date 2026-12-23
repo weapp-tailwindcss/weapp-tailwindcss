@@ -422,7 +422,7 @@ function uniAppXVaporPlatforms(name: string): DemoPlatformCoverage[] {
     evidence: 'multiplatform target matrix; local H5 browser control',
     command: `pnpm --filter @weapp-tailwindcss-demo/${name} run build:h5`,
     hmrCoverage: 'exempt',
-    reason: '项目 npm 编译器的 H5 分支实际使用 VDOM；这里只作为样式首屏对照，不能替代 Vapor iOS 或声明 Web HMR 已验收。',
+    reason: '当前 npm 编译器 5.39 的 H5 分支默认仍记录 VDOM，强制蒸汽模式会缺少 Web vapor 样式资源；这里只作为样式首屏对照，不能替代蒸汽模式 iOS 或声明 Web HMR 已验收。',
   }), local('app-ios', {
     devScript: 'dev:ios:simulator',
     evidence: 'hbuilderx local iOS Vapor case',
@@ -560,7 +560,7 @@ export const DEMO_COVERAGE_MATRIX = [
     command: 'E2E_HBUILDERX_LOCAL=1 E2E_HBUILDERX_CASE=issue-1144-uni-app-x-web pnpm e2e:hbuilderx:local:web',
     reason: 'Issue #1144 专用 uni-app x Web HMR 回归链路。',
   })] }),
-  entry({ name: 'uni-app-x-vdom-tailwindcss-v4', packageJson: pkg('uni-app-x-vdom-tailwindcss-v4'), framework: 'uni-app-x', builder: 'hbuilderx', tailwindcss: 'v4', sourceShape: 'uvue', sfcBlocks: ['template', 'script', 'style'], hbuilderxLocal: true, platforms: uniAppXPlatforms('uni-app-x-vdom-tailwindcss-v4') }),
+  entry({ name: 'uni-app-x-tailwindcss-v4', packageJson: pkg('uni-app-x-tailwindcss-v4'), framework: 'uni-app-x', builder: 'hbuilderx-vapor', tailwindcss: 'v4', sourceShape: 'uvue', sfcBlocks: ['template', 'script', 'style'], hbuilderxLocal: true, platforms: uniAppXPlatforms('uni-app-x-tailwindcss-v4') }),
   entry({ name: 'uni-app-x-vapor-tailwindcss-v4', packageJson: pkg('uni-app-x-vapor-tailwindcss-v4'), framework: 'uni-app-x', builder: 'hbuilderx-vapor', tailwindcss: 'v4', sourceShape: 'uvue', sfcBlocks: ['template', 'script', 'style'], hbuilderxLocal: true, skipVisualHmr: true, platforms: uniAppXVaporPlatforms('uni-app-x-vapor-tailwindcss-v4') }),
   entry({ name: 'weapp-vite-tailwindcss-v4', packageJson: pkg('weapp-vite-tailwindcss-v4'), framework: 'weapp-vite', builder: 'vite', tailwindcss: 'v4', sourceShape: 'native', sfcBlocks: [], hbuilderxLocal: false, platforms: weappVitePlatforms('weapp-vite-tailwindcss-v4') }),
   entry({ name: 'web/react-vite-tailwindcss-v4', packageJson: pkg('web/react-vite-tailwindcss-v4'), framework: 'web-vite-react', builder: 'vite', tailwindcss: 'v4', sourceShape: 'web-tsx', sfcBlocks: [], hbuilderxLocal: false, platforms: webPlatforms('web/react-vite-tailwindcss-v4') }),

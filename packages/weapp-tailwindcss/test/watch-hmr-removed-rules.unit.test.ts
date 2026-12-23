@@ -67,7 +67,7 @@ describe('watch evidence for platform-removed rules', () => {
   })
 
   it('keeps all removed utilities in both uni-app x mutation corpora and propagates the expectations', () => {
-    const watchCase = buildUniAppHBuilderXCases(process.cwd()).find(item => item.name === 'uni-app-x-vdom-tailwindcss-v4')!
+    const watchCase = buildUniAppHBuilderXCases(process.cwd()).find(item => item.name === 'uni-app-x-tailwindcss-v4')!
     for (const kind of ['template', 'script'] as const) {
       const mutation = kind === 'template' ? watchCase.templateMutation : watchCase.scriptMutation
       const tokens = mutation.roundConfigs!.find(round => round.name === 'complex-corpus')!.buildClassTokens('000042')

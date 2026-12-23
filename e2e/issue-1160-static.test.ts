@@ -9,7 +9,7 @@ import { expect, it } from 'vitest'
 import { runPnpm } from './hbuilderx-local/process'
 
 const filter = process.env['E2E_PROJECT_FILTER']
-const project = 'uni-app-x-vdom-tailwindcss-v4'
+const project = 'uni-app-x-tailwindcss-v4'
 const selectorParser = createRequire(path.resolve(__dirname, '../packages/postcss/package.json'))('postcss-selector-parser')
 
 it.skipIf(Boolean(filter && !new RegExp(filter).test(project)))('issue #1160 keeps border combinations connected to production CSS', async () => {

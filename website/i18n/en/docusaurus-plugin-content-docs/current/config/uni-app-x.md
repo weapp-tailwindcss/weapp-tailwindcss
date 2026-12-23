@@ -22,6 +22,7 @@ This page explains every public option in the `uniAppX()` preset. Start with the
 - Tailwind CSS `4.x`
 - Node.js `^22.18.0 || >=24.11.0`
 - HBuilderX `>=5.11`
+- uni-app x App targets use vapor mode: HarmonyOS `>=5.0`, iOS `>=5.11`, Android `>=5.21`, Web `>=5.41`
 - HBuilderX Web, mini-program, Android, iOS, and HarmonyOS targets
 
 ## Minimal configuration

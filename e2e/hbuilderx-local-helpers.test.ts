@@ -142,8 +142,8 @@ describe('HBuilderX local helpers', () => {
     }
   })
 
-  it('按 HBuilderX 5.34 iOS VDOM 的原生热重载生命周期验收', () => {
-    const item = uniAppXAppCases.find(item => item.name === 'uni-app-x-vdom-tailwindcss-v4 ios')
+  it('按 HBuilderX 蒸汽模式 iOS 的原生热重载生命周期验收', () => {
+    const item = uniAppXAppCases.find(item => item.name === 'uni-app-x-tailwindcss-v4 ios')
     expect(item?.updateMode).toBe('native-reload')
   })
 

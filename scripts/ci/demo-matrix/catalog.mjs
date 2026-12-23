@@ -23,7 +23,7 @@ export const demos = [
   demo('subpackage-uni-app-vite-tailwindcss-v4', 'uni', mini, 'src/pages/index/index.vue'),
   demo('issue-uview-plus-cssentries', 'uni', ['mp-weixin', 'mp-alipay'], 'src/pages/demonstration/index.vue'),
   demo('uni-app-vite-vue3-hbuilderx-tailwindcss-v4', 'uni', ['mp-weixin', 'h5', 'app'], 'pages/index/index.vue', { inputRoot: '.' }),
-  demo('uni-app-x-vdom-tailwindcss-v4', 'uni', ['h5'], 'pages/index/index.uvue', { inputRoot: '.' }),
+  demo('uni-app-x-tailwindcss-v4', 'uni', ['h5'], 'pages/index/index.uvue', { inputRoot: '.' }),
   demo('issue-1144-uni-app-x-web', 'uni', ['h5'], 'pages/index/index.uvue', { inputRoot: '.' }),
   demo('uni-app-x-vapor-tailwindcss-v4', 'hbuilderx', [], undefined, { limitation: '原生 iOS/Harmony 需要 HBuilderX 与设备；H5 仅作本地对照，尚未纳入此 CI 矩阵。' }),
   demo('mpx-tailwindcss-v4', 'mpx', ['wx', 'ali', 'swan', 'tt', 'dd'], 'src/pages/index.mpx', { node22: true }),

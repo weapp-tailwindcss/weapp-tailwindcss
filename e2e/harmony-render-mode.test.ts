@@ -14,37 +14,35 @@ const issue1125ProbeUtilities = [
   'issue-1125-local-merge',
 ]
 
-describe('Harmony VDOM and Vapor render mode coverage', () => {
-  it('requires mutually exclusive compiler mode logs for both Harmony branches', () => {
-    const vdom = uniAppXAppCases.find(item => item.platform === 'app-harmony' && item.renderMode === 'vdom')
-    const vapor = uniAppXAppCases.find(item => item.platform === 'app-harmony' && item.renderMode === 'vapor')
-    const vdomContract = resolveAppRuntimeLogContract(vdom ?? {})
+describe('Harmony Vapor render mode coverage', () => {
+  it('requires mutually exclusive compiler mode logs for Harmony vapor branches', () => {
+    const vaporCases = uniAppXAppCases.filter(item => item.platform === 'app-harmony')
+    expect(vaporCases.length).toBeGreaterThan(0)
+    expect(vaporCases.every(item => item.renderMode === 'vapor')).toBe(true)
+
+    const vapor = vaporCases.find(item => item.name.includes('vapor'))
     const vaporContract = resolveAppRuntimeLogContract(vapor ?? {})
 
-    expect(vdom?.name).toContain('vdom')
     expect(vapor?.name).toContain('vapor')
     expect(vapor?.requiredFiles).toContain('bytes/GenPagesIndexIndexSharedData.bytes')
     expect(vapor?.transformedOutputFiles).toContain('bytes/GenPagesIndexIndexSharedData.bytes')
-    expect(findMissingRuntimeLogs('App Launch\n当前项目运行在VDOM模式', vdomContract.contains)).toEqual([])
-    expect(findForbiddenRuntimeLogs('App Launch\n当前项目运行在VDOM模式', vdomContract.notContains)).toEqual([])
     expect(findMissingRuntimeLogs('App Launch\n当前项目运行在蒸汽模式\n当前视图层编译目标 bytecode', vaporContract.contains)).toEqual([])
     expect(findForbiddenRuntimeLogs('App Launch\n当前项目运行在蒸汽模式\n当前视图层编译目标 bytecode', vaporContract.notContains)).toEqual([])
-    expect(findForbiddenRuntimeLogs('当前项目运行在蒸汽模式', vdomContract.notContains)).not.toEqual([])
     expect(findForbiddenRuntimeLogs('当前项目运行在VDOM模式', vaporContract.notContains)).not.toEqual([])
   })
 
-  it('keeps the issue #1125 semantic probe corpus aligned between VDOM and Vapor demos', async () => {
-    const [vdom, vapor] = await Promise.all([
-      fs.readFile(path.resolve('demo/uni-app-x-vdom-tailwindcss-v4/pages/index/index.uvue'), 'utf8'),
+  it('keeps the issue #1125 semantic probe corpus aligned between uni-app x vapor demos', async () => {
+    const [full, specialized] = await Promise.all([
+      fs.readFile(path.resolve('demo/uni-app-x-tailwindcss-v4/pages/index/index.uvue'), 'utf8'),
       fs.readFile(path.resolve('demo/uni-app-x-vapor-tailwindcss-v4/pages/index/index.uvue'), 'utf8'),
     ])
 
     for (const utility of issue1125ProbeUtilities) {
-      expect(vdom, `VDOM demo should contain ${utility}`).toContain(utility)
-      expect(vapor, `Vapor demo should contain ${utility}`).toContain(utility)
+      expect(full, `full vapor demo should contain ${utility}`).toContain(utility)
+      expect(specialized, `specialized vapor demo should contain ${utility}`).toContain(utility)
     }
-    expect(vdom).toContain('line-height: 26px')
-    expect(vapor).toContain('line-height: 26px')
+    expect(full).toContain('line-height: 26px')
+    expect(specialized).toContain('line-height: 26px')
   })
 
   it('compares Tailwind and native line-height nodes from a Harmony layout tree', () => {

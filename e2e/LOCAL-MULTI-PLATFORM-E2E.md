@@ -330,12 +330,12 @@ HMR 必须满足三件事：增量产物包含新 class、运行时页面发生�
 
 普通 uni-app Vue3 的 App 用例显式使用 `updateMode: 'native-reload'`：HBuilderX 5.26 在 `app-service.js` 变化时可能全量同步并重启应用生命周期。这类结果单独作为平台原生热重载验收，仍检查本轮产物、运行时和截图，报告记录 `App Launch` 次数，不计入纯 HMR 步数。默认模式仍是 `hmr`，uni-app x 与 Harmony 不自动放宽；纯 HMR 与原生热重载均拒绝更新失败和重装。实现及回归见 `e2e/hbuilderx-local/hmr-lifecycle.ts`、`e2e/hbuilderx-hmr-lifecycle.test.ts` 和 `e2e/demo-visual-update-mode.test.ts`。
 
-uni-app x 的 `uni-app-x-vdom-tailwindcss-v4 android` 用例依据[无插件原生对照](../docs/engineering/lessons/pr1316-android-native-reload.md)显式声明 `native-reload`。Issue #1325 新增的 `uni-app-x-vapor-tailwindcss-v4 ios vapor native-reload` 也显式使用该模式：HBuilderX 5.34 的无插件 Vapor bytecode 对照保存后重启，插件四轮样式更新均取得新 token、真实节点和截图，详见[样式来源记录](../docs/engineering/lessons/uni-app-x-vapor-style-snapshot.md)。Harmony Vapor 使用 `native-rebuild`，只有在日志明确包含 `.hap` 构建与安装、设备进程发生变化且本轮 marker 出现时才通过。两项 iOS/Android 只报告原生重载；Harmony VDOM 与其他未声明用例保持严格 HMR。
+uni-app x 的 `uni-app-x-tailwindcss-v4 android` 与 `uni-app-x-tailwindcss-v4 ios` 用例按蒸汽模式验收，并显式声明 `native-reload`。Issue #1325 新增的 `uni-app-x-vapor-tailwindcss-v4 ios vapor native-reload` 也显式使用该模式：HBuilderX 5.34 的无插件 Vapor bytecode 对照保存后重启，插件四轮样式更新均取得新 token、真实节点和截图，详见[样式来源记录](../docs/engineering/lessons/uni-app-x-vapor-style-snapshot.md)。Harmony 蒸汽模式使用 `native-rebuild`，只有在日志明确包含 `.hap` 构建与安装、设备进程发生变化且本轮 marker 出现时才通过。Android/iOS 蒸汽模式只报告原生重载；其他未声明用例保持严格 HMR。
 
-## 5. VDOM、Vapor 和 Harmony 特别规则
+## 5. 蒸汽模式和 Harmony 特别规则
 
-- HBuilderX 日志中的 `VDOM模式` 或明确的 Vapor 标识才是模式证据；不要根据文件名猜测模式。
-- 当前仓库 runner 有 Harmony VDOM 本地链路，但没有通用的 Vapor CLI 切换参数。没有独立 Vapor 日志和截图时，PR 必须写“Vapor 未取得”，不能把 VDOM 结果代替 Vapor。
+- HBuilderX 日志中的明确蒸汽/Vapor 标识才是模式证据；不要根据文件名猜测模式。日志出现 `VDOM模式` 时，本仓库的 uni-app x App 用例应失败。
+- 当前仓库 uni-app x App 验收以蒸汽模式为准。没有独立蒸汽模式日志和截图时，PR 必须写“蒸汽模式未取得”，不能把其他编译结果代替蒸汽模式。
 - Harmony 常见输出包括 `unpackage/dist/dev/.app-harmony`、`unpackage/dist/dev/app-harmony`、`.uvue/app-harmony` 和 HBuilderX 临时 chunk；以本次 runner 实际发现的 ready output 为准。
 - `hdc list targets` 为空、HBuilderX 无法启动目标、ArkTS 编译失败或截图停留在启动页，均属于设备/工具链阻塞，不要修改验收阈值掩盖问题。
 
@@ -391,7 +391,7 @@ pnpm e2e:hbuilderx:attach --case 1170-LF --channel alpha --url http://localhost:
 
 入口先构建当前依赖、备份源码并准备场景，然后输出项目绝对路径。此时在对应版本的 HBuilderX 打开该项目，停止该项目旧运行，通过「运行到浏览器」启动，确保 URL 与参数一致。验收器最多等待 5 分钟，确认服务启动时捕获的本轮标识后自动连接；请勿在验收期间编辑项目文件或启动另一轮验收。
 
-浏览器断言完成后，终端会提示导出日志。将本次 IDE 控制台完整日志保存到 `--log` 指定的文件（UTF-8、项目源码目录之外），包含 `[wt-ide-version]` 记录的 IDE 注入版本、原生编译器版本、VDOM 模式及本轮 `[wt-acceptance]`、`[wt-acceptance-complete]` 两个标识。仅当日志与浏览器证据均通过时报告成功；旧日志、缺失版本、Vapor 输出或未完成的日志不能代替验收。
+浏览器断言完成后，终端会提示导出日志。将本次 IDE 控制台完整日志保存到 `--log` 指定的文件（UTF-8、项目源码目录之外），包含 `[wt-ide-version]` 记录的 IDE 注入版本、原生编译器版本、实际编译模式及本轮 `[wt-acceptance]`、`[wt-acceptance-complete]` 两个标识。仅当日志与浏览器证据均通过时报告成功；旧日志、缺失版本或未完成的日志不能代替验收。Web 蒸汽模式官方要求 HBuilderX 5.41+，因此 Web 连接验收记录实际模式，不把 App 蒸汽模式日志要求套到当前 Web 工具链上。
 
 分别选择 `1170-LF`、`1170-CRLF`、`1144-options`、`1144-setup`，stable/alpha 各独立执行两轮。每个场景都先准备，再经 IDE 重新启动，以区分首次加载与增量。#1170 每轮验证 6 次文字保存、3 次类替换及每次刷新；#1144 复用 16 次保存和刷新断言。
 

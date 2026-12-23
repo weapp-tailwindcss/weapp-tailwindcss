@@ -107,11 +107,11 @@ it('无响应服务在请求期限内失败，等待旧服务也有总期限', a
   expect(Date.now() - started).toBeLessThan(2000)
 })
 
-it('日志必须来自本轮和正确 channel/VDOM，不能用旧输出填充证据', async () => {
+it('日志必须来自本轮和正确 channel/编译器，不能用旧输出填充证据', async () => {
   const { server } = await fixture()
   await expect(readAttachedLog(server)).rejects.toThrow()
   const log = '[wt-ide-version] fresh-run 5.25.2026082902-alpha\n编译器版本：5.25（uni-app x）VDOM模式\n[wt-acceptance] fresh-run\n'
-  for (const bad of [log.replace('fresh-run', 'old-run'), log.replace('-alpha', ''), log.replace('VDOM', 'Vapor'), log.replace('编译器版本：5.25', '编译器版本：5.24'), log.replace('5.25.2026082902-alpha', 'unavailable'), log.replace('[wt-ide-version] fresh-run', '[wt-ide-version] old-run'), `${log}编译器版本：5.25（uni-app x）Vapor模式`, `${log}[wt-ide-version] fresh-run unavailable`]) {
+  for (const bad of [log.replace('fresh-run', 'old-run'), log.replace('-alpha', ''), log.replace('VDOM模式', '未知模式'), log.replace('编译器版本：5.25', '编译器版本：5.24'), log.replace('5.25.2026082902-alpha', 'unavailable'), log.replace('[wt-ide-version] fresh-run', '[wt-ide-version] old-run'), `${log}编译器版本：5.24（uni-app x）VDOM模式`, `${log}[wt-ide-version] fresh-run unavailable`]) {
     await writeFile(server.logFile, bad)
     await expect(readAttachedLog(server)).rejects.toThrow()
   }
@@ -120,6 +120,9 @@ it('日志必须来自本轮和正确 channel/VDOM，不能用旧输出填充证
   const guiLog = log.replace('（uni-app x）VDOM', '(uni-app x) VDOM')
   await writeFile(server.logFile, guiLog)
   expect(await readAttachedLog(server)).toBe(guiLog)
+  const vaporLog = log.replace('VDOM模式', '蒸汽模式')
+  await writeFile(server.logFile, vaporLog)
+  expect(await readAttachedLog(server)).toBe(vaporLog)
 })
 
 it('服务启动后冻结验收标识，后来改登记文件不会冒充新服务', async () => {

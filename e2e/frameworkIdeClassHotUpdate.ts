@@ -31,7 +31,7 @@ import { readFreshDevToolsPageContent, withDevToolsRelaunchTimeout } from './fra
 const IDE_LIVE_PAGE_VISIBILITY_RELAXED_CASES = new Set<WatchCase['name']>([
   'taro-webpack-react-tailwindcss-v4',
   'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-  'uni-app-x-vdom-tailwindcss-v4',
+  'uni-app-x-tailwindcss-v4',
 ])
 
 function resolveRoundConfig(watchCase: WatchCase) {

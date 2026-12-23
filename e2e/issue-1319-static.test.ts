@@ -9,7 +9,7 @@ import { runPnpm } from './hbuilderx-local/process'
 import { assertIssue1319BorderEvidence, collectIssue1319BorderDeclarations } from './issue-1319-border-evidence'
 import { collectIssue1319MatchingWebResets, collectIssue1319WebProbes } from './issue-1319-web-preflight'
 
-const project = 'uni-app-x-vdom-tailwindcss-v4'
+const project = 'uni-app-x-tailwindcss-v4'
 const filter = process.env['E2E_PROJECT_FILTER']
 
 it.skipIf(Boolean(filter && !new RegExp(filter).test(project)))('issue #1319 preserves HTML border utilities in production H5 output', async () => {

@@ -318,7 +318,7 @@ describe('e2e matrix', () => {
       'taro-vite-vue3-tailwindcss-v4',
       'issue-uview-plus-cssentries',
       'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-      'uni-app-x-vdom-tailwindcss-v4',
+      'uni-app-x-tailwindcss-v4',
     ]))
   })
 
@@ -662,7 +662,7 @@ describe('e2e matrix', () => {
       'uni-app-vite-tailwindcss-v4',
       'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
       'issue-1144-uni-app-x-web',
-      'uni-app-x-vdom-tailwindcss-v4',
+      'uni-app-x-tailwindcss-v4',
     ].sort()
 
     const expectedWeappNames = DEMO_COVERAGE_MATRIX
@@ -733,7 +733,7 @@ describe('e2e matrix', () => {
     expect(scripts['e2e:app:visual']).toContain('--app-only --fail-on-incomplete')
     expect(scripts['e2e:hbuilderx:local:harmony']).toContain('E2E_HBUILDERX_APP_PLATFORM=app-harmony')
     expect(scripts['e2e:hbuilderx:local:demo']).toContain('E2E_HBUILDERX_LOCAL=1')
-    expect(scripts['e2e:hbuilderx:local:demo']).toContain('E2E_HBUILDERX_CASE=uni-app-vite-vue3-hbuilderx-tailwindcss-v4,uni-app-x-vdom-tailwindcss-v4')
+    expect(scripts['e2e:hbuilderx:local:demo']).toContain('E2E_HBUILDERX_CASE=uni-app-vite-vue3-hbuilderx-tailwindcss-v4,uni-app-x-tailwindcss-v4')
     expect(scripts['e2e:hbuilderx:local:demo:mp']).toContain('E2E_HBUILDERX_CASE_GROUP=mp')
     expect(scripts['e2e:hbuilderx:local:demo:mp-extra']).toBe('pnpm e2e:hbuilderx:local:demo:mp-alipay && pnpm e2e:hbuilderx:local:demo:mp-baidu && pnpm e2e:hbuilderx:local:demo:mp-toutiao')
     expect(scripts['e2e:hbuilderx:local:demo:mp-alipay']).toContain('E2E_HBUILDERX_MP_PLATFORM=mp-alipay')
@@ -829,8 +829,8 @@ describe('e2e matrix', () => {
       ['subpackage-uni-app-vite-tailwindcss-v4', ['mp-weixin', 'h5', 'app-android', 'app-ios']],
       ['uni-app-vite-vue3-hbuilderx-tailwindcss-v4', ['mp-weixin', 'mp-alipay', 'mp-baidu', 'mp-toutiao', 'h5', 'app-android', 'app-ios']],
       ['uni-app-vite-vue3-hbuilderx-tailwindcss-v4', ['mp-weixin', 'mp-alipay', 'mp-baidu', 'mp-toutiao', 'h5', 'app-android', 'app-ios']],
-      ['uni-app-x-vdom-tailwindcss-v4', ['mp-weixin', 'h5', 'app-android', 'app-ios', 'app-harmony']],
-      ['uni-app-x-vdom-tailwindcss-v4', ['mp-weixin', 'h5', 'app-android', 'app-ios', 'app-harmony']],
+      ['uni-app-x-tailwindcss-v4', ['mp-weixin', 'h5', 'app-android', 'app-ios', 'app-harmony']],
+      ['uni-app-x-tailwindcss-v4', ['mp-weixin', 'h5', 'app-android', 'app-ios', 'app-harmony']],
     ])
 
     for (const [name, platforms] of expectedPlatformsByName) {
@@ -962,7 +962,7 @@ describe('e2e matrix', () => {
       'taro-vite-vue3-tailwindcss-v4',
       'uni-app-vite-tailwindcss-v4',
       'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-      'uni-app-x-vdom-tailwindcss-v4',
+      'uni-app-x-tailwindcss-v4',
       'weapp-vite-tailwindcss-v4',
     ])
   })
