@@ -148,7 +148,7 @@ export function createFrameworkSourceCandidatesPlugin(options: any, apply?: Plug
             const file = cleanUrl(id)
             if (typeof options.sourceScanSession.queueChangedFile === 'function') {
               options.sourceScanSession.queueChangedFile({ event: 'delete', id: file })
-              queueMicrotask(() => void options.sourceScanSession.flushChangedFiles())
+              await options.sourceScanSession.scheduleChangedFilesFlush()
             }
             else {
               const sourceCandidateChange = options.sourceCandidateCollector.remove(file)
@@ -176,7 +176,7 @@ export function createFrameworkSourceCandidatesPlugin(options: any, apply?: Plug
           }
           if (typeof options.sourceScanSession.queueChangedFile === 'function') {
             options.sourceScanSession.queueChangedFile({ event: change.event === 'create' ? 'create' : 'update', id, source: changedSource })
-            queueMicrotask(() => void options.sourceScanSession.flushChangedFiles())
+            await options.sourceScanSession.scheduleChangedFilesFlush()
           }
           else {
             await options.sourceScanSession.syncChangedFile(id, changedSource)

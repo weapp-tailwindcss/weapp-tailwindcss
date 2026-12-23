@@ -13,7 +13,7 @@ describe('Vite 文件型 source 的监听生命周期', () => {
       invalidateRecordedGeneratorCandidates: () => {},
       prepareTailwindGeneration: async () => {},
       hmrTimingRecorder: { measure: async (_name: string, task: () => Promise<void>) => task() },
-      sourceScanSession: { isDependency: () => false, queueChangedFile: () => {}, flushChangedFiles: async () => new Map(), getWatchFiles: () => [] },
+      sourceScanSession: { isDependency: () => false, queueChangedFile: () => {}, scheduleChangedFilesFlush: async () => {}, getWatchFiles: () => [] },
       tailwindRootCssModuleIds: new Set(['virtual:tailwind-entry']),
     })
     const invoke = (name: keyof typeof plugin, ...args: any[]) => {
