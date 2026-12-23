@@ -209,6 +209,20 @@ describe('ci workflows', () => {
     const upload = workflow.jobs.demos.steps.find((step: Record<string, unknown>) => step.uses === uploadArtifactAction)
     expect(upload.with.name).toBe('portable-demo-${{ matrix.os }}-node${{ matrix.node }}-${{ matrix.shard }}')
     expect(upload.with.overwrite).toBe(true)
+    expect(upload).toMatchObject({
+      id: 'upload-evidence',
+      if: 'always()',
+      'continue-on-error': true,
+    })
+    const retryUpload = workflow.jobs.demos.steps.find((step: Record<string, unknown>) => step.uses === './.github/actions/upload-artifact-with-retry')
+    expect(retryUpload).toMatchObject({
+      if: "steps.upload-evidence.outcome == 'failure'",
+      with: upload.with,
+    })
+    const retryAction = YAML.parse(readText('.github/actions/upload-artifact-with-retry/action.yml'))
+    expect(retryAction.runs.using).toBe('composite')
+    expect(retryAction.runs.steps).toHaveLength(2)
+    expect(retryAction.runs.steps[1].if).toBe("steps.retry-upload.outcome == 'failure'")
     expect(workflow.jobs.gate.needs).toEqual(['catalog', 'demos'])
     expect(workflow.jobs.gate.if).toBe('always() && !cancelled()')
     const evidence = stepRuns(workflow, 'gate').join('\n')
