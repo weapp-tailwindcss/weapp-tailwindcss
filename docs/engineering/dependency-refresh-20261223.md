@@ -19,7 +19,7 @@
 | weapp-vite / Rolldown | 7.14.0 / 1.3.4 override | 7.15.0 / 1.5.1 | 移除旧版引擎固定，按新正式依赖图对齐 framework 与 Vite。 |
 | Webpack | 5.113.0 | 5.114.2 | 根、非 Mpx demo、website 和相关工具升级；Mpx 链路因 Windows Node 22/24 repeated watch 与 benchmark 触发 `QueueStoppedError`，保留 5.113.0 并移除该模板的 5.114.2 补丁登记。 |
 | weapp-ide-cli | 5.4.12 | 6.4.10 | 7 个独立模板跟随根 catalog 更新，并同步根 Node engines；模板更新脚本改为读取共享 catalog。 |
-| Lynx | react 0.130.0、plugin 0.22.7、rspeedy 0.19.4、tasm 0.0.56 | react 0.130.1、plugin 0.22.9、rspeedy 0.19.5、tasm 0.0.58 | 更新两份 Lynx 示例和 package adapter。TASM 0.0.58 的 WASM JS 仍遗漏 `css_diagnostics`，迁移精确版本补丁并通过非空 selector 诊断回归。 |
+| Lynx | react 0.130.0、plugin 0.22.7、rspeedy 0.19.4、tasm 0.0.56 | react 0.130.1、plugin 0.22.9、rspeedy 0.19.5、tasm 0.0.58 | 更新两份 Lynx 示例和 package adapter。TASM 0.0.58 的 WASM JS 仍遗漏 `css_diagnostics`，迁移精确版本补丁并通过非空 selector 诊断回归，同时刷新 iOS/Android 报告与双端 baseline 的版本身份。 |
 | 测试与工具 | fast-check 4.11.0、ts-morph 28.0.0、Storybook 11.0.7 等 | fast-check 5.0.1、ts-morph 29.1.0、Storybook 11.1.0 等 | 同步 Babel preset/runtime、TypeScript ESLint、PostCSS selector parser、lru-cache、magic-string、tar、wrangler、浏览器工具和相关直接声明。 |
 
 Tailwind CSS 版本在 Lynx 诊断快照所涉路径中保持不变。升级后的 TASM 实际 bundle 保留 encoder 输入里已有的 `html, :host` 字体与行高规则，因此快照中仅增加该条输出；已限定更新 `e2e/__snapshots__/lynx-diagnostics-build.test.ts.snap`，之后的无更新复验通过。
