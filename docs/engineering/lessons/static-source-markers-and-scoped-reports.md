@@ -6,7 +6,7 @@ regressions:
   - e2e/snapshotUtils.test.ts
   - e2e/apps-generator-mode-compare.test.ts
   - e2e/apps-generator-report-scoped.test.ts
-  - e2e/uni-app-x-vdom-tailwindcss-v4.test.ts
+  - e2e/uni-app-x-tailwindcss-v4.test.ts
 ---
 
 # 静态来源标记与定向汇总基线
