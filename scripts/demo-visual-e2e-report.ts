@@ -31,7 +31,7 @@ const context: RuntimeContext = {
 const uniH5Cases = [
   'uni-app-vite-tailwindcss-v4',
   'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-  'uni-app-x-vdom-tailwindcss-v4',
+  'uni-app-x-tailwindcss-v4',
 ].map(name => ({
   name,
   theme: E2E_PROJECTS.find(item => item.name === name)?.theme,

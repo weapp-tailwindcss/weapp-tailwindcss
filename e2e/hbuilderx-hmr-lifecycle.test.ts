@@ -25,16 +25,16 @@ describe('原生 HMR 生命周期验收', () => {
       child.stderr.destroy()
     }
   })
-  it('普通 uni-app、Android/iOS VDOM 与 Issue 1325 Vapor iOS 显式启用原生重载', () => {
+  it('普通 uni-app、Android/iOS 蒸汽模式与 Issue 1325 Vapor iOS 显式启用原生重载', () => {
     expect(uniAppAppCases.length).toBeGreaterThan(0)
     expect(uniAppAppCases.every(item => item.updateMode === 'native-reload')).toBe(true)
     expect(uniAppXAppCases.filter(item => item.updateMode === 'native-reload').map(item => [item.name, item.platform])).toEqual([
-      ['uni-app-x-vdom-tailwindcss-v4 android', 'app-android'],
-      ['uni-app-x-vdom-tailwindcss-v4 ios', 'app-ios'],
+      ['uni-app-x-tailwindcss-v4 android', 'app-android'],
+      ['uni-app-x-tailwindcss-v4 ios', 'app-ios'],
       ['uni-app-x-vapor-tailwindcss-v4 ios vapor native-reload', 'app-ios'],
     ])
     expect(uniAppXAppCases.filter(item => item.platform === 'app-harmony').map(item => [item.name, item.updateMode])).toEqual([
-      ['uni-app-x-vdom-tailwindcss-v4 harmony', undefined],
+      ['uni-app-x-tailwindcss-v4 harmony', 'native-rebuild'],
       ['uni-app-x-vapor-tailwindcss-v4 harmony vapor', 'native-rebuild'],
     ])
   })

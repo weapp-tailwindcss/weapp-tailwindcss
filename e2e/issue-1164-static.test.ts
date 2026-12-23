@@ -13,7 +13,7 @@ import { createHBuilderXProjectAlias } from '../scripts/hbuilderx-project-alias.
 import { withHBuilderXProjectCleanup } from '../scripts/hbuilderx-project-lifecycle'
 import { createLocalHBuilderXRunner, runPnpm } from './hbuilderx-local/process'
 
-const project = 'uni-app-x-vdom-tailwindcss-v4'
+const project = 'uni-app-x-tailwindcss-v4'
 const projectRoot = path.resolve(__dirname, '../demo', project)
 const filter = process.env['E2E_PROJECT_FILTER']
 const included = !filter || new RegExp(filter).test(project)

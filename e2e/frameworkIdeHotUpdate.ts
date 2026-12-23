@@ -33,7 +33,7 @@ export const frameworkIdeWatchCaseNames: Record<string, WatchCase['name']> = {
   'taro-vite-vue3-tailwindcss-v4': 'taro-vite-vue3-tailwindcss-v4',
   'uni-app-vite-tailwindcss-v4': 'uni-app-vite-tailwindcss-v4',
   'uni-app-vite-vue3-hbuilderx-tailwindcss-v4': 'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-  'uni-app-x-vdom-tailwindcss-v4': 'uni-app-x-vdom-tailwindcss-v4',
+  'uni-app-x-tailwindcss-v4': 'uni-app-x-tailwindcss-v4',
   'weapp-vite-tailwindcss-v4': 'weapp-vite-tailwindcss-v4',
 }
 

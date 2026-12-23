@@ -193,7 +193,7 @@ function createUniAppXVaporTargets(project: string): MultiplatformTarget[] {
     projectDir: `demo/${project}`,
     platform: 'h5',
     coverage: 'local',
-    reason: 'npm H5 编译器使用 VDOM，只作浏览器样式首屏对照，不替代 Vapor 原生验收。',
+    reason: '当前 npm 编译器 5.39 的 H5 分支默认仍记录 VDOM，强制蒸汽模式会缺少 Web vapor 样式资源；这里只作为样式首屏对照，不能替代蒸汽模式 iOS 或声明 Web HMR 已验收。',
   }), target({
     framework: 'uni-app-x',
     projectDir: `demo/${project}`,
@@ -263,6 +263,6 @@ export const MULTIPLATFORM_TARGETS: MultiplatformTarget[] = [
     platform: 'h5',
     coverage: 'default-ci',
   }),
-  ...createUniAppXTargets('uni-app-x-vdom-tailwindcss-v4'),
+  ...createUniAppXTargets('uni-app-x-tailwindcss-v4'),
   ...createUniAppXVaporTargets('uni-app-x-vapor-tailwindcss-v4'),
 ]

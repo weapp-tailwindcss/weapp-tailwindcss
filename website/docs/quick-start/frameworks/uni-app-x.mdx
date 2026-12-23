@@ -47,7 +47,7 @@ import run from '../../uni-app-x/assets/run.png'
 </div>
 
 <div className="not-prose mt-4 grid grid-cols-1 gap-3 sm:auto-cols-max sm:grid-flow-col">
-  <a className="docs-cta-primary" href="https://github.com/weapp-tailwindcss/weapp-tailwindcss/tree/main/demo/uni-app-x-vdom-tailwindcss-v4" target="_blank" rel="noopener noreferrer">
+  <a className="docs-cta-primary" href="https://github.com/weapp-tailwindcss/weapp-tailwindcss/tree/main/demo/uni-app-x-tailwindcss-v4" target="_blank" rel="noopener noreferrer">
     <i className="icon-[mdi--rocket-launch] text-xl" />
     查看已验证 demo（推荐）
   </a>
@@ -67,6 +67,8 @@ import run from '../../uni-app-x/assets/run.png'
 
 当前文档面向 Tailwind CSS 4。uni-app x 项目建议通过 `WeappTailwindcss(uniAppX(...))` 注册插件，Tailwind 的生成和小程序/App 转译都交给 `weapp-tailwindcss`。
 
+官方已宣布将于 2027 年初停止 uni-app x VDOM 平台维护。本仓库的 uni-app x App 示例与本地验收以蒸汽模式为准；小程序端没有蒸汽模式概念，仍走 uni-app x 小程序编译链路。蒸汽模式仅支持组合式 API，页面和组件请使用 `script setup`。
+
 | Tailwind 版本 | 入口方式 | 扫描方式 | 当前验证 |
 | --- | --- | --- | --- |
 | Tailwind CSS 4 | `@import "tailwindcss" source(none);` | CSS 入口里的 `@source` | HBuilderX Web、微信小程序、Android、iOS、鸿蒙 |
@@ -85,7 +87,8 @@ HBuilderX 依赖本机安装环境。请在自己的项目中分别运行 Web、
 
 ### 前置条件
 
-- 已安装 HBuilderX `>=5.11`，并安装 uni-app x 的 Android / iOS 编译插件
+- 已安装 HBuilderX `>=5.11`，并安装 uni-app x 的 Android / iOS 编译插件；App 端蒸汽模式还需要 Android `>=5.21`、Web `>=5.41`
+- 在 `manifest.json` 的 `uni-app-x` 中开启 `vapor`，并使用组合式 API
 - Node.js 满足当前包要求：`^22.18.0 || >=24.11.0`
 - 本地 App E2E 需要 Android 模拟器或 iOS 模拟器；iOS 还需要完整 Xcode
 
@@ -243,5 +246,5 @@ uni-app x 的运行和构建仍以 HBuilderX 为准。需要命令行自动化�
 
 ## 接下来
 
-- 对照当前可运行配置：[仓库内 uni-app x + Tailwind CSS 4 demo](https://github.com/weapp-tailwindcss/weapp-tailwindcss/tree/main/demo/uni-app-x-vdom-tailwindcss-v4)
+- 对照当前可运行配置：[仓库内 uni-app x + Tailwind CSS 4 demo](https://github.com/weapp-tailwindcss/weapp-tailwindcss/tree/main/demo/uni-app-x-tailwindcss-v4)
 - 其他框架接入：返回 [各框架注册方式](/docs/quick-start/frameworks/uni-app-vite)

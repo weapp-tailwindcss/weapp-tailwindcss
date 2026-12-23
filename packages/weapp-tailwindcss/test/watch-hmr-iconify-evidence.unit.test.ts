@@ -56,7 +56,7 @@ async function fixture(onWrite?: (source: string, watchCase: WatchCase) => Promi
   const sourceOriginal = '<template><view>original</view></template>'
   const css = path.join(root, 'app.wxss')
   const watchCase = {
-    name: 'uni-app-x-vdom-tailwindcss-v4:mp-weixin',
+    name: 'uni-app-x-tailwindcss-v4:mp-weixin',
     label: 'iconify evidence',
     outputWxml: path.join(root, 'page.wxml'),
     outputJs: path.join(root, 'page.js'),

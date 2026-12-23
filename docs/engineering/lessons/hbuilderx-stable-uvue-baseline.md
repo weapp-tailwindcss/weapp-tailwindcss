@@ -3,7 +3,7 @@ status: verified
 issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/blob/c1881fbce083c1ce0613ecc2ae920fdd599b5199/e2e/uni-app-x-vdom-tailwindcss-v4.test.ts
 baseline: c1881fbce083c1ce0613ecc2ae920fdd599b5199
 regressions:
-  - e2e/uni-app-x-vdom-tailwindcss-v4.test.ts
+  - e2e/uni-app-x-tailwindcss-v4.test.ts
 ---
 
 # 固定 Stable 工具链后同步 uni-app x 官方样式基线

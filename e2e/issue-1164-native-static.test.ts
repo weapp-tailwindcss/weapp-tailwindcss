@@ -14,7 +14,7 @@ it.skipIf(process.env['E2E_ISSUE_1164_NATIVE'] !== '1')('原生 CSS 最小对照
   const projectRoot = path.join(temporary, 'native-control')
   const fixture = path.resolve(__dirname, 'fixtures/issue-1164-native')
   await cp(fixture, projectRoot, { recursive: true })
-  await symlink(path.resolve(__dirname, '../demo/uni-app-x-vdom-tailwindcss-v4/node_modules'), path.join(projectRoot, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir')
+  await symlink(path.resolve(__dirname, '../demo/uni-app-x-tailwindcss-v4/node_modules'), path.join(projectRoot, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir')
   const runner = await createLocalHBuilderXRunner(projectRoot)
   const session = await createHBuilderXAppProject({ projectRoot, platform: 'app-harmony', runner, timeoutMs: 30_000 })
   await runWithCleanup(async () => {

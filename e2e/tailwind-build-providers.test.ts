@@ -45,7 +45,7 @@ it('保留59个真实CLI入口，接通5个已有IDE夹具，不执行占位命�
 
 it('完整解析后再过滤，不引入未选IDE项目或其它平台', () => {
   expect(selectBuildMatrixCases(resolved, '^taro').every(item => item.framework === 'taro')).toBe(true)
-  const selected = selectBuildMatrixCases(resolved, '^uni-app-x-vdom-tailwindcss-v4 \\[HBuilderX IDE\\]$')
+  const selected = selectBuildMatrixCases(resolved, '^uni-app-x-tailwindcss-v4 \\[HBuilderX IDE\\]$')
   expect(selected).toHaveLength(1)
   expect(selected[0]!.platform).toBe('mp-weixin')
   expect(selectBuildMatrixCases(resolved, undefined, 'ci').some(item => item.provider?.kind === 'hbuilderx-mini')).toBe(false)

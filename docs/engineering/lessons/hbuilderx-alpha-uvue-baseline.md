@@ -3,7 +3,7 @@ status: verified
 issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/pull/1269
 baseline: 12e31928b8b78af33d5a2a3376809a7cfe4552dc
 regressions:
-  - e2e/uni-app-x-vdom-tailwindcss-v4.test.ts
+  - e2e/uni-app-x-tailwindcss-v4.test.ts
   - e2e/project-build-hbuilderx-cleanup.test.ts
 ---
 

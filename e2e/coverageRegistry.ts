@@ -74,6 +74,16 @@ function layer(
   }
 }
 
+function resolveDemoRenderMode(entry: typeof DEMO_COVERAGE_MATRIX[number], platform: string): CoverageCell['renderMode'] {
+  if (entry.framework !== 'uni-app-x') {
+    return 'default'
+  }
+  if (platform.startsWith('mp-')) {
+    return 'default'
+  }
+  return 'vapor'
+}
+
 function demoCell(project: string, entry: typeof DEMO_COVERAGE_MATRIX[number], platform: DemoPlatformCoverage): CoverageCell {
   const local = entry.hbuilderxLocal || platform.staticCoverage === 'local' || platform.devCoverage === 'local' || platform.hmrCoverage === 'local'
   const staticStatus = explicitStatus(platform.staticCoverage, local)
@@ -97,7 +107,7 @@ function demoCell(project: string, entry: typeof DEMO_COVERAGE_MATRIX[number], p
     tailwindcss: entry.tailwindcss,
     platform: platform.platform,
     runtime: platform.platform === 'h5:ssr' ? 'ssr' : platform.platform,
-    renderMode: entry.builder === 'hbuilderx-vapor' ? 'vapor' : entry.builder === 'hbuilderx' ? 'vdom' : 'default',
+    renderMode: resolveDemoRenderMode(entry, platform.platform),
     subpackage,
     layers: {
       static: layer(staticStatus, platform.command, 'demo-static-v1', reasonForLegacy(platform.staticCoverage, platform)),

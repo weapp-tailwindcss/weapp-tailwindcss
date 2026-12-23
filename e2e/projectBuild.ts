@@ -32,7 +32,7 @@ function isHBuilderXMiniProgramProject(root: string, pkg?: { name?: string }) {
   const normalizedRoot = root.replaceAll('\\', '/')
   return name.includes('hbuilderx-tailwindcss')
     || normalizedRoot.includes('/uni-app-vite-vue3-hbuilderx-tailwindcss-')
-    || normalizedRoot.includes('/uni-app-x-vdom-tailwindcss-')
+    || normalizedRoot.includes('/uni-app-x-tailwindcss-')
     || normalizedRoot.includes('/uni-app-x-vapor-tailwindcss-')
 }
 

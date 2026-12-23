@@ -10,7 +10,7 @@ import { createHBuilderXProjectAlias } from '../scripts/hbuilderx-project-alias.
 import { withHBuilderXProjectCleanup } from '../scripts/hbuilderx-project-lifecycle'
 import { createLocalHBuilderXRunner } from './hbuilderx-local/process'
 
-const project = 'uni-app-x-vdom-tailwindcss-v4'
+const project = 'uni-app-x-tailwindcss-v4'
 const filter = process.env['E2E_PROJECT_FILTER']
 const enabled = process.env['E2E_ISSUE_1160_MINI'] === '1' && (!filter || new RegExp(filter).test(project))
 const selectorParser = createRequire(path.resolve(__dirname, '../packages/postcss/package.json'))('postcss-selector-parser')

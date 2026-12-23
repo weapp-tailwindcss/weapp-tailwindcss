@@ -27,7 +27,7 @@ on:
       - e2e/hbuilderx-attach.test.ts
       - e2e/issue-hbuilderx-attach.test.ts
       - demo/issue-1144-uni-app-x-web/**
-      - demo/uni-app-x-vdom-tailwindcss-v4/**
+      - demo/uni-app-x-tailwindcss-v4/**
       - scripts/hbuilderx-project-alias.mjs
       - scripts/ci/hbuilderx-*
       - scripts/ci/issue-hbuilderx-*

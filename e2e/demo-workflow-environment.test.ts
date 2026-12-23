@@ -42,6 +42,6 @@ describe('扩展环境恢复实际消费者的完整验收范围', () => {
     vi.stubEnv('E2E_IDE_REQUIRE_LIVE_PAGE_VISIBILITY', env.E2E_IDE_REQUIRE_LIVE_PAGE_VISIBILITY)
 
     expect(shouldRequireIdeLivePageVisibility()).toBe(true)
-    expect(shouldRequireIdeLivePageVisibility({ name: 'uni-app-x-vdom-tailwindcss-v4' })).toBe(false)
+    expect(shouldRequireIdeLivePageVisibility({ name: 'uni-app-x-tailwindcss-v4' })).toBe(false)
   })
 })

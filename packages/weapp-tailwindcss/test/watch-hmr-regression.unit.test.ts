@@ -2511,17 +2511,11 @@ describe('watch-hmr regression cases', () => {
     )).toContain(`const className = ref('${payload.classLiteral}')`)
   })
 
-  it('keeps uni-app x Options API script and in-place class replacement HMR coverage', () => {
-    const uniAppXCase = buildUniAppHBuilderXCases('/repo').find(watchCase => watchCase.name === 'uni-app-x-vdom-tailwindcss-v4')
+  it('keeps uni-app x setup script and in-place class replacement HMR coverage', () => {
+    const uniAppXCase = buildUniAppHBuilderXCases('/repo').find(watchCase => watchCase.name === 'uni-app-x-tailwindcss-v4')
     const source = [
-      '<script lang="uts">',
-      'export default {',
-      '  data() {',
-      '    return {',
-      '      globalNum: 0,',
-      '    }',
-      '  },',
-      '}',
+      '<script setup lang="uts">',
+      'const globalNum = ref(0)',
       '</script>',
       '<template>',
       '  <BindClass />',
@@ -2530,7 +2524,7 @@ describe('watch-hmr regression cases', () => {
     ].join('\n')
 
     expect(uniAppXCase).toBeDefined()
-    expect(uniAppXCase?.scriptMutation.mutate(source, payload)).toContain(`${payload.classVariableName}: '${payload.classLiteral}'`)
+    expect(uniAppXCase?.scriptMutation.mutate(source, payload)).toContain(`const ${payload.classVariableName} = '${payload.classLiteral}'`)
     expect(uniAppXCase?.scriptMutation.mutate(source, payload)).toContain(`:class="${payload.classVariableName}"`)
     expect(uniAppXCase?.userReportedHotUpdate).toMatchObject({
       before: 'class="text-xs text-white">issue-1002 text-xs',
@@ -3210,7 +3204,7 @@ describe('watch-hmr regression cases', () => {
     const guardedCases = [
       'uni-app-vite-tailwindcss-v4',
       'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-      'uni-app-x-vdom-tailwindcss-v4',
+      'uni-app-x-tailwindcss-v4',
     ]
 
     for (const caseName of guardedCases) {

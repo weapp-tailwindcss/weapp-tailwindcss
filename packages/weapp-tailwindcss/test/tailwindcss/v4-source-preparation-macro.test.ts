@@ -28,7 +28,7 @@ describe('宏来源的单次准备契约', () => {
 
   it.each([
     'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-    'uni-app-x-vdom-tailwindcss-v4',
+    'uni-app-x-tailwindcss-v4',
     'uni-app-x-vapor-tailwindcss-v4',
   ])('真实 %s 入口的二次准备不再改变 CSS', async (demo) => {
     const file = fileURLToPath(new URL(`../../../../demo/${demo}/main.css`, import.meta.url))

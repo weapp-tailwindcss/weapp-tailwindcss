@@ -35,9 +35,9 @@ export async function readAttachedLog(server: Pick<AttachedWebServer, 'logFile' 
     || !/^5\.\d+\.\d+(?:-alpha)?$/.test(version) || version.includes('alpha') !== (server.channel === 'alpha')) {
     throw new Error('IDE 日志的版本或 channel 不匹配')
   }
-  const compilers = [...log.matchAll(/(?:编译器版本：|Compiler version: )([\d.]+)\s*[（(]uni-app x[）)]\s*(\w+)模式/g)]
-  if (!compilers.length || compilers.some(([, compiler, mode]) => !version.startsWith(`${compiler}.`) || mode !== 'VDOM')) {
-    throw new Error('IDE 日志缺少匹配版本的 uni-app x VDOM 编译器')
+  const compilers = [...log.matchAll(/(?:编译器版本：|Compiler version: )([\d.]+)\s*[（(]uni-app x[）)]\s*(VDOM|蒸汽|Vapor)模式/g)]
+  if (!compilers.length || compilers.some(([, compiler, mode]) => !version.startsWith(`${compiler}.`) || (mode !== 'VDOM' && mode !== '蒸汽' && mode !== 'Vapor'))) {
+    throw new Error('IDE 日志缺少匹配版本的 uni-app x 编译器')
   }
   return log
 }

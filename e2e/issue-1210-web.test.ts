@@ -13,7 +13,7 @@ import { createDevServer, createHBuilderXDevServer } from './hbuilderx-local/web
 const enabled = process.env.E2E_ISSUE_1210 === '1'
 const ide = process.env.E2E_ISSUE_1210_HBUILDERX === '1'
 const production = process.env.E2E_ISSUE_1210_PRODUCTION === '1'
-const projectRoot = path.resolve(__dirname, '../demo/uni-app-x-vdom-tailwindcss-v4')
+const projectRoot = path.resolve(__dirname, '../demo/uni-app-x-tailwindcss-v4')
 const sourceFile = path.join(projectRoot, 'pages', 'issue-1210', 'index.uvue')
 const artifactDir = path.resolve(__dirname, '.artifacts/issue-1210', production ? 'production' : ide ? 'hbuilderx' : 'portable')
 

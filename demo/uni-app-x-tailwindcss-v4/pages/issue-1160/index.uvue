@@ -1,0 +1,9 @@
+<script setup lang="uts">
+import Issue1160Border from '../../components/issue-1160-border/issue-1160-border.uvue'
+</script>
+
+<template>
+  <scroll-view scroll-y style="flex: 1;">
+    <Issue1160Border />
+  </scroll-view>
+</template>

@@ -134,19 +134,19 @@ function createUniAppHBuilderXVue3Case(baseCwd: string): WatchCase {
   }
 }
 
-function mutateUniAppXOptionsDataWithTemplateConsumer(
+function mutateUniAppXSetupStateWithTemplateConsumer(
   source: string,
   payload: Parameters<NonNullable<WatchCase['scriptMutation']>['mutate']>[1],
 ) {
-  const dataAnchor = 'globalNum: 0,'
+  const dataAnchor = 'const globalNum = ref(0)'
   if (!source.includes(dataAnchor)) {
-    throw new Error('uni-app-x options data globalNum anchor not found')
+    throw new Error('uni-app-x setup globalNum anchor not found')
   }
 
   return insertBeforeAnchor(
     source.replace(
       dataAnchor,
-      `${dataAnchor}\n\t\t\t\t${payload.classVariableName}: '${payload.classLiteral}',\n\t\t\t\t__twWatchScriptMarker: '${payload.marker}',`,
+      `${dataAnchor}\nconst ${payload.classVariableName} = '${payload.classLiteral}'\nconst __twWatchScriptMarker = '${payload.marker}'`,
     ),
     '<BindClass />',
     `\t\t<view hidden :class="${payload.classVariableName}">{{ __twWatchScriptMarker }}</view>\n\t\t`,
@@ -155,7 +155,7 @@ function mutateUniAppXOptionsDataWithTemplateConsumer(
 
 function createUniAppXHBuilderXCase(baseCwd: string): WatchCase {
   const version = 'v4'
-  const projectName = `uni-app-x-vdom-tailwindcss-${version}` as const
+  const projectName = `uni-app-x-tailwindcss-${version}` as const
   const outputRoot = `demo/${projectName}/unpackage/dist/dev/mp-weixin`
   const pageSource = path.resolve(baseCwd, `demo/${projectName}/pages/index/index.uvue`)
 
@@ -212,7 +212,7 @@ function createUniAppXHBuilderXCase(baseCwd: string): WatchCase {
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       roundConfigs: buildHexScriptRoundConfigs(),
       mutate(source, payload) {
-        return mutateUniAppXOptionsDataWithTemplateConsumer(source, payload)
+        return mutateUniAppXSetupStateWithTemplateConsumer(source, payload)
       },
     },
     styleMutation: {

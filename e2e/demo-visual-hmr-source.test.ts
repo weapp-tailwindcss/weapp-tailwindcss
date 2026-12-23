@@ -8,7 +8,7 @@ import { matchRuntimeStyles, readRuntimeStyles } from './hbuilderx-local/web/run
 
 describe('HBuilderX visual HMR source', () => {
   it('accepts v4 variable spacing and raw Web rpx selectors without accepting a different value', () => {
-    const item = webCases.find(item => item.name === 'uni-app-x-vdom-tailwindcss-v4')!
+    const item = webCases.find(item => item.name === 'uni-app-x-tailwindcss-v4')!
     const spacing = item.hmrSteps[0]!.cssContains[0] as RegExp
     expect(spacing.test('margin-top: calc(var(--spacing) * 200);')).toBe(true)
     expect(spacing.test('margin-top: calc(0.25rem * 200);')).toBe(true)
@@ -22,7 +22,7 @@ describe('HBuilderX visual HMR source', () => {
 
   it('applies same-file and CSS theme mutations and restores every touched source', async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'visual-hmr-mutations-'))
-    const name = 'uni-app-x-vdom-tailwindcss-v4'
+    const name = 'uni-app-x-tailwindcss-v4'
     const item = webCases.find(item => item.name === name)!
     const file = path.resolve(root, item.sourceFile)
     const cssFile = path.resolve(root, 'main.css')
@@ -48,7 +48,7 @@ describe('HBuilderX visual HMR source', () => {
   })
 
   it('uses the rpx reference viewport and validates all declared runtime properties', async () => {
-    const config = createUniH5HmrVisualConfig('', 'uni-app-x-vdom-tailwindcss-v4')!
+    const config = createUniH5HmrVisualConfig('', 'uni-app-x-tailwindcss-v4')!
     expect(config.viewport?.width).toBe(375)
     const assertion = {
       selector: '.probe',
@@ -70,7 +70,7 @@ describe('HBuilderX visual HMR source', () => {
 
   it.each(['append', 'touch'] as const)('preserves a complete same-file %s mutation and rollback', async (kind) => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), 'visual-hmr-same-file-'))
-    const name = 'uni-app-x-vdom-tailwindcss-v4'
+    const name = 'uni-app-x-tailwindcss-v4'
     const item = webCases.find(item => item.name === name)!
     const step = item.hmrSteps[0]!
     const mutation = step.sourceMutation

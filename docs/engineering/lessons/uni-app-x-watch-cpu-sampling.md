@@ -3,7 +3,7 @@ status: partial
 issue: https://github.com/weapp-tailwindcss/weapp-tailwindcss/pull/1269
 baseline: 62d46fc5a001ad4d5e81b23c87457911ba5db920
 regressions:
-  - e2e/watch/hot-update/demo/uni-app-x-vdom-tailwindcss-v4.test.ts
+  - e2e/watch/hot-update/demo/uni-app-x-tailwindcss-v4.test.ts
   - e2e/demo-workflow-native-cancellation.test.ts
   - e2e/watch-command-lifecycle.test.ts
 ---
