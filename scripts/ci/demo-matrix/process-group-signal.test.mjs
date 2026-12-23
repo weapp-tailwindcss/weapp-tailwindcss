@@ -8,7 +8,7 @@ it.each(['', '42 Z\n43 S', '42 Z+', '42 Z\n0 ?\n43', '0 ?\n43 ?'])('仅空组或
   const kill = vi.fn(() => {
     throw Object.assign(new Error('kill EPERM'), { code: 'EPERM' })
   })
-  await signalOwnedProcessGroup(42, 'SIGTERM', kill, async () => table)
+  await signalOwnedProcessGroup(42, 'SIGTERM', kill, async () => table, 'darwin')
   expect(kill).toHaveBeenCalledExactlyOnceWith(-42, 'SIGTERM')
 })
 
@@ -17,7 +17,7 @@ it.each(['42 S', '42 Z\n42 R', '42 T', '0 ?\n42 S\n43 ?'])('组内仍有活进�
   expect(hasLiveGroupMembers(table, 42)).toBe(true)
   await expect(signalOwnedProcessGroup(42, 'SIGKILL', () => {
     throw error
-  }, async () => table)).rejects.toBe(error)
+  }, async () => table, 'darwin')).rejects.toBe(error)
 })
 
 it('进程表读取失败不能放行清理', async () => {
@@ -26,7 +26,7 @@ it('进程表读取失败不能放行清理', async () => {
     throw Object.assign(new Error('kill EPERM'), { code: 'EPERM' })
   }, async () => {
     throw error
-  })).rejects.toBe(error)
+  }, 'darwin')).rejects.toMatchObject({ cause: expect.objectContaining({ code: 'EPERM' }) })
 })
 
 it.each(['42', '42 ?', 'unknown Z'])('目标组状态或进程组编号无效时不能把进程视为已退出 (%s)', (table) => {

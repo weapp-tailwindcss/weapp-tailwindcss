@@ -1,6 +1,7 @@
 import process from 'node:process'
 import { setTimeout as delay } from 'node:timers/promises'
 import { execa } from 'execa'
+import { signalOwnedProcessGroup } from './process-group-signals.mjs'
 import { createWindowsOwnedProcess, stopWindowsOwnedProcess } from './windows-owned-process.mjs'
 
 const stopped = new WeakMap()
@@ -23,22 +24,16 @@ async function stopUnixGroup(pid) {
   let group = pid
   let killed = false
   let lastProbeError
-  const signal = (value) => {
+  const signal = async (value) => {
     if (group === undefined) {
       return false
     }
-    try {
-      process.kill(-group, value)
-      return true
-    }
-    catch (error) {
-      if (error.code !== 'ESRCH') {
-        throw error
-      }
+    const present = await signalOwnedProcessGroup(group, value)
+    if (!present) {
       // 首次确认消失后永久撤销组身份，不能再次使用可能已被复用的数字 PGID。
       group = undefined
-      return false
     }
+    return present
   }
   const finish = () => {
     if (failures.length > 0) {
@@ -47,7 +42,7 @@ async function stopUnixGroup(pid) {
   }
   let present = true
   try {
-    present = signal('SIGTERM')
+    present = await signal('SIGTERM')
   }
   catch (error) {
     failures.push(error)
@@ -57,7 +52,7 @@ async function stopUnixGroup(pid) {
   }
   while (true) {
     try {
-      present = signal(0)
+      present = await signal(0)
       lastProbeError = undefined
     }
     catch (error) {
@@ -70,7 +65,7 @@ async function stopUnixGroup(pid) {
     if (!killed && now >= killAt) {
       killed = true
       try {
-        present = signal('SIGKILL')
+        present = await signal('SIGKILL')
       }
       catch (error) {
         failures.push(error)

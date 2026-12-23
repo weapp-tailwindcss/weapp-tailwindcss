@@ -32,6 +32,7 @@ Tailwind CSS 版本在 Lynx 诊断快照所涉路径中保持不变。升级后�
 - 既有 HMR 性能锁定、旧版本兼容 fixture、框架 peer 和 UVM/HBuilderX 配套保留沿用此前审计，不因通用更新命令而解除。Mpx benchmark 观察到 `postcss-selector-parser` 7.2.1 的插件耗时相对 7.1.7 基线回归 9.3%，本轮恢复原有 7.1.7 override。TASM 与 Webpack 两个临时补丁均注明精确版本和移除条件。
 - Mpx 的 `webpack` 固定为 5.113.0。5.114.2 在 Windows Node 22/24 的 repeated watch 以及 benchmark 中稳定复现 `QueueStoppedError: Queue was stopped`，本地 macOS Node 24 使用 5.113.0 完成 production、initial、replace、add、restore 全流程。待上游 Mpx/webpack 修复并通过 Windows repeated watch 与 benchmark 后，再评估恢复升级。
 - Taro Vite 和 Taro Webpack 的 Babel 7.29.21 工具链在本轮 PR 基准中分别出现冷构建约 +11.22% 和 +5.48% 的回归。将 `@babel/core`、React preset 和 runtime catalog 恢复到 7.29.7/7.29.10，并同步 Taro Vite 与 issue-951 的直接 Babel 声明后，以 3 次 build、5 次 HMR 复测，Taro Vite 冷构建 +1.00%、HMR P95 +2.51%，插件 build -1.14%、HMR 插件 P95 0.00%；Taro Webpack 冷构建 +2.62%、HMR P95 -0.30%，插件 build -1.05%、HMR 插件 P95 -1.63%。两套性能门禁均通过。待上游 Babel 新正式版在这两套 Taro 基准中通过门禁后，再评估恢复升级。
+- CI 暴露 macOS 已退出进程组的 `EPERM` 清理竞态，原实现会把仅含僵尸成员的组误判为未回收。收尾现在只在 macOS `EPERM` 后检查目标组的进程状态，确认组为空或只含僵尸后才继续；活进程、无效快照和快照读取失败仍然失败。
 
 ## 验证
 
@@ -40,6 +41,7 @@ Tailwind CSS 版本在 Lynx 诊断快照所涉路径中保持不变。升级后�
 | 根与模板依赖安装 | 通过 | `pnpm install --frozen-lockfile`，7 个独立模板分别通过 frozen install。 |
 | Babel 基线候选性能对照 | 通过 | Taro Vite 与 Webpack 各执行 3 次 build、5 次真实 watch HMR，运行 `benchmark/version-compare/scripts/run-matrix.mjs` 并以 `ci-report.mjs` 性能门禁复核，均 0 违规。 |
 | Babel 基线候选 Taro 构建 | 通过 | `TARO_BUILD_STRICT=1 pnpm --filter @weapp-tailwindcss-demo/taro-vite-react-tailwindcss-v4 build` 与对应 `taro-webpack-react` 命令均成功。 |
+| macOS 进程组清理回归 | 通过 | 本机 macOS arm64 复现仅僵尸组 `EPERM`，确认活进程/异常快照仍拒绝放行；e2e 进程树 11 项与信号 helper 14 项通过，相关脚本 ESLint 通过。 |
 | 包构建 | 通过 | `pnpm build:pkgs`，36/36。 |
 | demo 静态构建矩阵 | 通过 | 76 个文件，1,259 项。 |
 | 模板构建 smoke | 通过 | 52 项。 |
