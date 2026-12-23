@@ -60,7 +60,18 @@ jobs:
         run: pnpm e2e:demo:matrix
       - name: Upload logs and output evidence
         if: always()
+        id: upload-evidence
+        continue-on-error: true
         uses: actions/upload-artifact@v7
+        with:
+          name: portable-demo-${{ matrix.os }}-node${{ matrix.node }}-${{ matrix.shard }}
+          path: e2e/.artifacts/demo-matrix/**
+          if-no-files-found: error
+          retention-days: 14
+          overwrite: true
+      - name: Retry upload logs and output evidence
+        if: steps.upload-evidence.outcome == 'failure'
+        uses: ./.github/actions/upload-artifact-with-retry
         with:
           name: portable-demo-${{ matrix.os }}-node${{ matrix.node }}-${{ matrix.shard }}
           path: e2e/.artifacts/demo-matrix/**

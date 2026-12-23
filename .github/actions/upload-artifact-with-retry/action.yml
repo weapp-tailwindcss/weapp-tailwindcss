@@ -1,0 +1,43 @@
+name: Upload artifact with retry
+description: 上传 artifact，遇到瞬时网络错误时重试一次
+inputs:
+  name:
+    description: Artifact 名称
+    required: true
+  path:
+    description: Artifact 路径
+    required: true
+  if-no-files-found:
+    description: 找不到文件时的处理方式
+    required: false
+    default: error
+  retention-days:
+    description: Artifact 保留天数
+    required: false
+    default: '14'
+  overwrite:
+    description: 是否覆盖同名 artifact
+    required: false
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Retry upload artifact
+      id: retry-upload
+      continue-on-error: true
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        if-no-files-found: ${{ inputs.if-no-files-found }}
+        retention-days: ${{ inputs.retention-days }}
+        overwrite: ${{ inputs.overwrite }}
+    - name: Final upload artifact retry
+      if: steps.retry-upload.outcome == 'failure'
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ inputs.name }}
+        path: ${{ inputs.path }}
+        if-no-files-found: ${{ inputs.if-no-files-found }}
+        retention-days: ${{ inputs.retention-days }}
+        overwrite: ${{ inputs.overwrite }}
