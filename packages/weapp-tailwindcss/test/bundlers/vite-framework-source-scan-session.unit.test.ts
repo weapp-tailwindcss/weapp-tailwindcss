@@ -25,6 +25,7 @@ function createSession(options: {
   const hmrCandidateState = {
     apply: vi.fn(change => change),
     createChange: vi.fn((_file, change) => change),
+    clear: vi.fn(),
   }
   return {
     session: createFrameworkSourceScanSession({
@@ -231,6 +232,66 @@ describe('vite framework source scan session', () => {
     expect(extractor).toHaveBeenCalledWith('text-second-next', 'vue')
     expect(changes.size).toBe(2)
     expect(sourceCandidateCollector.values()).toEqual(new Set(['text-latest', 'text-second-next']))
+  })
+
+  it('awaits one scheduled coalesced flush for the complete watch-change batch', async () => {
+    const { appRoot } = await createTempWorkspace()
+    const firstFile = path.join(appRoot, 'src/First.vue')
+    const secondFile = path.join(appRoot, 'src/Second.vue')
+    await mkdir(path.dirname(firstFile), { recursive: true })
+    await writeFile(firstFile, 'text-old')
+    await writeFile(secondFile, 'text-old')
+    const extractor = vi.fn(async (source: string) => [source])
+    const { session, sourceCandidateCollector } = createSession({ appRoot, extractor })
+    await session.sync()
+    extractor.mockClear()
+
+    session.queueChangedFile({ event: 'update', id: firstFile, source: 'text-latest' })
+    const firstFlush = session.scheduleChangedFilesFlush()
+    session.queueChangedFile({ event: 'update', id: secondFile, source: 'text-second-next' })
+    const secondFlush = session.scheduleChangedFilesFlush()
+
+    expect(secondFlush).toBe(firstFlush)
+    await firstFlush
+
+    expect(extractor).toHaveBeenCalledTimes(2)
+    expect(sourceCandidateCollector.values()).toEqual(new Set(['text-latest', 'text-second-next']))
+  })
+
+  it('waits for a scheduled source batch before disposing the session', async () => {
+    const { appRoot } = await createTempWorkspace()
+    const file = path.join(appRoot, 'src/Pending.vue')
+    await mkdir(path.dirname(file), { recursive: true })
+    await writeFile(file, 'text-old')
+    const entered = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const extractor = vi.fn(async (source: string) => {
+      if (source === 'text-pending') {
+        entered.resolve()
+        await release.promise
+      }
+      return [source]
+    })
+    const { session, sourceCandidateCollector } = createSession({ appRoot, extractor })
+    await session.sync()
+    session.queueChangedFile({ event: 'update', id: file, source: 'text-pending' })
+    const scheduled = session.scheduleChangedFilesFlush()
+    let closed = false
+    const closing = session.dispose().then(() => {
+      closed = true
+    })
+    try {
+      await entered.promise
+      await Promise.resolve()
+      expect(closed).toBe(false)
+      release.resolve()
+      await Promise.all([scheduled, closing])
+      expect(sourceCandidateCollector.values()).toEqual(new Set())
+    }
+    finally {
+      release.resolve()
+      await closing
+    }
   })
 
   it('waits for a change queued during an active flush before completing the HMR batch', async () => {

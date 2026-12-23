@@ -124,8 +124,9 @@ describe('新框架复用生产 Vite 组装器', () => {
         })
         expect(sessions[0]!.closes).toBe(0)
       }
+      const deletedBuildRound = observer.deletedBuildCount() + 1
       await unlink(path.join(root, 'view.html'))
-      await observer.waitFor(4, (assets) => {
+      await observer.waitForDeletedBuild(deletedBuildRound, (assets) => {
         const css = assertCapabilities(assets, sessions[0]!)
         expect(css).not.toContain('width: 43px')
       })

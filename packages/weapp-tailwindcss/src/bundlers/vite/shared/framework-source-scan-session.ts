@@ -14,6 +14,7 @@ import { createSourceCandidateEligibilityMatcher } from '../../../project-source
 import { createSourceCandidateScanSignature } from '../source-candidate-scan-signature'
 import { resolveViteSourceScanEntries } from '../source-scan'
 import { cleanUrl } from '../utils'
+import { createScheduledTask } from './create-scheduled-task'
 import { hasFrameworkHmrRuntimeSourceChange } from './framework-hmr-runtime-signature'
 import { createHotUpdateChangeRecorder } from './framework-source-change-recorder'
 import { collectSourceScanRoots } from './framework-source-scan-roots'
@@ -262,17 +263,12 @@ export function createFrameworkSourceScanSession(options: FrameworkSourceScanSes
   }
 
   const waitForPendingSyncs = async () => {
-    while (true) {
-      if (!pendingChangedFilesFlush && pendingChangedFiles.size === 0 && pendingSourceCandidateSyncs.size === 0) {
-        break
-      }
-      await pendingChangedFilesFlush
-      if (pendingChangedFiles.size > 0) {
-        await flushChangedFiles()
-      }
-      if (pendingSourceCandidateSyncs.size > 0) {
-        await Promise.all(pendingSourceCandidateSyncs)
-      }
+    let pendingFlush = pendingChangedFilesFlush
+    while (pendingFlush || pendingChangedFiles.size > 0 || pendingSourceCandidateSyncs.size > 0) {
+      await pendingFlush
+      await (pendingChangedFiles.size > 0 ? flushChangedFiles() : undefined)
+      await (pendingSourceCandidateSyncs.size > 0 ? Promise.all(pendingSourceCandidateSyncs) : undefined)
+      pendingFlush = pendingChangedFilesFlush
     }
   }
 
@@ -438,6 +434,16 @@ export function createFrameworkSourceScanSession(options: FrameworkSourceScanSes
     return pendingChangedFilesFlush
   }
 
+  const scheduleChangedFilesFlush = createScheduledTask(async () => {
+    while (true) {
+      await flushChangedFiles()
+      await Promise.resolve()
+      if (pendingChangedFiles.size === 0 && !pendingChangedFilesFlush) {
+        return
+      }
+    }
+  })
+
   const syncChangedFile = async (id: string, sourceOverride?: string): Promise<ViteSourceCandidateChange | undefined> => {
     return syncChangedFileNow(cleanUrl(id), sourceOverride)
   }
@@ -447,6 +453,7 @@ export function createFrameworkSourceScanSession(options: FrameworkSourceScanSes
     async dispose() {
       disposed = true
       sourceScanRevision++
+      await scheduleChangedFilesFlush().catch(() => {})
       await pendingChangedFilesFlush?.catch(() => {})
       await sourceScanEligibleFilesRefresh?.catch(() => {})
       await Promise.allSettled(pendingSourceCandidateSyncs)
@@ -483,6 +490,7 @@ export function createFrameworkSourceScanSession(options: FrameworkSourceScanSes
     matches: (file: string) => sourceScanMatcher?.(file) ?? true,
     queueChangedFile,
     flushChangedFiles,
+    scheduleChangedFilesFlush,
     shouldDiscoverAutoCssSources,
     sync,
     syncChangedFile,

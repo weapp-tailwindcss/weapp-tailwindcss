@@ -61,15 +61,28 @@ export async function waitForCapabilityTask<T>(task: Promise<T>, signal: AbortSi
 export function createCapabilityWatchObserver() {
   let current = new Map<string, string>()
   let completed = 0
+  let pendingDeleteEvents = 0
+  let generatedDeleteBuilds = 0
+  let completedDeleteBuilds = 0
+  let deleteBuildAwaitingEnd = false
   let failure: unknown
   const observeBundle = (bundle: OutputBundle) => {
     current = new Map(Object.values(bundle).flatMap(output =>
       output.type === 'asset' ? [[output.fileName, String(output.source)] as const] : [],
     ))
+    if (pendingDeleteEvents > generatedDeleteBuilds) {
+      generatedDeleteBuilds++
+      deleteBuildAwaitingEnd = true
+    }
   }
   const plugin: Plugin = {
     name: 'capability-fixture:observe-output',
     enforce: 'post',
+    watchChange(_id, change) {
+      if (change.event === 'delete') {
+        pendingDeleteEvents++
+      }
+    },
     generateBundle: { order: 'post', handler(_options, bundle) {
       observeBundle(bundle)
     } },
@@ -81,11 +94,27 @@ export function createCapabilityWatchObserver() {
       watcher.on('event', (event) => {
         if (event.code === 'END') {
           completed++
+          if (deleteBuildAwaitingEnd) {
+            completedDeleteBuilds++
+            deleteBuildAwaitingEnd = false
+          }
         }
         else if (event.code === 'ERROR') {
           failure = event.error
         }
       })
+    },
+    deletedBuildCount: () => completedDeleteBuilds,
+    waitForDeletedBuild(round: number, verify: (assets: Map<string, string>) => void) {
+      return vi.waitFor(() => {
+        if (failure) {
+          throw failure
+        }
+        if (completedDeleteBuilds < round) {
+          throw new Error(`等待删除来源后的 watch 构建第 ${round} 轮，已完成 ${completedDeleteBuilds} 轮`)
+        }
+        verify(current)
+      }, { timeout: 20_000, interval: 30 })
     },
     async waitFor(round: number, verify: (assets: Map<string, string>) => void) {
       await vi.waitFor(() => {
