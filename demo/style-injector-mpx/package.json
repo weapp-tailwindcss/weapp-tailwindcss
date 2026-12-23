@@ -44,6 +44,6 @@
     "process": "^0.11.10",
     "typescript": "catalog:typescript59",
     "weapp-style-injector": "workspace:*",
-    "webpack": "5.114.2"
+    "webpack": "5.113.0"
   }
 }

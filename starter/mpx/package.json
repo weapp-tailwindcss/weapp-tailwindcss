@@ -33,7 +33,7 @@
     "tailwindcss": "catalog:tailwindcss4",
     "typescript": "catalog:typescript59",
     "weapp-tailwindcss": "workspace:*",
-    "webpack": "^5.114.2"
+    "webpack": "5.113.0"
   },
   "browserslist": [
     "ios >= 8",

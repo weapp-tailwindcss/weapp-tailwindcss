@@ -59,7 +59,7 @@
     "typescript": "^6.0.3",
     "weapp-ide-cli": "^6.4.10",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
-    "webpack": "^5.114.2"
+    "webpack": "5.113.0"
   },
   "browserslist": [
     "ios >= 8",
