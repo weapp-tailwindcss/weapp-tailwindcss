@@ -17,6 +17,7 @@ import {
 type PackageJson = Record<string, unknown> & {
   dependencies?: Record<string, string>
   devDependencies?: Record<string, string>
+  engines?: Record<string, string>
   packageManager?: string
   pnpm?: Record<string, unknown>
 }
@@ -85,6 +86,21 @@ function readRootPnpmPackageManager(): string | null {
   return null
 }
 
+function readRootNodeEngineRange(): string | null {
+  const pkgPath = path.join(ROOT, 'package.json')
+  if (!existsSync(pkgPath)) {
+    return null
+  }
+  try {
+    const content = readFileSync(pkgPath, 'utf8')
+    const pkg = JSON.parse(content) as { engines?: { node?: string } }
+    return typeof pkg.engines?.node === 'string' ? pkg.engines.node : null
+  }
+  catch {
+    return null
+  }
+}
+
 function readWorkspacePackageVersion(relativeDir: string): string {
   const pkgPath = path.join(ROOT, relativeDir, 'package.json')
   const pkgRaw = readFileSync(pkgPath, 'utf8')
@@ -151,10 +167,8 @@ function readRootCatalogTarget(catalogName: string, packageName: string): { rang
 }
 
 async function resolveBaseTargets(): Promise<TargetPackage[]> {
-  const [weappIdeCliVersion, typescriptVersion] = await Promise.all([
-    fetchVersionForMajor('weapp-ide-cli', 5),
-    fetchVersionForMajor('typescript', 6),
-  ])
+  const typescriptVersion = await fetchVersionForMajor('typescript', 6)
+  const weappIdeCli = readRootCatalogTarget('weappIdeCli', 'weapp-ide-cli')
   const weappVite = readRootCatalogTarget('weappVite', 'weapp-vite')
   const sass = readRootCatalogTarget('sass195', 'sass')
   const sassEmbedded = readRootCatalogTarget('sass195', 'sass-embedded')
@@ -168,8 +182,8 @@ async function resolveBaseTargets(): Promise<TargetPackage[]> {
     },
     {
       name: 'weapp-ide-cli',
-      version: weappIdeCliVersion,
-      range: `^${weappIdeCliVersion}`,
+      version: weappIdeCli.version,
+      range: weappIdeCli.range,
     },
     {
       name: 'weapp-vite',
@@ -639,12 +653,22 @@ async function processTemplate(
     packageManagerChanged = true
   }
 
+  let nodeEngineChanged = false
+  const rootNodeEngineRange = readRootNodeEngineRange()
+  if (rootNodeEngineRange && hasPackageReference(pkg, 'weapp-ide-cli')) {
+    const engines = pkg.engines ?? {}
+    if (engines.node !== rootNodeEngineRange) {
+      pkg.engines = { ...engines, node: rootNodeEngineRange }
+      nodeEngineChanged = true
+    }
+  }
+
   const removalChanged = removePackageReferences(pkg, tailwindResolution.removePackages)
   const { changed: rangeChanged, touched: changedTargets } = updateDependencyRange(pkg, relevantTargets)
   const depsChanged = removalChanged || rangeChanged
   const pnpmChanged = removeLegacyPnpmOnlyBuiltDependencies(pkg)
 
-  if (depsChanged || pnpmChanged || packageManagerChanged) {
+  if (depsChanged || pnpmChanged || packageManagerChanged || nodeEngineChanged) {
     writeFileSync(pkgPath, `${JSON.stringify(pkg, null, indent)}\n`)
   }
 
@@ -677,7 +701,7 @@ async function processTemplate(
     changedTargets.forEach(target => summary.add(`${target.name}@${target.range}`))
   }
 
-  return depsChanged || pnpmChanged || lockUpdated || legacyLockRemoved || packageManagerChanged || workspaceConfigChanged
+  return depsChanged || pnpmChanged || lockUpdated || legacyLockRemoved || packageManagerChanged || nodeEngineChanged || workspaceConfigChanged
 }
 
 async function main(): Promise<void> {

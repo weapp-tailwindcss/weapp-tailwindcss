@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@babel/core": "catalog:babelCore7285",
-    "@babel/preset-typescript": "^7.29.7",
+    "@babel/preset-typescript": "^7.29.17",
     "@iconify-json/mdi": "catalog:iconifyJson",
     "@iconify-json/svg-spinners": "catalog:iconifyJson",
     "@iconify/tailwind4": "^1.2.3",
@@ -38,7 +38,7 @@
     "vue-loader": "^17.4.2",
     "vue-tsc": "catalog:vueTsc318",
     "weapp-tailwindcss": "workspace:*",
-    "webpack": "5.113.0",
+    "webpack": "5.114.2",
     "webpack-cli": "catalog:webpackTools",
     "webpack-dev-server": "catalog:webpackTools"
   },

@@ -1,6 +1,6 @@
 import type { IStyleHandlerOptions } from '@/types'
 import { escape } from '@weapp-tailwindcss/escape'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import postcss from 'postcss'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createStyleHandler } from '@/handler'

@@ -69,13 +69,13 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.20",
+    "@babel/core": "^7.29.21",
     "@babel/preset-react": "^7.29.17",
     "@tarojs/cli": "4.3.3",
     "@tarojs/vite-runner": "4.3.3",
     "@types/react": "^18.3.31",
-    "@typescript-eslint/eslint-plugin": "8.75.0",
-    "@typescript-eslint/parser": "8.75.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "@vitejs/plugin-react": "^4.7.0",
     "babel-preset-taro": "4.3.3",
     "eslint": "8.57.1",
@@ -90,9 +90,12 @@
     "terser": "^5.51.4",
     "typescript": "^6.0.3",
     "vite": "^4.5.14",
-    "weapp-ide-cli": "^5.4.12",
+    "weapp-ide-cli": "^6.4.10",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
     "css-tree": "^3.2.1"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  }
 }

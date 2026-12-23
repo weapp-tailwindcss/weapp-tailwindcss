@@ -1,6 +1,6 @@
 import type { FeatureSignal } from '@/content-probe'
 import type { IStyleHandlerOptions } from '@/types'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import postcss from 'postcss'
 import { describe, expect, it } from 'vitest'
 import { FULL_SIGNAL, probeFeatures } from '@/content-probe'

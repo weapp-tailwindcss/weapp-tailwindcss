@@ -28,10 +28,25 @@ function readLockfilePnpm(lockfile, source) {
   return { specifier, version }
 }
 
+function readCatalogRange(workspace, catalogName, packageName) {
+  const escapedCatalogName = catalogName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const catalogMatch = new RegExp(`^  ${escapedCatalogName}:\\r?\\n((?:    .*\\r?\\n?)*)`, 'm').exec(workspace)
+  const packageMatch = catalogMatch?.[1]
+    ? new RegExp(`^    ${packageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s*(\\S+)\\s*$`, 'm').exec(catalogMatch[1])
+    : null
+  if (!packageMatch?.[1]) {
+    throw new Error(`根 pnpm-workspace.yaml 缺少 ${catalogName}.${packageName} catalog`)
+  }
+  return packageMatch[1]
+}
+
 async function main() {
   const repositoryManifest = JSON.parse(await readFile(path.join(repositoryRoot, 'package.json'), 'utf8'))
   const expectedPackageManager = repositoryManifest.packageManager
   const expectedVersion = readPnpmVersion(expectedPackageManager, '根 package.json')
+  const expectedNodeEngine = repositoryManifest.engines?.node
+  const workspace = await readFile(path.join(repositoryRoot, 'pnpm-workspace.yaml'), 'utf8')
+  const expectedWeappIdeCliRange = readCatalogRange(workspace, 'weappIdeCli', 'weapp-ide-cli')
   const entries = await readdir(templatesRoot, { withFileTypes: true })
   const errors = []
 
@@ -52,6 +67,17 @@ async function main() {
 
     if (packageManifest.packageManager !== expectedPackageManager) {
       errors.push(`${entry.name}/package.json packageManager=${String(packageManifest.packageManager)}，应为 ${expectedPackageManager}`)
+    }
+
+    const weappIdeCliRange = packageManifest.dependencies?.['weapp-ide-cli']
+      ?? packageManifest.devDependencies?.['weapp-ide-cli']
+    if (weappIdeCliRange) {
+      if (weappIdeCliRange !== expectedWeappIdeCliRange) {
+        errors.push(`${entry.name}/package.json weapp-ide-cli=${weappIdeCliRange}，应与根 catalog ${expectedWeappIdeCliRange} 一致`)
+      }
+      if (packageManifest.engines?.node !== expectedNodeEngine) {
+        errors.push(`${entry.name}/package.json engines.node=${String(packageManifest.engines?.node)}，应与根 package.json ${String(expectedNodeEngine)} 一致`)
+      }
     }
 
     try {

@@ -14,10 +14,11 @@ const mappingRequire = createRequire(createRequire(import.meta.url).resolve('@am
 const { originalPositionFor, TraceMap } = mappingRequire('@jridgewell/trace-mapping')
 
 it('uses the same fixed native engine for Vite and its framework', () => {
-  expect(frameworkRequire('weapp-vite/package.json').version).toBe('7.14.0')
-  expect(frameworkRequire('rolldown/package.json').version).toBe('1.3.4')
-  expect(viteRequire('rolldown/package.json').version).toBe('1.3.4')
+  expect(frameworkRequire('weapp-vite/package.json').version).toBe('7.15.0')
+  expect(frameworkRequire('rolldown/package.json').version).toBe('1.5.1')
+  expect(viteRequire('rolldown/package.json').version).toBe('1.5.1')
   expect(frameworkRequire.resolve('rolldown/experimental')).toBe(viteRequire.resolve('rolldown/experimental'))
+  expect(frameworkRequire('vite/package.json').version).toBe('8.4.5')
 })
 
 it('composes host conversion sourcemaps back to the original module', async () => {

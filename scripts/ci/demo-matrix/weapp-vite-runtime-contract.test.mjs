@@ -16,13 +16,20 @@ const { assertRolldownRuntimeContract: assertContract, resolveRuntimeHelpers } =
   'assertRolldownRuntimeContract',
 ], { path$1: path, readFileSync })
 const runtime = source => ({ filePath: 'fixture-runtime.js', source })
-const classes = 'class DevRuntime {}\nclass Module {}'
+const classes = `class DevRuntime {
+  async ensureRunnable() {}
+  setOutputGeneration() {}
+  beginPayload() {}
+}
+class Module {}`
 const helper = 'const __exportAll = () => {}'
 
 it('uses the upstream lifecycle and host dynamic import fixes', () => {
   const workspace = parse(readFileSync(path.join(repo, 'pnpm-workspace.yaml'), 'utf8'))
   const frameworkPackage = frameworkRequire('weapp-vite/package.json')
-  expect(frameworkPackage.version).toBe('7.14.0')
+  expect(frameworkPackage.version).toBe('7.15.0')
+  expect(frameworkPackage.dependencies?.rolldown).toBe('1.5.1')
+  expect(frameworkPackage.dependencies?.vite).toBe('8.4.5')
   expect(frameworkPackage.dependencies?.['@babel/plugin-transform-dynamic-import']).toBe('^8.1.5')
   for (const version of ['7.3.0', '7.4.0']) {
     expect(workspace.patchedDependencies?.[`weapp-vite@${version}`]).toBeUndefined()
@@ -31,10 +38,10 @@ it('uses the upstream lifecycle and host dynamic import fixes', () => {
   expect(workspace.patchedDependencies?.['weapp-vite@7.7.0']).toBeUndefined()
   expect(workspace.packageExtensions?.['weapp-vite@7.8.0']?.dependencies?.['@devframes/agentic']).toBe('1.3.0')
   expect(workspace.patchedDependencies?.['weapp-vite@7.8.0']).toBeUndefined()
-  expect(workspace.packageExtensions?.['weapp-vite@7.14.0']?.dependencies?.['@devframes/agentic']).toBe('1.4.0')
-  expect(workspace.overrides?.['weapp-vite@7.14.0>rolldown']).toBe('1.3.4')
-  expect(workspace.overrides?.['vite@8.4.2>rolldown']).toBe('1.3.4')
-  expect(workspace.patchedDependencies?.['weapp-vite@7.14.0']).toBeUndefined()
+  expect(workspace.packageExtensions?.['weapp-vite@7.15.0']?.dependencies?.['@devframes/agentic']).toBe('1.5.0')
+  expect(workspace.overrides?.['weapp-vite@7.14.0>rolldown']).toBeUndefined()
+  expect(workspace.overrides?.['vite@8.4.2>rolldown']).toBeUndefined()
+  expect(workspace.patchedDependencies?.['weapp-vite@7.15.0']).toBeUndefined()
   const devframe = frameworkRequire('devframe/package.json')
   const devframeRequire = createRequire(frameworkRequire.resolve('devframe/package.json'))
   const agentic = devframeRequire('@devframes/agentic/package.json')
