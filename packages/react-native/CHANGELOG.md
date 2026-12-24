@@ -1,5 +1,15 @@
 # @weapp-tailwindcss/react-native
 
+## 0.3.17
+
+### Patch Changes
+
+- 更新发布包的生产依赖至当前兼容正式版，保持与工具链的兼容性。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/postcss@4.1.3
+  - weapp-tailwindcss@5.8.3
+
 ## 0.3.16
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # benchmark-performance
 
+## 0.0.18
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/postcss@4.1.3
+  - weapp-tailwindcss@5.8.3
+
 ## 0.0.17
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @weapp-tailwindcss/ui
 
+## 0.0.25
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/variants@0.3.2
+
 ## 0.0.24
 
 ### Patch Changes

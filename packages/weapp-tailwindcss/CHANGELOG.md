@@ -1,5 +1,24 @@
 # weapp-tailwindcss
 
+## 5.8.3
+
+### Patch Changes
+
+- 更新发布包的生产依赖至当前兼容正式版，保持与工具链的兼容性。
+
+- 等待 Vite watch 来源变更批次完成，避免来源删除后生成的 CSS 仍包含已删除候选。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.3
+  - @weapp-tailwindcss/native-darwin-x64@5.8.3
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.3
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.3
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.3
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.3
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.3
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.3
+  - @weapp-tailwindcss/postcss@4.1.3
+
 ## 5.8.2
 
 ### Patch Changes
