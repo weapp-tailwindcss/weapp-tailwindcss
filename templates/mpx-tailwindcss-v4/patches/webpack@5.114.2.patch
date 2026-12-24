@@ -1,3 +1,4 @@
+diff --git a/hot/only-dev-server.js b/hot/only-dev-server.js
 --- a/hot/only-dev-server.js
 +++ b/hot/only-dev-server.js
 @@ -12,7 +12,36 @@
