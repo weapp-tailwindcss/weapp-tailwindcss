@@ -1589,7 +1589,7 @@ wx-root-portal-content {
 }
 .nut-pagination .disabled {
   background-color: var(--nut-pagination-disable-background-color, #f7f8fa);
-  color: var(--nut-pagination-disable-color, hsla(0, 0%, 45%, 0.31));
+  color: var(--nut-pagination-disable-color, rgba(116, 116, 116, 0.31));
 }
 .nut-indicator--block {
   display: block;
@@ -7388,7 +7388,7 @@ wx-root-portal-content {
   width: 0;
 }
 .nut-comment-bottom__cpx-item-popover::before {
-  border-color: transparent transparent hsla(0, 0%, 45%, 0.1);
+  border-color: transparent transparent rgba(114, 113, 113, 0.1);
   border-style: solid;
   border-width: 10rpx 0rpx 10rpx 14rpx;
   content: '';

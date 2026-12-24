@@ -3084,7 +3084,7 @@ wx-button {
 }
 .nut-pagination .disabled {
   background-color: var(--nut-pagination-disable-background-color, #f7f8fa);
-  color: var(--nut-pagination-disable-color, hsla(0, 0%, 45%, 0.31));
+  color: var(--nut-pagination-disable-color, rgba(116, 116, 116, 0.31));
   cursor: not-allowed;
 }
 .nut-indicator--block {
@@ -10229,7 +10229,7 @@ taro-textarea-core {
   width: 0;
 }
 .nut-comment-bottom__cpx-item-popover::before {
-  border-color: transparent transparent hsla(0, 0%, 45%, 0.1);
+  border-color: transparent transparent rgba(114, 113, 113, 0.1);
   border-style: solid;
   border-width: 0.25rem 0 0.25rem 0.35rem;
   content: '';
