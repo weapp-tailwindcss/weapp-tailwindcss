@@ -25,7 +25,7 @@ GitHub 原生 “Approve workflows to run” 用于 fork PR，不能通过 YAML 
 
 所有昂贵子工作流依赖审批成功。批准后再次核对当前 PR head 与 main；新 head 产生新的审批，旧 run 被版本 PR 的并发规则取消。最终 `PR Gate` 和 `SEO Quality Gate` 都复查 freshness，任何必需检查失败、取消或跳过不能满足汇总。普通源码 PR 不产生版本专用的精确必需门禁名称，也不进入此审批队列。
 
-完整验收显式向共享工作流传 `full_verification: true`。共享范围仍审计真实 diff，但为审批后的执行计划启用全部范围；避免 PR 事件按纯版本变更跳过 native、CSS、watch、移动端、demo 和 benchmark。所有完整验收 checkout 绑定作者 head，scope、CSS 嵌套与 native ref 逐层保持一致。完整子工作流与自动轻量检查使用不同并发组，防止互相取消；普通源码 PR、普通手动检查及 main push 的原行为保留。
+完整验收显式向共享工作流传 `full_verification: true`，平台矩阵另由 `platform_profile` 控制。版本 PR 使用 `platform_profile: pr`，Linux 保留完整检查，Windows 运行代表性目标，macOS 只保留 uni-app 微信小程序 watch smoke 和两个 Darwin native 产物。普通源码 PR 不启动 native artifact、RN iOS 或 Lynx iOS。完整的 macOS 跨平台矩阵继续由 nightly、release 和 `platform_profile: full` 的手动验收承担。版本 PR 的纯元数据校验不启动 Benchmark，性能、构建和 watch 相关源码 PR 仍由 Benchmark 路径门禁或手动入口验证。所有完整验收 checkout 绑定作者 head，scope、CSS 嵌套与 native ref 逐层保持一致。完整子工作流与自动轻量检查使用不同并发组，防止互相取消；普通源码 PR、普通手动检查及 main push 的原行为保留。
 
 main 的合法 intent 仍自动 prepare。合并版本 PR 后，由原 `release.yml` 的合并事件调度 main 上的同一工作流，再以 `workflow_dispatch` 身份对准确 merge SHA 自动 publish；版本准备、Node 24、provenance 与 npm trusted publishing/OIDC 保留。事件身份修复与已合并版本恢复见 [OIDC 发布恢复](release-oidc-recovery.md)。
 

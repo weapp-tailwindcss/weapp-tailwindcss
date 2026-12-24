@@ -14,12 +14,22 @@ const files = [
 ]
 
 describe('utility 进程回归的真实平台门禁', () => {
-  it('在原四平台矩阵和时限内强制验证完整进程集合，再执行原四阶段构建', () => {
-    expect(job.strategy.matrix.include).toEqual([
-      { os: 'windows-latest', node: 22 },
-      { os: 'windows-latest', node: 24 },
-      { os: 'ubuntu-latest', node: 24 },
-      { os: 'macos-15-intel', node: 24 },
+  it('通过 profile 保留完整验证和 PR 代表性矩阵，并强制验证完整进程集合', () => {
+    const matrix = String(job.strategy.matrix.include)
+    const profiles = [...matrix.matchAll(/\[\{.*?\}\]/g)].map(match => JSON.parse(match[0]))
+    expect(matrix).toContain('inputs.platform_profile')
+    expect(profiles).toEqual([
+      [
+        { os: 'windows-latest', node: 22 },
+        { os: 'windows-latest', node: 24 },
+        { os: 'ubuntu-latest', node: 24 },
+        { os: 'macos-15-intel', node: 24 },
+      ],
+      [
+        { os: 'windows-latest', node: 22 },
+        { os: 'windows-latest', node: 24 },
+        { os: 'ubuntu-latest', node: 24 },
+      ],
     ])
     expect(job['timeout-minutes']).toBe(25)
     const step = job.steps.find((item: { name?: string }) => item.name === name)

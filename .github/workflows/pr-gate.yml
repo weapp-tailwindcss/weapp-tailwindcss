@@ -4,6 +4,13 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+    inputs:
+      platform_profile:
+        description: 选择 PR 或完整跨平台矩阵
+        type: choice
+        required: true
+        default: full
+        options: [full, pr]
   workflow_call:
     inputs:
       full_verification:
@@ -11,6 +18,11 @@ on:
         type: boolean
         required: false
         default: false
+      platform_profile:
+        description: PR 使用精简跨平台矩阵，完整验收使用 full
+        type: string
+        required: false
+        default: pr
 
 concurrency:
   group: pr-gate-${{ inputs.full_verification && format('full-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
@@ -185,23 +197,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            runner_label: linux
-            case_name: uni-app-vite-tailwindcss-v4
-            web_only: '1'
-          - os: macos-15-intel
-            runner_label: macos
-            case_name: uni-app-vite-tailwindcss-v4
-            web_only: '1'
-          - os: macos-15-intel
-            runner_label: macos
-            case_name: uni-app-vite-tailwindcss-v4:mp-weixin
-            web_only: '0'
-          - os: windows-latest
-            runner_label: windows
-            case_name: uni-app-vite-tailwindcss-v4
-            web_only: '1'
+        include: ${{ fromJSON(inputs.platform_profile == 'full' && '[{"os":"ubuntu-latest","runner_label":"linux","case_name":"uni-app-vite-tailwindcss-v4","web_only":"1"},{"os":"macos-15-intel","runner_label":"macos","case_name":"uni-app-vite-tailwindcss-v4","web_only":"1"},{"os":"macos-15-intel","runner_label":"macos","case_name":"uni-app-vite-tailwindcss-v4:mp-weixin","web_only":"0"},{"os":"windows-latest","runner_label":"windows","case_name":"uni-app-vite-tailwindcss-v4","web_only":"1"}]' || '[{"os":"ubuntu-latest","runner_label":"linux","case_name":"uni-app-vite-tailwindcss-v4","web_only":"1"},{"os":"macos-15-intel","runner_label":"macos","case_name":"uni-app-vite-tailwindcss-v4:mp-weixin","web_only":"0"},{"os":"windows-latest","runner_label":"windows","case_name":"uni-app-vite-tailwindcss-v4","web_only":"1"}]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -240,13 +236,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            runner_label: linux
-          - os: macos-15-intel
-            runner_label: macos
-          - os: windows-latest
-            runner_label: windows
+        include: ${{ fromJSON(inputs.platform_profile == 'full' && '[{"os":"ubuntu-latest","runner_label":"linux"},{"os":"macos-15-intel","runner_label":"macos"},{"os":"windows-latest","runner_label":"windows"}]' || '[{"os":"ubuntu-latest","runner_label":"linux"},{"os":"windows-latest","runner_label":"windows"}]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -271,15 +261,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            node: 22
-          - os: windows-latest
-            node: 24
-          - os: ubuntu-latest
-            node: 24
-          - os: macos-15-intel
-            node: 24
+        include: ${{ fromJSON(inputs.platform_profile == 'full' && '[{"os":"windows-latest","node":22},{"os":"windows-latest","node":24},{"os":"ubuntu-latest","node":24},{"os":"macos-15-intel","node":24}]' || '[{"os":"windows-latest","node":22},{"os":"windows-latest","node":24},{"os":"ubuntu-latest","node":24}]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -336,6 +318,8 @@ jobs:
     needs: scope
     if: needs.scope.outputs.core == 'true'
     uses: ./.github/workflows/demo-matrix.yml
+    with:
+      platform_profile: ${{ inputs.platform_profile || 'pr' }}
 
   css-compat:
     name: CSS compatibility
@@ -344,6 +328,7 @@ jobs:
     uses: ./.github/workflows/css-compat.yml
     with:
       full_verification: ${{ inputs.full_verification || false }}
+      platform_profile: ${{ inputs.platform_profile || 'pr' }}
 
   tailwind-capabilities:
     name: Tailwind CSS capabilities
@@ -360,6 +345,7 @@ jobs:
     uses: ./.github/workflows/env.yml
     with:
       full_verification: ${{ inputs.full_verification || false }}
+      platform_profile: ${{ inputs.platform_profile || 'pr' }}
 
   pr-gate:
     name: ${{ inputs.full_verification && 'Version PR checks' || github.event_name == 'pull_request' && needs.scope.outputs.metadata_only == 'true' && 'Await manual version verification' || 'PR Gate' }}

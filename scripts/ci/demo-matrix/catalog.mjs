@@ -135,13 +135,28 @@ export function checkCatalog() {
   }
 }
 
-export function matrix() {
+export function matrix(profile = 'full') {
+  assert.ok(['full', 'pr'].includes(profile), `Unknown demo matrix profile: ${profile}`)
   checkCatalog()
   const include = []
   for (const demo of demos) {
     for (const node of [24, 22]) {
       for (const os of ['windows-latest', 'macos-15-intel', 'ubuntu-latest']) {
-        const selected = cases.filter(item => item.name === demo.name && (node === 24 || (demo.node22 && item.target === demo.targets[0])))
+        const selected = cases.filter((item) => {
+          if (item.name !== demo.name) {
+            return false
+          }
+          if (profile === 'pr' && os === 'macos-15-intel') {
+            return false
+          }
+          if (node === 22) {
+            return demo.node22 && item.target === demo.targets[0]
+          }
+          if (profile === 'pr' && os === 'windows-latest') {
+            return item.target === demo.targets[0]
+          }
+          return true
+        })
         for (let offset = 0; offset < selected.length; offset += 4) {
           include.push({ os, node, shard: `${demo.name.replaceAll('/', '-')}-${offset / 4}`, cases: selected.slice(offset, offset + 4).map(item => item.id) })
         }

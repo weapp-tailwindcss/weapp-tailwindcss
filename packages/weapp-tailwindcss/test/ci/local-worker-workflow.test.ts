@@ -24,12 +24,22 @@ const files = [
 
 describe('本地命令生命周期的真实跨平台 CI 门禁', () => {
   it('复用已安装依赖与本平台构建，Windows Node 22/24 和两个 POSIX 平台均执行完整定向集合', () => {
-    expect(job.strategy.matrix.include).toEqual(expect.arrayContaining([
-      { os: 'windows-latest', node: 22 },
-      { os: 'windows-latest', node: 24 },
-      { os: 'ubuntu-latest', node: 24 },
-      { os: 'macos-15-intel', node: 24 },
-    ]))
+    const matrix = String(job.strategy.matrix.include)
+    const profiles = [...matrix.matchAll(/\[\{.*?\}\]/g)].map(match => JSON.parse(match[0]))
+    expect(matrix).toContain('inputs.platform_profile')
+    expect(profiles).toEqual([
+      [
+        { os: 'windows-latest', node: 22 },
+        { os: 'windows-latest', node: 24 },
+        { os: 'ubuntu-latest', node: 24 },
+        { os: 'macos-15-intel', node: 24 },
+      ],
+      [
+        { os: 'windows-latest', node: 22 },
+        { os: 'windows-latest', node: 24 },
+        { os: 'ubuntu-latest', node: 24 },
+      ],
+    ])
     expect(job.strategy['fail-fast']).toBe(false)
     expect(steps.filter(step => step.uses === './.github/actions/setup-pnpm')).toHaveLength(1)
     expect(steps.filter(step => step.run?.includes('run build'))).toHaveLength(1)

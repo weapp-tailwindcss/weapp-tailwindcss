@@ -110,15 +110,39 @@ function matrixCaseNames(rows: Array<Record<string, unknown>>) {
   return rows.map(row => row.case_name)
 }
 
+function matrixProfiles(value: string) {
+  return [...value.matchAll(/\[\{.*?\}\]/g)].map(match => JSON.parse(match[0]) as Array<Record<string, unknown>>)
+}
+
 describe('ci workflows', () => {
-  it('PR 的 macOS 门禁使用 Intel runner，原生构建仍覆盖双架构', () => {
+  it('PR 的 macOS 门禁只保留 smoke，原生构建仍覆盖双架构', () => {
     const { workflow } = readWorkflow('pr-gate.yml')
-    for (const name of ['platform-watch', 'platform-dev', 'windows-utilities']) {
-      const rows = workflow.jobs[name].strategy.matrix.include
-      const macosRows = rows.filter((row: Record<string, unknown>) => String(row.os).startsWith('macos-'))
-      expect(macosRows.length).toBeGreaterThan(0)
-      expect(macosRows.every((row: Record<string, unknown>) => row.os === 'macos-15-intel')).toBe(true)
-    }
+    const watchProfiles = matrixProfiles(String(workflow.jobs['platform-watch'].strategy.matrix.include))
+    const devProfiles = matrixProfiles(String(workflow.jobs['platform-dev'].strategy.matrix.include))
+    const utilityProfiles = matrixProfiles(String(workflow.jobs['windows-utilities'].strategy.matrix.include))
+    expect(watchProfiles).toEqual([
+      [
+        { os: 'ubuntu-latest', runner_label: 'linux', case_name: 'uni-app-vite-tailwindcss-v4', web_only: '1' },
+        { os: 'macos-15-intel', runner_label: 'macos', case_name: 'uni-app-vite-tailwindcss-v4', web_only: '1' },
+        { os: 'macos-15-intel', runner_label: 'macos', case_name: 'uni-app-vite-tailwindcss-v4:mp-weixin', web_only: '0' },
+        { os: 'windows-latest', runner_label: 'windows', case_name: 'uni-app-vite-tailwindcss-v4', web_only: '1' },
+      ],
+      [
+        { os: 'ubuntu-latest', runner_label: 'linux', case_name: 'uni-app-vite-tailwindcss-v4', web_only: '1' },
+        { os: 'macos-15-intel', runner_label: 'macos', case_name: 'uni-app-vite-tailwindcss-v4:mp-weixin', web_only: '0' },
+        { os: 'windows-latest', runner_label: 'windows', case_name: 'uni-app-vite-tailwindcss-v4', web_only: '1' },
+      ],
+    ])
+    expect(devProfiles).toEqual([
+      [{ os: 'ubuntu-latest', runner_label: 'linux' }, { os: 'macos-15-intel', runner_label: 'macos' }, { os: 'windows-latest', runner_label: 'windows' }],
+      [{ os: 'ubuntu-latest', runner_label: 'linux' }, { os: 'windows-latest', runner_label: 'windows' }],
+    ])
+    expect(utilityProfiles[0]).toHaveLength(4)
+    expect(utilityProfiles[1]).toEqual([
+      { os: 'windows-latest', node: 22 },
+      { os: 'windows-latest', node: 24 },
+      { os: 'ubuntu-latest', node: 24 },
+    ])
     const native = readWorkflow('native.yml').workflow.jobs.native
     expect(native.strategy.matrix.include).toEqual(expect.arrayContaining([
       { runner: 'macos-15', target: 'aarch64-apple-darwin', suffix: 'darwin-arm64' },
@@ -130,8 +154,7 @@ describe('ci workflows', () => {
   it('defines a stable PR gate with cross-platform smoke coverage', () => {
     const { workflow, source } = readWorkflow('pr-gate.yml')
     const platformJob = workflow.jobs['platform-watch']
-    const rows: Array<Record<string, unknown>> = platformJob.strategy.matrix.include
-    const runners = rows.map(row => row.runner_label)
+    const matrix = String(platformJob.strategy.matrix.include)
 
     expect(workflow.on.pull_request.types).toEqual([
       'opened',
@@ -139,18 +162,17 @@ describe('ci workflows', () => {
       'reopened',
       'ready_for_review',
     ])
-    expect(runners).toEqual(expect.arrayContaining(['linux', 'macos', 'windows']))
-    expect(rows).toEqual(expect.arrayContaining([
-      expect.objectContaining({ runner_label: 'macos', case_name: 'uni-app-vite-tailwindcss-v4:mp-weixin', web_only: '0' }),
-    ]))
+    expect(matrix).toContain('linux')
+    expect(matrix).toContain('macos')
+    expect(matrix).toContain('windows')
+    expect(matrix).toContain('uni-app-vite-tailwindcss-v4:mp-weixin')
+    expect(matrix).toContain('web_only":"0"')
     expect(platformJob.strategy['fail-fast']).toBe(false)
     const platformDevJob = workflow.jobs['platform-dev']
     expect(platformDevJob.strategy['fail-fast']).toBe(false)
-    expect(platformDevJob.strategy.matrix.include).toEqual(expect.arrayContaining([
-      expect.objectContaining({ runner_label: 'linux' }),
-      expect.objectContaining({ runner_label: 'macos' }),
-      expect.objectContaining({ runner_label: 'windows' }),
-    ]))
+    expect(platformDevJob.strategy.matrix.include).toContain('runner_label":"linux"')
+    expect(platformDevJob.strategy.matrix.include).toContain('runner_label":"macos"')
+    expect(platformDevJob.strategy.matrix.include).toContain('runner_label":"windows"')
     expect(platformDevJob.steps.some((step: Record<string, unknown>) => String(step.run ?? '').includes('e2e:dev:smoke'))).toBe(true)
     expect(workflow.jobs['pr-gate'].needs).toEqual(['scope', 'quality', 'vite-integration', 'core-smoke', 'platform-watch', 'platform-dev', 'windows-utilities', 'portable-demos', 'css-compat', 'tailwind-capabilities', 'env'])
     expect(source).toContain('test "$result" = success')
@@ -234,7 +256,8 @@ describe('ci workflows', () => {
   it('keeps heavyweight legacy CI jobs out of automatic pull requests while allowing approved full verification', () => {
     const { workflow } = readWorkflow('ci.yml')
     for (const jobName of ['quality-static', 'unit-tests', 'e2e-static', 'e2e-focused', 'e2e-multiplatform', 'e2e-watch', 'compatibility']) {
-      expect(workflow.jobs[jobName].if, `${jobName} should require approval for the full PR path`).toBe('(inputs.full_verification || github.event_name != \'pull_request\') && needs.scope.outputs.core == \'true\'')
+      expect(workflow.jobs[jobName].if, `${jobName} should require approval for the full PR path`).toContain('inputs.full_verification')
+      expect(workflow.jobs[jobName].if, `${jobName} should retain the core scope gate`).toContain("needs.scope.outputs.core == 'true'")
     }
   })
 
@@ -595,7 +618,10 @@ describe('ci workflows', () => {
       'macos-latest:22:macos-node22-core',
     ]))
     expect(matrixIds(pullRequestRows)).toEqual([
+      'ubuntu-latest:22.18.0:node22-min-core',
+      'ubuntu-latest:24:node24-core',
       'windows-latest:22:windows-node22-core',
+      'windows-latest:24:windows-node24-core',
     ])
 
     const steps = workflow.jobs.compatibility.steps

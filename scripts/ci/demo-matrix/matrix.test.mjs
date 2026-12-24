@@ -54,6 +54,17 @@ describe('portable demo matrix', () => {
     expect(jobs.length).toBeLessThanOrEqual(256)
   })
 
+  it('uses the reduced PR profile without dropping Linux coverage', () => {
+    const jobs = matrix('pr').include
+    expect(jobs.filter(job => job.os === 'macos-15-intel')).toEqual([])
+    expect(jobs.filter(job => job.os === 'ubuntu-latest').flatMap(job => job.cases).sort()).toEqual(cases.map(item => item.id).sort())
+    expect(jobs.filter(job => job.os === 'windows-latest' && job.node === 24).flatMap(job => job.cases).sort()).toEqual(demos.flatMap(item => item.targets.length ? [`${item.name}:${item.targets[0]}`] : []).sort())
+    expect(jobs.filter(job => job.os === 'windows-latest' && job.node === 22).flatMap(job => job.cases).sort()).toEqual(demos.filter(item => item.node22).map(item => `${item.name}:${item.targets[0]}`).sort())
+    expect(jobs.length).toBe(90)
+    expect(jobs.filter(job => job.os === 'ubuntu-latest')).toHaveLength(53)
+    expect(jobs.filter(job => job.os === 'windows-latest')).toHaveLength(37)
+  })
+
   it('inserts live render probes into every registered source', async () => {
     for (const item of demos.filter(item => item.source)) {
       const original = await readFile(path.join(repo, 'demo', item.name, item.source), 'utf8')

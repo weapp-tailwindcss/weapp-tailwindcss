@@ -2,7 +2,20 @@ name: Portable Demo Matrix
 
 on:
   workflow_call:
+    inputs:
+      platform_profile:
+        description: PR 使用精简跨平台矩阵，完整验收使用 full
+        type: string
+        required: false
+        default: pr
   workflow_dispatch:
+    inputs:
+      platform_profile:
+        description: 选择 portable demo 跨平台矩阵
+        type: choice
+        required: true
+        default: full
+        options: [full, pr]
 
 permissions:
   contents: read
@@ -25,9 +38,11 @@ jobs:
         uses: ./.github/actions/setup-chromium
       - run: pnpm test:demo:matrix
       - id: catalog
+        env:
+          DEMO_MATRIX_PROFILE: ${{ inputs.platform_profile || (github.event_name == 'workflow_dispatch' && 'full' || 'pr') }}
         shell: bash
         run: |
-          matrix=$(node scripts/ci/demo-matrix/run.mjs --matrix)
+          matrix=$(node scripts/ci/demo-matrix/run.mjs --matrix --profile "$DEMO_MATRIX_PROFILE")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   demos:
@@ -100,8 +115,9 @@ jobs:
           CATALOG_RESULT: ${{ needs.catalog.result }}
           DEMOS_RESULT: ${{ needs.demos.result }}
           DEMO_MATRIX_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          DEMO_MATRIX_PROFILE: ${{ inputs.platform_profile || (github.event_name == 'workflow_dispatch' && 'full' || 'pr') }}
         shell: bash
         run: |
           test "$CATALOG_RESULT" = success
           test "$DEMOS_RESULT" = success
-          node scripts/ci/demo-matrix/gate.mjs e2e/.artifacts/portable-reports
+          node scripts/ci/demo-matrix/gate.mjs e2e/.artifacts/portable-reports --profile "$DEMO_MATRIX_PROFILE"

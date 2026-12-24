@@ -67,9 +67,12 @@ describe('版本 PR 的审批后完整校验入口', () => {
   it('手动 CI 继承完整静态、多端和 watch 校验，移动端与 benchmark 保持范围门禁及并发', () => {
     const ci = workflow('ci.yml')
     expect(ci.jobs.scope.if).toBe('(inputs.full_verification || github.event_name != \'pull_request\')')
-    for (const job of ['quality-static', 'unit-tests', 'e2e-static', 'e2e-focused', 'e2e-multiplatform', 'e2e-watch', 'compatibility']) {
+    for (const job of ['quality-static', 'unit-tests', 'e2e-static', 'e2e-focused', 'e2e-multiplatform', 'compatibility']) {
       expect(ci.jobs[job].if).toBe('(inputs.full_verification || github.event_name != \'pull_request\') && needs.scope.outputs.core == \'true\'')
     }
+    expect(ci.jobs['e2e-watch'].if).toContain('(inputs.full_verification || github.event_name != \'pull_request\')')
+    expect(ci.jobs['e2e-watch'].if).toContain("inputs.platform_profile == 'full'")
+    expect(ci.jobs['e2e-watch'].if).toContain("needs.scope.outputs.core == 'true'")
 
     for (const name of ['benchmark.yml', 'react-native-compatibility.yml', 'lynx-native.yml']) {
       const check = workflow(name)

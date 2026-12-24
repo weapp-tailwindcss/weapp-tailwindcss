@@ -82,6 +82,7 @@ jobs:
     uses: ./.github/workflows/pr-gate.yml
     with:
       full_verification: true
+      platform_profile: pr
     secrets: inherit
 
   release-checks:
@@ -120,31 +121,35 @@ jobs:
     uses: ./.github/workflows/ci.yml
     with:
       full_verification: true
+      platform_profile: pr
     secrets: inherit
 
-  benchmark-checks:
+  benchmark-deferred:
     needs: approve
-    uses: ./.github/workflows/benchmark.yml
-    with:
-      full_verification: true
-    secrets: inherit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Record deferred benchmark verification
+        run: echo '纯版本元数据 PR 不运行 Benchmark。源码 PR 的性能、构建和 watch 变更由路径门禁或手动 Benchmark 验收。'
 
   rn-checks:
     needs: approve
     uses: ./.github/workflows/react-native-compatibility.yml
     with:
       full_verification: true
+      platform_profile: pr
 
   lynx-checks:
     needs: approve
     uses: ./.github/workflows/lynx-native.yml
     with:
       full_verification: true
+      platform_profile: pr
 
   pr-gate:
     name: ${{ github.event.pull_request.head.ref == 'release/pnpm-version' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main' && 'PR Gate' || 'Version PR not applicable' }}
     if: always() && !cancelled() && github.event.pull_request.head.ref == 'release/pnpm-version' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main'
-    needs: [validate, approve, pr-checks, release-checks, seo-checks, readme-checks, architecture-checks, agent-checks, ci-checks, benchmark-checks, rn-checks, lynx-checks]
+    needs: [validate, approve, pr-checks, release-checks, seo-checks, readme-checks, architecture-checks, agent-checks, ci-checks, benchmark-deferred, rn-checks, lynx-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

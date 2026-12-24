@@ -1,6 +1,6 @@
 # Demo 三系统验收
 
-清单以 [catalog.mjs](./catalog.mjs) 为准，包含全部 28 个 demo、107 个可移植 CLI 目标组合。每个组合在 Windows、macOS、Linux 的 Node 24 上执行；Node 22 覆盖 Taro Vite/Webpack React/Vue、uni、Mpx、Gulp、weapp-vite、Rsbuild React、Nuxt 的关键入口，共 159 个 job。清单测试会核对 demo manifest，新增 demo 或构建脚本未登记时失败。
+清单以 [catalog.mjs](./catalog.mjs) 为准，包含全部 28 个 demo、107 个可移植 CLI 目标组合。完整 profile 在 Windows、macOS、Linux 的 Node 24 上执行，Node 22 覆盖 Taro Vite/Webpack React/Vue、uni、Mpx、Gulp、weapp-vite、Rsbuild React、Nuxt 的关键入口，共 159 个 job。PR profile 在 Linux 保留完整目标，在 Windows 只保留每个 demo 的第一个 target 及标记的 Node 22 入口，共 90 个 job，并将 macOS watch smoke 交由 PR Gate 单独执行。清单测试会核对 demo manifest，新增 demo 或构建脚本未登记时失败。
 
 ## 验收边界
 
@@ -81,7 +81,7 @@ Mpx CLI 2.3.0 的首轮就绪 Promise 不能接收后续致命错误；原版会
 
 ## PR Gate
 
-[demo-matrix.yml](../../../.github/workflows/demo-matrix.yml) 在各操作系统使用根 `package.json#packageManager` 声明的 pnpm 版本冻结安装锁文件并构建当前包。所有目标必须执行成功；最终 gate 对照清单检查每个 OS/Node/目标和全部阶段、提交 SHA、pnpm 版本，不接受缺失、重复、过期或跳过的报告。PR Gate 对启用的矩阵要求 success。CI 证据只对报告中的具体提交有效，本机通过不能替代 Windows/Linux 验收。
+[demo-matrix.yml](../../../.github/workflows/demo-matrix.yml) 在各操作系统使用根 `package.json#packageManager` 声明的 pnpm 版本冻结安装锁文件并构建当前包。`full` profile 覆盖完整三系统矩阵，`pr` profile 保留 Linux 全量和 Windows 代表性目标。所有启用目标必须执行成功；最终 gate 对照同一 profile 的清单检查每个 OS/Node/目标和全部阶段、提交 SHA、pnpm 版本，不接受缺失、重复、过期或跳过的报告。macOS 的 PR watch smoke 固定为 `uni-app-vite-tailwindcss-v4:mp-weixin`，Darwin 原生产物由版本 PR 的 native workflow 单独保留。PR Gate 对启用的矩阵要求 success。CI 证据只对报告中的具体提交有效，本机通过不能替代 Windows/Linux 验收。
 
 同一 run 的局部重跑复用 OS、Node 和 shard 的 artifact 名称；上传启用 `overwrite: true`，在保存本轮报告前替换该分片的旧产物。否则 GitHub 可保留两份同名 artifact，按名称下载可能取到上一轮失败报告，让已经成功的分片无法通过汇总。需要保留首次失败时，应在重跑前按 artifact ID 归档日志与产物。门禁仍要求所有分片成功及完整证据，不过滤失败报告；根因和回归见[局部重跑产物复盘](../../../docs/engineering/lessons/portable-artifact-rerun.md)。
 

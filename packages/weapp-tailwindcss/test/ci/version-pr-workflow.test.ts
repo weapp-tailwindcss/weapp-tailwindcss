@@ -8,7 +8,7 @@ import YAML from 'yaml'
 
 const root = path.resolve(import.meta.dirname, '../../../..')
 const workflow = YAML.parse(fs.readFileSync(path.join(root, '.github', 'workflows', 'version-pr-ci.yml'), 'utf8'))
-const children = ['pr-checks', 'release-checks', 'seo-checks', 'readme-checks', 'architecture-checks', 'agent-checks', 'ci-checks', 'benchmark-checks', 'rn-checks', 'lynx-checks']
+const children = ['pr-checks', 'release-checks', 'seo-checks', 'readme-checks', 'architecture-checks', 'agent-checks', 'ci-checks', 'benchmark-deferred', 'rn-checks', 'lynx-checks']
 const expression = (value: string) => `\${{ ${value} }}`
 const identity = "github.event.pull_request.head.ref == 'release/pnpm-version' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main'"
 
@@ -32,10 +32,13 @@ describe('版本 PR 内的审批验收入口', () => {
   })
 
   it('所有昂贵检查依赖审批并强制 full_verification', () => {
-    for (const name of children) {
+    for (const name of children.filter(name => name !== 'benchmark-deferred')) {
       expect(workflow.jobs[name].needs).toBe('approve')
-      expect(workflow.jobs[name].with).toEqual({ full_verification: true })
+      expect(workflow.jobs[name].with).toEqual({ full_verification: true, ...(name === 'pr-checks' || name === 'ci-checks' || name === 'rn-checks' || name === 'lynx-checks' ? { platform_profile: 'pr' } : {}) })
     }
+    expect(workflow.jobs['benchmark-deferred'].needs).toBe('approve')
+    expect(workflow.jobs['benchmark-deferred'].uses).toBeUndefined()
+    expect(workflow.jobs['benchmark-deferred'].steps[0].run).toContain('不运行 Benchmark')
     expect(workflow.jobs['pr-gate'].needs).toEqual(['validate', 'approve', ...children])
     expect(workflow.jobs['pr-gate'].if).toBe(`always() && !cancelled() && ${identity}`)
     expect(workflow.jobs['pr-gate'].steps.at(-1).run).toBe('node scripts/ci/version-pr-route.mjs --check-current')

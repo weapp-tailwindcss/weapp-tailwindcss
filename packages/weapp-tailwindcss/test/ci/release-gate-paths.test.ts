@@ -45,7 +45,7 @@ describe('nightly 发布输入的独立 PR 门禁', () => {
     expect(workflow.jobs.scope.uses).toBe('./.github/workflows/ci-scope.yml')
     expect(workflow.jobs['native-artifacts']).toMatchObject({
       needs: 'scope',
-      if: 'needs.scope.outputs.core == \'true\'',
+      if: 'needs.scope.outputs.core == \'true\' && (inputs.full_verification || github.event_name == \'workflow_dispatch\')',
       uses: './.github/workflows/native.yml',
     })
     expect(workflow.jobs['release-gate'].needs).toContain('native-artifacts')

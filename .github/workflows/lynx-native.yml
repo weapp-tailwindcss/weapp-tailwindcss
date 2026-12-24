@@ -18,6 +18,13 @@ on:
       - pnpm-lock.yaml
       - .github/workflows/lynx-native.yml
   workflow_dispatch:
+    inputs:
+      platform_profile:
+        description: 选择 PR 或完整跨平台矩阵
+        type: choice
+        required: true
+        default: full
+        options: [full, pr]
   workflow_call:
     inputs:
       full_verification:
@@ -25,6 +32,11 @@ on:
         type: boolean
         required: false
         default: false
+      platform_profile:
+        description: PR 使用精简跨平台矩阵，完整验收使用 full
+        type: string
+        required: false
+        default: pr
 
 concurrency:
   group: lynx-native-${{ inputs.full_verification && format('full-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
@@ -106,7 +118,7 @@ jobs:
 
   ios:
     needs: scope
-    if: needs.scope.outputs.core == 'true'
+    if: needs.scope.outputs.core == 'true' && (inputs.platform_profile == 'full' || (inputs.platform_profile == '' && github.event_name != 'pull_request'))
     name: Lynx iOS 4.0.1 (iPhone 16 Pro / 18.5)
     runs-on: macos-15
     timeout-minutes: 45

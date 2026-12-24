@@ -11,17 +11,24 @@ function readWorkflow(name: string) {
 }
 
 describe('独立环境识别包 CI 契约', () => {
-  it('在六个 OS/Node 组合校验新包与主包兼容消费', () => {
+  it('通过 profile 控制 OS/Node 组合并校验新包与主包兼容消费', () => {
     const workflow = readWorkflow('env.yml')
     const job = workflow.jobs.portability
     expect(workflow.on).toHaveProperty('workflow_call')
     expect(workflow.env.CI).toBe('1')
     expect(job.strategy['fail-fast']).toBe(false)
     expect(job.strategy['max-parallel']).toBe(2)
-    expect(job.strategy.matrix).toEqual({
-      os: ['ubuntu-latest', 'macos-15-intel', 'windows-latest'],
-      node: [22, 24],
-    })
+    expect(job.strategy.matrix.include).toContain('inputs.platform_profile')
+    expect(job.strategy.matrix.include).toContain('macos-15-intel')
+    expect(job.strategy.matrix.include).toContain('windows-latest')
+    const profiles = [...String(job.strategy.matrix.include).matchAll(/\[\{.*?\}\]/g)].map(match => JSON.parse(match[0]))
+    expect(profiles[0]).toHaveLength(6)
+    expect(profiles[1]).toEqual([
+      { os: 'ubuntu-latest', node: 22 },
+      { os: 'windows-latest', node: 22 },
+      { os: 'ubuntu-latest', node: 24 },
+      { os: 'windows-latest', node: 24 },
+    ])
     expect(job['runs-on']).toBe('${{ matrix.os }}')
     expect(job['timeout-minutes']).toBe(30)
     expect(job.steps.find((step: { uses?: string }) => step.uses === './.github/actions/setup-pnpm').with['node-version']).toBe('${{ matrix.node }}')

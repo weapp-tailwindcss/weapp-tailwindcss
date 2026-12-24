@@ -9,6 +9,13 @@ on:
       - '**/*.md'
       - '.changeset/**'
   workflow_dispatch:
+    inputs:
+      platform_profile:
+        description: 选择 PR 或完整跨平台矩阵
+        type: choice
+        required: true
+        default: full
+        options: [full, pr]
   workflow_call:
     inputs:
       full_verification:
@@ -16,6 +23,11 @@ on:
         type: boolean
         required: false
         default: false
+      platform_profile:
+        description: PR 使用精简跨平台矩阵，完整验收使用 full
+        type: string
+        required: false
+        default: pr
 
 concurrency:
   group: ci-${{ inputs.full_verification && format('full-{0}', github.run_id) || github.event.pull_request.number || github.ref }}
@@ -453,7 +465,7 @@ jobs:
   e2e-watch:
     needs: scope
     name: E2E Watch Gate (${{ matrix.runner_label }}, ${{ matrix.watch_case }}, ${{ matrix.round_profile }})
-    if: (inputs.full_verification || github.event_name != 'pull_request') && needs.scope.outputs.core == 'true'
+    if: (inputs.full_verification || github.event_name != 'pull_request') && (inputs.platform_profile == 'full' || (inputs.platform_profile == '' && github.event_name != 'pull_request')) && needs.scope.outputs.core == 'true'
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ matrix.timeout_minutes }}
     strategy:
@@ -625,7 +637,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON((inputs.full_verification || github.event_name == 'workflow_dispatch') && '[{"os":"ubuntu-latest","node-version":"22.18.0","pnpm-version":"12.21.0","scenario":"node22-min-core"},{"os":"ubuntu-latest","node-version":24,"pnpm-version":"12.21.0","scenario":"node24-core"},{"os":"windows-latest","node-version":22,"pnpm-version":"12.21.0","scenario":"windows-node22-core"},{"os":"windows-latest","node-version":24,"pnpm-version":"12.21.0","scenario":"windows-node24-core"},{"os":"macos-latest","node-version":22,"pnpm-version":"12.21.0","scenario":"macos-node22-core"}]' || '[{"os":"windows-latest","node-version":22,"pnpm-version":"12.21.0","scenario":"windows-node22-core"}]') }}
+        include: ${{ fromJSON((inputs.platform_profile == 'full' || (inputs.platform_profile == '' && github.event_name != 'pull_request')) && '[{"os":"ubuntu-latest","node-version":"22.18.0","pnpm-version":"12.21.0","scenario":"node22-min-core"},{"os":"ubuntu-latest","node-version":24,"pnpm-version":"12.21.0","scenario":"node24-core"},{"os":"windows-latest","node-version":22,"pnpm-version":"12.21.0","scenario":"windows-node22-core"},{"os":"windows-latest","node-version":24,"pnpm-version":"12.21.0","scenario":"windows-node24-core"},{"os":"macos-latest","node-version":22,"pnpm-version":"12.21.0","scenario":"macos-node22-core"}]' || '[{"os":"ubuntu-latest","node-version":"22.18.0","pnpm-version":"12.21.0","scenario":"node22-min-core"},{"os":"ubuntu-latest","node-version":24,"pnpm-version":"12.21.0","scenario":"node24-core"},{"os":"windows-latest","node-version":22,"pnpm-version":"12.21.0","scenario":"windows-node22-core"},{"os":"windows-latest","node-version":24,"pnpm-version":"12.21.0","scenario":"windows-node24-core"}]') }}
     runs-on: ${{ matrix.os }}
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}

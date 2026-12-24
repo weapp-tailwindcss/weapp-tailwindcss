@@ -20,7 +20,9 @@ import { inspectTaroProduction } from './taro-production.mjs'
 const args = process.argv.slice(2)
 checkCatalog()
 if (args.includes('--matrix')) {
-  console.log(JSON.stringify(matrix()))
+  const profileIndex = args.indexOf('--profile')
+  const profile = profileIndex === -1 ? 'full' : args[profileIndex + 1]
+  console.log(JSON.stringify(matrix(profile)))
   process.exit(0)
 }
 const selectedIds = process.env.DEMO_MATRIX_CASES ? JSON.parse(process.env.DEMO_MATRIX_CASES) : args.filter(arg => !arg.startsWith('--'))

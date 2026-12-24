@@ -8,16 +8,17 @@ import { parse } from 'yaml'
 const root = resolve(import.meta.dirname, '../../../..')
 const workflow = (name: string) => parse(readFileSync(join(root, '.github', 'workflows', name), 'utf8'))
 const children = ['pr-gate.yml', 'release-gate.yml', 'website-seo-quality.yml', 'package-readme-quality.yml', 'architecture.yml', 'agents.yml', 'ci.yml', 'benchmark.yml', 'react-native-compatibility.yml', 'lynx-native.yml', 'css-compat.yml', 'env.yml']
+const scopeChildren = children.filter(name => name !== 'benchmark.yml')
 
 describe('审批后的版本 PR 完整验收链路', () => {
-  it.each([...children, 'ci-scope.yml'])('%s 默认保持自动路径，完整执行必须由调用方显式传入', (name) => {
+  it.each([...scopeChildren, 'ci-scope.yml'])('%s 默认保持自动路径，完整执行必须由调用方显式传入', (name) => {
     const check = workflow(name)
     expect(check.on.workflow_call.inputs.full_verification).toMatchObject({ type: 'boolean', default: false, required: false })
     expect(check.on.workflow_dispatch?.inputs?.full_verification).toBeUndefined()
     expect(check.permissions).toEqual({ contents: 'read' })
   })
 
-  it.each(children)('%s 将完整执行范围传给每个共享 scope，不丢失嵌套调用', (name) => {
+  it.each(scopeChildren)('%s 将完整执行范围传给每个共享 scope，不丢失嵌套调用', (name) => {
     const check = workflow(name)
     for (const job of Object.values(check.jobs) as any[]) {
       if (job.uses === './.github/workflows/ci-scope.yml') {
@@ -73,7 +74,8 @@ describe('审批后的版本 PR 完整验收链路', () => {
 
   it('native 只接收经父级范围允许的准确构建 ref', () => {
     const native = workflow('release-gate.yml').jobs['native-artifacts']
-    expect(native.if).toBe('needs.scope.outputs.core == \'true\'')
+    expect(native.if).toContain('needs.scope.outputs.core == \'true\'')
+    expect(native.if).toContain('inputs.full_verification')
     expect(native.with.ref).toBe('${{ inputs.full_verification && github.event.pull_request.head.sha || github.sha }}')
   })
 
@@ -95,7 +97,7 @@ describe('审批后的版本 PR 完整验收链路', () => {
     for (const name of ['scope', 'quality-static', 'unit-tests', 'quality', 'e2e-static', 'e2e-focused', 'e2e-multiplatform', 'e2e-watch', 'compatibility']) {
       expect(jobs[name].if).toContain('inputs.full_verification')
     }
-    expect(jobs.compatibility.strategy.matrix.include).toContain('inputs.full_verification || github.event_name == \'workflow_dispatch\'')
+    expect(jobs.compatibility.strategy.matrix.include).toContain('inputs.platform_profile')
     expect(jobs.compatibility.strategy.matrix.include).toContain('macos-node22-core')
     expect(jobs.compatibility.strategy.matrix.include).toContain('node22-min-core')
   })
@@ -103,12 +105,12 @@ describe('审批后的版本 PR 完整验收链路', () => {
   it.each(['scope', 'quality-static', 'unit-tests', 'e2e-static', 'e2e-focused', 'e2e-multiplatform', 'e2e-watch', 'compatibility'])('CI %s 的普通 PR 不自动运行，审批后实际条件允许执行', (name) => {
     const condition = workflow('ci.yml').jobs[name].if
     const context = {
-      inputs: { full_verification: false },
+      inputs: { full_verification: false, platform_profile: '' },
       github: { event_name: 'pull_request' },
       needs: { scope: { outputs: { core: 'true' } } },
     }
     expect(runInNewContext(condition, context)).toBe(false)
-    expect(runInNewContext(condition, { ...context, inputs: { full_verification: true } })).toBe(true)
+    expect(runInNewContext(condition, { ...context, inputs: { full_verification: true, platform_profile: 'full' } })).toBe(true)
     expect(runInNewContext(condition, { ...context, github: { event_name: 'push' } })).toBe(true)
   })
 
