@@ -57,7 +57,7 @@ describe('portable demo matrix', () => {
   it('uses the reduced PR profile without dropping Linux coverage', () => {
     const jobs = matrix('pr').include
     expect(jobs.filter(job => job.os === 'macos-15-intel')).toEqual([])
-    expect(jobs.filter(job => job.os === 'ubuntu-latest').flatMap(job => job.cases).sort()).toEqual(cases.map(item => item.id).sort())
+    expect(jobs.filter(job => job.os === 'ubuntu-latest' && job.node === 24).flatMap(job => job.cases).sort()).toEqual(cases.map(item => item.id).sort())
     expect(jobs.filter(job => job.os === 'windows-latest' && job.node === 24).flatMap(job => job.cases).sort()).toEqual(demos.flatMap(item => item.targets.length ? [`${item.name}:${item.targets[0]}`] : []).sort())
     expect(jobs.filter(job => job.os === 'windows-latest' && job.node === 22).flatMap(job => job.cases).sort()).toEqual(demos.filter(item => item.node22).map(item => `${item.name}:${item.targets[0]}`).sort())
     expect(jobs.length).toBe(90)
