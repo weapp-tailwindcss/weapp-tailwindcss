@@ -80,6 +80,10 @@
   intents:
     - dependency-update-97455311-6e8d-4398-874c-99303ff98565
     - steady-cats-refresh
+"@weapp-tailwindcss/css-compat@0.1.7":
+  dir: packages/css-compat
+  intents:
+    - tall-turtles-play
 "@weapp-tailwindcss/cva@0.1.12":
   dir: packages-runtime/cva
   intents:
@@ -513,6 +517,10 @@
   dir: packages/postcss-calc
   intents:
     - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+"@weapp-tailwindcss/postcss-calc@1.0.18":
+  dir: packages/postcss-calc
+  intents:
+    - tall-turtles-play
 "@weapp-tailwindcss/postcss-calc@1.0.5":
   dir: packages/postcss-calc
   intents:
@@ -693,6 +701,10 @@
   intents:
     - dependency-update-97455311-6e8d-4398-874c-99303ff98565
     - h5-linked-css-dedupe
+"@weapp-tailwindcss/postcss@4.1.3":
+  dir: packages/postcss
+  intents:
+    - tall-turtles-play
 "@weapp-tailwindcss/react-native@0.2.19":
   dir: packages/react-native
   intents:
@@ -728,6 +740,10 @@
   dir: packages/react-native
   intents:
     - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+"@weapp-tailwindcss/react-native@0.3.17":
+  dir: packages/react-native
+  intents:
+    - tall-turtles-play
 "@weapp-tailwindcss/react-native@0.3.4":
   dir: packages/react-native
   intents:
@@ -811,6 +827,10 @@
   dir: packages-runtime/typography
   intents:
     - steady-cats-refresh
+"@weapp-tailwindcss/typography@1.0.13":
+  dir: packages-runtime/typography
+  intents:
+    - tall-turtles-play
 "@weapp-tailwindcss/typography@1.0.4":
   dir: packages-runtime/typography
   intents:
@@ -902,6 +922,10 @@
   dir: packages-runtime/variants
   intents:
     - dependency-update-24101870-b517-455f-9234-409f27e25a2b
+"@weapp-tailwindcss/variants@0.3.2":
+  dir: packages-runtime/variants
+  intents:
+    - bright-cats-cache
 "@weapp-tailwindcss/website@1.0.65":
   dir: website
   intents:
@@ -977,6 +1001,10 @@ tailwindcss-injector@1.0.38:
   dir: packages/tailwindcss-injector
   intents:
     - steady-cats-refresh
+tailwindcss-injector@1.0.40:
+  dir: packages/tailwindcss-injector
+  intents:
+    - tall-turtles-play
 theme-transition@2.1.0:
   dir: packages-runtime/theme-transition
   intents:
@@ -1299,6 +1327,11 @@ weapp-tailwindcss@5.8.2:
   dir: packages/weapp-tailwindcss
   intents:
     - rspack-native-js-chunks
+weapp-tailwindcss@5.8.3:
+  dir: packages/weapp-tailwindcss
+  intents:
+    - tall-turtles-play
+    - vite-watch-source-drain
 weapp-tw@0.0.3:
   dir: packages/weapp-tw
   intents:
@@ -1323,6 +1356,10 @@ wetw@0.1.12:
   dir: packages/wetw
   intents:
     - dependency-update-97455311-6e8d-4398-874c-99303ff98565
+wetw@0.1.13:
+  dir: packages/wetw
+  intents:
+    - tall-turtles-play
 wetw@0.1.6:
   dir: packages/wetw
   intents:

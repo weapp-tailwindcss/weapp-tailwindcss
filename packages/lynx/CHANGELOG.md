@@ -1,5 +1,12 @@
 # @weapp-tailwindcss/lynx
 
+## 0.5.12
+
+### Patch Changes
+
+- Updated dependencies:
+  - weapp-tailwindcss@5.8.3
+
 ## 0.5.11
 
 ### Patch Changes

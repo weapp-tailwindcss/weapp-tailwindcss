@@ -1,5 +1,23 @@
 # @weapp-tailwindcss/postcss
 
+## 4.1.3
+
+### Patch Changes
+
+- 更新发布包的生产依赖至当前兼容正式版，保持与工具链的兼容性。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/css-compat@0.1.7
+  - @weapp-tailwindcss/native-darwin-arm64@5.8.3
+  - @weapp-tailwindcss/native-darwin-x64@5.8.3
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.8.3
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.8.3
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.8.3
+  - @weapp-tailwindcss/native-linux-x64-musl@5.8.3
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.8.3
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.8.3
+  - @weapp-tailwindcss/postcss-calc@1.0.18
+
 ## 4.1.2
 
 ### Patch Changes

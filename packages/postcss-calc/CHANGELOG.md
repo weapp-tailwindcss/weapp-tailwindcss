@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.18
+
+### Patch Changes
+
+- 更新发布包的生产依赖至当前兼容正式版，保持与工具链的兼容性。
+
 ## 1.0.17
 
 ### Patch Changes

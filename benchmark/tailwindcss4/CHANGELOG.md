@@ -1,5 +1,12 @@
 # benchmark-tailwindcss4
 
+## 0.0.13
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/variants@0.3.2
+
 ## 0.0.12
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # website
 
+## 1.0.83
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/variants@0.3.2
+  - weapp-tailwindcss@5.8.3
+
 ## 1.0.82
 
 ### Patch Changes
