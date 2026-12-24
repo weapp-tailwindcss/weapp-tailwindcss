@@ -6,7 +6,7 @@ catalogs:
   tailwindcss4:
     tailwindcss: ^4.3.5
   weappTailwindcss:
-    weapp-tailwindcss: ^5.8.0
+    weapp-tailwindcss: ^5.8.2
 allowBuilds:
   '@parcel/watcher': false
   '@swc/core': false
@@ -25,16 +25,16 @@ minimumReleaseAgeExclude:
   - '@weapp-core/*'
   - '@wevu/*'
   - repoctl
-  - '@weapp-tailwindcss/postcss@4.1.0'
-  - weapp-tailwindcss@5.8.0
+  - '@weapp-tailwindcss/postcss@4.1.2'
+  - weapp-tailwindcss@5.8.2
 patchedDependencies:
   "@tarojs/plugin-framework-react@4.3.3": patches/@tarojs__plugin-framework-react@4.3.3.patch
   "@tarojs/plugin-platform-harmony-hybrid@4.3.3": patches/@tarojs__plugin-platform-harmony-hybrid@4.3.3.patch
   "@tarojs/vite-runner@4.3.3": patches/@tarojs__vite-runner@4.3.3.patch
   rollup@3.30.0: patches/rollup@3.30.0.patch
 overrides:
-  eslint-config-taro@4.3.3>@typescript-eslint/parser: 8.75.0
-  eslint-config-taro@4.3.3>@typescript-eslint/eslint-plugin: 8.75.0
+  eslint-config-taro@4.3.3>@typescript-eslint/parser: 8.77.0
+  eslint-config-taro@4.3.3>@typescript-eslint/eslint-plugin: 8.77.0
 packageExtensions:
   "@tarojs/plugin-platform-harmony-hybrid@4.3.3":
     dependencies:

@@ -58,7 +58,8 @@ exports[`正式 Rspeedy hook 的业务诊断 > strict=false：实际发出的 bu
       "status": "encoder-rejected",
     },
   ],
-  "css": "hr { border-top-width: 1px; height: 0; }
+  "css": "html, :host { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"; font-feature-settings: {{--default-font-feature-settings}}; font-variation-settings: {{--default-font-variation-settings}}; line-height: 1.5; }
+hr { border-top-width: 1px; height: 0; }
 h1, h2, h3, h4, h5, h6 { }
 a { }
 b, strong { }
@@ -150,7 +151,8 @@ exports[`正式 Rspeedy hook 的业务诊断 > strict=true：实际发出的 bun
       "status": "encoder-rejected",
     },
   ],
-  "css": "hr { border-top-width: 1px; height: 0; }
+  "css": "html, :host { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"; font-feature-settings: {{--default-font-feature-settings}}; font-variation-settings: {{--default-font-variation-settings}}; line-height: 1.5; }
+hr { border-top-width: 1px; height: 0; }
 h1, h2, h3, h4, h5, h6 { }
 a { }
 b, strong { }

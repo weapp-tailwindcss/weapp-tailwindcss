@@ -23,9 +23,9 @@
   },
   "devDependencies": {
     "@babel/core": "catalog:babelCore7285",
-    "@babel/plugin-transform-runtime": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
-    "@babel/runtime-corejs3": "^7.29.10",
+    "@babel/plugin-transform-runtime": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/runtime-corejs3": "^7.29.20",
     "@iconify-json/mdi": "catalog:iconifyJson",
     "@iconify-json/svg-spinners": "catalog:iconifyJson",
     "@iconify/tailwind4": "^1.2.3",

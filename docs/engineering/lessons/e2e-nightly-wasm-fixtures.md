@@ -21,9 +21,9 @@ regressions:
 
 ## 根因与纠正
 
-`@lynx-js/tasm@0.0.49` 在 Darwin/Linux x64 选择 NAPI，Windows 选择 WASM。原始 WASM `_encode` 已返回 `css_diagnostics`，但 JavaScript `encode_wasm` 构造公开返回对象时漏掉该字段。静态证据依赖 encoder 的诊断报告，字段丢失会把送入 encoder 的 CSS AST 误当成已被 bundle 保留。通过精确版本 pnpm patch 透传字段，生产 CSS 与快照语义不变；回归在每种宿主系统都显式运行 WASM，分别核对属性和选择器诊断，避免只有 Windows 才覆盖该边界。
+原始问题在 `@lynx-js/tasm@0.0.49` 暴露：Darwin/Linux x64 选择 NAPI，Windows 选择 WASM。WASM `_encode` 已返回 `css_diagnostics`，但 JavaScript `encode_wasm` 构造公开返回对象时漏掉该字段。静态证据依赖 encoder 的诊断报告，字段丢失会把送入 encoder 的 CSS AST 误当成已被 bundle 保留。依赖升级至 `0.0.58` 后复查到相同遗漏，因此将精确版本 pnpm patch 迁移至 `patches/@lynx-js__tasm@0.0.58.patch`，透传字段。锁文件解析到带该 patch hash 的 `0.0.58`。现有 `e2e/lynx-css-defaults.test.ts` 显式使用 WASM 编码 `peer-checked:opacity-100`，并断言返回非空 selector 诊断；2026-12-23 在 macOS、Node 24、该锁定补丁版本下定向验证通过。该回归避免只测试诊断为空的输入而漏掉字段丢失。
 
-只读检索上游 `css_diagnostics wasm` 未找到对应 Issue/PR。核对的[上游实现](https://github.com/lynx-family/lynx/blob/706c714fd1ec9f5a16329e091e8ce8d419711639/oliver/lynx-tasm/index.js)仍遗漏字段；未向上游发送消息或建立 Issue。patch 仅适用于生产 encoder `0.0.49`。后续升级必须先用显式 WASM 回归验证上游已透传字段，再删除 `patches/@lynx-js__tasm@0.0.49.patch`、workspace 登记和 lockfile patch hash，不能只删除登记或推断新版本已修复。
+旧的上游源码链接只支持 `0.0.49` 的观察。`0.0.58` 的实际安装包也仍遗漏字段，精确 patch 与非空 WASM 回归覆盖了当前消费路径。后续升级必须再核对新版本实际实现，并先用显式 WASM 回归验证上游已透传字段，再删除 `patches/@lynx-js__tasm@0.0.58.patch`、workspace 登记和 lockfile patch hash，不能只删除登记或推断新版本已修复。
 
 临时 uni-app 工程借用 demo 的 `.bin` 目录，Windows 包装脚本的相对入口无法迁移到新项目。共享 helper 现在按实际安装包 `package.json` 的 `bin` 元数据解析入口，用当前 Node 执行解析后的文件；临时项目不再链接 `.bin`。watch 仍复用同一 pnpm session 和同一编译进程，传递显式 Node 与实际 CLI 文件。
 

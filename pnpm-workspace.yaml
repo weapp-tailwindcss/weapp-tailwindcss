@@ -110,7 +110,7 @@ versioning:
 
 overrides:
   jiti: 2.7.0
-  # v7 传递链同样固定到性能基线，避免直接 pin 后仍在 demo 中使用 7.2.0。
+  # postcss-selector-parser 7.2.x 在 Mpx HMR 插件耗时门禁中回归，恢复已验证的 7.1.7 基线。
   postcss-selector-parser@^7.0.0: 7.1.7
   # 配置加载热路径需要把 lilconfig v3 的传递解析也固定到验收版本。
   lilconfig@^3.1.0: 3.1.4
@@ -118,20 +118,18 @@ overrides:
   request@2.88.2>form-data: 2.5.6
   oxfmt@0.35.0>tinypool: 2.1.2
   '@docusaurus/core@3.10.2>tinypool': 2.1.2
-  # PostCSS 8.5.34 的 Ubuntu HMR RSS 反向复测超出门禁，复测通过前固定 8.5.33。
-  '@docusaurus/bundler>postcss': 8.5.33
-  '@docusaurus/cssnano-preset>postcss': 8.5.33
-  '@docusaurus/theme-classic>postcss': 8.5.33
+  # Docusaurus PostCSS 统一到同一补丁版本，避免拆分 CSS 模块上下文。
+  '@docusaurus/bundler>postcss': 8.5.35
+  '@docusaurus/cssnano-preset>postcss': 8.5.35
+  '@docusaurus/theme-classic>postcss': 8.5.35
   # Mpx HMR 的 Watchpack 2.6.4 在 Linux CI 中触发稳定 RSS 回归，等待上游修复后再评估升级。
   watchpack: 2.6.3
   # Mpx 配置仍传递依赖 TypeScript-ESLint 5，固定到已验证且支持 ESLint 9 的 8.x。
-  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/parser': 8.75.0
-  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/eslint-plugin': 8.75.0
+  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/parser': 8.77.0
+  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/eslint-plugin': 8.77.0
   weapp-vite>weapp-tailwindcss: workspace:*
-  weapp-vite@7.14.0>rolldown: 1.3.4
-  vite@8.4.2>rolldown: 1.3.4
-  eslint-config-taro@4.3.3>@typescript-eslint/parser: 8.75.0
-  eslint-config-taro@4.3.3>@typescript-eslint/eslint-plugin: 8.75.0
+  eslint-config-taro@4.3.3>@typescript-eslint/parser: 8.77.0
+  eslint-config-taro@4.3.3>@typescript-eslint/eslint-plugin: 8.77.0
   # Taro RN 规则使用在新版本中已删除的 Stylelint 私有接口，保持上游实测配套。
   '@tarojs/rn-style-transformer@4.3.3>stylelint': 16.10.0
   # devframe 与 agentic 使用双向精确 peer，各工具链保留自己的配套版本。
@@ -150,8 +148,8 @@ catalogs:
     htmlparser2: ^12.0.0
     local-pkg: 1.2.1
     lightningcss: ^1.33.0
-    lru-cache: 11.6.0
-    magic-string: ^1.5.0
+    lru-cache: 11.6.6
+    magic-string: ^1.5.3
     micromatch: ^4.0.8
     pathe: ^2.0.3
     picocolors: ^1.1.1
@@ -161,8 +159,8 @@ catalogs:
     yaml: ^2.9.1
   compilerUtilities:
     comment-json: ^5.0.0
-    '@oxc-project/types': ^0.162.0
-    oxc-parser: ^0.162.0
+    '@oxc-project/types': ^0.164.0
+    oxc-parser: ^0.164.0
     oxc-walker: ^1.1.1
     semver: ~7.8.6
   lilconfig315:
@@ -179,24 +177,24 @@ catalogs:
     lodash.isplainobject: ^4.0.6
     lodash.merge: ^4.6.2
   tooling:
-    '@icebreakers/commitlint-config': ^4.1.8
-    '@icebreakers/eslint-config': ^8.0.25
-    '@icebreakers/stylelint-config': ^6.0.10
+    '@icebreakers/commitlint-config': ^4.1.9
+    '@icebreakers/eslint-config': ^8.0.26
+    '@icebreakers/stylelint-config': ^6.0.11
     ci-info: ^4.5.0
     del: ^9.0.1
     execa: ^9.6.1
     repoctl: ^6.6.15
-    tar: ^8.1.9
+    tar: ^8.1.12
     traverse: ^0.6.14
-    turbo: ^2.11.16
+    turbo: ^2.11.17
   babelCore7285:
     '@babel/core': ^7.29.7
   babel8:
-    '@babel/core': ^8.0.9
-    '@babel/generator': ^8.0.6
-    '@babel/parser': ^8.0.8
-    '@babel/traverse': ^8.0.7
-    '@babel/types': ^8.1.2
+    '@babel/core': ^8.1.9
+    '@babel/generator': ^8.1.9
+    '@babel/parser': ^8.1.9
+    '@babel/traverse': ^8.1.8
+    '@babel/types': ^8.1.8
   babelPresetReact7285:
     '@babel/preset-react': ^7.29.7
   babelRuntime7284:
@@ -204,7 +202,7 @@ catalogs:
   babelRuntime7284tilde:
     '@babel/runtime': ^7.29.10
   baselineBrowserMapping:
-    baseline-browser-mapping: ^2.11.44
+    baseline-browser-mapping: ^2.11.46
   classVarianceAuthority:
     class-variance-authority: ^0.7.1
   clsx:
@@ -242,12 +240,12 @@ catalogs:
     '@iconify-json/bi': ^1.2.7
     '@iconify-json/line-md': ^1.2.16
     '@iconify-json/logos': ^1.2.21
-    '@iconify-json/lucide': ^1.2.167
+    '@iconify-json/lucide': ^1.2.169
     '@iconify-json/mdi': ^1.2.3
     '@iconify-json/mdi-light': ^1.2.3
     '@iconify-json/svg-spinners': ^1.2.4
   inquirerPrompts:
-    '@inquirer/prompts': ^10.0.0
+    '@inquirer/prompts': ^10.0.2
   lucideReact0555:
     lucide-react: ^1.62.0
   lucideVueNext0555:
@@ -290,15 +288,15 @@ catalogs:
     sass: 1.109.0
     sass-embedded: 1.109.0
   storybook:
-    '@storybook/addon-a11y': ^11.0.7
-    '@storybook/addon-docs': ^11.0.7
-    '@storybook/react': ^11.0.7
-    '@storybook/react-vite': ^11.0.7
-    storybook: ^11.0.7
+    '@storybook/addon-a11y': ^11.1.0
+    '@storybook/addon-docs': ^11.1.0
+    '@storybook/react': ^11.1.0
+    '@storybook/react-vite': ^11.1.0
+    storybook: ^11.1.0
   stylelint18:
     stylelint: ^18.2.0
   swc:
-    '@swc/core': ^1.16.31
+    '@swc/core': ^1.16.32
   tailwindMerge:
     tailwind-merge: ^3.7.3
   tailwindMerge2:
@@ -381,9 +379,9 @@ catalogs:
   typescript59tilde:
     typescript: ^6.0.3
   typescriptEslint:
-    '@typescript-eslint/eslint-plugin': ^8.75.0
-    '@typescript-eslint/parser': ^8.75.0
-    typescript-eslint: ^8.75.0
+    '@typescript-eslint/eslint-plugin': ^8.77.0
+    '@typescript-eslint/parser': ^8.77.0
+    typescript-eslint: ^8.77.0
   uviewPlus:
     uview-plus: ^3.8.138
   vite4:
@@ -395,26 +393,26 @@ catalogs:
   vite724:
     vite: ^7.3.8
   browserTesting:
-    '@playwright/test': ^1.66.0
-    playwright: ^1.66.0
+    '@playwright/test': ^1.66.1
+    playwright: ^1.66.1
   websiteTooling:
     dotenv: ^18.0.10
   # 官网直依赖与 Docusaurus 传递链保持一致，避免拆分 docs context 模块实例。
   docusaurusPostcss:
-    postcss: 8.5.33
+    postcss: 8.5.35
   lynxFixture:
-    '@lynx-js/react': 0.130.0
+    '@lynx-js/react': 0.130.1
     # react-rsbuild-plugin 0.22.8 带入 template-webpack-plugin 0.16.13 后会破坏 Tailwind @reference 静态生成，修复后再评估升级。
-    '@lynx-js/react-rsbuild-plugin': 0.22.7
-    '@lynx-js/rspeedy': 0.19.4
+    '@lynx-js/react-rsbuild-plugin': 0.22.9
+    '@lynx-js/rspeedy': 0.19.5
   lynxRspeedyRange:
-    '@lynx-js/rspeedy': ^0.19.4
+    '@lynx-js/rspeedy': ^0.19.5
   typescriptRecommended:
     '@tsconfig/recommended': ^1.0.14
   weappAutomation:
-    '@weapp-vite/miniprogram-automator': ^1.5.9
+    '@weapp-vite/miniprogram-automator': ^1.5.10
   vite8:
-    vite: ^8.4.2
+    vite: ^8.4.5
   vitePluginInspect:
     vite-plugin-inspect: ^11.4.1
   vitePluginReact4:
@@ -440,9 +438,9 @@ catalogs:
   weappChildren:
     weapp-tailwindcss-children: ^0.1.0
   weappIdeCli:
-    weapp-ide-cli: ^6.4.9
+    weapp-ide-cli: ^6.4.10
   weappVite:
-    weapp-vite: 7.14.0
+    weapp-vite: 7.15.0
   webpackTools:
     '@pmmmwh/react-refresh-webpack-plugin': ^0.6.3
     '@types/webpack-env': ^1.18.8
@@ -451,15 +449,15 @@ catalogs:
     webpack-cli: ^7.3.3
     webpack-dev-server: ^5.2.7
   wrangler:
-    wrangler: ^4.174.0
+    wrangler: ^4.177.0
   uniVite:
     vite: 5.2.8
   taroRnReact18:
     react: 18.2.0
     react-dom: 18.2.0
   taroLint:
-    '@typescript-eslint/eslint-plugin': 8.75.0
-    '@typescript-eslint/parser': 8.75.0
+    '@typescript-eslint/eslint-plugin': 8.77.0
+    '@typescript-eslint/parser': 8.77.0
     eslint: 8.57.1
     eslint-plugin-import: 2.32.0
     eslint-plugin-react-hooks: 4.6.2
@@ -472,9 +470,9 @@ packageExtensions:
   weapp-vite@7.8.0:
     dependencies:
       '@devframes/agentic': 1.3.0
-  weapp-vite@7.14.0:
+  weapp-vite@7.15.0:
     dependencies:
-      '@devframes/agentic': 1.4.0
+      '@devframes/agentic': 1.5.0
   '@tarojs/plugin-platform-harmony-hybrid@4.3.3':
     dependencies:
       '@babel/core': ^7.26.10
@@ -482,7 +480,6 @@ packageExtensions:
 patchedDependencies:
   '@expo/cli@54.0.28': patches/@expo__cli@54.0.28.patch
   watchpack@2.6.3: patches/watchpack@2.6.3.patch
-  '@lynx-js/tasm@0.0.49': patches/@lynx-js__tasm@0.0.49.patch
   rollup@3.30.0: patches/rollup@3.30.0.patch
   '@mpxjs/vue-cli-plugin-mpx@2.3.0': patches/@mpxjs__vue-cli-plugin-mpx@2.3.0.patch
   '@tarojs/plugin-framework-react@4.3.3': patches/@tarojs__plugin-framework-react@4.3.3.patch
@@ -491,9 +488,10 @@ patchedDependencies:
   '@tarojs/vite-runner@4.3.3': patches/@tarojs__vite-runner@4.3.3.patch
   nitropack@2.14.0: patches/nitropack@2.14.0.patch
   webpack@5.91.0: patches/webpack@5.91.0.patch
-  webpack@5.113.0: patches/webpack@5.113.0.patch
   rollup@4.65.1: patches/rollup@4.65.1.patch
   '@mpxjs/webpack-plugin@2.11.3': patches/@mpxjs__webpack-plugin@2.11.3.patch
   webpack-virtual-modules@0.6.2: patches/webpack-virtual-modules@0.6.2.patch
   postcss-preset-env@11.6.3: patches/postcss-preset-env@11.6.3.patch
   '@tarojs/rn-runner@4.3.3': patches/@tarojs__rn-runner@4.3.3.patch
+  webpack@5.114.2: patches/webpack@5.114.2.patch
+  '@lynx-js/tasm@0.0.58': patches/@lynx-js__tasm@0.0.58.patch

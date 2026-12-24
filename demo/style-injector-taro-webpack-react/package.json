@@ -27,8 +27,8 @@
   },
   "devDependencies": {
     "@babel/core": "catalog:babelCore7285",
-    "@babel/plugin-proposal-decorators": "^7.29.7",
-    "@babel/plugin-transform-class-properties": "^7.29.7",
+    "@babel/plugin-proposal-decorators": "^7.29.17",
+    "@babel/plugin-transform-class-properties": "^7.29.17",
     "@babel/preset-react": "catalog:babelPresetReact7285",
     "@iconify-json/mdi": "catalog:iconifyJson",
     "@iconify-json/svg-spinners": "catalog:iconifyJson",

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import postcss from 'postcss'
 import valueParser from 'postcss-value-parser'
 import { afterEach, describe, expect, it, vi } from 'vitest'

@@ -1,11 +1,9 @@
-diff --git a/hot/only-dev-server.js b/hot/only-dev-server.js
-index 785dd33d46154a82e06a915787ea1f303c2b699e..819af7e7bf92aba0e004a891805878c84d622aa2 100644
 --- a/hot/only-dev-server.js
 +++ b/hot/only-dev-server.js
 @@ -12,7 +12,36 @@
  	var log = require("./log");
  	var check = function check() {
- 		module.hot
+ 		/** @type {NodeJS.Module} */ (module).hot
 -			.check()
 +			.check({
 +				ignoreUnaccepted: true,
@@ -44,7 +42,7 @@ index 785dd33d46154a82e06a915787ea1f303c2b699e..819af7e7bf92aba0e004a891805878c8
  					return;
  				}
  
--				return module.hot
+-				return /** @type {NodeJS.Module} */ (module).hot
 -					.apply({
 -						ignoreUnaccepted: true,
 -						ignoreDeclined: true,
@@ -95,4 +93,4 @@ index 785dd33d46154a82e06a915787ea1f303c2b699e..819af7e7bf92aba0e004a891805878c8
 +				}
  			})
  			.catch(function (/** @type {Error} */ err) {
- 				var status = module.hot.status();
+ 				var status = /** @type {NodeJS.Module} */ (module).hot.status();

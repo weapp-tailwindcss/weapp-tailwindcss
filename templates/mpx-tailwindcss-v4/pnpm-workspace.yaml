@@ -9,7 +9,7 @@ catalogs:
   tailwindcss4:
     tailwindcss: ^4.3.5
   weappTailwindcss:
-    weapp-tailwindcss: ^5.8.0
+    weapp-tailwindcss: ^5.8.2
 
 allowBuilds:
   "core-js-pure": false
@@ -25,16 +25,15 @@ minimumReleaseAgeExclude:
   - '@weapp-core/*'
   - '@wevu/*'
   - repoctl
-  - '@weapp-tailwindcss/postcss@4.1.0'
-  - weapp-tailwindcss@5.8.0
+  - '@weapp-tailwindcss/postcss@4.1.2'
+  - weapp-tailwindcss@5.8.2
 overrides:
   watchpack: 2.6.3
-  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/parser': 8.75.0
-  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/eslint-plugin': 8.75.0
+  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/parser': 8.77.0
+  '@mpxjs/eslint-config-ts@1.0.10>@typescript-eslint/eslint-plugin': 8.77.0
 
 patchedDependencies:
   watchpack@2.6.3: patches/watchpack@2.6.3.patch
   webpack-virtual-modules@0.6.2: patches/webpack-virtual-modules@0.6.2.patch
   "@mpxjs/vue-cli-plugin-mpx@2.3.0": patches/@mpxjs__vue-cli-plugin-mpx@2.3.0.patch
-  webpack@5.113.0: patches/webpack@5.113.0.patch
   '@mpxjs/webpack-plugin@2.11.3': patches/@mpxjs__webpack-plugin@2.11.3.patch

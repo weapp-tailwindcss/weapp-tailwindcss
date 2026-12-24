@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { createTailwindMerge as liteCreateTailwindMerge } from '@/lite'
 import { createTailwindMerge as fullCreateTailwindMerge } from '@/index'
 import { twJoin as fullJoin, twMerge } from '@/index'

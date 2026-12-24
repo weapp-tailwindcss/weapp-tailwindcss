@@ -1,9 +1,12 @@
+import { spawn } from 'node:child_process'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import process from 'node:process'
 import { setTimeout as delay } from 'node:timers/promises'
-import { describe, expect, it } from 'vitest'
+import { execa } from 'execa'
+import { describe, expect, it, vi } from 'vitest'
+import { hasLiveGroupMembers, signalOwnedProcessGroup } from '../scripts/ci/process-group-signals.mjs'
 import { createOwnedProcess, runCommandWithProcessTree, settleOwnedProcess, stopProcessTree } from '../scripts/ci/windows-utilities-process.mjs'
 
 function isRunning(pid: number) {
@@ -20,6 +23,60 @@ function isRunning(pid: number) {
 }
 
 describe('Windows utilities 进程树边界', () => {
+  it.each(['', '42 Z', '42 Z\n43 S'])('macOS 仅僵尸进程组的 EPERM 可安全收尾 (%s)', async (table) => {
+    const error = Object.assign(new Error('kill EPERM'), { code: 'EPERM' })
+    const kill = vi.fn(() => {
+      throw error
+    })
+    expect(hasLiveGroupMembers(table, 42)).toBe(false)
+    await expect(signalOwnedProcessGroup(42, 'SIGTERM', kill, async () => table, 'darwin')).resolves.toBe(false)
+  })
+
+  it('macOS 目标组仍有活进程时保留 EPERM', async () => {
+    const error = Object.assign(new Error('kill EPERM'), { code: 'EPERM' })
+    await expect(signalOwnedProcessGroup(42, 'SIGTERM', () => {
+      throw error
+    }, async () => '42 S', 'darwin')).rejects.toBe(error)
+  })
+
+  it('快照无法验证时同时保留 EPERM 与快照错误', async () => {
+    const permissionError = Object.assign(new Error('kill EPERM'), { code: 'EPERM' })
+    const snapshotError = new Error('ps failed')
+    await expect(signalOwnedProcessGroup(42, 'SIGTERM', () => {
+      throw permissionError
+    }, async () => {
+      throw snapshotError
+    }, 'darwin')).rejects.toMatchObject({ errors: [permissionError, snapshotError] })
+  })
+
+  it.skipIf(process.platform !== 'darwin')('真实 macOS 僵尸进程组返回 EPERM 后安全收尾', async () => {
+    const parent = spawn(process.execPath, ['-e', `
+      const { spawn, spawnSync } = require('node:child_process')
+      const child = spawn(process.execPath, ['-e', 'console.log("ready");setInterval(() => {}, 1000)'], { detached: true })
+      child.stdout.once('data', () => {
+        console.log(child.pid)
+        spawnSync(process.execPath, ['-e', 'Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000)'])
+      })
+    `])
+    const exited = new Promise(resolve => parent.once('exit', resolve))
+    let pid: number | undefined
+    try {
+      pid = await new Promise<number>((resolve) => {
+        parent.stdout.once('data', data => resolve(Number(String(data).trim())))
+      })
+      process.kill(pid, 'SIGTERM')
+      await expect.poll(async () => (await execa('ps', ['-p', String(pid), '-o', 'stat='])).stdout.trim(), { timeout: 1_500 }).toMatch(/^Z/)
+      expect(() => process.kill(-pid!, 'SIGTERM')).toThrow(expect.objectContaining({ code: 'EPERM' }))
+      await expect(signalOwnedProcessGroup(pid, 'SIGTERM')).resolves.toBe(false)
+    }
+    finally {
+      if (pid) {
+        await signalOwnedProcessGroup(pid, 'SIGKILL')
+      }
+      await exited
+    }
+  }, 10_000)
+
   it('保留命令成功输出', async () => {
     const result = await runCommandWithProcessTree(process.execPath, ['-e', 'console.log("done")'])
     expect(result.exitCode).toBe(0)

@@ -80,7 +80,7 @@ for (const webpack of ['taro', 'modern']) {
         env: developmentEnvironment({ ...(polling ? { WATCHPACK_POLLING: '100' } : {}) }),
       })
       const result = JSON.parse(stdout)
-      expect(result.webpack).toBe(webpack === 'taro' ? '5.91.0' : '5.113.0')
+      expect(result.webpack).toBe(webpack === 'taro' ? '5.91.0' : '5.114.2')
       expect(result.watchpack).toBe('2.6.3')
       expect(result.initialBuilds).toBeGreaterThan(0)
       expect(result.updatedBuilds).toBeGreaterThan(result.initialBuilds)

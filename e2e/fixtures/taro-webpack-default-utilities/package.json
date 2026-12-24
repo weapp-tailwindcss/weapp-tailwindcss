@@ -44,7 +44,7 @@
     "up:pkg": "pnpm up -rLi"
   },
   "dependencies": {
-    "@babel/runtime": "^7.29.7",
+    "@babel/runtime": "^7.29.20",
     "@tarojs/components": "4.2.1",
     "@tarojs/helper": "4.2.1",
     "@tarojs/plugin-framework-react": "4.2.1",
@@ -69,8 +69,8 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-react": "^7.29.7",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-react": "^7.29.17",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
     "@tarojs/cli": "4.2.1",
     "@tarojs/taro-loader": "4.2.1",
