@@ -55,7 +55,7 @@ it('iOS 验证 ARM 宿主及匹配的 CoreSimulator，保留 18.5 模拟器与�
   expect(ios['timeout-minutes']).toBe(50)
   expect(ios.env.DEVELOPER_DIR).toBe('/Applications/Xcode_26.3.app/Contents/Developer')
   expect(ios.needs).toBe('scope')
-  expect(ios.if).toBe('needs.scope.outputs.core == \'true\'')
+  expect(ios.if).toBe('needs.scope.outputs.core == \'true\' && (inputs.platform_profile == \'full\' || (inputs.platform_profile == \'\' && github.event_name != \'pull_request\'))')
   const runnerIndex = ios.steps.findIndex((step: { name?: string }) => step.name === 'Verify ARM runner identity')
   expect(runnerIndex).toBeGreaterThan(0)
   expect(runnerIndex).toBeLessThan(ios.steps.findIndex((step: { name?: string }) => step.name === 'Verify selected Xcode'))
