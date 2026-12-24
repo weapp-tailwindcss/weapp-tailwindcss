@@ -7,7 +7,7 @@ Entry: uni-app-vite-tailwindcss-v4/dist/build/h5
 
 | Bytes | Selectors | @supports | :hover | Tailwind banner | System dark media | Manual dark selector | Raw arbitrary selector | Weapp escaped arbitrary selector |
 | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
-| 89786 | 330 | true | true | false | true | true | true | true |
+| 89846 | 330 | true | true | false | true | true | true | true |
 
 ## Generator CSS Files
 
@@ -24,7 +24,7 @@ Entry: uni-app-vite-tailwindcss-v4/dist/build/h5
 
 | File | Artifact | Bytes | Selectors | @supports | :hover | Tailwind banner | System dark media | Manual dark selector | Raw arbitrary selector | Weapp escaped arbitrary selector |
 | --- | --- | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
-| `assets/index.1.css` | [artifacts/assets__index.1.css](artifacts/assets__index.1.css) | 47401 | 216 | true | true | false | true | true | true | false |
+| `assets/index.1.css` | [artifacts/assets__index.1.css](artifacts/assets__index.1.css) | 47461 | 216 | true | true | false | true | true | true | false |
 | `assets/index.2.css` | [artifacts/assets__index.2.css](artifacts/assets__index.2.css) | 16368 | 66 | true | false | false | false | false | true | false |
 | `assets/index.3.css` | [artifacts/assets__index.3.css](artifacts/assets__index.3.css) | 6769 | 21 | true | false | false | false | false | true | false |
 | `assets/index.4.css` | [artifacts/assets__index.4.css](artifacts/assets__index.4.css) | 6734 | 21 | true | false | false | false | false | true | false |

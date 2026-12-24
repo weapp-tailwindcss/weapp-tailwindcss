@@ -7,7 +7,7 @@ Entry: taro-vite-react-tailwindcss-v4/dist
 
 | Bytes | Selectors | @supports | :hover | Tailwind banner | System dark media | Manual dark selector | Raw arbitrary selector | Weapp escaped arbitrary selector |
 | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
-| 461324 | 2299 | true | true | false | true | true | true | false |
+| 461370 | 2299 | true | true | false | true | true | true | false |
 
 ## Generator CSS Files
 
@@ -25,7 +25,7 @@ Entry: taro-vite-react-tailwindcss-v4/dist
 | File | Artifact | Bytes | Selectors | @supports | :hover | Tailwind banner | System dark media | Manual dark selector | Raw arbitrary selector | Weapp escaped arbitrary selector |
 | --- | --- | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
 | `css/index.1.css` | [artifacts/css__index.1.css](artifacts/css__index.1.css) | 21550 | 49 | true | false | false | false | false | true | false |
-| `css/index.2.css` | [artifacts/css__index.2.css](artifacts/css__index.2.css) | 388437 | 2232 | true | true | false | true | true | true | false |
+| `css/index.2.css` | [artifacts/css__index.2.css](artifacts/css__index.2.css) | 388483 | 2232 | true | true | false | true | true | true | false |
 | `css/index.3.css` | [artifacts/css__index.3.css](artifacts/css__index.3.css) | 27681 | 88 | true | false | false | false | true | true | false |
 | `css/index.4.css` | [artifacts/css__index.4.css](artifacts/css__index.4.css) | 9300 | 27 | true | false | false | false | false | true | false |
 | `css/index.5.css` | [artifacts/css__index.5.css](artifacts/css__index.5.css) | 50 | 1 | false | false | false | false | false | false | false |
