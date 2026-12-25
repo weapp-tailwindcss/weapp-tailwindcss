@@ -65,7 +65,6 @@
 - [scripts/git-hooks/AGENTS.md](../../scripts/git-hooks/AGENTS.md)
 - [scripts/release-nightly/AGENTS.md](../../scripts/release-nightly/AGENTS.md)
 - [scripts/showcase/AGENTS.md](../../scripts/showcase/AGENTS.md)
-- [starter/AGENTS.md](../../starter/AGENTS.md)
 - [tools/AGENTS.md](../../tools/AGENTS.md)
 - [tools/ci-scope/AGENTS.md](../../tools/ci-scope/AGENTS.md)
 - [tools/tailwindcss-test-catalog/AGENTS.md](../../tools/tailwindcss-test-catalog/AGENTS.md)

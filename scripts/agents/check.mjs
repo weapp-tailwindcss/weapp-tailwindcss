@@ -17,6 +17,7 @@ const migratedPathPrefixes = [
   'e2e/template',
   'e2e/taro-template-',
   'e2e/uni-app-webpack-app-styles',
+  'e2e/starter-build-smoke.test.ts',
   'scripts/generate-support-matrix.ts',
   'scripts/push-templates.ts',
   'scripts/sync-templates.ts',

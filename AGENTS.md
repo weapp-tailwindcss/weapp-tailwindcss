@@ -71,7 +71,6 @@
 - `scripts/**`：[scripts 规则](scripts/AGENTS.md)
 - `tools/**`：[tools 规则](tools/AGENTS.md)
 - `examples/**`：[examples 规则](examples/AGENTS.md)
-- `starter/**`：[starter 规则](starter/AGENTS.md)
 - 全部层级见 [规则索引](docs/engineering/agent-index.md)；进入目录后继续查找更近一级规则。
 
 ## 本地多端 E2E 入口

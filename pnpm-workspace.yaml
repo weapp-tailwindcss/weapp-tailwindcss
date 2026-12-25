@@ -9,7 +9,6 @@ packages:
   - e2e
   - e2e/issue-1241/fixture
   - examples/*
-  - starter/*
   - '!tailwindcss-weapp'
   - '!**/test/**'
   - demo/*

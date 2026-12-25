@@ -7,7 +7,7 @@ import { execa } from 'execa'
 import { expect, it } from 'vitest'
 import { repo } from './catalog.mjs'
 
-const consumers = ['demo/mpx-tailwindcss-v4', 'demo/style-injector-mpx', 'starter/mpx', 'packages/weapp-tailwindcss']
+const consumers = ['demo/mpx-tailwindcss-v4', 'demo/style-injector-mpx', 'packages/weapp-tailwindcss']
 
 it.each(consumers)('Mpx 完整插件从 %s 消费同一个 Webpack 模块身份', async (project) => {
   // 独立进程隔离 Webpack 序列化注册表，真实加载入口、异步依赖和 WXS 子编译器。

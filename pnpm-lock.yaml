@@ -770,10 +770,6 @@ catalogs:
     vite:
       specifier: ^4.5.14
       version: 4.5.14
-  vite5421:
-    vite:
-      specifier: ^4.5.14
-      version: 4.5.14
   vite724:
     vite:
       specifier: ^7.3.8
@@ -3580,7 +3576,7 @@ importers:
         version: 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
       '@tarojs/plugin-framework-vue3':
         specifier: catalog:taro4
-        version: 4.3.3(patch_hash=f4ed61230de76c998792d052310fea250ac4d22673681ae83aa87a362d4b5e96)(67a3de97d9a22f6673f296510c61f83c)
+        version: 4.3.3(patch_hash=f4ed61230de76c998792d052310fea250ac4d22673681ae83aa87a362d4b5e96)(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runner-utils@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@vitejs/plugin-vue-jsx@3.1.0(supports-color@10.2.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.47(typescript@6.0.3)))(@vitejs/plugin-vue@4.6.2(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.47(typescript@6.0.3)))(esbuild@0.28.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue-loader@17.4.2(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0))(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0)
       '@tarojs/plugin-html':
         specifier: catalog:taro4
         version: 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)
@@ -3767,7 +3763,7 @@ importers:
         version: 4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
       vue-loader:
         specifier: ^17.4.2
-        version: 17.4.2(@vue/compiler-sfc@3.5.47)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.91.0)
+        version: 17.4.2(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0)
       weapp-ide-cli:
         specifier: catalog:weappIdeCli
         version: 6.4.11(@types/node@26.6.12)
@@ -5504,355 +5500,6 @@ importers:
       cac:
         specifier: ^6.7.14
         version: 6.7.14
-
-  starter/gulp:
-    devDependencies:
-      '@types/gulp':
-        specifier: catalog:gulp5
-        version: 4.0.18
-      '@types/gulp-if':
-        specifier: catalog:gulp5
-        version: 3.0.5
-      '@types/gulp-rename':
-        specifier: catalog:gulp5
-        version: 2.0.7
-      '@types/node':
-        specifier: catalog:typesNode2410
-        version: 26.6.12
-      cross-env:
-        specifier: catalog:crossEnv
-        version: 10.1.0
-      gulp:
-        specifier: catalog:gulp5
-        version: 5.0.1
-      gulp-if:
-        specifier: catalog:gulp5
-        version: 3.0.0
-      gulp-postcss:
-        specifier: catalog:gulp5
-        version: 10.0.0(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)
-      gulp-rename:
-        specifier: catalog:gulp5
-        version: 2.1.0
-      gulp-typescript:
-        specifier: catalog:gulp5
-        version: 6.0.0-alpha.1(typescript@6.0.3)
-      postcss:
-        specifier: catalog:postcss85
-        version: 8.5.35
-      tailwindcss:
-        specifier: catalog:tailwindcss4
-        version: 4.3.5
-      tsx:
-        specifier: catalog:tsx
-        version: 4.23.16
-      typescript:
-        specifier: catalog:typescript59
-        version: 6.0.3
-      weapp-tailwindcss:
-        specifier: workspace:*
-        version: link:../../packages/weapp-tailwindcss
-
-  starter/mpx:
-    dependencies:
-      '@mpxjs/api-proxy':
-        specifier: ^2.11.3
-        version: 2.11.3(8c0b357c96867f6b1fe2185a11ded948)
-      '@mpxjs/core':
-        specifier: ^2.11.3
-        version: 2.11.3(b15e70889bb6d6db1be9ebcb0b3411a0)
-      '@mpxjs/utils':
-        specifier: ^2.11.3
-        version: 2.11.3(@mpxjs/core@2.11.3)
-      vue:
-        specifier: ^2.7.16
-        version: 2.7.16
-    devDependencies:
-      '@babel/core':
-        specifier: ^7.29.21
-        version: 7.29.21(supports-color@10.2.2)
-      '@babel/plugin-transform-runtime':
-        specifier: ^7.29.20
-        version: 7.29.20(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2)
-      '@babel/preset-env':
-        specifier: ^7.29.20
-        version: 7.29.20(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2)
-      '@babel/runtime-corejs3':
-        specifier: ^7.29.20
-        version: 7.29.20
-      '@mpxjs/babel-plugin-inject-page-events':
-        specifier: ^2.11.3
-        version: 2.11.3
-      '@mpxjs/mpx-cli-service':
-        specifier: ^2.3.0
-        version: 2.3.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@swc/core@1.16.32(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.47)(clean-css@5.3.3)(csso@5.0.5)(ejs@3.1.10)(encoding@0.1.14)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(less-loader@12.3.3(@rspack/core@2.3.7(@swc/helpers@0.5.24))(less@4.9.1(supports-color@10.2.2))(webpack@5.113.0))(lightningcss@1.33.0)(lodash@4.18.1)(prettier@3.10.3)(react@19.3.1)(sass-loader@17.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(sass-embedded@1.109.0)(sass@1.109.0)(webpack@5.113.0))(sharp@0.35.6(@types/node@26.6.12))(stylus-loader@8.1.3(@rspack/core@2.3.7(@swc/helpers@0.5.24))(stylus@0.63.0(supports-color@10.2.2))(webpack@5.113.0))(supports-color@10.2.2)(svgo@4.1.0)(uglify-js@3.19.3)(vue@2.7.16)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack-sources@3.8.1)(webpack@5.113.0)
-      '@mpxjs/vue-cli-plugin-mpx':
-        specifier: ^2.3.0
-        version: 2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(c4b1c2ea9eb1683fe54e60a01f089043)
-      '@mpxjs/vue-cli-plugin-mpx-typescript':
-        specifier: ^2.3.0
-        version: 2.3.0(@mpxjs/vue-cli-plugin-mpx@2.3.0(patch_hash=1651b79afa3025c88edc5faa968c53d095b9aa9312e8fcb748c848ccbd809bd8)(c4b1c2ea9eb1683fe54e60a01f089043))(loader-utils@3.3.1)(typescript@6.0.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@mpxjs/webpack-plugin':
-        specifier: ^2.11.3
-        version: 2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(@mpxjs/core@2.11.3)(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.113.0)
-      '@vue/cli-service':
-        specifier: ~5.0.9
-        version: 5.0.9(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@swc/core@1.16.32(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.47)(clean-css@5.3.3)(csso@5.0.5)(ejs@3.1.10)(encoding@0.1.14)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(less-loader@12.3.3(@rspack/core@2.3.7(@swc/helpers@0.5.24))(less@4.9.1(supports-color@10.2.2))(webpack@5.113.0))(lightningcss@1.33.0)(lodash@4.18.1)(prettier@3.10.3)(react@19.3.1)(sass-loader@17.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(sass-embedded@1.109.0)(sass@1.109.0)(webpack@5.113.0))(sharp@0.35.6(@types/node@26.6.12))(stylus-loader@8.1.3(@rspack/core@2.3.7(@swc/helpers@0.5.24))(stylus@0.63.0(supports-color@10.2.2))(webpack@5.113.0))(supports-color@10.2.2)(svgo@4.1.0)(uglify-js@3.19.3)(vue@2.7.16)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack-sources@3.8.1)(webpack@5.113.0)
-      postcss:
-        specifier: catalog:postcss85
-        version: 8.5.35
-      process:
-        specifier: ^0.11.10
-        version: 0.11.10
-      tailwindcss:
-        specifier: catalog:tailwindcss4
-        version: 4.3.5
-      typescript:
-        specifier: catalog:typescript59
-        version: 6.0.3
-      weapp-tailwindcss:
-        specifier: workspace:*
-        version: link:../../packages/weapp-tailwindcss
-      webpack:
-        specifier: 5.113.0
-        version: 5.113.0(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)
-
-  starter/taro-vite-react:
-    dependencies:
-      '@babel/runtime':
-        specifier: catalog:babelRuntime7284
-        version: 7.29.20
-      '@tarojs/components':
-        specifier: catalog:taro4
-        version: 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.114.2)
-      '@tarojs/helper':
-        specifier: catalog:taro4
-        version: 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
-      '@tarojs/plugin-framework-react':
-        specifier: catalog:taro4
-        version: 4.3.3(patch_hash=fefc3718973d103d70f8e26f33b600bc71c4d95fd26c704f353ac813249c9b9a)(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@vitejs/plugin-react@4.7.0(supports-color@10.2.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(react@18.3.1)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)
-      '@tarojs/plugin-platform-h5':
-        specifier: catalog:taro4
-        version: 4.3.3(@swc/helpers@0.5.24)(@tarojs/taro@4.3.3(7b5226e13931deb4b9c487d673460fc1))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2))(postcss@8.5.35)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(solid-js@2.0.6)(supports-color@10.2.2)(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.114.2)
-      '@tarojs/plugin-platform-weapp':
-        specifier: catalog:taro4
-        version: 4.3.3(@tarojs/service@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/shared@4.3.3)
-      '@tarojs/react':
-        specifier: catalog:taro4
-        version: 4.3.3(react@18.3.1)
-      '@tarojs/runtime':
-        specifier: catalog:taro4
-        version: 4.3.3
-      '@tarojs/shared':
-        specifier: catalog:taro4
-        version: 4.3.3
-      '@tarojs/taro':
-        specifier: catalog:taro4
-        version: 4.3.3(7b5226e13931deb4b9c487d673460fc1)
-      react:
-        specifier: catalog:react18
-        version: 18.3.1
-      react-dom:
-        specifier: catalog:react18
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@babel/core':
-        specifier: catalog:babelCore7285
-        version: 7.29.21(supports-color@10.2.2)
-      '@babel/preset-react':
-        specifier: catalog:babelPresetReact7285
-        version: 7.29.17(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2)
-      '@tarojs/cli':
-        specifier: catalog:taro4
-        version: 4.3.3(@swc/helpers@0.5.24)(@types/node@26.6.12)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@tarojs/vite-runner':
-        specifier: catalog:taro4
-        version: 4.3.3(patch_hash=12cbd9565a34748ad5aacf11c7c4851fad0574f3f7995b45fbc91c1c034846f2)(@swc/helpers@0.5.24)(@tarojs/runtime@4.3.3)(@types/babel__core@7.20.5)(jiti@2.7.0)(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))
-      '@types/node':
-        specifier: catalog:typesNode2410
-        version: 26.6.12
-      '@types/react':
-        specifier: catalog:react18
-        version: 18.3.31
-      '@types/webpack-env':
-        specifier: catalog:webpackTools
-        version: 1.18.8
-      '@vitejs/plugin-react':
-        specifier: catalog:vitePluginReact4
-        version: 4.7.0(supports-color@10.2.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))
-      babel-preset-taro:
-        specifier: catalog:taro4
-        version: 4.3.3(@babel/core@7.29.21(supports-color@10.2.2))(@babel/plugin-transform-typescript@7.29.19(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(@babel/preset-react@7.29.17(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(@react-native/babel-preset@0.81.5(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(@swc/helpers@0.5.24)(@vue/babel-plugin-jsx@1.5.0(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(react-refresh@0.14.2)(supports-color@10.2.2)
-      postcss:
-        specifier: catalog:postcss85
-        version: 8.5.35
-      tailwindcss:
-        specifier: catalog:tailwindcss4
-        version: 4.3.5
-      terser:
-        specifier: catalog:terser
-        version: 5.51.4
-      typescript:
-        specifier: catalog:typescript59
-        version: 6.0.3
-      vite:
-        specifier: catalog:vite5421
-        version: 4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
-      weapp-tailwindcss:
-        specifier: workspace:*
-        version: link:../../packages/weapp-tailwindcss
-
-  starter/taro-webpack-react:
-    dependencies:
-      '@babel/runtime':
-        specifier: catalog:babelRuntime7284
-        version: 7.29.20
-      '@tarojs/components':
-        specifier: catalog:taro4
-        version: 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      '@tarojs/helper':
-        specifier: catalog:taro4
-        version: 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
-      '@tarojs/plugin-framework-react':
-        specifier: catalog:taro4
-        version: 4.3.3(patch_hash=fefc3718973d103d70f8e26f33b600bc71c4d95fd26c704f353ac813249c9b9a)(3670940fa4807c3b3261ec847d413a4d)
-      '@tarojs/plugin-platform-h5':
-        specifier: catalog:taro4
-        version: 4.3.3(f5994d3919049656dc6b3587c1fccec7)
-      '@tarojs/plugin-platform-weapp':
-        specifier: catalog:taro4
-        version: 4.3.3(@tarojs/service@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/shared@4.3.3)
-      '@tarojs/react':
-        specifier: catalog:taro4
-        version: 4.3.3(react@18.3.1)
-      '@tarojs/runtime':
-        specifier: catalog:taro4
-        version: 4.3.3
-      '@tarojs/shared':
-        specifier: catalog:taro4
-        version: 4.3.3
-      '@tarojs/taro':
-        specifier: catalog:taro4
-        version: 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0))(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/shared@4.3.3)(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      react:
-        specifier: catalog:react18
-        version: 18.3.1
-      react-dom:
-        specifier: catalog:react18
-        version: 18.3.1(react@18.3.1)
-    devDependencies:
-      '@babel/core':
-        specifier: catalog:babelCore7285
-        version: 7.29.21(supports-color@10.2.2)
-      '@babel/preset-react':
-        specifier: catalog:babelPresetReact7285
-        version: 7.29.17(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2)
-      '@pmmmwh/react-refresh-webpack-plugin':
-        specifier: catalog:webpackTools
-        version: 0.6.3(@types/webpack@5.28.5(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(react-refresh@0.14.2)(type-fest@5.10.0)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      '@tarojs/cli':
-        specifier: catalog:taro4
-        version: 4.3.3(@swc/helpers@0.5.24)(@types/node@26.6.12)(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
-      '@tarojs/webpack5-runner':
-        specifier: catalog:taro4
-        version: 4.3.3(@babel/core@7.29.21(supports-color@10.2.2))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@swc/core@1.16.32(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(@tarojs/runtime@4.3.3)(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(debug@4.4.3(supports-color@10.2.2))(esbuild@0.28.2)(html-minifier-terser@7.2.0)(less@4.9.1(supports-color@10.2.2))(postcss@8.5.35)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.91.0)
-      '@types/node':
-        specifier: catalog:typesNode2410
-        version: 26.6.12
-      '@types/react':
-        specifier: catalog:react18
-        version: 18.3.31
-      '@types/webpack-env':
-        specifier: catalog:webpackTools
-        version: 1.18.8
-      babel-preset-taro:
-        specifier: catalog:taro4
-        version: 4.3.3(@babel/core@7.29.21(supports-color@10.2.2))(@babel/plugin-transform-typescript@7.29.19(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(@babel/preset-react@7.29.17(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(@react-native/babel-preset@0.81.5(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(@swc/helpers@0.5.24)(@vue/babel-plugin-jsx@1.5.0(@babel/core@7.29.21(supports-color@10.2.2))(supports-color@10.2.2))(react-refresh@0.14.2)(supports-color@10.2.2)
-      postcss:
-        specifier: catalog:postcss85
-        version: 8.5.35
-      react-refresh:
-        specifier: catalog:reactRefresh014
-        version: 0.14.2
-      tailwindcss:
-        specifier: catalog:tailwindcss4
-        version: 4.3.5
-      tsconfig-paths-webpack-plugin:
-        specifier: catalog:webpackTools
-        version: 4.2.0
-      typescript:
-        specifier: catalog:typescript59
-        version: 6.0.3
-      weapp-tailwindcss:
-        specifier: workspace:*
-        version: link:../../packages/weapp-tailwindcss
-      webpack:
-        specifier: 5.91.0
-        version: 5.91.0(patch_hash=d88b84ac3b6ac0a4bd43ec9b9cc901ea089fb7c182e6e3f22255578d50f2a79b)(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)
-
-  starter/uni-app-vite:
-    dependencies:
-      '@dcloudio/uni-app':
-        specifier: 3.0.0-5030920261208003
-        version: 3.0.0-5030920261208003(@dcloudio/types@3.4.31)(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.6.0)(unplugin@3.8.0(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)))(postcss@8.5.35)(rollup@4.71.0)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.4.21(typescript@6.0.3))
-      '@dcloudio/uni-components':
-        specifier: 3.0.0-5030920261208003
-        version: 3.0.0-5030920261208003(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.6.0)(unplugin@3.8.0(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)))(postcss@8.5.35)(rollup@4.71.0)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.4.21(typescript@6.0.3))
-      '@dcloudio/uni-h5':
-        specifier: 3.0.0-5030920261208003
-        version: 3.0.0-5030920261208003(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.6.0)(unplugin@3.8.0(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)))(postcss@8.5.35)(rollup@4.71.0)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.4.21(typescript@6.0.3))
-      '@dcloudio/uni-mp-weixin':
-        specifier: 3.0.0-5030920261208003
-        version: 3.0.0-5030920261208003(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.6.0)(unplugin@3.8.0(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)))(debug@4.4.3(supports-color@10.2.2))(postcss@8.5.35)(rollup@4.71.0)(supports-color@10.2.2)(vue@3.4.21(typescript@6.0.3))
-      vue:
-        specifier: 3.4.21
-        version: 3.4.21(typescript@6.0.3)
-    devDependencies:
-      '@dcloudio/types':
-        specifier: 3.4.31
-        version: 3.4.31
-      '@dcloudio/uni-cli-shared':
-        specifier: 3.0.0-5030920261208003
-        version: 3.0.0-5030920261208003(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.6.0)(unplugin@3.8.0(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)))(postcss@8.5.35)(rollup@4.71.0)(supports-color@10.2.2)(vue@3.4.21(typescript@6.0.3))
-      '@dcloudio/vite-plugin-uni':
-        specifier: 3.0.0-5030920261208003
-        version: 3.0.0-5030920261208003(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.162.0)(rolldown@1.6.0)(unplugin@3.8.0(@rsbuild/core@2.3.10(core-js@3.52.0))(@rspack/core@2.3.7(@swc/helpers@0.5.24))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.65.1(patch_hash=3cc78a4e1129fb7d9924d6efa20b57cec5fd9f1547b12e0ff9866d06b0380adf))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)))(postcss@8.5.35)(rollup@4.71.0)(supports-color@10.2.2)(vite@5.2.8(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.4.21(typescript@6.0.3))
-      '@vue/runtime-core':
-        specifier: 3.4.21
-        version: 3.4.21
-      '@vue/tsconfig':
-        specifier: ^0.9.1
-        version: 0.9.1(typescript@6.0.3)(vue@3.4.21(typescript@6.0.3))
-      tailwindcss:
-        specifier: catalog:tailwindcss4
-        version: 4.3.5
-      typescript:
-        specifier: catalog:typescript59
-        version: 6.0.3
-      vite:
-        specifier: 5.2.8
-        version: 5.2.8(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
-      vue-tsc:
-        specifier: ^2.2.12
-        version: 2.2.12(typescript@6.0.3)
-      weapp-tailwindcss:
-        specifier: workspace:*
-        version: link:../../packages/weapp-tailwindcss
-
-  starter/weapp-vite:
-    devDependencies:
-      tailwindcss:
-        specifier: catalog:tailwindcss4
-        version: 4.3.5
-      typescript:
-        specifier: catalog:typescript59
-        version: 6.0.3
-      weapp-tailwindcss:
-        specifier: workspace:*
-        version: link:../../packages/weapp-tailwindcss
-      weapp-vite:
-        specifier: catalog:weappVite
-        version: 7.16.0(b721c1a6c2e5e37b3f316c8dc9a2ffa0)
 
   tools/ci-scope:
     dependencies:
@@ -16614,9 +16261,6 @@ packages:
   '@vitest/utils@5.1.2':
     resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
 
-  '@volar/language-core@2.4.15':
-    resolution: {integrity: sha512-3VHw+QZU0ZG9IuQmzT68IyN4hZNd9GchGPhbD9+pa8CVv7rnoOZwo7T8weIbrRmihqy3ATpdfXFnqRrfPVK6CA==}
-
   '@volar/language-core@2.4.27':
     resolution: {integrity: sha512-DjmjBWZ4tJKxfNC1F6HyYERNHPYS7L7OPFyCrestykNdUZMFYzI9WTyvwPcaNaHlrEUwESHYsfEw3isInncZxQ==}
 
@@ -16645,9 +16289,6 @@ packages:
       typescript:
         optional: true
 
-  '@volar/source-map@2.4.15':
-    resolution: {integrity: sha512-CPbMWlUN6hVZJYGcU/GSoHu4EnCHiLaXI9n8c9la6RaI9W5JHX+NqG+GSQcB0JdC2FIBLdZJwGsfKyBB71VlTg==}
-
   '@volar/source-map@2.4.27':
     resolution: {integrity: sha512-ynlcBReMgOZj2i6po+qVswtDUeeBRCTgDurjMGShbm8WYZgJ0PA4RmtebBJ0BCYol1qPv3GQF6jK7C9qoVc7lg==}
 
@@ -16659,14 +16300,6 @@ packages:
 
   '@volar/source-map@2.4.36':
     resolution: {integrity: sha512-Guja5M9n2UXgzLOpWHKAW9e7396Sl9HEcl8a0YzCA+uLuugTb1eR4MRDMkKxOF87eocotWxk/luxkbeJ6eguZQ==}
-
-  '@volar/typescript@2.4.15':
-    resolution: {integrity: sha512-2aZ8i0cqPGjXb4BhkMsPYDkkuc2ZQ6yOpqwAuNwUoncELqoy5fRgOQtLR9gB0g902iS0NAkvpIzs27geVyVdPg==}
-    peerDependencies:
-      typescript: '*'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
 
   '@volar/typescript@2.4.28':
     resolution: {integrity: sha512-Ja6yvWrbis2QtN4ClAKreeUZPVYMARDYZl9LMEv1iQ1QdepB6wn0jTRxA9MftYmYa4DQ4k/DaSZpFPUfxl8giw==}
@@ -16849,9 +16482,6 @@ packages:
   '@vue/compiler-ssr@3.5.48':
     resolution: {integrity: sha512-rxudMgbXZf8jf0/mUsCtEZd8i/M12aaShdDArimKTMq52saExdGsCR33yt7ylSJHwDFVF3WZp/IGnfRCAMFN1Q==}
 
-  '@vue/compiler-vue2@2.7.16':
-    resolution: {integrity: sha512-qYC3Psj9S/mfu9uVi5WvNZIzq+xnXMhOwbTFKKDD7b1lhpnn71jXSFdTQ+WsIEk0ONCd7VV2IMm7ONl6tbQ86A==}
-
   '@vue/component-compiler-utils@3.3.0':
     resolution: {integrity: sha512-97sfH2mYNU+2PzGrmK2haqffDpVASuib9/w2/noxiFi31Z54hW+q3izKQXXQZSNhtiUpAI36uSuYepeBe4wpHQ==}
 
@@ -16870,14 +16500,6 @@ packages:
 
   '@vue/devtools-shared@8.2.1':
     resolution: {integrity: sha512-Fkac7lUdGReh6pVOi3AYPRGe82LQqRmAfThW7RRligOAP0ZA/Z1z9XLHDM9dv34pV2HRc79DK8uKPeG2fLnA/g==}
-
-  '@vue/language-core@2.2.12':
-    resolution: {integrity: sha512-IsGljWbKGU1MZpBPN+BvPAdr55YPkj2nB/TBNGNC32Vy2qLG25DYu/NBN2vNtZqdRbTRjaoYrahLrToim2NanA==}
-    peerDependencies:
-      typescript: '*'
-    peerDependenciesMeta:
-      typescript:
-        optional: true
 
   '@vue/language-core@3.2.1':
     resolution: {integrity: sha512-g6oSenpnGMtpxHGAwKuu7HJJkNZpemK/zg3vZzZbJ6cnnXq1ssxuNrXSsAHYM3NvH8p4IkTw+NLmuxyeYz4r8A==}
@@ -17485,9 +17107,6 @@ packages:
   algoliasearch@5.68.0:
     resolution: {integrity: sha512-a+yQLFThLYFkd+VWw8q4Itwk0lIKAaKnAstgow2ogWwtOa9JR0qQP4xMD63aln0Mt4TkntveiGZuYR66ycNfzg==}
     engines: {node: '>= 14.0.0'}
-
-  alien-signals@1.0.13:
-    resolution: {integrity: sha512-OGj9yyTnJEttvzhTUWuscOvtqxq5vrhF7vL9oS0xJ2mK0ItPYP1/y+vCFebfxoEyAz0++1AIwJ5CMr+Fk3nDmg==}
 
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
@@ -31984,12 +31603,6 @@ packages:
   vue-template-es2015-compiler@1.9.1:
     resolution: {integrity: sha512-4gDntzrifFnCEvyoO8PqyJDmguXgVPxKiIxrBKjIowvL9l+N66196+72XVYR8BBf1Uv1Fgt3bGevJ+sEmxfZzw==}
 
-  vue-tsc@2.2.12:
-    resolution: {integrity: sha512-P7OP77b2h/Pmk+lZdJ0YWs+5tJ6J2+uOQPo7tlBnY44QqQSPYvS0qVT4wqDJgwrZaLe47etJLLQRFia71GYITw==}
-    hasBin: true
-    peerDependencies:
-      typescript: '>=5.0.0'
-
   vue-tsc@3.3.13:
     resolution: {integrity: sha512-jE4/bXdOMSHVxEGgQCqNllJy+9N3Gx6tfSAsg0yhFK/MAN6eXqISihupnDEKSCt12VVnjN2gI3AqLYcqoh5x/A==}
     hasBin: true
@@ -46186,34 +45799,6 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
 
-  '@tarojs/components-react@4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(solid-js@2.0.6)(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)':
-    dependencies:
-      '@babel/runtime': 7.29.20
-      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      '@tarojs/shared': 4.3.3
-      '@tarojs/taro': 4.3.3(@tarojs/components@4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0))(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/shared@4.3.3)(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      classnames: 2.5.1
-      identity-obj-proxy: 3.0.0
-      react: 18.3.1
-      solid-js: 2.0.6
-      swiper: 11.1.15
-      tlbs-map-react: 1.1.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - '@tarojs/helper'
-      - '@types/react'
-      - cssnano
-      - esbuild
-      - html-webpack-plugin
-      - postcss
-      - react-dom
-      - rollup
-      - vue
-      - webpack
-      - webpack-chain
-      - webpack-cli
-      - webpack-dev-server
-
   '@tarojs/components-rn@4.3.3(5169042b56326ed92b67e5ae2a1c24d1)':
     dependencies:
       '@ant-design/icons-react-native': 2.3.2(react@18.2.0)
@@ -46561,24 +46146,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tarojs/plugin-framework-react@4.3.3(patch_hash=fefc3718973d103d70f8e26f33b600bc71c4d95fd26c704f353ac813249c9b9a)(3670940fa4807c3b3261ec847d413a4d)':
-    dependencies:
-      '@tarojs/helper': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
-      '@tarojs/runtime': 4.3.3
-      '@tarojs/shared': 4.3.3
-      acorn: 8.19.2
-      acorn-walk: 8.3.5
-      lodash: 4.18.1
-      tslib: 2.9.1
-    optionalDependencies:
-      '@pmmmwh/react-refresh-webpack-plugin': 0.6.3(@types/webpack@5.28.5(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2))(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(react-refresh@0.14.2)(type-fest@5.10.0)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      '@vitejs/plugin-react': 4.7.0(supports-color@10.2.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))
-      react: 18.3.1
-      vite: 4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
-      webpack: 5.91.0(patch_hash=d88b84ac3b6ac0a4bd43ec9b9cc901ea089fb7c182e6e3f22255578d50f2a79b)(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)
-    transitivePeerDependencies:
-      - esbuild
-
   '@tarojs/plugin-framework-react@4.3.3(patch_hash=fefc3718973d103d70f8e26f33b600bc71c4d95fd26c704f353ac813249c9b9a)(388fa5f377eb3a92406ca3377dce8682)':
     dependencies:
       '@tarojs/helper': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
@@ -46682,8 +46249,8 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
 
-  '@tarojs/plugin-framework-vue3@4.3.3(patch_hash=f4ed61230de76c998792d052310fea250ac4d22673681ae83aa87a362d4b5e96)(67a3de97d9a22f6673f296510c61f83c)':
-    dependencies:
+  ? '@tarojs/plugin-framework-vue3@4.3.3(patch_hash=f4ed61230de76c998792d052310fea250ac4d22673681ae83aa87a362d4b5e96)(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runner-utils@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)(@vitejs/plugin-vue-jsx@3.1.0(supports-color@10.2.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.47(typescript@6.0.3)))(@vitejs/plugin-vue@4.6.2(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.47(typescript@6.0.3)))(esbuild@0.28.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue-loader@17.4.2(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0))(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0)'
+  : dependencies:
       '@tarojs/helper': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
       '@tarojs/runner-utils': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
       '@tarojs/runtime': 4.3.3
@@ -46691,17 +46258,14 @@ snapshots:
       lodash: 4.17.21
       tslib: 2.6.2
       vue: 3.5.47(typescript@6.0.3)
-      vue-loader: 17.4.2(@vue/compiler-sfc@3.5.47)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.91.0)
+      vue-loader: 17.4.2(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0)
       webpack: 5.91.0(patch_hash=d88b84ac3b6ac0a4bd43ec9b9cc901ea089fb7c182e6e3f22255578d50f2a79b)(@swc/core@1.16.32(@swc/helpers@0.5.24))(clean-css@5.3.3)(cssnano@9.9.0(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.35)(uglify-js@3.19.3)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)
     optionalDependencies:
       '@vitejs/plugin-vue': 4.6.2(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))
       '@vitejs/plugin-vue-jsx': 3.1.0(supports-color@10.2.2)(vite@4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))
       vite: 4.5.14(@types/node@26.6.12)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)
     transitivePeerDependencies:
-      - cssnano
       - esbuild
-      - webpack-cli
-      - webpack-dev-server
 
   '@tarojs/plugin-html@4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@tarojs/runtime@4.3.3)(@tarojs/shared@4.3.3)':
     dependencies:
@@ -46950,39 +46514,6 @@ snapshots:
       '@babel/core': 7.29.21(supports-color@10.2.2)
       '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
       '@tarojs/components-react': 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(react-dom@18.2.0(react@18.2.0))(react@18.3.1)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(solid-js@2.0.6)(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      '@tarojs/helper': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
-      '@tarojs/runtime': 4.3.3
-      '@tarojs/service': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
-      '@tarojs/shared': 4.3.3
-      '@tarojs/taro-h5': 4.3.3(42a098b96f78e73759f53fbafcffd7ab)
-      babel-plugin-transform-taroapi: 4.3.3(@babel/core@7.29.21(supports-color@10.2.2))
-      change-case: 4.1.2
-      lodash-es: 4.17.21
-      tslib: 2.9.1
-    transitivePeerDependencies:
-      - '@swc/helpers'
-      - '@tarojs/taro'
-      - '@types/react'
-      - cssnano
-      - esbuild
-      - html-webpack-plugin
-      - postcss
-      - react
-      - react-dom
-      - rollup
-      - solid-js
-      - supports-color
-      - vue
-      - webpack
-      - webpack-chain
-      - webpack-cli
-      - webpack-dev-server
-
-  '@tarojs/plugin-platform-h5@4.3.3(f5994d3919049656dc6b3587c1fccec7)':
-    dependencies:
-      '@babel/core': 7.29.21(supports-color@10.2.2)
-      '@tarojs/components': 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
-      '@tarojs/components-react': 4.3.3(@tarojs/helper@4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2))(@types/react@18.3.31)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(html-webpack-plugin@5.6.8(@rspack/core@2.3.7(@swc/helpers@0.5.24))(esbuild@0.28.2)(webpack@5.91.0))(postcss@8.5.35)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@3.30.0(patch_hash=02739b96fc9d2bc86d27e2f1221b13267436334fd32367eaba81562465b506d9))(solid-js@2.0.6)(vue@3.5.47(typescript@6.0.3))(webpack-chain@6.5.1)(webpack-cli@7.3.4)(webpack-dev-server@4.15.2)(webpack@5.91.0)
       '@tarojs/helper': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
       '@tarojs/runtime': 4.3.3
       '@tarojs/service': 4.3.3(@swc/helpers@0.5.24)(supports-color@10.2.2)
@@ -49645,10 +49176,6 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
 
-  '@volar/language-core@2.4.15':
-    dependencies:
-      '@volar/source-map': 2.4.15
-
   '@volar/language-core@2.4.27':
     dependencies:
       '@volar/source-map': 2.4.27
@@ -49683,8 +49210,6 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@volar/source-map@2.4.15': {}
-
   '@volar/source-map@2.4.27': {}
 
   '@volar/source-map@2.4.28': {}
@@ -49692,14 +49217,6 @@ snapshots:
   '@volar/source-map@2.4.35': {}
 
   '@volar/source-map@2.4.36': {}
-
-  '@volar/typescript@2.4.15(typescript@6.0.3)':
-    dependencies:
-      '@volar/language-core': 2.4.15
-      path-browserify: 1.0.1
-      vscode-uri: 3.2.0
-    optionalDependencies:
-      typescript: 6.0.3
 
   '@volar/typescript@2.4.28(typescript@6.0.3)':
     dependencies:
@@ -50120,11 +49637,6 @@ snapshots:
       '@vue/compiler-dom': 3.5.48
       '@vue/shared': 3.5.48
 
-  '@vue/compiler-vue2@2.7.16':
-    dependencies:
-      de-indent: 1.0.2
-      he: 1.2.0
-
   '@vue/component-compiler-utils@3.3.0(ejs@3.1.10)(lodash@4.18.1)(react@19.3.1)':
     dependencies:
       consolidate: 0.15.1(ejs@3.1.10)(lodash@4.18.1)(react@19.3.1)
@@ -50208,19 +49720,6 @@ snapshots:
       perfect-debounce: 2.1.0
 
   '@vue/devtools-shared@8.2.1': {}
-
-  '@vue/language-core@2.2.12(typescript@6.0.3)':
-    dependencies:
-      '@volar/language-core': 2.4.15
-      '@vue/compiler-dom': 3.5.47
-      '@vue/compiler-vue2': 2.7.16
-      '@vue/shared': 3.5.42
-      alien-signals: 1.0.13
-      minimatch: 9.0.9
-      muggle-string: 0.4.1
-      path-browserify: 1.0.1
-    optionalDependencies:
-      typescript: 6.0.3
 
   '@vue/language-core@3.2.1':
     dependencies:
@@ -50364,19 +49863,6 @@ snapshots:
       vue: 3.4.21(typescript@6.0.3)
 
   '@vue/web-component-wrapper@1.3.0': {}
-
-  '@weapp-core/api@0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
-    dependencies:
-      '@douyin-microapp/typings': 1.3.1
-      '@mini-types/alipay': 3.0.14
-      '@weapp-core/types': 1.2.11
-      miniprogram-api-typings: 5.3.2
-    optionalDependencies:
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - vite
 
   '@weapp-core/api@0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
@@ -50661,46 +50147,6 @@ snapshots:
       '@weapp-core/schematics': 6.3.11
       typescript: 6.0.3
 
-  '@weapp-vite/web@2.4.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)':
-    dependencies:
-      '@babel/parser': 8.1.9
-      '@babel/traverse': 8.1.8
-      '@babel/types': 8.1.8
-      '@csstools/css-tokenizer': 4.0.3
-      '@vue/shared': 3.5.48
-      '@weapp-core/constants': 0.6.7
-      '@weapp-core/shared': 3.6.3
-      '@weapp-vite/wxml': 0.0.9
-      domhandler: 6.0.1
-      esbuild: 0.28.2
-      lit: 3.3.3
-      magic-string: 1.5.3
-      pathe: 2.0.3
-      postcss: 8.5.35
-      postcss-selector-parser: 7.1.7
-      rolldown: 1.5.1
-      rolldown-require: 2.1.11(rolldown@1.5.1)(rollup@4.71.0)
-      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      wevu: 7.16.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.5.1)(rollup@4.71.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-    transitivePeerDependencies:
-      - '@types/node'
-      - '@vitejs/devtools'
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - jiti
-      - less
-      - rollup
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - typescript
-      - vite
-      - vitest
-      - yaml
-
   '@weapp-vite/web@2.4.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)':
     dependencies:
       '@babel/parser': 8.1.9
@@ -50821,16 +50267,6 @@ snapshots:
       '@webassemblyjs/ast': 1.14.1
       '@xtuc/long': 4.2.2
 
-  '@wevu/api@0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
-    dependencies:
-      '@weapp-core/api': 0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-    optionalDependencies:
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - vite
-
   '@wevu/api@0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
       '@weapp-core/api': 0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
@@ -50866,19 +50302,6 @@ snapshots:
       - rolldown
       - rollup
       - typescript
-
-  '@wevu/web-apis@1.6.3(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
-    dependencies:
-      '@weapp-core/api': 0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      '@weapp-core/constants': 0.6.7
-      '@weapp-core/shared': 3.6.3
-      '@wevu/api': 0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      web-streams-polyfill: 4.5.1
-    transitivePeerDependencies:
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - vite
-      - vitest
 
   '@wevu/web-apis@1.6.3(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)':
     dependencies:
@@ -51089,8 +50512,6 @@ snapshots:
       '@algolia/requester-browser-xhr': 5.68.0
       '@algolia/requester-fetch': 5.68.0
       '@algolia/requester-node-http': 5.68.0
-
-  alien-signals@1.0.13: {}
 
   alien-signals@3.2.1: {}
 
@@ -70364,7 +69785,7 @@ snapshots:
       - webpack-cli
       - webpack-dev-server
 
-  vue-loader@17.4.2(@vue/compiler-sfc@3.5.47)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.91.0):
+  vue-loader@17.4.2(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(vue@3.5.47(typescript@6.0.3))(webpack@5.91.0):
     dependencies:
       chalk: 4.1.2
       hash-sum: 2.0.0
@@ -70374,10 +69795,7 @@ snapshots:
       '@vue/compiler-sfc': 3.5.47
       vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
-      - cssnano
       - esbuild
-      - webpack-cli
-      - webpack-dev-server
 
   vue-router@3.6.5(vue@2.7.16):
     dependencies:
@@ -70440,12 +69858,6 @@ snapshots:
       loader-utils: 1.4.2
 
   vue-template-es2015-compiler@1.9.1: {}
-
-  vue-tsc@2.2.12(typescript@6.0.3):
-    dependencies:
-      '@volar/typescript': 2.4.15(typescript@6.0.3)
-      '@vue/language-core': 2.2.12(typescript@6.0.3)
-      typescript: 6.0.3
 
   vue-tsc@3.3.13(typescript@6.0.3):
     dependencies:
@@ -70703,123 +70115,6 @@ snapshots:
       weapp-ide-cli: 6.4.11(@types/node@26.6.12)
       weapp-tailwindcss: link:packages/weapp-tailwindcss
       wevu: 7.16.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.5.1)(rollup@4.71.0)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      zod: 4.6.7
-    optionalDependencies:
-      '@swc/core': 1.16.32(@swc/helpers@0.5.24)
-    transitivePeerDependencies:
-      - '@mpxjs/webpack-plugin'
-      - '@oxc-project/types'
-      - '@swc/helpers'
-      - '@types/node'
-      - '@typescript/native'
-      - '@vitejs/devtools'
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - '@yuku-toolchain/wasm'
-      - bufferutil
-      - crossws
-      - cssnano
-      - esbuild
-      - jiti
-      - less
-      - lightningcss
-      - miniprogram-api-typings
-      - ocache
-      - rollup
-      - sass
-      - sass-embedded
-      - srvx
-      - stylus
-      - sugarss
-      - supports-color
-      - tailwindcss
-      - terser
-      - tsrs
-      - tsx
-      - utf-8-validate
-      - vite
-      - vite-plus
-      - vitest
-      - webpack
-      - webpack-cli
-      - webpack-dev-server
-      - yaml
-
-  weapp-vite@7.16.0(b721c1a6c2e5e37b3f316c8dc9a2ffa0):
-    dependencies:
-      '@babel/core': 8.1.9
-      '@babel/plugin-transform-dynamic-import': 8.1.5(@babel/core@8.1.9)
-      '@babel/plugin-transform-modules-commonjs': 8.1.5(@babel/core@8.1.9)
-      '@babel/preset-env': 8.1.5(@babel/core@8.1.9)
-      '@babel/preset-typescript': 8.1.8(@babel/core@8.1.9)
-      '@devframes/agentic': 1.5.0(crossws@0.4.17(srvx@1.0.11))(devframe@1.5.0)
-      '@jridgewell/remapping': 2.3.5
-      '@modelcontextprotocol/node': 2.1.3(@modelcontextprotocol/server@2.6.0)
-      '@modelcontextprotocol/server': 2.6.0
-      '@mpcore/test': 1.4.1
-      '@types/picomatch': 4.0.3
-      '@types/set-value': 4.0.3
-      '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)
-      '@vercel/detect-agent': 2.0.2
-      '@volar/typescript': 2.4.36(typescript@6.0.3)
-      '@vue/compiler-core': 3.5.48
-      '@vue/language-core': 3.4.4
-      '@weapp-core/constants': 0.6.7
-      '@weapp-core/init': 6.1.11
-      '@weapp-core/logger': 3.2.11
-      '@weapp-core/schematics': 6.3.11
-      '@weapp-core/shared': 3.6.3
-      '@weapp-tailwindcss/engine': 0.1.10(tailwindcss@4.3.5)
-      '@weapp-vite/acceptance': 0.3.3
-      '@weapp-vite/ast': 7.16.0(rolldown@1.5.1)
-      '@weapp-vite/eslint': 0.3.11(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
-      '@weapp-vite/hmr': 0.3.11
-      '@weapp-vite/i18n': 0.3.12(miniprogram-api-typings@5.3.2)
-      '@weapp-vite/language-service': 0.1.12(rolldown@1.5.1)
-      '@weapp-vite/mcp': 2.2.12(@types/node@26.6.12)
-      '@weapp-vite/miniprogram-automator': 1.6.0(@types/node@26.6.12)
-      '@weapp-vite/tailwindcss': 1.1.11(@mpxjs/webpack-plugin@2.11.3(patch_hash=dfb5c9daceb3dc3d4b02d4c47809ab2b2a0571deb15c3d242dc8961c359296d4)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(supports-color@10.2.2)(vue@2.7.16)(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2))(@oxc-project/types@0.164.0)(cssnano@9.9.0(postcss@8.5.35))(esbuild@0.28.2)(jiti@2.7.0)(lightningcss@1.33.0)(rolldown@1.5.1)(supports-color@10.2.2)(tailwindcss@4.3.5)(tsx@4.23.16)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(webpack-cli@7.3.4)(webpack-dev-server@5.2.7)(webpack@5.114.2)
-      '@weapp-vite/upload': 0.0.1
-      '@weapp-vite/volar': 2.2.11
-      '@weapp-vite/web': 2.4.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(rollup@4.71.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)(yaml@2.9.1)
-      '@weapp-vite/wxml': 0.0.9
-      '@wevu/api': 0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      '@wevu/web-apis': 1.6.3(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      cac: 7.1.1
-      comment-json: 5.0.0
-      devframe: 1.5.0(@devframes/agentic@1.5.0)(cac@7.1.1)(srvx@1.0.11)
-      eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
-      fdir: 6.5.0(picomatch@4.0.7)
-      get-tsconfig: 4.14.8
-      local-pkg: 2.0.0
-      lru-cache: 11.6.6
-      magic-string: 1.5.3
-      merge: 2.1.1
-      obug: 3.0.0
-      p-queue: 10.0.0
-      package-manager-detector: 1.10.0
-      pathe: 2.0.3
-      picocolors: 1.1.1
-      picomatch: 4.0.7
-      postcss: 8.5.35
-      postcss-selector-parser: 7.1.7
-      postcss-value-parser: 4.2.0
-      resolve.exports: 2.0.4
-      rolldown: 1.5.1
-      rolldown-plugin-dts: 0.31.3(@volar/typescript@2.4.36(typescript@6.0.3))(@vue/language-core@3.4.4)(rolldown@1.5.1)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))
-      rolldown-require: 2.1.11(rolldown@1.5.1)(rollup@4.71.0)
-      semver: 7.8.6
-      tinyexec: 1.6.0
-      typescript: 6.0.3
-      vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
-      vite-plugin-performance: 2.1.11(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-      vite-tsconfig-paths: 7.0.0-rc.3(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-      vue: 3.5.48(typescript@6.0.3)
-      vue-eslint-parser: 10.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)
-      vue-tsc: 3.4.4(typescript@6.0.3)
-      weapp-ide-cli: 6.4.11(@types/node@26.6.12)
-      weapp-tailwindcss: link:packages/weapp-tailwindcss
-      wevu: 7.16.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.5.1)(rollup@4.71.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
       zod: 4.6.7
     optionalDependencies:
       '@swc/core': 1.16.32(@swc/helpers@0.5.24)
@@ -71887,28 +71182,6 @@ snapshots:
       websocket-extensions: 0.3.0
 
   websocket-extensions@0.3.0: {}
-
-  wevu@7.16.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.5.1)(rollup@4.71.0)(typescript@6.0.3)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2):
-    dependencies:
-      '@vue/reactivity': 3.5.48
-      '@vue/runtime-core': 3.5.48
-      '@weapp-core/constants': 0.6.7
-      '@weapp-core/shared': 3.6.3
-      '@weapp-core/types': 1.2.11
-      '@wevu/api': 0.4.11(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      '@wevu/compiler': 7.16.0(rolldown@1.5.1)(rollup@4.71.0)(typescript@6.0.3)
-      '@wevu/web-apis': 1.6.3(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
-      miniprogram-api-typings: 5.3.2
-      vue: 3.5.48(typescript@6.0.3)
-    optionalDependencies:
-      vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@29.1.1(@noble/hashes@1.8.0))(vite@7.3.8(@types/node@26.6.12)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(lightningcss@1.33.0)(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - '@vitest/coverage-v8'
-      - '@vitest/ui'
-      - rolldown
-      - rollup
-      - typescript
-      - vite
 
   wevu@7.16.0(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(rolldown@1.5.1)(rollup@4.71.0)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.109.0)(sass@1.109.0)(stylus@0.63.0(supports-color@10.2.2))(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2):
     dependencies:

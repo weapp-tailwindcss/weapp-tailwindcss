@@ -1,3 +1,0 @@
-@import 'tailwindcss' source(none);
-@source "./**/*.{html,js,ts,jsx,tsx,vue}";
-@source not "./uni_modules";
