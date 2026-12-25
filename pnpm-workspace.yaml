@@ -171,7 +171,7 @@ catalogs:
     postcss-scss: ^4.0.9
     postcss-value-parser: ^4.2.0
   runtimeVariants:
-    tailwind-variants: ^4.1.0
+    tailwind-variants: ^4.2.1
   runtimeLodash:
     lodash.castarray: ^4.4.0
     lodash.isplainobject: ^4.0.6
@@ -183,8 +183,8 @@ catalogs:
     ci-info: ^4.5.0
     del: ^9.0.1
     execa: ^9.6.1
-    repoctl: ^6.6.15
-    tar: ^8.1.12
+    repoctl: ^6.7.3
+    tar: ^8.2.1
     traverse: ^0.6.14
     turbo: ^2.11.17
   babelCore7285:
@@ -294,7 +294,7 @@ catalogs:
     '@storybook/react-vite': ^11.1.0
     storybook: ^11.1.0
   stylelint18:
-    stylelint: ^18.2.0
+    stylelint: ^18.3.0
   swc:
     '@swc/core': ^1.16.32
   tailwindMerge:
@@ -410,7 +410,7 @@ catalogs:
   typescriptRecommended:
     '@tsconfig/recommended': ^1.0.14
   weappAutomation:
-    '@weapp-vite/miniprogram-automator': ^1.5.10
+    '@weapp-vite/miniprogram-automator': ^1.6.0
   vite8:
     vite: ^8.4.5
   vitePluginInspect:
@@ -438,9 +438,9 @@ catalogs:
   weappChildren:
     weapp-tailwindcss-children: ^0.1.0
   weappIdeCli:
-    weapp-ide-cli: ^6.4.10
+    weapp-ide-cli: ^6.4.11
   weappVite:
-    weapp-vite: 7.15.0
+    weapp-vite: 7.16.0
   webpackTools:
     '@pmmmwh/react-refresh-webpack-plugin': ^0.6.3
     '@types/webpack-env': ^1.18.8
@@ -470,7 +470,7 @@ packageExtensions:
   weapp-vite@7.8.0:
     dependencies:
       '@devframes/agentic': 1.3.0
-  weapp-vite@7.15.0:
+  weapp-vite@7.16.0:
     dependencies:
       '@devframes/agentic': 1.5.0
   '@tarojs/plugin-platform-harmony-hybrid@4.3.3':

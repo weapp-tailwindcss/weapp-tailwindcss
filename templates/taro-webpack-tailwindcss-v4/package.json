@@ -89,11 +89,11 @@
     "postcss": "^8.5.35",
     "postcss-rule-unit-converter": "0.3.0",
     "react-refresh": "^0.14.2",
-    "stylelint": "^18.2.0",
+    "stylelint": "^18.3.0",
     "tailwindcss": "catalog:tailwindcss4",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
     "typescript": "^6.0.3",
-    "weapp-ide-cli": "^6.4.10",
+    "weapp-ide-cli": "^6.4.11",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
     "webpack": "5.91.0",
     "less": "^4.9.1"
