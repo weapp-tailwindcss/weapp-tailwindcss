@@ -57,7 +57,7 @@
     "stylus-loader": "^9.1.2",
     "tailwindcss": "catalog:tailwindcss4",
     "typescript": "^6.0.3",
-    "weapp-ide-cli": "^6.4.10",
+    "weapp-ide-cli": "^6.4.11",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
     "webpack": "5.113.0"
   },

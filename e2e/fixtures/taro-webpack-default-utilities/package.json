@@ -89,7 +89,7 @@
     "tailwindcss": "^4.3.5",
     "tsconfig-paths-webpack-plugin": "^4.1.0",
     "typescript": "^6.0.3",
-    "weapp-ide-cli": "^6.1.2",
+    "weapp-ide-cli": "^6.4.11",
     "weapp-tailwindcss": "^5.5.1",
     "webpack": "5.91.0"
   },

@@ -1010,7 +1010,7 @@ page {
     transform: translate(3.75rem) skew(-20deg);
   }
 }
-@supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
   *,
   ::-webkit-backdrop,
   ::after,
@@ -1785,7 +1785,7 @@ wx-button {
 }
  /*! tokens: py-1 <= src/pages/index/index.vue */
 .py-1 {
-  padding-block: var(--spacing);
+  padding-block: calc(var(--spacing) * 1);
 }
  /*! tokens: py-2 <= src/pages/index/index.vue */
 .py-2 {
@@ -1908,6 +1908,8 @@ wx-button {
   .system-dark\:bg-slate-900 {
     background-color: var(--color-slate-900);
   }
+}
+@media (prefers-color-scheme: dark) {
  /*! tokens: system-dark:text-slate-100 <= src/pages/index/index.vue */
   .system-dark\:text-slate-100 {
     color: #f1f5f9;

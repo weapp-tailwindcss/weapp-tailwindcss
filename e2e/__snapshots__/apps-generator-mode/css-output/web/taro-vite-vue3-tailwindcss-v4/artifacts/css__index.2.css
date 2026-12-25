@@ -316,24 +316,30 @@
   }
 }
 @layer utilities {
- /*! tokens: bg-normal-subpackage-marker <= src/sub-normal/pages/index.vue */
-  .bg-normal-subpackage-marker {
-    background-color: #2563eb;
+ /*! tokens: bg-independent-subpackage-marker <= src/sub-independent/pages/index.vue */
+  .bg-independent-subpackage-marker {
+    background-color: #dc2626;
   }
- /*! tokens: before:content-['normal_subpackage_taro-vite-vue3-tailwindcss-v4'] <= src/sub-normal/pages/index.vue */
-  .before\:content-\[\'normal_subpackage_taro-vite-vue3-tailwindcss-v4\'\]::before {
-    --tw-content: 'normal subpackage taro-vite-vue3-tailwindcss-v4';
-    content: var(--tw-content);
+ /*! tokens: before:content-['independent_subpackage_taro-vite-vue3-tailwindcss-v4'] <= src/sub-independent/pages/index.vue */
+  .before\:content-\[\'independent_subpackage_taro-vite-vue3-tailwindcss-v4\'\] {
+    &::before {
+      --tw-content: 'independent subpackage taro-vite-vue3-tailwindcss-v4';
+      content: var(--tw-content);
+    }
   }
  /*! tokens: before:content-['现在，让我们开始神奇的_tailwindcss_开发之旅吧！'] <= <tailwind generated> */
-  .before\:content-\[\'现在，让我们开始神奇的_tailwindcss_开发之旅吧！\'\]::before {
-    --tw-content: '现在，让我们开始神奇的 tailwindcss 开发之旅吧！';
-    content: var(--tw-content);
+  .before\:content-\[\'现在，让我们开始神奇的_tailwindcss_开发之旅吧！\'\] {
+    &::before {
+      --tw-content: '现在，让我们开始神奇的 tailwindcss 开发之旅吧！';
+      content: var(--tw-content);
+    }
   }
  /*! tokens: before:content-['现在，让我们继续神奇的_tailwindcss_HMR_回归之旅吧！'] <= <tailwind generated> */
-  .before\:content-\[\'现在，让我们继续神奇的_tailwindcss_HMR_回归之旅吧！\'\]::before {
-    --tw-content: '现在，让我们继续神奇的 tailwindcss HMR 回归之旅吧！';
-    content: var(--tw-content);
+  .before\:content-\[\'现在，让我们继续神奇的_tailwindcss_HMR_回归之旅吧！\'\] {
+    &::before {
+      --tw-content: '现在，让我们继续神奇的 tailwindcss HMR 回归之旅吧！';
+      content: var(--tw-content);
+    }
   }
 }
 @property --tw-content {
@@ -342,7 +348,7 @@
   inherits: false;
 }
 @layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
     *,
     ::before,
     ::after,

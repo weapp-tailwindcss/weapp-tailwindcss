@@ -75,7 +75,7 @@
     "typescript": "^6.0.3",
     "vite": "5.2.8",
     "vue-tsc": "^3.4.4",
-    "weapp-ide-cli": "^6.4.10",
+    "weapp-ide-cli": "^6.4.11",
     "weapp-tailwindcss": "catalog:weappTailwindcss",
     "@vue/compiler-dom": "3.4.21",
     "@vue/compiler-sfc": "3.4.21"

@@ -319,9 +319,11 @@
     background-color: #dc2626;
   }
  /*! tokens: before:content-['independent_subpackage_taro-webpack-vue3-tailwindcss-v4'] <= src/sub-independent/pages/index.vue */
-  .before\:content-\[\'independent_subpackage_taro-webpack-vue3-tailwindcss-v4\'\]::before {
-    --tw-content: 'independent subpackage taro-webpack-vue3-tailwindcss-v4';
-    content: var(--tw-content);
+  .before\:content-\[\'independent_subpackage_taro-webpack-vue3-tailwindcss-v4\'\] {
+    &::before {
+      --tw-content: 'independent subpackage taro-webpack-vue3-tailwindcss-v4';
+      content: var(--tw-content);
+    }
   }
 }
 @property --tw-content {
@@ -330,7 +332,7 @@
   inherits: false;
 }
 @layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
     *,
     ::-webkit-backdrop,
     ::after,
