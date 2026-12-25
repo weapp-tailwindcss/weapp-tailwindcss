@@ -46,5 +46,5 @@
 HBuilderX / App / 模拟器相关 case 依赖本机工具链，默认不进入普通 CI。矩阵中的 `reason` 字段记录了跳过原因和对应本地命令。后续组合执行时优先使用 `e2e:mp`、`e2e:h5`、`e2e:hbuilderx:*`、`e2e:android`、`e2e:ios`、`e2e:harmony` 这一层分组命令；`e2e:hbuilderx:local:*` 保留为底层兼容入口。
 `e2e:ide:visual` 会遍历 `demo/*` 的所有小程序 demo，在微信开发者工具里截取 HMR 前后画面；任一 demo 跳过、失败或没有匹配结果都会让命令失败。
 为避免连续打开多个 demo 后连接残留影响后续 HMR，IDE 测试收尾时断开本次自动化连接，并通过官方 CLI 的 `close --project` 只关闭本次项目；不会退出共享 IDE 或按进程名称清理。截图链路在 launch 超时后最多重试一次，失败的项目同样按路径关闭。非默认安装路径通过 `E2E_PREFLIGHT_WECHAT_CLI` 指定。
-模板构建和 IDE 验收已迁移到 [weapp-tailwindcss-templates](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates)，主仓库只保留 demo 和核心包的 E2E。
+模板构建和 IDE 验收已迁移到 [templates](https://github.com/weapp-tailwindcss/templates)，主仓库只保留 demo 和核心包的 E2E。
 `e2e:android` 和 `e2e:ios` 会先运行 HBuilderX App 开发态 HMR 产物断言，再运行 App visual report，并在同一个 App launch 进程内写入 HMR marker、等待增量产物、截取 `hmr-before.png` 与 `hmr-after.png`。截图默认落在 `e2e/.artifacts/demo-visual/full/screenshots/<demo>/<platform>/`，`--fail-on-incomplete` 会让跳过、失败或没有匹配结果直接失败。

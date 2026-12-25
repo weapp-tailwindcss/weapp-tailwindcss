@@ -22,7 +22,7 @@ HMR 在同一服务进程连续修改，覆盖新增、替换、删除和最终�
 
 ### 清单与版本通道
 
-1. 按 `pnpm-workspace.yaml` 盘点根项目、全部 workspace 项目和全部 demo（含 Web、issue 复现与 style-injector），并按 [模板仓库](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates) 的 `templates.jsonc` 盘点独立模板。排除 `node_modules`、构建输出与其他生成产物。通过依赖声明和实际构建配置识别框架，不依赖目录名称；逐项记录项目、依赖、当前声明与实际解析版本、目标版本、升级方式和结果。
+1. 按 `pnpm-workspace.yaml` 盘点根项目、全部 workspace 项目和全部 demo（含 Web、issue 复现与 style-injector），并按 [templates 仓库](https://github.com/weapp-tailwindcss/templates) 的 `templates.jsonc` 盘点独立模板。排除 `node_modules`、构建输出与其他生成产物。通过依赖声明和实际构建配置识别框架，不依赖目录名称；逐项记录项目、依赖、当前声明与实际解析版本、目标版本、升级方式和结果。
 2. 默认选择上游正式版，以官方发布通道判定，不仅凭版本字符串中的连字符判断是否为预发布；核对 Node/pnpm engines、peer 与框架配套约束。只有必要能力尚无正式版时才保留 alpha，并记录官方依据、完整工具链版本和退出例外条件。uni-app-x 不自动成为 alpha 例外。专门覆盖旧版本兼容性的样例保留测试目的，逐项说明保留版本及复查条件，不静默抹去回归场景。
 3. 普通依赖沿用 `pnpm up:pkg`、`pnpm up:pkg:latest` 等现有入口；这些命令及 `update.ignoreDeps` 排除的框架依赖进入专项升级清单，不能视为已处理。uni-app 项目中的组件库、图标、Sass 等非编译器依赖也须检查。独立模板按[模板依赖升级流程](template-dependency-upgrade.md)处理，并纳入总清单。
 

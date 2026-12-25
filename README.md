@@ -98,10 +98,10 @@ Webpack、Rspack、Gulp、Taro、uni-app、Mpx 和原生小程序的完整配置
 
 仓库内提供可独立安装和验证的最小模板：
 
-- [模板仓库](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates)
-- [uni-app + Vue 3](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/uni-app-tailwindcss-v4)
-- [Taro + Vite + React](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/taro-vite-tailwindcss-v4)
-- [weapp-vite 原生小程序](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/weapp-vite-tailwindcss-v4)
+- [templates 仓库](https://github.com/weapp-tailwindcss/templates)
+- [uni-app + Vue 3](https://github.com/weapp-tailwindcss/templates/tree/main/templates/uni-app-tailwindcss-v4)
+- [Taro + Vite + React](https://github.com/weapp-tailwindcss/templates/tree/main/templates/taro-vite-tailwindcss-v4)
+- [weapp-vite 原生小程序](https://github.com/weapp-tailwindcss/templates/tree/main/templates/weapp-vite-tailwindcss-v4)
 
 这些模板只使用 `weapp-tailwindcss` 生成 Tailwind CSS，不要再叠加 `@tailwindcss/postcss` 或 `@tailwindcss/vite`。完整的自动化支持范围见[支持矩阵](./website/docs/reference/support-matrix.md)。
 
@@ -133,7 +133,7 @@ CLI 默认目标是 `web`，支持 stdin/stdout、watch、原生 watcher、`--po
 | React Native / Expo 编译 | `@weapp-tailwindcss/react-native` |
 | ReactLynx / Rspeedy 集成 | `@weapp-tailwindcss/lynx` |
 | `twMerge`、`tv`、`cva` 等运行时 class 工具 | `@weapp-tailwindcss/runtime`、`@weapp-tailwindcss/merge`、`@weapp-tailwindcss/variants`、`@weapp-tailwindcss/cva` |
-| Typography、主题过渡和跨端 UI | `@weapp-tailwindcss/typography`、`theme-transition`、[`@weapp-tailwindcss/ui`](https://github.com/weapp-tailwindcss/weapp-tailwindcss-ui) |
+| Typography、主题过渡和跨端 UI | `@weapp-tailwindcss/typography`、`theme-transition`、[`@weapp-tailwindcss/ui`](https://github.com/weapp-tailwindcss/ui) |
 
 ## 重要边界
 

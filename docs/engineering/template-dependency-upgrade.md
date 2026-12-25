@@ -1,6 +1,6 @@
 # 模板依赖升级流程
 
-模板范围以 [weapp-tailwindcss-templates](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates) 的 `templates.jsonc` 为准，实际资产位于该仓库的 `templates/`。标准入口在模板仓库执行：
+模板范围以 [templates](https://github.com/weapp-tailwindcss/templates) 的 `templates.jsonc` 为准，实际资产位于该仓库的 `templates/`。标准入口在模板仓库执行：
 
 模板仓库 README 提供 `templates:upgrade` 和 `templates:update-deps` 入口。升级入口会依次更新依赖和 pnpm 锁文件，然后运行模板构建 smoke 与 canonical 模板门禁。
 

@@ -34,7 +34,7 @@ export default {
 }
 ```
 
-仓库在 [weapp-tailwindcss-templates](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates) 中提供 [uni-app](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/uni-app-tailwindcss-v4)、[Taro Vite](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/taro-vite-tailwindcss-v4) 和 [weapp-vite](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/weapp-vite-tailwindcss-v4) 三个 canonical 模板，可直接安装并运行 smoke 构建。
+仓库在 [templates](https://github.com/weapp-tailwindcss/templates) 中提供 [uni-app](https://github.com/weapp-tailwindcss/templates/tree/main/templates/uni-app-tailwindcss-v4)、[Taro Vite](https://github.com/weapp-tailwindcss/templates/tree/main/templates/taro-vite-tailwindcss-v4) 和 [weapp-vite](https://github.com/weapp-tailwindcss/templates/tree/main/templates/weapp-vite-tailwindcss-v4) 三个 canonical 模板，可直接安装并运行 smoke 构建。
 
 ## Tailwind CSS 4 入口
 
