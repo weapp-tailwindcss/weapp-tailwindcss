@@ -61,8 +61,7 @@ describe('version contracts', () => {
     }
   })
 
-  it('shares the root package manager with template validation', async () => {
-    const { TEMPLATE_PACKAGE_MANAGER } = await import('../../../e2e/templateContract.ts')
-    expect(TEMPLATE_PACKAGE_MANAGER).toBe(repositoryManifest.packageManager)
+  it('keeps the repository package manager declaration valid', () => {
+    expect(declaredPackageManager(repositoryManifest).name).toBe('pnpm')
   })
 })

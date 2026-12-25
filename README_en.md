@@ -98,9 +98,10 @@ See the [framework integration guides](https://tw.weapp.dev/docs/quick-start/fra
 
 The repository includes independently installable and verifiable minimal templates:
 
-- [uni-app + Vue 3](./templates/uni-app-tailwindcss-v4)
-- [Taro + Vite + React](./templates/taro-vite-tailwindcss-v4)
-- [weapp-vite native mini program](./templates/weapp-vite-tailwindcss-v4)
+- [template repository](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates)
+- [uni-app + Vue 3](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/uni-app-tailwindcss-v4)
+- [Taro + Vite + React](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/taro-vite-tailwindcss-v4)
+- [weapp-vite native mini program](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/weapp-vite-tailwindcss-v4)
 
 These templates use `weapp-tailwindcss` as the only Tailwind CSS generator. Do not add `@tailwindcss/postcss` or `@tailwindcss/vite`. See the [support matrix](./website/i18n/en/docusaurus-plugin-content-docs/current/reference/support-matrix.md) for automated and local evidence.
 
@@ -132,7 +133,7 @@ See the complete [weapp-tw CLI guide](https://tw.weapp.dev/docs/tools/weapp-tw-c
 | React Native / Expo compilation | `@weapp-tailwindcss/react-native` |
 | ReactLynx / Rspeedy integration | `@weapp-tailwindcss/lynx` |
 | Runtime `twMerge`, `tv`, and `cva` utilities | `@weapp-tailwindcss/runtime`, `@weapp-tailwindcss/merge`, `@weapp-tailwindcss/variants`, `@weapp-tailwindcss/cva` |
-| Typography, theme transitions, and cross-platform UI | `@weapp-tailwindcss/typography`, `theme-transition`, `@weapp-tailwindcss/ui` |
+| Typography, theme transitions, and cross-platform UI | `@weapp-tailwindcss/typography`, `theme-transition`, [`@weapp-tailwindcss/ui`](https://github.com/weapp-tailwindcss/weapp-tailwindcss-ui) |
 
 ## Important Boundaries
 

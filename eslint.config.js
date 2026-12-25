@@ -20,11 +20,9 @@ const config = createMonorepoEslintConfig(
       // 忽略构建分析生成的 HTML 报告
       'packages/weapp-tailwindcss/stats/**',
       'e2e/__snapshots__/**/*',
-      'templates/**',
       'website/test-results/**',
       // 排除文档和quest文件
       '.qoder/**/*.md',
-      'packages-runtime/ui/**/*.md',
       // 排除 markdown、单元测试、benchmark、skills 引用等非核心文件
       '**/*.md',
       '**/test/**',

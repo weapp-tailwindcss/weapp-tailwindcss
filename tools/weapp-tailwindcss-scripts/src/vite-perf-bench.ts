@@ -98,7 +98,7 @@ function resolveOptions(): BenchCliOptions {
   const argv = process.argv.slice(2)
   const mode = parseBenchmarkMode(readBenchmarkArg('--mode', argv))
   const baseCwd = resolveBaseCwd()
-  const cwd = resolvePathArg(baseCwd, readBenchmarkArg('--cwd', argv), 'templates/uni-app-tailwindcss-v4')
+  const cwd = resolvePathArg(baseCwd, readBenchmarkArg('--cwd', argv), 'demo/uni-app-vite-tailwindcss-v4')
   const output = resolvePathArg(baseCwd, readBenchmarkArg('--output', argv), 'benchmark/vite-adapter-perf-report.json')
 
   return {

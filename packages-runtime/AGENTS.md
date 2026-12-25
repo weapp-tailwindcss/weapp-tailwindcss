@@ -3,7 +3,7 @@
 ## 适用范围
 
 - 本文件适用于 `packages-runtime/*` 下所有子包。
-- 若某个子包存在更近一级 `AGENTS.md`，以更近一级规则为准（例如 `packages-runtime/ui`、`packages-runtime/runtime`）。
+- 若某个子包存在更近一级 `AGENTS.md`，以更近一级规则为准（例如 `packages-runtime/runtime`）。
 
 ## 目录定位
 

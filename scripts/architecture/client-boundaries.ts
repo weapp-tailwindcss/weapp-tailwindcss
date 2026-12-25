@@ -12,7 +12,6 @@ const clientEntries: Record<string, string[]> = {
   '@weapp-tailwindcss/cva': [''],
   '@weapp-tailwindcss/variants': [''],
   'theme-transition': [''],
-  '@weapp-tailwindcss/ui': ['/variants', '/components', '/utils', '/hooks', '/adapters'],
   'weapp-tailwindcss': ['/escape'],
 }
 

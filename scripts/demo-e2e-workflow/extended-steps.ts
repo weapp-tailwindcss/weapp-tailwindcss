@@ -64,9 +64,6 @@ export function extendedFrameworkSteps(): WorkflowStep[] {
     step('extended preprocessor outputs', ['e2e:preprocessor']),
     step('extended demo user workflow', ['e2e:demo-user-workflow']),
     step('extended framework support contracts', ['exec', 'vitest', 'run', '-c', './e2e/vitest.e2e.config.ts', 'e2e/framework-ci-support.test.ts', '--update=none'], { E2E_FRAMEWORK_SUPPORT: '1' }),
-    step('extended template builds', ['e2e:templates']),
-    step('extended template HMR outputs', ['e2e:templates:hmr']),
-    step('extended template WeChat IDE runtime', ['e2e:templates:ide']),
     step('extended development startup matrix', ['e2e:dev:smoke']),
   ]
 }

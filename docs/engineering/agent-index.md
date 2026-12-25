@@ -23,7 +23,7 @@
 - [packages-runtime/runtime/AGENTS.md](../../packages-runtime/runtime/AGENTS.md)
 - [packages-runtime/theme-transition/AGENTS.md](../../packages-runtime/theme-transition/AGENTS.md)
 - [packages-runtime/typography/AGENTS.md](../../packages-runtime/typography/AGENTS.md)
-- [packages-runtime/ui/AGENTS.md](../../packages-runtime/ui/AGENTS.md)
+- UI runtime package rules are maintained in the [独立 UI 仓库](https://github.com/weapp-tailwindcss/weapp-tailwindcss-ui).
 - [packages-runtime/variants/AGENTS.md](../../packages-runtime/variants/AGENTS.md)
 - [packages/AGENTS.md](../../packages/AGENTS.md)
 - [packages/babel/AGENTS.md](../../packages/babel/AGENTS.md)

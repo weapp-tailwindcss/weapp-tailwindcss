@@ -45,12 +45,6 @@ const scopeRules = {
     /^website\//,
     /^\.github\/workflows\/(?:docs|website-seo-quality)\.yml$/,
   ],
-  'templates': [
-    /^templates\//,
-    /^e2e\/canonical-template-/,
-    /^e2e\/templateContract\.ts$/,
-    /^scripts\/generate-support-matrix\.ts$/,
-  ],
   'react-native': [
     /^packages\/react-native\//,
     /^examples\/react-native-expo\//,

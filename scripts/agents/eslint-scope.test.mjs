@@ -28,7 +28,6 @@ it('真实配置图不得在文件忽略之前注册 Prettier 规则', async () 
 })
 
 it.each([
-  ['packages-runtime', 'ui', 'src', 'index.css'],
   ['website', 'src', 'css', 'tailwind.css'],
 ])('真实 CSS 配置不得启用 Prettier 格式化规则：%j', async (...segments) => {
   const file = path.join(root, ...segments)

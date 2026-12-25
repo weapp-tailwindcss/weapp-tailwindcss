@@ -39,9 +39,6 @@
       "path": "./packages-runtime/typography"
     },
     {
-      "path": "./packages-runtime/ui"
-    },
-    {
       "path": "./packages-runtime/variants"
     },
     {

@@ -23,7 +23,6 @@ describe('PR 变更范围解析', () => {
       'benchmark': false,
       'release': false,
       'website': false,
-      'templates': false,
       'react-native': false,
       'lynx': false,
       'hbuilderx': false,
@@ -32,9 +31,8 @@ describe('PR 变更范围解析', () => {
     })
   })
 
-  it('为模板、网站和发布元数据启用对应专项范围', () => {
+  it('为网站和发布元数据启用对应专项范围', () => {
     const scopes = resolveScopes([
-      'templates/uni-app-tailwindcss-v4/package.json',
       'website/docs/guide/ci.mdx',
       'packages-runtime/merge/package.json',
     ])
@@ -44,7 +42,6 @@ describe('PR 变更范围解析', () => {
       watch: true,
       release: true,
       website: true,
-      templates: true,
     })
   })
 

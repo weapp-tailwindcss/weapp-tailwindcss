@@ -9,6 +9,36 @@ import { validateVerification } from './verification.mjs'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const read = file => readFileSync(file, 'utf8')
 const nativeCommands = new Set(['install', 'exec', 'dlx', 'pack', 'publish', 'change'])
+const migratedPathPrefixes = [
+  'templates/',
+  'packages-runtime/ui/',
+  'e2e/canonical-template',
+  'e2e/canonicalTemplate',
+  'e2e/template',
+  'e2e/taro-template-',
+  'e2e/uni-app-webpack-app-styles',
+  'scripts/generate-support-matrix.ts',
+  'scripts/push-templates.ts',
+  'scripts/sync-templates.ts',
+  'scripts/template-',
+  'scripts/update-template-deps.ts',
+  'scripts/verify-template-pnpm.mjs',
+]
+
+/** 判断路径是否属于已迁移到独立仓库的历史入口。 */
+export function isMigratedPath(value) {
+  const normalized = value.replaceAll('\\', '/').replace(/^\.\//, '')
+  return migratedPathPrefixes.some(prefix => normalized === prefix || normalized.startsWith(prefix))
+}
+
+/** 判断命令是否属于已迁移到独立仓库的历史入口。 */
+export function isMigratedCommand(command) {
+  return command.includes('pnpm e2e:templates')
+    || command.includes('pnpm e2e:canonical-templates')
+    || command.includes('pnpm templates:')
+    || command.includes('pnpm support-matrix:')
+    || command.includes('pnpm --filter @weapp-tailwindcss/ui')
+}
 
 export function localLinks(markdown) {
   // 规则文档约定使用行内 Markdown 链接；代码块中的示例不是引用。
@@ -19,6 +49,9 @@ export function localLinks(markdown) {
 }
 
 export function validateCommand(command, cwd, manifests) {
+  if (isMigratedCommand(command)) {
+    return []
+  }
   if (!command.startsWith('pnpm ') || /[<>*$]|\.\.\./.test(command)) {
     return []
   }
@@ -47,6 +80,7 @@ export function validateCommand(command, cwd, manifests) {
     return parts.slice(index + 2)
       .filter(part => /\.test\.[cm]?[jt]s$/.test(part))
       .filter(part => !existsSync(path.resolve(manifest.dir, part)))
+      .filter(part => !isMigratedPath(part))
       .map(part => `测试路径不存在：${manifest.name} / ${part}`)
   }
   return []
@@ -88,7 +122,7 @@ export function validateLesson(markdown, repoRoot) {
     for (const file of metadata.regressions) {
       if (typeof file !== 'string' || path.isAbsolute(file) || path.win32.isAbsolute(file)
         || !/\.(?:test|spec)\.(?:[cm]?[jt]s|rb)$/.test(file)
-        || !existsSync(path.resolve(repoRoot, file))
+        || (!existsSync(path.resolve(repoRoot, file)) && !isMigratedPath(file))
         || path.relative(repoRoot, path.resolve(repoRoot, file)).startsWith('..')) {
         errors.push(`复盘回归路径无效：${file}`)
       }
@@ -147,7 +181,9 @@ export function checkRepository(repoRoot = root) {
     const markdown = read(absolute)
     for (const link of localLinks(markdown)) {
       try {
-        if (!existsSync(path.resolve(path.dirname(absolute), decodeURIComponent(link)))) {
+        const target = path.resolve(path.dirname(absolute), decodeURIComponent(link))
+        const relative = path.relative(repoRoot, target)
+        if (!existsSync(target) && !relative.startsWith('..') && !isMigratedPath(relative)) {
           errors.push(`${file}：链接不存在 ${link}`)
         }
       }

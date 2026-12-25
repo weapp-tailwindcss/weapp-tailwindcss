@@ -34,7 +34,7 @@ export default {
 }
 ```
 
-The repository provides three canonical templates: [uni-app](../../templates/uni-app-tailwindcss-v4), [Taro Vite](../../templates/taro-vite-tailwindcss-v4), and [weapp-vite](../../templates/weapp-vite-tailwindcss-v4). Each can be installed independently and verified with the template smoke build.
+The repository provides three canonical templates in the [weapp-tailwindcss-templates](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates) repository: [uni-app](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/uni-app-tailwindcss-v4), [Taro Vite](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/taro-vite-tailwindcss-v4), and [weapp-vite](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates/tree/main/templates/weapp-vite-tailwindcss-v4). Each can be installed independently and verified with the template smoke build.
 
 ## Tailwind CSS 4 entry
 

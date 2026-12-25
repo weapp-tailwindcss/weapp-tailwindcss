@@ -18,13 +18,13 @@ import TemplateLink from '@site/src/components/TemplateLink'
 
 # 🔥Templates for each framework
 
-These templates use the Tailwind CSS 4 CSS-first entry and delegate CSS generation to `weapp-tailwindcss`. Versions are recorded in each template's `package.json` and lockfile. Templates marked with 🔥 also run through the repository's canonical build gate. See the [support matrix](/docs/reference/support-matrix) for the complete verification scope.
+These templates use the Tailwind CSS 4 CSS-first entry and delegate CSS generation to `weapp-tailwindcss`. Their source and independent build gates live in [`weapp-tailwindcss-templates`](https://github.com/weapp-tailwindcss/weapp-tailwindcss-templates). Versions are recorded in each template's `package.json` and lockfile. See the [support matrix](/docs/reference/support-matrix) for the complete verification scope.
 
 Do not register `@tailwindcss/postcss` or `@tailwindcss/vite` in the same build, and do not run `weapp-tw patch`.
 
 ## Maintaining template dependencies
 
-Maintainers can run `pnpm templates:upgrade` from the repository root to upgrade dependencies (including Babel) for every template listed in `templates.jsonc`, regenerate pnpm lockfiles, and run the template build gates. If dependency resolution fails, retry with `pnpm templates:update-deps`, then run the template tests again.
+Maintainers can run `pnpm templates:upgrade` in the template repository to upgrade dependencies for every template listed in `templates.jsonc`, regenerate each template's independent pnpm lockfile, and run the template build gates.
 
 ## uni-app
 

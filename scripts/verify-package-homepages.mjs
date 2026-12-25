@@ -30,7 +30,6 @@ const expectedHomepages = {
   '@weapp-tailwindcss/shared': '/',
   '@weapp-tailwindcss/source-scan': '/',
   '@weapp-tailwindcss/typography': '/docs/community/plugins',
-  '@weapp-tailwindcss/ui': '/docs/community/packages-runtime',
   '@weapp-tailwindcss/variants': '/docs/community/merge/cva-and-variants',
   'tailwindcss-config': '/',
   'tailwindcss-core-plugins-extractor': '/',

@@ -23,9 +23,6 @@
       "path": "./packages-runtime/typography"
     },
     {
-      "path": "./packages-runtime/ui"
-    },
-    {
       "path": "./packages-runtime/variants"
     },
     {
@@ -81,21 +78,6 @@
     },
     {
       "path": "./packages/wetw"
-    },
-    {
-      "path": "./templates/mpx-tailwindcss-v4"
-    },
-    {
-      "path": "./templates/taro-vite-tailwindcss-v4"
-    },
-    {
-      "path": "./templates/taro-webpack-tailwindcss-v4"
-    },
-    {
-      "path": "./templates/uni-app-tailwindcss-v4"
-    },
-    {
-      "path": "./templates/uni-app-webpack-tailwindcss-v4"
     },
     {
       "path": "./tools/weapp-tailwindcss-scripts"

@@ -25,9 +25,6 @@ const taroViteDemoConfigs = [
   'taro-vite-vue3-tailwindcss-v4',
   'issue-951-taro-vite-react-tailwindcss-v4',
 ] as const
-const taroViteTemplateConfigs = [
-  'taro-vite-tailwindcss-v4',
-] as const
 const taroViteWatchCaseEnv = 'TARO_E2E_WATCH_NATIVE=1 E2E_WATCH_MINI_PROGRAM_ONLY=1 E2E_WATCH_TIMEOUT_MS=60000 E2E_WATCH_MAX_PLUGIN_PROCESS_MS=10000 E2E_WATCH_COMMAND_TIMEOUT_MS=600000'
 const taroWebpackWatchCaseEnv = 'TARO_E2E_WATCH_NATIVE=0 E2E_WATCH_MINI_PROGRAM_ONLY=1 E2E_WATCH_MAX_PLUGIN_PROCESS_MS=8000 E2E_WATCH_COMMAND_TIMEOUT_MS=900000'
 
@@ -240,10 +237,6 @@ describe('Taro CI coverage matrix', () => {
       ...taroViteDemoConfigs.map(name => ({
         name,
         files: configFiles(name),
-      })),
-      ...taroViteTemplateConfigs.map(name => ({
-        name: `template:${name}`,
-        files: configFiles(path.join('..', 'templates', name)),
       })),
     ]
 

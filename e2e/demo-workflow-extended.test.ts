@@ -87,7 +87,7 @@ describe('扩展回归的完整覆盖与门禁', () => {
   it('独立质量与模板套件进入同一门禁，原生逐平台执行并固定性能基线', async () => {
     await runDemoE2eWorkflow(args)
     const commands = mocks.spawn.mock.calls.map(([command, argv]) => [command === 'pnpm.cmd' ? 'pnpm' : command, ...argv].join(' '))
-    for (const name of ['tsd', 'stylelint', 'release:verify:packages', 'agents:test --update=none', 'test:demo:matrix', 'test:perf:demo', 'skills:validate', 'docs:packages:check', 'e2e:preprocessor', 'e2e:demo-user-workflow', 'e2e:templates', 'e2e:templates:hmr', 'e2e:templates:ide', 'e2e:dev:smoke']) {
+    for (const name of ['tsd', 'stylelint', 'release:verify:packages', 'agents:test --update=none', 'test:demo:matrix', 'test:perf:demo', 'skills:validate', 'docs:packages:check', 'e2e:preprocessor', 'e2e:demo-user-workflow', 'e2e:dev:smoke']) {
       expect(commands, name).toContain(`pnpm ${name}`)
     }
     expect(commands).toContain('pnpm --filter @weapp-tailwindcss/engine --filter @weapp-tailwindcss/env --filter @weapp-tailwindcss/source-scan --filter @weapp-tailwindcss/escape --filter @weapp-tailwindcss/website --filter @weapp-tailwindcss/css-compat run typecheck')
@@ -105,7 +105,6 @@ describe('扩展回归的完整覆盖与门禁', () => {
     const framework = mocks.spawn.mock.calls.find(([, argv]) => argv.includes('e2e/framework-ci-support.test.ts'))
     expect(framework?.[2].env.E2E_FRAMEWORK_SUPPORT).toBe('1')
     expect(commands.indexOf('pnpm release:verify:packages')).toBeLessThan(commands.indexOf('pnpm e2e:static'))
-    expect(commands.indexOf('pnpm e2e:templates')).toBeLessThan(commands.indexOf('pnpm e2e:mp:ide'))
     expect(commands.slice(-7)).toEqual([
       'pnpm e2e:react-native:web',
       'pnpm e2e:react-native:android',

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { allocationProjects, diagnosticSymbol, mpxProject } from './constants.mjs'
 import { prepareAllocationRoot } from './prepare.mjs'
 
-/** 仅验证实际准备副本内的主包依赖链及 UI 消费链，不启动全面验收或性能 worker。 */
+/** 仅验证实际准备副本内的主包依赖链，不启动全面验收或性能 worker。 */
 export async function verifyPreparationBuild(root, sourceRoot, evidenceDirectory, project = mpxProject) {
   root = await fs.realpath(root)
   evidenceDirectory = path.resolve(evidenceDirectory)
@@ -38,10 +38,9 @@ export async function verifyPreparationBuild(root, sourceRoot, evidenceDirectory
       await fs.writeFile(path.join(evidenceDirectory, 'commands.json'), `${JSON.stringify(commands, null, 2)}\n`)
     }
   }
-  await pnpm(['--filter', '@weapp-tailwindcss/ui^...', '--workspace-concurrency=2', 'run', 'build'], 'dependencies-build')
+  await pnpm(['--filter', 'weapp-tailwindcss...', '--workspace-concurrency=2', 'run', 'build'], 'dependencies-build')
   const paths = []
   for (const [consumer, specifier, owner] of [
-    ['packages-runtime/ui', 'weapp-tailwindcss/vite', 'packages/weapp-tailwindcss'],
     ['packages/weapp-tailwindcss', '@weapp-tailwindcss/engine', 'packages/engine'],
   ]) {
     const require = createRequire(path.join(root, consumer, 'package.json'))
@@ -57,8 +56,6 @@ export async function verifyPreparationBuild(root, sourceRoot, evidenceDirectory
     const contents = await Promise.all((await fs.readdir(dist)).filter(file => /\.(?:c?js|mjs)$/.test(file)).map(file => fs.readFile(path.join(dist, file), 'utf8')))
     assert.ok(contents.some(content => content.includes(diagnosticSymbol)), `${owner} 构建未包含插桩`)
   }
-  await pnpm(['--filter', '@weapp-tailwindcss/ui', 'run', 'build'], 'ui-build')
-  assert.ok((await fs.stat(path.join(root, 'packages-runtime/ui/dist/index.css'))).size > 0)
   return { root, project, commands, paths }
 }
 

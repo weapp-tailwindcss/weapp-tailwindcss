@@ -25,7 +25,7 @@
 
 ```bash
 pnpm --filter weapp-tailwindcss bench:vite-perf \
-  --cwd templates/uni-app-vite-vue3-tailwind-vscode-template \
+  --cwd demo/uni-app-vite-tailwindcss-v4 \
   --script dev:mp-weixin \
   --project-file src/pages/index/index.vue \
   --runs 5 \
