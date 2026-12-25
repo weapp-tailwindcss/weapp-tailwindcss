@@ -19,7 +19,6 @@ module.exports = {
     },
   },
   plugins: [],
-  // v3 版本的 tailwindcss 有些不同
   corePlugins: {
     preflight: false,
     container: false,

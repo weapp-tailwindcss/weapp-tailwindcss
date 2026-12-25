@@ -47,7 +47,7 @@ export interface DemoCoverageEntry {
   packageJson: string
   framework: DemoFramework
   builder: string
-  tailwindcss: 'v3' | 'v4'
+  tailwindcss: 'v4'
   sourceShape: 'native' | 'tsx' | 'vue-sfc' | 'mpx-sfc' | 'uvue' | 'web-tsx' | 'web-vue-sfc'
   sfcBlocks: Array<'template' | 'script' | 'style'>
   hbuilderxLocal: boolean

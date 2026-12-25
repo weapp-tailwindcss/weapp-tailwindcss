@@ -326,7 +326,6 @@ export function uniAppQuickappCase(options: {
 
 export function uniAppHBuilderXMiniCase(options: {
   project: string
-  version: 'v3' | 'v4'
 }): BuildOutputCase {
   const outputDir = 'dist/build/mp-weixin'
   return {
@@ -365,12 +364,10 @@ export function uniAppHBuilderXMiniCase(options: {
 
 export function mpxCase(options: {
   project: string
-  version: 'v3' | 'v4'
   platform: 'wx' | 'ali' | 'swan' | 'tt' | 'dd'
   command: string[]
   env?: Record<string, string>
 }): BuildOutputCase {
-  const isV4 = options.version === 'v4'
   const normalMarker = '.bg-normal-subpackage-marker'
   const independentMarker = '.bg-independent-subpackage-marker'
   return {
@@ -385,65 +382,49 @@ export function mpxCase(options: {
       'dist/wx/app.js',
       'dist/wx/app.json',
       'dist/wx/pages/index.wxml',
-      ...(isV4
-        ? [
-            'dist/wx/sub-normal/pages/index.wxss',
-            'dist/wx/sub-independent/pages/index.wxss',
-          ]
-        : []),
+      'dist/wx/sub-normal/pages/index.wxss',
+      'dist/wx/sub-independent/pages/index.wxss',
     ],
-    styleFiles: isV4 ? ['dist/wx'] : ['dist/wx/styles'],
+    styleFiles: ['dist/wx'],
     styleFileExtensions: ['.wxss'],
-    textFiles: isV4 ? ['dist/wx'] : ['dist/wx/pages/index.wxml'],
-    styleContains: isV4
-      ? [
-          '.bg-_b_h123456_B',
-          '.w-_b300rpx_B',
-          '.text-_b_hbada55_B',
-          '.before_ccontent',
-          normalMarker,
-          independentMarker,
-        ]
-      : [
-          '.bg-_b_h123456_B',
-          '.before_ccontent',
-        ],
+    textFiles: ['dist/wx'],
+    styleContains: [
+      '.bg-_b_h123456_B',
+      '.w-_b300rpx_B',
+      '.text-_b_hbada55_B',
+      '.before_ccontent',
+      normalMarker,
+      independentMarker,
+    ],
     forbidEmptyBlockAtRules: true,
-    textContains: isV4
-      ? [
-          'bg-_b_h123456_B',
-          'text-_b_hbada55_B',
-          'bg-normal-subpackage-marker',
-          'bg-independent-subpackage-marker',
-        ]
-      : [
-          'bg-_b_h123456_B',
-          'before_ccontent',
-        ],
-    fileAssertions: isV4
-      ? [
-          {
-            file: 'dist/wx/sub-normal/pages/index.wxss',
-            contains: [importPathTo('.wxss')],
-            notContains: [normalMarker, independentMarker, rawTailwindDirectiveRE],
-          },
-          {
-            file: 'dist/wx/sub-normal/styles',
-            contains: [normalMarker],
-            notContains: [independentMarker, rawTailwindDirectiveRE],
-          },
-          {
-            file: 'dist/wx/sub-independent/pages/index.wxss',
-            contains: [importPathTo('.wxss')],
-            notContains: [normalMarker, independentMarker, rawTailwindDirectiveRE],
-          },
-          {
-            file: 'dist/wx/sub-independent/styles',
-            contains: [independentMarker],
-            notContains: [normalMarker, rawTailwindDirectiveRE],
-          },
-        ]
-      : undefined,
+    textContains: [
+      'bg-_b_h123456_B',
+      'text-_b_hbada55_B',
+      'bg-normal-subpackage-marker',
+      'bg-independent-subpackage-marker',
+    ],
+    fileAssertions: [
+      {
+        file: 'dist/wx/sub-normal/pages/index.wxss',
+        contains: [importPathTo('.wxss')],
+        notContains: [normalMarker, independentMarker, rawTailwindDirectiveRE],
+      },
+      {
+        file: 'dist/wx/sub-normal/styles',
+        contains: [normalMarker],
+        notContains: [independentMarker, rawTailwindDirectiveRE],
+      },
+      {
+        file: 'dist/wx/sub-independent/pages/index.wxss',
+        contains: [importPathTo('.wxss')],
+        notContains: [normalMarker, independentMarker, rawTailwindDirectiveRE],
+      },
+      {
+        file: 'dist/wx/sub-independent/styles',
+        contains: [independentMarker],
+        notContains: [normalMarker, rawTailwindDirectiveRE],
+      },
+    ],
     notContains: [rawTailwindDirectiveRE],
     status: 'ci',
   }

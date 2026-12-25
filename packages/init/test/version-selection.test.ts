@@ -37,14 +37,14 @@ it('无效范围包含包名与范围诊断', async () => {
   await expect(getLatestVersionInRange('example', 'invalid')).rejects.toThrow(/example.*invalid/)
 })
 
-it.each(['v4', 'legacy'] as const)('依赖选择失败不部分写入 %s 项目', async (mode) => {
+it('依赖选择失败不部分写入项目', async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'weapp-init-version-'))
   roots.push(root)
   const pkg = path.join(root, 'package.json')
   const original = '{"name":"unchanged","devDependencies":{"custom":"1.0.0"}}\n'
   await fs.writeFile(pkg, original)
   registry.versions = ['99.0.0']
-  await expect(init({ cwd: root, mode })).rejects.toThrow()
+  await expect(init({ cwd: root })).rejects.toThrow()
   expect(await fs.readFile(pkg, 'utf8')).toBe(original)
   expect(await fs.readdir(root)).toEqual(['package.json'])
 })

@@ -10,7 +10,6 @@ import fg from 'fast-glob'
 import fs from 'fs-extra'
 import path from 'pathe'
 import prettier from 'prettier'
-import { TailwindcssPatcher } from 'tailwindcss-patch'
 import { loadTailwindV4DesignSystem, resolveTailwindV4SourceFromRuntimeOptions, resolveValidTailwindV4Candidates } from '../packages/weapp-tailwindcss/src/tailwindcss/v4-engine'
 import { removeWxmlId } from '../packages/weapp-tailwindcss/test/util'
 import { collectProjectSourceCandidates } from './tokenSourceReports'
@@ -35,11 +34,6 @@ export function logE2EError(message: string, ...args: unknown[]) {
   process.stderr.write(`${formatMessage(message, ...args)}\n`)
 }
 
-interface LegacyTailwindLocatorOptions {
-  cwd?: string
-  config?: string
-}
-
 interface LegacyTailwindV4Source {
   base?: string
 }
@@ -56,12 +50,9 @@ interface LegacyTailwindOptions {
   packageName?: string
   config?: string
   cwd?: string
-  postcssPlugin?: string
   resolve?: {
     paths?: string[]
   }
-  v2?: LegacyTailwindLocatorOptions
-  v3?: LegacyTailwindLocatorOptions
   v4?: LegacyTailwindV4Options
 }
 
@@ -150,7 +141,6 @@ interface ExtractionResult {
 
 interface TailwindInfo {
   major: number
-  pluginPath?: string
 }
 
 const extractionTasks = new Map<string, Promise<ExtractionResult | undefined>>()
@@ -210,18 +200,7 @@ function resolveTailwindInfo(root: string, options: NormalizedPatchOptions): Tai
     if (Number.isNaN(major)) {
       return null
     }
-    const pluginName = major >= 4 ? '@tailwindcss/postcss' : packageName
-    let pluginPath: string | undefined
-    try {
-      pluginPath = requireFromRoot.resolve(pluginName)
-    }
-    catch {
-      pluginPath = undefined
-    }
-    return {
-      major,
-      pluginPath,
-    }
+    return { major }
   }
   catch {
     return null
@@ -327,12 +306,12 @@ function normalizePatchOptions(root: string, patchOptions: unknown): NormalizedP
 
   const tailwindInfo = resolveTailwindInfo(root, resolved)
   if (tailwindInfo) {
+    if (tailwindInfo.major !== 4) {
+      throw new Error(`[e2e] 只支持 Tailwind CSS 4，当前项目解析到 v${tailwindInfo.major}`)
+    }
     tw = tw ? { ...tw } : {}
     if (tw.version === undefined) {
-      tw.version = tailwindInfo.major
-    }
-    if (tw.postcssPlugin === undefined) {
-      tw.postcssPlugin = tailwindInfo.pluginPath ?? (tailwindInfo.major >= 4 ? '@tailwindcss/postcss' : 'tailwindcss')
+      tw.version = 4
     }
     resolved.tailwindcss = tw
   }
@@ -355,23 +334,6 @@ function normalizePatchOptions(root: string, patchOptions: unknown): NormalizedP
   }
 
   return resolved
-}
-
-async function readClassListFromFile(filename: string | undefined) {
-  if (!filename) {
-    return undefined
-  }
-  try {
-    const content = await fs.readFile(filename, 'utf8')
-    const parsed = JSON.parse(content)
-    return Array.isArray(parsed) ? parsed : undefined
-  }
-  catch (error: any) {
-    if (error?.code && (error.code === 'ENOENT' || error.code === 'EPERM')) {
-      return undefined
-    }
-    throw error
-  }
 }
 
 async function extractTailwindV4ClassList(
@@ -542,26 +504,8 @@ async function runWithProjectPackageEnv<T>(
   }
 }
 
-async function runTwPatch(root: string): Promise<void> {
-  const runtime = await resolvePatchRuntime(root)
-  if (!runtime) {
-    return
-  }
+async function runTwPatch(_root: string): Promise<void> {
 
-  const twPatcher = new TailwindcssPatcher(runtime.patchOptions)
-  if (twPatcher.majorVersion >= 4) {
-    return
-  }
-
-  logE2EDebug('[e2e] Tailwind patch options for %s: %o', root, runtime.patchOptions.tailwindcss)
-  await runWithProjectPackageEnv(root, runtime, async () => {
-    await twPatcher.patch()
-    const status = await twPatcher.getPatchStatus()
-    const lengthUnitStatus = status.entries.find(entry => entry.name === 'extendLengthUnits')
-    if (lengthUnitStatus?.status !== 'applied') {
-      throw new Error(`[e2e] Tailwind v4 rpx length-unit patch was not applied for ${root}: ${JSON.stringify(status, null, 2)}`)
-    }
-  })
 }
 
 async function runTwExtract(root: string): Promise<ExtractionResult | undefined> {
@@ -570,35 +514,17 @@ async function runTwExtract(root: string): Promise<ExtractionResult | undefined>
     return undefined
   }
 
-  const isTailwindV4 = runtime.patchOptions.tailwindcss?.version === 4
-  if (!isTailwindV4 && process.env.E2E_FORCE_EXTRACT !== 'true') {
-    const cachedClassList = await readClassListFromFile(runtime.effectiveOutput?.filename)
-    if (cachedClassList) {
-      return {
-        classList: cachedClassList,
-        output: runtime.effectiveOutput,
-      }
-    }
+  if (runtime.patchOptions.tailwindcss?.version !== 4) {
+    throw new Error(`[e2e] ${root} 未配置 Tailwind CSS 4`)
   }
 
   await twPatch(root)
 
-  const twPatcher = new TailwindcssPatcher(runtime.patchOptions)
-  logE2EDebug('[e2e] Tailwind patch options for %s: %o', root, runtime.patchOptions.tailwindcss)
-
   return runWithProjectPackageEnv(root, runtime, async () => {
-    if (twPatcher.majorVersion >= 4) {
-      const classList = await extractTailwindV4ClassList(root, runtime.patchOptions)
-      logE2EDebug('[e2e] Engine class list for %s (%d): %o', root, classList.length, classList)
-      return {
-        classList,
-        output: runtime.effectiveOutput,
-      }
-    }
-
-    const result = await twPatcher.extract({ write: false })
+    const classList = await extractTailwindV4ClassList(root, runtime.patchOptions)
+    logE2EDebug('[e2e] Engine class list for %s (%d): %o', root, classList.length, classList)
     return {
-      classList: result?.classList,
+      classList,
       output: runtime.effectiveOutput,
     }
   })

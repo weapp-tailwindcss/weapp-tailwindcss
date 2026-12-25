@@ -714,7 +714,7 @@ describe('v5 vite generator bundle', () => {
     })
   }, TEST_TIMEOUT_MS)
 
-  it('keeps v3 generator runtime candidates from JS hot updates when css asset is stale', async () => {
+  it('keeps generator runtime candidates from JS hot updates when css asset is stale', async () => {
     const generatedCssByCandidate: Record<string, string> = {
       'bg-[red]': '.bg-_bred_B{background-color:red}',
       'bg-[#4268EA]': '.bg-_b_h4268EA_B{background-color:#4268EA}',
@@ -732,7 +732,7 @@ describe('v5 vite generator bundle', () => {
         dependencies: [],
         sources: [],
         root: null,
-        version: 3,
+      version: 4,
       }
     })
     vi.doMock('@/generator/runtime', async (importOriginal) => {
@@ -2410,7 +2410,7 @@ describe('v5 vite generator bundle', () => {
       dependencies: [],
       sources: [],
       root: null,
-      version: 3,
+      version: 4,
     }))
 
     vi.doMock('@/bundlers/vite/incremental-runtime-class-set', () => ({

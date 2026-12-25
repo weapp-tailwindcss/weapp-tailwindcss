@@ -35,7 +35,7 @@ export interface CoverageCell {
   project: string
   framework: string
   builder: string
-  tailwindcss: 'v3' | 'v4'
+  tailwindcss: 'v4'
   platform: string
   runtime: string
   renderMode: 'default' | 'vdom' | 'vapor' | 'native'

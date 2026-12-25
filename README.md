@@ -153,6 +153,7 @@ CLI 默认目标是 `web`，支持 stdin/stdout、watch、原生 watcher、`--po
 - [官网](https://tw.weapp.dev)
 - [安装与快速开始](https://tw.weapp.dev/zh-cn/docs/quick-start/install)
 - [Tailwind CSS v4 指南](https://tw.weapp.dev/zh-cn/docs/tailwindcss/v4-reference)
+- [Tailwind CSS 3 迁移指南](./docs/migration/tailwindcss-v3-to-v4.md)
 - [框架接入](https://tw.weapp.dev/zh-cn/docs/quick-start/frameworks/uni-app-vite)
 - [React Native / Expo](https://tw.weapp.dev/zh-cn/docs/quick-start/react-native-expo)
 - [ReactLynx / Rspeedy](https://tw.weapp.dev/zh-cn/docs/quick-start/frameworks/lynx)

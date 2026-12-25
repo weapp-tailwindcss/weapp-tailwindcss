@@ -4751,7 +4751,7 @@ importers:
         specifier: catalog:buildUtilities
         version: 6.1.7
       tailwindcss:
-        specifier: '>=3 <5'
+        specifier: ^4.0.0
         version: 4.3.5
 
   packages-runtime/typography:
@@ -4775,7 +4775,7 @@ importers:
         specifier: 7.1.7
         version: 7.1.7
       tailwindcss:
-        specifier: ^3.0.0 || ^4.0.0
+        specifier: ^4.0.0
         version: 4.3.5
     devDependencies:
       '@weapp-tailwindcss/test-helper':
@@ -5229,7 +5229,7 @@ importers:
   packages/reset:
     dependencies:
       tailwindcss:
-        specifier: ^3.0.0 || ^4.0.0
+        specifier: ^4.0.0
         version: 4.3.5
     devDependencies:
       '@weapp-tailwindcss/test-helper':
@@ -5272,7 +5272,7 @@ importers:
         specifier: 3.1.4
         version: 3.1.4
       tailwindcss:
-        specifier: ^3.0.0 || ^4.0.0
+        specifier: ^4.0.0
         version: 4.3.5
 
   packages/tailwindcss-core-plugins-extractor: {}

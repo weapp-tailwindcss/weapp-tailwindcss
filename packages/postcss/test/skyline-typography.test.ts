@@ -96,9 +96,9 @@ describe('Skyline Tailwind v4 字体变量', () => {
     expect(enabled.css).toBe(base.css)
   })
 
-  it('v3 不启用，v4 不允许同时保留 property 注册', async () => {
-    const v3 = await handler({ majorVersion: undefined, cssOptions: { skyline: true, cssRemoveProperty: false } })(reset)
-    expect(values(v3.css, '--tw-leading')).toEqual(['initial'])
+  it('未指定版本时不启用，v4 不允许同时保留 property 注册', async () => {
+    const withoutVersion = await handler({ majorVersion: undefined, cssOptions: { skyline: true, cssRemoveProperty: false } })(reset)
+    expect(values(withoutVersion.css, '--tw-leading')).toEqual(['initial'])
     await expect(async () => handler({ cssOptions: { skyline: true, cssRemoveProperty: false } })(source)).rejects.toThrow('cssRemoveProperty: false')
     await expect(async () => handler({ cssRemoveProperty: false, cssOptions: { skyline: true } })(source)).rejects.toThrow('cssRemoveProperty: false')
   })

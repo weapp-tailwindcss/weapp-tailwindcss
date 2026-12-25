@@ -1,9 +1,7 @@
 {
   "type": "module",
   "devDependencies": {
-    "tailwindcss": "^3.4.18",
-    "postcss": "^8.5.3",
-    "autoprefixer": "^10.4.21",
-    "weapp-tailwindcss": "^3.8.0-alpha.2"
+    "tailwindcss": "^4.2.4",
+    "weapp-tailwindcss": "^5.4.2"
   }
 }

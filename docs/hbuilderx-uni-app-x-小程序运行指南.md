@@ -6,7 +6,6 @@
 
 当前已验证可用的目标工程为：
 
-- `demo/uni-app-x-hbuilderx-tailwindcss3`
 - `demo/uni-app-x-tailwindcss-v4`
 
 本文适合以下场景：
@@ -42,7 +41,7 @@ pnpm exec uni-launch mp-weixin
 例如：
 
 ```bash
-cd demo/uni-app-x-hbuilderx-tailwindcss3
+cd demo/uni-app-x-tailwindcss-v4
 env HBUILDERX_CLI_PATH="/Applications/HBuilderX.app/Contents/MacOS/cli" \
 pnpm exec uni-launch mp-weixin
 ```

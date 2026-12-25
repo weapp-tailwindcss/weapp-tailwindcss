@@ -26,7 +26,7 @@ function write(stream: Transform, name: string) {
 function createContext() {
   const runtimeSet = new Set(['p-4'])
   const runtime = {
-    majorVersion: 3,
+    majorVersion: 4,
     getClassSet: async () => runtimeSet,
     getClassSetSync: () => runtimeSet,
     extract: async () => ({ classSet: runtimeSet }),

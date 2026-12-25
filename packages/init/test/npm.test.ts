@@ -18,16 +18,6 @@ describe('getLatestVersion', () => {
     })
   })
 
-  it('resolves legacy dependencies only when requested', async () => {
-    const res = await getDevDepsVersions(fetchOptions, 'legacy')
-    expect(res).toMatchObject({
-      tailwindcss: expect.stringMatching(/^\^3\./u),
-      postcss: expect.stringMatching(/^\^8\./u),
-      autoprefixer: expect.stringMatching(/^\^10\./u),
-      'weapp-tailwindcss': expect.stringMatching(/^\^4\./u),
-    })
-  })
-
   it('tailwindcss@4', async () => {
     const version = await getLatestVersionInRange('tailwindcss', '4', fetchOptions)
     expect(version?.startsWith('4.')).toBe(true)

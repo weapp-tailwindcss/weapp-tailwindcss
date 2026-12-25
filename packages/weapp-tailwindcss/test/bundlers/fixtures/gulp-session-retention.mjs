@@ -101,7 +101,7 @@ async function exercisePublic(fails, sharedCache = false) {
 async function exerciseServices(fails) {
   const { references, observe } = observer()
   const cache = observe('transform-cache', createCache())
-  const runtimeState = observe('compiler-owner', { tailwindRuntime: { majorVersion: 3 }, readyPromise: Promise.resolve() })
+  const runtimeState = observe('compiler-owner', { tailwindRuntime: { majorVersion: 4 }, readyPromise: Promise.resolve() })
   const actual = observe('real-style-handler', createStyleHandler({ cssPreflight: false }))
   const styleHandler = observe('style-handler', async (...args) => {
     const result = await actual(...args)

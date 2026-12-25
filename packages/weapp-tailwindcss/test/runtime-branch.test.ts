@@ -41,7 +41,7 @@ function withGeneratorTargetEnv(
 function createBranchBase(overrides: Parameters<typeof resolveRuntimeBranch>[0]) {
   return {
     context: overrides,
-    tailwindcssVersion: overrides.tailwindcssMajorVersion === 4 ? 4 as const : 3 as const,
+    tailwindcssVersion: 4 as const,
     uniUtsPlatform: typeof overrides.uniUtsPlatform === 'object' && overrides.uniUtsPlatform !== null
       ? overrides.uniUtsPlatform
       : resolveUniUtsPlatform(overrides.uniUtsPlatform),
@@ -49,13 +49,10 @@ function createBranchBase(overrides: Parameters<typeof resolveRuntimeBranch>[0])
 }
 
 describe('resolveRuntimeBranch', () => {
-  it.each([
-    [3, 'v3'],
-    [4, 'v4'],
-  ] as const)('routes Tailwind CSS %s mini-program output through the v4 generator branch', (tailwindcssMajorVersion) => {
+  it('routes Tailwind CSS v4 mini-program output through the v4 generator branch', () => {
     const branch = resolveRuntimeBranch({
       generatorTarget: 'weapp',
-      tailwindcssMajorVersion,
+      tailwindcssMajorVersion: 4,
       uniUtsPlatform: 'mp-weixin',
     })
 
@@ -71,13 +68,10 @@ describe('resolveRuntimeBranch', () => {
     expect(shouldUseNativeAppCssBranch(branch)).toBe(false)
   })
 
-  it.each([
-    [3, 'v3'],
-    [4, 'v4'],
-  ] as const)('routes Tailwind CSS %s web output through the v4 generator branch', (tailwindcssMajorVersion) => {
+  it('routes Tailwind CSS v4 web output through the v4 generator branch', () => {
     const branch = resolveRuntimeBranch({
       generatorTarget: 'web',
-      tailwindcssMajorVersion,
+      tailwindcssMajorVersion: 4,
       uniUtsPlatform: 'web',
     })
 
@@ -137,7 +131,7 @@ describe('resolveRuntimeBranch', () => {
     const branch = resolveRuntimeBranch({
       generatorTarget: 'weapp',
       platform: 'mp-alipay',
-      tailwindcssMajorVersion: 3,
+      tailwindcssMajorVersion: 4,
       uniUtsPlatform: 'mp-weixin',
     })
 
@@ -206,7 +200,7 @@ describe('runtime branch files', () => {
   it('creates mini-program branch from the dedicated mini-program file', () => {
     expect(createMiniProgramRuntimeBranch(createBranchBase({
       generatorTarget: 'weapp',
-      tailwindcssMajorVersion: 3,
+      tailwindcssMajorVersion: 4,
       uniUtsPlatform: 'mp-weixin',
     }))).toMatchObject({
       platformFamily: 'mini-program',

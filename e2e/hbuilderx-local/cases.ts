@@ -290,10 +290,8 @@ function createUniAppHBuilderXMiniProgramCase(options: {
   name: string
   platform: MiniProgramPlatform
   projectDir: string
-  tailwindcss: 'v3' | 'v4'
 }): MiniProgramCase {
   const platformFiles = miniProgramPlatformFiles[options.platform]
-  const isTailwindV4 = options.tailwindcss === 'v4'
   const tailwindV4CssContains = [
     ...safeMiniProgramGeneratedSelectors,
     '.bg-_b_h123456_B',
@@ -323,9 +321,7 @@ function createUniAppHBuilderXMiniProgramCase(options: {
     outputDirCandidates: createMiniProgramOutputDirCandidates(options.platform),
     cssExtensions: platformFiles.cssExtensions,
     requiredFiles: platformFiles.requiredFiles,
-    cssContains: isTailwindV4
-      ? tailwindV4CssContains
-      : ['.bg-_b_h123456_B', /background-color:\s*rgba\(18,\s*52,\s*86/, /normal[-_]subpackage/i, /independent[-_]subpackage/i],
+    cssContains: tailwindV4CssContains,
     cssNotContains: [rawTailwindDirectiveRE, ...unsafeMiniProgramSelectorFragments],
     outputContains: {
       // 百度和抖音小程序编译器会保留分包但不会输出 uni-app 的 independent 元数据。
@@ -351,7 +347,6 @@ function createUniAppHBuilderXMiniProgramCase(options: {
 function createUniAppHBuilderXMiniProgramCases(options: {
   name: string
   projectDir: string
-  tailwindcss: 'v3' | 'v4'
 }) {
   return uniAppHBuilderXMiniProgramPlatforms.map(platform => createUniAppHBuilderXMiniProgramCase({
     ...options,
@@ -424,7 +419,6 @@ export const miniProgramCases: MiniProgramCase[] = [
   ...createUniAppHBuilderXMiniProgramCases({
     name: 'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
     projectDir: 'demo/uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-    tailwindcss: 'v4',
   }),
   ...createUniAppXHBuilderXMiniProgramCases({
     name: 'uni-app-x-tailwindcss-v4',
@@ -472,7 +466,7 @@ function createUniAppAppCases(options: {
   sourceFile: string
   markerAnchor: string
   markerAnchorCandidates?: string[]
-  version: 'v3' | 'v4'
+  version: 'v4'
   outputDir?: string
   outputDirCandidates?: string[]
   requiredFiles?: string[]

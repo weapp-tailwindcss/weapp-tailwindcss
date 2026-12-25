@@ -139,15 +139,4 @@ Module._load = function (request, ...args) {
     }
   }, 10000)
 
-  it('旧 v3 声明生成入口明确拒绝且不改写现有 fixture', () => {
-    const fixture = join(root, 'tools/weapp-tailwindcss-scripts/src/var.css')
-    const before = readFileSync(fixture)
-    const result = run('get-decl.ts', [])
-    expect(result.error).toBeUndefined()
-    expect(result.signal).toBeNull()
-    expect(result.status).toBe(1)
-    expect(result.stderr).toContain('旧 Tailwind v3 声明生成脚本已退役')
-    expect(readFileSync(fixture)).toEqual(before)
-    expect(existsSync(join(root, 'packages/weapp-tailwindcss/src/postcss/cssVars.ts'))).toBe(false)
-  }, 10000)
 })

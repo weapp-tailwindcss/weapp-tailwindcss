@@ -242,8 +242,8 @@ describe('unitConversion', () => {
     expect(normalizeTailwindcssRpxDeclaration(border)).toBe(true)
     expect(border.prop).toBe('border-top-width')
 
-    const oldVersion = postcss.decl({ prop: 'color', value: '32rpx' })
-    expect(normalizeTailwindcssRpxDeclaration(oldVersion, { majorVersion: 3 as 4 })).toBe(false)
+    const unsupportedVersion = postcss.decl({ prop: 'color', value: '32rpx' })
+    expect(normalizeTailwindcssRpxDeclaration(unsupportedVersion, { majorVersion: 1 as 4 })).toBe(false)
 
     const root = postcss.parse('.a{outline-color:32rpx;--tw-ring-color:16rpx;width:64rpx;color:red}')
     expect(normalizeTailwindcssRpxDeclarations(root)).toBe(true)

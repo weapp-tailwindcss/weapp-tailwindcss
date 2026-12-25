@@ -64,7 +64,6 @@ export const DEMO_STYLE_INTEGRITY_CASES: DemoUserWorkflowCase[] = [
   styleIntegrityCase(
     mpxCase({
       project: 'mpx-tailwindcss-v4',
-      version: 'v3',
       platform: 'wx',
       command: ['pnpm', 'run', 'build'],
       env: {

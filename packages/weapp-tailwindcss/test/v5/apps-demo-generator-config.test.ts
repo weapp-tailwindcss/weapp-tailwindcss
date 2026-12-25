@@ -69,7 +69,7 @@ function appConfigPath(project: string) {
 }
 
 function subPackageStyleCandidates(project: string, subPackage: typeof subPackageRoots[number]) {
-  const extensions = project.endsWith('-v3') ? ['scss', 'css'] : ['css']
+  const extensions = ['css']
   if (project.startsWith('mpx-')) {
     return [`demo/${project}/src/${subPackage}/pages/index.mpx`]
   }

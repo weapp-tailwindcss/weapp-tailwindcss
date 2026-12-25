@@ -41,10 +41,7 @@ const DEMO_THEME_MODE_REQUIRED_TOKENS = [
   'theme-dark',
 ]
 
-const DEMO_MANUAL_DARK_TOKENS = {
-  v3: ['theme-dark:bg-zinc-950'],
-  v4: ['dark:bg-zinc-950', 'dark:bg-[#09090b]'],
-} as const
+const DEMO_MANUAL_DARK_TOKENS = ['dark:bg-zinc-950', 'dark:bg-[#09090b]'] as const
 const ICONIFY_REGRESSION_DEPS = [
   '@iconify/tailwind4',
   '@iconify-json/mdi',
@@ -437,13 +434,12 @@ describe('e2e matrix', () => {
         }
         expect(source, `${entry.name} should include ${token}`).toContain(token)
       }
-      const manualDarkTokens = DEMO_MANUAL_DARK_TOKENS[entry.tailwindcss]
       if (entry.name.startsWith('issue-') || entry.name.startsWith('style-injector-')) {
         continue
       }
       expect(
-        manualDarkTokens.some(token => source.includes(token)),
-        `${entry.name} should include one manual dark variant: ${manualDarkTokens.join(', ')}`,
+        DEMO_MANUAL_DARK_TOKENS.some(token => source.includes(token)),
+        `${entry.name} should include one manual dark variant: ${DEMO_MANUAL_DARK_TOKENS.join(', ')}`,
       ).toBe(true)
     }
   })

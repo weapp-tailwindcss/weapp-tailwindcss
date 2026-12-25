@@ -1,9 +1,7 @@
 import path from 'node:path'
 import process from 'node:process'
 import boxen from 'boxen'
-import { trimStart } from 'es-toolkit'
 import pc from 'picocolors'
-import { coerce, gte } from 'semver'
 import { detectPackageManager, run } from './run'
 
 const argvs = new Set(process.argv.slice(2))
@@ -69,21 +67,12 @@ const version = isAlpha ? 'alpha' : isBeta ? 'beta' : isRc ? 'rc' : ''
         'weapp-tailwindcss': version,
         '@weapp-tailwindcss/merge': 'latest', // version,
         'weapp-ide-cli': 'latest',
-        'tailwindcss': '',
+        'tailwindcss': '4',
         'tailwindcss-patch': isRc ? 'rc' : '',
       }
 
       if (pkgInfo) {
         if (pkgInfo.packageJson.devDependencies) {
-          let tailwindcssVersion = pkgInfo.packageJson.devDependencies?.tailwindcss
-          if (tailwindcssVersion) {
-            if (tailwindcssVersion.length === 1) {
-              tailwindcssVersion = `${tailwindcssVersion}.0.0`
-            }
-            if (!gte(trimStart(tailwindcssVersion, '^'), '4.0.0')) {
-              pkgMap.tailwindcss = '3'
-            }
-          }
           if (Reflect.has(pkgInfo.packageJson.devDependencies, '@tailwindcss/postcss')) {
             pkgMap['@tailwindcss/postcss'] = ''
           }

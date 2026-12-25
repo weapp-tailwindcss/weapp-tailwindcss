@@ -21,7 +21,6 @@ function createSubPackageMutations(
     project: string
     sourceRoot: string
     distRoot: string
-    version: 'v3' | 'v4'
     pageKind: 'wxml' | 'tsx' | 'vue' | 'mpx'
     styleExtension?: 'scss' | 'css'
     styleCandidates?: (subPackage: 'sub-normal' | 'sub-independent') => string[]
@@ -145,7 +144,6 @@ export function buildDemoBaseCases(baseCwd: string): WatchCase[] {
       project: 'gulp-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist',
-      version: 'v4',
       pageKind: 'wxml',
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       styleCandidates(subPackage) {
@@ -242,7 +240,6 @@ export function buildDemoBaseCases(baseCwd: string): WatchCase[] {
       project: 'weapp-vite-tailwindcss-v4',
       sourceRoot: '.',
       distRoot: 'dist',
-      version: 'v4',
       pageKind: 'wxml',
       skipStyleMutation: true,
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,

@@ -236,7 +236,7 @@ describe('生成兼容桥的配置与请求快照复用', () => {
       opts.cssOptions!.platform = 'app-android'
     }
     else if (field === 'majorVersion') {
-      opts.tailwindRuntime.majorVersion = 3
+      opts.tailwindRuntime.majorVersion = 1
     }
     else {
       opts.uniAppX = true

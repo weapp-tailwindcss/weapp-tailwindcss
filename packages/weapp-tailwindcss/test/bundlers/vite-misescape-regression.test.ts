@@ -184,7 +184,7 @@ const view = (
       },
       escapeMap: MappingChars2String,
       needEscaped: true,
-      tailwindcssMajorVersion: 3,
+      tailwindcssMajorVersion: 4,
     })
 
     const singleResult = jsHandler(

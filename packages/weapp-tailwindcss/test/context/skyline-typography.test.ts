@@ -127,7 +127,7 @@ describe('Skyline 配置全链路', () => {
     expect(finalizeMiniProgramGeneratorCss(source, 'web', 4, false, { styleOptions: options })).toBe(source)
   })
 
-  it.each([undefined, 3])('Webpack 版本 %s 不因显式 skyline 改变输出或拒绝注册配置', (majorVersion) => {
+  it.each([undefined, 1])('未启用的版本 %s 不因显式 skyline 改变输出或拒绝注册配置', (majorVersion) => {
     const baseline = createCompilerContext({ cssOptions: { skyline: false, cssRemoveProperty: false } })
     const enabled = createCompilerContext({ cssOptions: { skyline: true, cssRemoveProperty: false } })
     baseline.tailwindRuntime.majorVersion = majorVersion

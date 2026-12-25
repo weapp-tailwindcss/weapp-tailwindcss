@@ -94,12 +94,10 @@ const declaredBuildOutputCases: BuildOutputCase[] = [
   ),
   uniAppHBuilderXMiniCase({
     project: 'uni-app-vite-vue3-hbuilderx-tailwindcss-v4',
-    version: 'v4',
   }),
   ...(['wx', 'ali', 'swan', 'tt', 'dd'] as const).map(platform =>
     mpxCase({
       project: 'mpx-tailwindcss-v4',
-      version: 'v4',
       platform,
       command: platform === 'wx'
         ? ['pnpm', 'exec', 'mpx-cli-service', 'build']

@@ -12,7 +12,7 @@ import { init } from '@weapp-tailwindcss/init'
 await init({ cwd: process.cwd() })
 ```
 
-需要维护旧版 Tailwind 3 项目时，显式传入 `mode: 'legacy'`，初始化器才会生成旧式 PostCSS 与 Tailwind 配置。
+Tailwind CSS 3 项目需要固定最后一个支持 Tailwind CSS 3 的 `weapp-tailwindcss@4.12.0`。本初始化器不再生成旧式 PostCSS 与 Tailwind 配置。
 
 ## 官网
 

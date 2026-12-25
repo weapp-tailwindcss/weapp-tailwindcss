@@ -29,7 +29,7 @@ describe('framework root shell emission in Rollup rebuilds', () => {
         generator: false,
       } as unknown as InternalUserDefinedOptions,
       runtimeState: {
-        tailwindRuntime: { majorVersion: 3 } as CssFinalizerContext['runtimeState']['tailwindRuntime'],
+        tailwindRuntime: { majorVersion: 4 } as CssFinalizerContext['runtimeState']['tailwindRuntime'],
         readyPromise: Promise.resolve(),
       },
       ensureRuntimeClassSet: async () => new Set(),

@@ -18,7 +18,7 @@ const report = await (plan ? createNightlyPlan : releaseNightly)({
   cwd,
   config: configuration.commands.release,
   outputDirectory: path.join(env.RUNNER_TEMP, 'repoctl-nightly'),
-  referenceGitlinks: ['submodules/tailwindcss-v3', 'submodules/tailwindcss-v4'],
+  referenceGitlinks: ['submodules/tailwindcss-v4'],
   ...(!plan && {
     publish: true,
     prepareSource: async context => prepareNativeSource(context, path.join(cwd, 'packages')),

@@ -172,7 +172,7 @@ describe('core transform option resolution', () => {
     const { createContext } = await import('@/core')
     const ctx = createContext()
     const options = {
-      tailwindcssMajorVersion: 3,
+      tailwindcssMajorVersion: 4,
       needEscaped: false,
     }
 
@@ -227,7 +227,7 @@ describe('core transform option resolution', () => {
     })
 
     const explicitMajorOptions = {
-      tailwindcssMajorVersion: 3,
+      tailwindcssMajorVersion: 4,
     }
     await defaultOptions.jsHandler('const cls = "runtime-[1px]"', undefined, explicitMajorOptions)
     expect(mocks.jsHandler.mock.calls.at(-1)?.[2]).toBe(explicitMajorOptions)

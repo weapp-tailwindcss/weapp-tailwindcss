@@ -211,7 +211,7 @@ describe('core transformJs option reuse', () => {
   it('passes through explicit js handler options when caller already provides a tailwind major version', async () => {
     const ctx = createContext()
     const options = {
-      tailwindcssMajorVersion: 3,
+      tailwindcssMajorVersion: 4,
       generateMap: true,
     }
 

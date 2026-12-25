@@ -110,34 +110,16 @@ describe('Context Refresh Mechanism', () => {
     expect(ctx.tailwindRuntime).toBe(runtime3)
   })
 
-  it('should work with TailwindCSS v3', async () => {
-    const ctx = getCompilerContext({
-      appType: 'taro',
-      // 假设环境中安装的是 v3
-    })
-
-    const refreshed = await ctx.refreshTailwindcssRuntime()
-
-    expect(refreshed).toBeDefined()
-    // 如果是 v3，majorVersion 应该是 3
-    if (ctx.tailwindRuntime.majorVersion === 3) {
-      expect(refreshed.majorVersion).toBe(3)
-    }
-  })
-
   it('should work with TailwindCSS v4', async () => {
     const ctx = getCompilerContext({
       appType: 'taro',
-      // 假设环境中安装的是 v4
+      // 当前运行时固定使用 Tailwind CSS v4
     })
 
     const refreshed = await ctx.refreshTailwindcssRuntime()
 
     expect(refreshed).toBeDefined()
-    // 如果是 v4，majorVersion 应该是 4
-    if (ctx.tailwindRuntime.majorVersion === 4) {
-      expect(refreshed.majorVersion).toBe(4)
-    }
+    expect(refreshed.majorVersion).toBe(4)
   })
 
   it('should maintain runtime extraction methods after refresh', async () => {

@@ -14,7 +14,6 @@
     "bench:js-handlers": "tsx src/js-bench.ts",
     "bench:js-diff": "tsx src/js-bench-diff.ts",
     "clean:core": "tsx src/clean.ts",
-    "get-decl": "tsx src/get-decl.ts",
     "colors": "tsx src/colors.ts",
     "release": "tsx src/release.ts",
     "bench:vite-dev-hmr": "tsx src/vite-dev-hmr-bench.ts",

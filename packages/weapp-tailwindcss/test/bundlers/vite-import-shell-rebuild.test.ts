@@ -32,7 +32,7 @@ describe('issue 1245 import shell rebuilds', () => {
       cssMatcher: (file: string) => file.endsWith(`.${extension}`),
       mainCssChunkMatcher: () => false,
       styleHandler: async (css: string) => ({ css }),
-      tailwindRuntime: { majorVersion: 3 },
+      tailwindRuntime: { majorVersion: 4 },
     })
     const relations = new Map<string, string>()
     const record = vi.fn()

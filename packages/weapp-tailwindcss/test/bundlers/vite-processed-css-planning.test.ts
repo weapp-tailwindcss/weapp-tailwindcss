@@ -19,7 +19,7 @@ describe('已完成 CSS 的增量复用计划', () => {
       cssMatcher: (file: string) => file.endsWith(`.${extension}`),
       mainCssChunkMatcher: () => false,
       styleHandler,
-      tailwindRuntime: { majorVersion: 3 },
+      tailwindRuntime: { majorVersion: 4 },
     })
     const recordCssAssetResult = vi.fn()
     let processed = true

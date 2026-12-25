@@ -53,7 +53,7 @@ function createFixture(stage: 'generateBundle' | 'finalizer') {
       config: 'initial.config.ts',
       styleOptions: { cssPreflight: { color: 'red' } },
     },
-    tailwindRuntime: { majorVersion: 3, options: { tailwindcss: undefined } },
+    tailwindRuntime: { majorVersion: 4, options: { tailwindcss: undefined } },
   })
   const waitForSourceCandidateSyncs = vi.fn(async () => {})
   const context = {

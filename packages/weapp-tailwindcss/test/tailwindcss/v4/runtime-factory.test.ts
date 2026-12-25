@@ -286,7 +286,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
   })
 
   it('does not fallback to @tailwindcss/postcss when tailwindcss package is incompatible', async () => {
-    const tailwindcssError = 'Configured tailwindcss.version=4, but resolved package "tailwindcss" is version 3.4.19. Update the configuration or resolve the correct package.'
+    const tailwindcssError = 'Configured tailwindcss.version=4, but resolved package "tailwindcss" is version 5.0.0. Update the configuration or resolve the correct package.'
     createTailwindcssRuntime.mockImplementation((options) => {
       if (options.tailwindcss?.packageName === 'tailwindcss') {
         throw new Error(tailwindcssError)
@@ -332,7 +332,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
   })
 
   it('throws the tailwindcss version mismatch without trying @tailwindcss/postcss', async () => {
-    const tailwindcssError = 'Configured tailwindcss.version=4, but resolved package "tailwindcss" is version 3.4.19. Update the configuration or resolve the correct package.'
+    const tailwindcssError = 'Configured tailwindcss.version=4, but resolved package "tailwindcss" is version 5.0.0. Update the configuration or resolve the correct package.'
     createTailwindcssRuntime.mockImplementation(() => {
       throw new Error(tailwindcssError)
     })
@@ -425,12 +425,12 @@ describe('tailwindcss/v4/runtime helpers', () => {
     expect(runtime.supportCustomLengthUnits).toBe(true)
   })
 
-  it('fills missing v4 config when user config disables it', async () => {
+  it('fills missing v4 config when user config specifies an unsupported version', async () => {
     createTailwindcssRuntime.mockImplementation(options => options)
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
     const runtime = createTailwindcssRuntimeForBase('/workspace/app', undefined, {
-      tailwindcss: { v4: undefined, version: 3 },
+      tailwindcss: { v4: undefined, version: 1 },
       tailwindcssRuntimeOptions: undefined,
       supportCustomLengthUnits: true,
       appType: 'taro',
@@ -441,7 +441,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
   })
 
 
-  it('does not infer v3 from the tailwindcss package name because it can also be v4', async () => {
+  it('does not infer a version from the tailwindcss package name', async () => {
     createTailwindcssRuntime.mockImplementation(options => options)
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
@@ -477,7 +477,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
     const runtime = createTailwindcssRuntimeForBase('/workspace/app', undefined, {
-      tailwindcss: { v4: {}, version: 3 },
+      tailwindcss: { v4: {}, version: 1 },
       tailwindcssRuntimeOptions: undefined,
       supportCustomLengthUnits: true,
       appType: 'taro',
@@ -499,7 +499,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
     const runtime = createTailwindcssRuntimeForBase('/workspace/app', undefined, {
-      tailwindcss: { v4: {}, version: 3 },
+      tailwindcss: { v4: {}, version: 1 },
       tailwindcssRuntimeOptions: undefined,
       supportCustomLengthUnits: true,
       appType: 'taro',
@@ -528,7 +528,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
     const runtime = createTailwindcssRuntimeForBase('/workspace/app', dynamicCssEntries, {
-      tailwindcss: { v4: {}, version: 3 },
+      tailwindcss: { v4: {}, version: 1 },
       tailwindcssRuntimeOptions: undefined,
       supportCustomLengthUnits: true,
       appType: 'taro',
@@ -543,7 +543,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
     const runtime = createTailwindcssRuntimeForBase('/workspace/app', ['/workspace/app/src/app.css'], {
-      tailwindcss: { v4: null as any, version: 3 },
+      tailwindcss: { v4: null as any, version: 1 },
       tailwindcssRuntimeOptions: undefined,
       supportCustomLengthUnits: true,
       appType: 'taro',
@@ -634,7 +634,7 @@ describe('tailwindcss/v4/runtime helpers', () => {
     const { createTailwindcssRuntimeForBase } = await loadModule()
 
     const runtime = createTailwindcssRuntimeForBase('/workspace/app', undefined, {
-      tailwindcss: { v4: false as any, version: 3 },
+      tailwindcss: { v4: false as any, version: 1 },
       tailwindcssRuntimeOptions: undefined,
       supportCustomLengthUnits: true,
       appType: 'taro',

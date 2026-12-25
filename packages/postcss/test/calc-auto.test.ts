@@ -56,7 +56,7 @@ describe('微信 rpx 自动计算', () => {
     expect(await applyConfiguredCssCalc(source, { ...options, platform })).toBe(source)
   })
 
-  it('显式关闭和 v3 不启用', async () => {
+  it('显式关闭或未指定版本时不启用', async () => {
     const source = '.w{width:calc(1rpx*32)}'
     expect(await applyConfiguredCssCalc(source, { ...options, cssCalc: false })).toBe(source)
     expect(await applyConfiguredCssCalc(source, { ...options, majorVersion: undefined })).toBe(source)

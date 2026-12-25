@@ -30,8 +30,8 @@ describe('runtime tailwindcss logs', () => {
   it('对相同版本成功日志只输出一次', async () => {
     const { logRuntimeTailwindcssVersion } = await import('@/tailwindcss/runtime-logs')
 
-    logRuntimeTailwindcssVersion('/repo', '/repo/node_modules/tailwindcss', '3.4.19')
-    logRuntimeTailwindcssVersion('/repo', '/repo/node_modules/tailwindcss', '3.4.19')
+    logRuntimeTailwindcssVersion('/repo', '/repo/node_modules/tailwindcss', '4.3.5')
+    logRuntimeTailwindcssVersion('/repo', '/repo/node_modules/tailwindcss', '4.3.5')
 
     expect(mockLogger.success).toHaveBeenCalledTimes(1)
   })

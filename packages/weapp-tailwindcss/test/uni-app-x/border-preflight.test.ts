@@ -9,7 +9,8 @@ const reset = '.weapp-tw-border { border-width: 0; }'
 const jsHandler = createJsHandler({})
 
 describe('issue 1160 component border preflight', () => {
-  it.each([3, 4])('retains the shared reset and utility declarations through Tailwind v%s native compatibility', async (majorVersion) => {
+  it('retains the shared reset and utility declarations through Tailwind v4 native compatibility', async () => {
+    const majorVersion = 4
     const handler = createStyleHandler({ majorVersion, appType: 'uni-app-x', uniAppX: true, uniAppXCssTarget: 'uvue' })
     const source = `view,text{border-width:0;--tw-border-style:solid}${reset}.top{border-top-width:1px}.left{border-left-width:2px}.all{border-width:2px}.zero{border-top-width:0}.solid{border-style:solid}.dashed{border-style:dashed}.none{border-style:none}`
     const result = await handler(source)

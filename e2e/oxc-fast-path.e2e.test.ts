@@ -44,13 +44,8 @@ describe('OXC fast path e2e', () => {
     try {
       const srcDir = path.join(project.root, 'src')
       await mkdir(srcDir, { recursive: true })
-      await writeFile(path.join(project.root, 'tailwind.config.js'), [
-        'module.exports = {',
-        '  content: ["./src/**/*.{ts,tsx,css}"],',
-        '  corePlugins: { preflight: false },',
-        '}',
-      ].join('\n'), 'utf8')
-      await writeFile(path.join(srcDir, 'app.css'), '@tailwind utilities;', 'utf8')
+      const cssEntry = path.join(srcDir, 'app.css')
+      await writeFile(cssEntry, '@import "tailwindcss" source(none);\n@source "./main.ts";', 'utf8')
       await writeFile(path.join(srcDir, 'main.tsx'), [
         'import "./app.css"',
         'const item = { className: "w-[100px] bg-[red]", label: "not a class" }',
@@ -82,8 +77,11 @@ describe('OXC fast path e2e', () => {
               target: 'weapp',
             },
             tailwindcss: {
-              version: 3,
-              config: path.join(project.root, 'tailwind.config.js'),
+              packageName: 'tailwindcss',
+              version: 4,
+              v4: {
+                cssEntries: [cssEntry],
+              },
             },
             tailwindcssBasedir: project.root,
           })!,

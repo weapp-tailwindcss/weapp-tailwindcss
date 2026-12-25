@@ -69,7 +69,7 @@ describe('缓存命中不重复执行确定性的输入准备', () => {
     expect(onDiagnostic.mock.calls.at(-1)?.[0].cache.hit).toBe(true)
     for (const change of [
       () => { values.set('--weight', '50%') },
-      () => { options.majorVersion = 3 },
+      () => { options.majorVersion = 1 },
       () => {
         options.majorVersion = 4
         options.uniAppX = true

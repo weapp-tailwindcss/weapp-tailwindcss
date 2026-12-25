@@ -41,28 +41,18 @@ export async function getLatestVersionInRange(packageName: string, versionRange:
   return version
 }
 
-export type InitMode = 'v4' | 'legacy'
-
 // v5 生成模式只需要 Tailwind CSS 与 weapp-tailwindcss，避免叠加官方生成插件。
 export const defaultDevDeps = {
   'tailwindcss': '4',
   'weapp-tailwindcss': '5',
 }
 
-export const legacyDevDeps = {
-  'tailwindcss': '3',
-  'postcss': '8',
-  'autoprefixer': '10',
-  'weapp-tailwindcss': '4',
-}
-
-export async function getDevDepsVersions(options?: FetchOptions, mode: InitMode = 'v4') {
-  const deps = mode === 'legacy' ? legacyDevDeps : defaultDevDeps
+export async function getDevDepsVersions(options?: FetchOptions) {
   return Object.fromEntries(await Promise.all(
-    Object.entries(deps).map(
+    Object.entries(defaultDevDeps).map(
       async (x) => {
         return [x[0], `^${await getLatestVersionInRange(...x, options)}`]
       },
     ),
-  )) as typeof defaultDevDeps | typeof legacyDevDeps
+  )) as typeof defaultDevDeps
 }

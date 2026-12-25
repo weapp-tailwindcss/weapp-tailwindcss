@@ -26,7 +26,7 @@
 - Node.js、构建器、CLI、测试与脚本默认必须同时支持 Windows、macOS 和 Linux，不得把 POSIX 路径、分隔符、盘符、大小写或 shell 行为当作跨平台默认值。
 - 文件系统路径统一优先使用 `node:path` 的 `resolve`、`join`、`relative`、`normalize` 等 API，以及 `fileURLToPath` / `pathToFileURL` 处理 URL 转换；禁止通过字符串拼接、固定 `/`、`split('/')` 或单次替换反斜杠来实现通用文件系统路径逻辑。临时目录使用 `os.tmpdir()` / `mkdtemp`，禁止硬编码 `/tmp`。
 - 必须区分文件系统路径与 bundler module id、bundle asset name、URL/route 等逻辑路径：只有后者可在明确边界统一为 `/`；不得把规范化后的 module id 或 URL 直接当作文件系统路径。涉及路径解析、缓存 key、模块身份或产物归属的改动，至少覆盖 POSIX、Windows 反斜杠、盘符/根目录与相对路径回归用例。
-- Tailwind CSS v3/v4 的样式生成统一由 `weapp-tailwindcss` 接管；禁止通过 `tailwindcss@3` PostCSS 插件、`@tailwindcss/postcss` 或 `@tailwindcss/vite` 生成样式。
+- Tailwind CSS v4 的样式生成统一由 `weapp-tailwindcss` 接管；禁止通过 `@tailwindcss/postcss` 或 `@tailwindcss/vite` 生成样式。
 - HBuilderX / uni-app x 链路必须避免引入会被 CJS 同步 `require()` 的 Tailwind 纯 ESM 官方插件依赖；Tailwind v4 相关能力应继续经 `weapp-tailwindcss/vite`、`@weapp-tailwindcss/engine` 的动态加载链路接入，禁止用 `@tailwindcss/vite` 等 ESM-only 插件替代或兜底。
 - 构建插件禁止用 `fs` 直接写入或改写构建输出目录；输出变更必须通过对应 bundler 的插件 API、bundle asset、`emitFile`、loader result 或 stream/file 对象完成，确保产物仍在同一个构建图里。
 - 修复构建器问题时必须从 bundler 的生命周期、模块图、产物图与 loader/plugin API 出发；禁止通过硬编码 `src`、`pages` 等项目布局推导源码路径，也禁止在 `generateBundle` 等后置阶段为了弥补状态缺失临时读取源码文件。需要源码内容时，应在 `load`、`transform`、`watchChange`、`handleHotUpdate` 等生命周期缓存，或使用 `ModuleInfo`、chunk metadata、loader result、source map、source-candidates 等构建图数据；确需文件系统扫描的入口发现逻辑必须集中在扫描层，并有回归测试覆盖。

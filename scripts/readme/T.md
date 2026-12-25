@@ -22,7 +22,7 @@
 > [!NOTE]
 > 降低开发维护成本，提升开发效率的 `小程序` `tailwindcss` 全方面解决方案
 >
-> `weapp-tailwindcss@4.2.x` 现已支持 `uni-app x` 同时构建 `Web`,`小程序`,`安卓`,`IOS`,`鸿蒙`，详见 [**uni-app x 专题**](https://tw.weapp.dev/docs/uni-app-x)
+> `weapp-tailwindcss@5` 现已支持 `uni-app x` 同时构建 `Web`,`小程序`,`安卓`,`IOS`,`鸿蒙`，详见 [**uni-app x 专题**](https://tw.weapp.dev/docs/uni-app-x)
 
 \[[文档地址](https://tw.weapp.dev)\] \| \[[备用文档地址](https://ice-tw.netlify.app/)\] \| \[[加入技术交流群](https://tw.weapp.dev/docs/community/group)\]
 
@@ -56,10 +56,12 @@
 
 目前，`weapp-tailwindcss` 的 `5.x` 版本
 
-- 支持最新版本的 `tailwindcss v4` 和 `v3`。
+- 只支持 Tailwind CSS v4。
 - 支持 `webpack5`、`vite`、`rspack`、`rollup`、`rolldown` 和 `gulp` 这些打包工具，也支持纯 `Nodejs` API 的方式，集成到你自己的构建工具中。
 
 > `weapp-tailwindcss@5` 面向 Tailwind CSS v4 和现代构建链路，不再内置 Webpack4、PostCSS7、Tailwind CSS v2 兼容入口。从 `weapp-tailwindcss@5.2.0` 开始，需要 Node.js `>=22.12.0`；使用 HBuilderX 时还需要 HBuilderX `>=5.11`。建议安装 Node.js LTS，详见 [nodejs/release](https://github.com/nodejs/release)。
+
+使用 Tailwind CSS 3 的旧项目请固定最后一个支持该版本的 `weapp-tailwindcss@4.12.0`，并保留原有 PostCSS 与 Tailwind 配置。迁移步骤见 [Tailwind CSS 3 迁移指南](../../docs/migration/tailwindcss-v3-to-v4.md)。
 
 ## [安装与使用方式](https://tw.weapp.dev/docs/quick-start/install)
 

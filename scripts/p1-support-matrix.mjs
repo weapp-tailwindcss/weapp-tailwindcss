@@ -8,7 +8,7 @@ const positional = args.filter(arg => !arg.startsWith('--'))
 const input = positional[0] ?? 'benchmark/version-compare/projects.mjs'
 const output = positional[1] ?? '.tmp/p1-support-matrix.json'
 const source = fs.readFileSync(path.resolve(input), 'utf8')
-const rows = [...source.matchAll(/key:\s*['"]([^'"]+)['"][\s\S]*?framework:\s*['"]([^'"]+)['"]/g)].map(([, key, framework]) => ({ key, framework, bundler: 'unknown', tailwind: 'v3/v4', platform: 'mini-program', status: 'partial', tests: ['benchmark/version-compare'], evidence: 'benchmark/version-compare' }))
+const rows = [...source.matchAll(/key:\s*['"]([^'"]+)['"][\s\S]*?framework:\s*['"]([^'"]+)['"]/g)].map(([, key, framework]) => ({ key, framework, bundler: 'unknown', tailwind: 'v4', platform: 'mini-program', status: 'partial', tests: ['benchmark/version-compare'], evidence: 'benchmark/version-compare' }))
 fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true })
 const report = { schemaVersion: 1, generatedAt: new Date().toISOString(), rows }
 fs.writeFileSync(path.resolve(output), `${JSON.stringify(report, null, 2)}\n`)

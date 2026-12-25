@@ -8,7 +8,7 @@ describe('stripTailwindBannerComments', () => {
 /*! Vendor | MIT */
 /* tailwindcss v4.3.3 */
 @media print {
-  /*! TAILWINDCSS v3.4.0 */
+  /*! TAILWINDCSS v4.3.3 */
   .card { /*!tailwindcss v4.3.3*/ content: "/*! tailwindcss v4.3.3 */"; color: red }
 }`
     const root = postcss.parse(source)

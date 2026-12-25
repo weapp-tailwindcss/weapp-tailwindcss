@@ -153,6 +153,7 @@ See the complete [weapp-tw CLI guide](https://tw.weapp.dev/docs/tools/weapp-tw-c
 - [Official website](https://tw.weapp.dev)
 - [Install and quick start](https://tw.weapp.dev/docs/quick-start/install)
 - [Tailwind CSS v4 guide](https://tw.weapp.dev/docs/tailwindcss/v4-reference)
+- [Tailwind CSS 3 migration guide](./docs/migration/tailwindcss-v3-to-v4.md)
 - [Framework integrations](https://tw.weapp.dev/docs/quick-start/frameworks/uni-app-vite)
 - [React Native / Expo](https://tw.weapp.dev/docs/quick-start/react-native-expo)
 - [ReactLynx / Rspeedy](https://tw.weapp.dev/docs/quick-start/frameworks/lynx)

@@ -9,7 +9,7 @@ export interface FrameworkSupportCase {
   name: string
   framework: string
   builder: string
-  tailwindcss: 'v3' | 'v4'
+  tailwindcss: 'v4'
   fixturesDir: FixturesDir
   project: ProjectEntry
   snapshotProjectName?: string

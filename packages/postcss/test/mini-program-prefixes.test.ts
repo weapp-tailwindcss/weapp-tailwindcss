@@ -9,7 +9,7 @@ import { createWeappTailwindcssPostcssPlugin } from '@/generator-plugin'
 import { createStyleHandler } from '@/handler'
 import { postcssWeappTailwindcssPostPlugin } from '@/plugins/post'
 
-const transforms = ['post', 'handler-v3', 'handler-v4', 'finalize', 'finalize-root', 'prune', 'deferred', 'generated-v4'] as const
+const transforms = ['post', 'handler', 'finalize', 'finalize-root', 'prune', 'deferred', 'generated-v4'] as const
 type Transform = typeof transforms[number]
 
 async function transform(css: string, method: Transform, preserveWebkitProperties?: string[]) {
@@ -18,9 +18,7 @@ async function transform(css: string, method: Transform, preserveWebkitPropertie
   switch (method) {
     case 'post':
       return (await postcss([postcssWeappTailwindcssPostPlugin(options)]).process(css, { from: undefined })).css
-    case 'handler-v3':
-      return (await createStyleHandler(options)(css)).css
-    case 'handler-v4':
+    case 'handler':
       return (await createStyleHandler({ ...options, majorVersion: 4 })(css)).css
     case 'finalize':
       return finalizeMiniProgramCss(css, { cssPreflight: false, preserveWebkitProperties })
@@ -143,7 +141,7 @@ describe('小程序 WebKit 属性保留与 Issue 1286', () => {
   it('归一化大小写、空白与重复项，忽略非法名称且不修改配置数组', async () => {
     const entries = [' -WEBKIT-USER-SELECT ', '-webkit-user-select', '', 'display', '-moz-osx-font-smoothing', '-webkit-*', '-webkit-', '-webkit-user-select: none', 42] as string[]
     const original = [...entries]
-    const result = await transform('.icon{-WebKit-User-Select:none;-webkit-transform:none;-webkit-font-smoothing:antialiased;display:-webkit-flex}', 'handler-v4', entries)
+    const result = await transform('.icon{-WebKit-User-Select:none;-webkit-transform:none;-webkit-font-smoothing:antialiased;display:-webkit-flex}', 'handler', entries)
     expect(result).toContain('-WebKit-User-Select:none')
     expect(result).toContain('-webkit-font-smoothing:antialiased')
     expect(result).not.toContain('-webkit-transform')

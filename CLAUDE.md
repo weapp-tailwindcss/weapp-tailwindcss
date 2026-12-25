@@ -20,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **apps/** - Reserved workspace; mini-program demo projects have moved to `demo/`
 
-- **demo/** - Framework-specific demo projects for the retained Tailwind CSS v3/v4 matrix (gulp, mpx, Taro webpack/vite, uni-app vite, weapp-vite)
+- **demo/** - Framework-specific demo projects for the Tailwind CSS v4 matrix (gulp, mpx, Taro webpack/vite, uni-app vite, weapp-vite)
 
 - **templates/** - Project templates for different frameworks
 
@@ -112,8 +112,8 @@ The main `weapp-tailwindcss` package exports multiple entry points for different
 - Package manager: pnpm@11.5.3
 
 ### TailwindCSS Version Support
-- Supports TailwindCSS v4, v3, and v2 JIT
-- Different entry points handle different TailwindCSS versions
+- Supports TailwindCSS v4 only
+- Tailwind CSS 3 projects must remain on `weapp-tailwindcss@4.12.0` while they migrate
 
 ## CLI Tool
 The package provides a CLI via `bin/weapp-tailwindcss.js`:

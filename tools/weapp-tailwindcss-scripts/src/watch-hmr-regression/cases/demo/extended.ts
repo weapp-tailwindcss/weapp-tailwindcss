@@ -82,10 +82,6 @@ const uniAppOutputExtensions: Record<UniAppMiniProgramWatchPlatform, {
   },
 }
 
-function normalizeExtension(version: 'v3' | 'v4') {
-  return version === 'v3' ? 'scss' : 'css'
-}
-
 function replacePathSegment(filePath: string, from: string, to: string) {
   const normalizedFrom = from.replace(/^\/|\/$/g, '')
   const normalizedTo = to.replace(/^\/|\/$/g, '')
@@ -234,7 +230,6 @@ function createSubPackageMutations(
     project: string
     sourceRoot: string
     distRoot: string
-    version: 'v3' | 'v4'
     pageKind: 'tsx' | 'vue' | 'mpx'
     styleExtension?: 'scss' | 'css'
     styleSourceFile?: (subPackage: 'sub-normal' | 'sub-independent') => string
@@ -248,7 +243,7 @@ function createSubPackageMutations(
     expectedRemovedCssUtilities?: ClassMutationConfig['expectedRemovedCssUtilities']
   },
 ): SubPackageMutationConfig[] {
-  const styleExtension = options.styleExtension ?? normalizeExtension(options.version)
+  const styleExtension = options.styleExtension ?? 'css'
   return (['sub-normal', 'sub-independent'] as const).map((subPackage) => {
     const independent = subPackage === 'sub-independent'
     const label = independent ? 'independent' : 'normal'
@@ -405,7 +400,6 @@ export function buildDemoExtendedCases(baseCwd: string): WatchCase[] {
       project: 'uni-app-vite-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist/dev/mp-weixin',
-      version: 'v4',
       pageKind: 'vue',
       skipStyleMutation: true,
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
@@ -553,7 +547,6 @@ export function buildDemoExtendedCases(baseCwd: string): WatchCase[] {
       project: 'mpx-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist/wx',
-      version: 'v4',
       pageKind: 'mpx',
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       styleSourceFile(subPackage) {
@@ -672,7 +665,6 @@ export function buildDemoExtendedCases(baseCwd: string): WatchCase[] {
       project: 'taro-vite-react-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist',
-      version: 'v4',
       pageKind: 'tsx',
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       globalStyleCandidates(subPackage) {
@@ -802,7 +794,6 @@ export function buildDemoExtendedCases(baseCwd: string): WatchCase[] {
       project: 'taro-webpack-react-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist',
-      version: 'v4',
       pageKind: 'tsx',
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       globalStyleCandidates(subPackage) {
@@ -940,7 +931,6 @@ export function buildDemoExtendedCases(baseCwd: string): WatchCase[] {
       project: 'taro-vite-vue3-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist',
-      version: 'v4',
       pageKind: 'vue',
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       templateVerifyEscapedIn: ['js'],
@@ -1054,7 +1044,6 @@ export function buildDemoExtendedCases(baseCwd: string): WatchCase[] {
       project: 'taro-webpack-vue3-tailwindcss-v4',
       sourceRoot: 'src',
       distRoot: 'dist',
-      version: 'v4',
       pageKind: 'vue',
       expectedRemovedCssUtilities: MINI_PROGRAM_REMOVED_CSS_UTILITIES,
       templateVerifyEscapedIn: ['js'],

@@ -499,7 +499,7 @@ describe('bundlers/shared generator css', () => {
     await expect(generateTailwindV4Css({
       opts: {} as any,
       runtimeState: {
-        tailwindRuntime: { majorVersion: 3 } as any,
+        tailwindRuntime: { majorVersion: 1 } as any,
         readyPromise: Promise.resolve(),
       },
       runtime: new Set(),

@@ -70,7 +70,7 @@
     "sync": "repo release sync-npmmirror --package @weapp-tailwindcss/typography"
   },
   "peerDependencies": {
-    "tailwindcss": "^3.0.0 || ^4.0.0"
+    "tailwindcss": "^4.0.0"
   },
   "dependencies": {
     "htmlparser2": "catalog:buildUtilities",
