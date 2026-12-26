@@ -19,6 +19,9 @@ import {
 } from './helpers'
 import { generateVscodeIntellisenseEntry } from './vscode-entry'
 
+export { defineConfig } from './build/unit-options'
+export type { WeappTailwindcssCliConfig } from './build/unit-options'
+
 type CliOptions = CommonCommandOptions & Record<string, boolean | string | string[] | undefined>
 
 function parseLegacyArgs(argv: string[]) {
@@ -78,9 +81,20 @@ Build options:
   -m, --minify             Optimize and minify the output
       --optimize           Optimize without minifying
       --cwd <dir>          Set the working directory
+      --config <file>      Load weapp-tailwindcss.config.* from a specific file
       --map[=<file>]       Generate a source map
       --silent             Suppress non-error build output
       --target <target>    CSS target: web (default) or weapp
+      --unit <unit>        Convert CSS units to rpx, vw, or none
+      --root-value <n>     Root font size used by unit conversion
+      --viewport-width <n> Viewport width used by unit conversion
+      --viewport-height <n> Viewport height used by unit conversion
+      --rpx-ratio <n>      Number of rpx in one px
+      --unit-precision <n> Decimal precision for converted units
+      --min-value <n>      Minimum absolute value to convert
+      --unit-media-query <bool> Convert units in media queries
+      --unit-replace <bool> Replace converted declarations
+      --unit-transform-var-fallbacks <bool> Convert var() fallbacks
 
 Additional commands:
   canonicalize  Canonicalize Tailwind candidate lists

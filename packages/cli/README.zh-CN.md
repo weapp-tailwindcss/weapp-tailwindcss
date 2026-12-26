@@ -34,6 +34,31 @@ CLI 复用 `weapp-tailwindcss` 的 Tailwind v4 generator、design system 与 CSS
 
 `--target weapp` 不扫描或改写 WXML、JavaScript、TypeScript、JSX、TSX 或已有 WXSS。完整小程序项目应继续使用 `weapp-tailwindcss` 的 Vite、Webpack、Rspack 或 Gulp 集成。
 
+## 输出单位
+
+CLI 默认保留 Tailwind CSS 的 `rem` 输出。显式传入 `--unit rpx` 或 `--unit vw` 后，生成的 CSS 会转换对应单位，`web` 与 `weapp` target 都支持。
+
+```bash
+pnpm exec weapp-tw -i src/input.css -o dist/app.wxss --target weapp --unit rpx
+pnpm exec weapp-tw -i src/input.css -o dist/web.css --unit vw --viewport-width 375
+```
+
+`rpx` 默认按 `1rem = 32rpx` 换算。`vw` 默认使用 `rootValue=16` 和 `viewportWidth=375`。显式单位模式会处理 CSS 变量 fallback、`calc()` 和 media query 中的长度值。
+
+也可以在项目根目录创建 `weapp-tailwindcss.config.ts`：
+
+```ts
+import { defineConfig } from '@weapp-tailwindcss/cli'
+
+export default defineConfig({
+  unit: 'rpx',
+  rpxRatio: 2,
+  unitPrecision: 5,
+})
+```
+
+使用 `--config <file>` 可以指定配置文件。CLI 参数会覆盖配置文件，`--unit none` 可以在单次构建中关闭配置文件的单位转换。配置文件支持 `js`、`cjs`、`mjs`、`ts`、`cts` 和 `mts`。
+
 ## Watch
 
 watch 默认使用 `@parcel/watcher` 原生文件系统事件。使用 `--poll` 或 `--poll=500` 可切换为轮询；原生 watcher 不可用时会自动降级。

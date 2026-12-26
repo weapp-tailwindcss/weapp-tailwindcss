@@ -4850,6 +4850,9 @@ importers:
       tailwindcss:
         specifier: ^4.0.0
         version: 4.3.5
+      tailwindcss-config:
+        specifier: workspace:*
+        version: link:../tailwindcss-config
       weapp-tailwindcss:
         specifier: workspace:*
         version: link:../weapp-tailwindcss

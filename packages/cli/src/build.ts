@@ -6,6 +6,7 @@ import { transform } from 'lightningcss'
 import { createWeappTailwindcssGenerator, resolveTailwindV4Source } from 'weapp-tailwindcss/generator'
 import { parseBuildArgs } from './build/args'
 import { validateBuildPaths } from './build/paths'
+import { loadCliConfig, resolveUnitStyleOptions } from './build/unit-options'
 import { watchBuildInputs } from './build/watch'
 import { runCanonicalize } from './canonicalize'
 
@@ -45,9 +46,12 @@ async function buildOnce(options: ReturnType<typeof parseBuildArgs>, stdinCss?: 
   const source = await resolveTailwindV4Source({ ...sourceOptions, css: inputCss })
   const generator = createWeappTailwindcssGenerator(source)
   try {
+    const loadedConfig = await loadCliConfig(options)
+    const styleOptions = resolveUnitStyleOptions(options, loadedConfig.config ?? {})
     const outputPath = options.output && options.output !== '-' ? path.resolve(options.output) : undefined
     const result = await generator.generate({
       target: options.target,
+      styleOptions,
       scanSources: true,
       scanMode: 'compiled',
       excludeFiles: outputPath ? [outputPath] : [],
@@ -79,6 +83,7 @@ async function buildOnce(options: ReturnType<typeof parseBuildArgs>, stdinCss?: 
       map,
       dependencies: new Set([
         ...(options.input && options.input !== '-' ? [options.input] : []),
+        ...(loadedConfig.filepath ? [loadedConfig.filepath] : []),
         ...source.dependencies,
         ...result.dependencies,
       ]),

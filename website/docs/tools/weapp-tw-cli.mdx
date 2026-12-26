@@ -39,6 +39,37 @@ pnpm exec weapp-tw build -i src/input.css -o dist/output.css
 | `--map[=<file>]` | | 不传路径时内联 source map，传路径时写入独立 map 文件。 |
 | `--silent` | | 隐藏非错误构建日志。 |
 | `--target web\|weapp` | | 输出目标，默认 `web`。 |
+| `--config <file>` | | 指定 `weapp-tailwindcss.config.*` 配置文件。 |
+| `--unit rpx\|vw\|none` | | 显式转换 CSS 单位，默认不转换。`none` 会关闭配置文件中的单位转换。 |
+| `--root-value <number>` | | 覆盖 rem 根值，默认 `16`。 |
+| `--viewport-width <number>` | | 覆盖 vw 视口宽度，默认 `375`。 |
+| `--viewport-height <number>` | | 覆盖 vh 视口高度，默认 `667`。 |
+| `--rpx-ratio <number>` | | 配置 px 与 rpx 的比例，默认 `1px = 2rpx`。 |
+| `--unit-precision <integer>` | | 设置单位转换精度，默认 `5`。 |
+| `--min-value <number>` | | 设置需要转换的最小绝对值，默认 `0`。 |
+| `--unit-media-query <true\|false>` | | 控制 media query 中的单位转换，默认 `true`。 |
+| `--unit-replace <true\|false>` | | 控制是否替换原声明，默认 `true`。 |
+| `--unit-transform-var-fallbacks <true\|false>` | | 控制是否转换 `var()` fallback 中的长度，默认 `true`。 |
+
+## 单位转换
+
+CLI 默认保留 `rem`。显式使用 `--unit rpx` 或 `--unit vw` 后，`web` 与 `weapp` target 都会转换生成 CSS 中的长度值，同时处理 CSS 变量 fallback、`calc()` 和 media query。
+
+`rpx` 默认按 `1rem = 32rpx` 换算。`vw` 默认使用 `rootValue=16`、`viewportWidth=375` 和 `viewportHeight=667`。
+
+项目根目录可以放置 `weapp-tailwindcss.config.ts`：
+
+```ts
+import { defineConfig } from '@weapp-tailwindcss/cli'
+
+export default defineConfig({
+  unit: 'rpx',
+  rpxRatio: 2,
+  unitPrecision: 5,
+})
+```
+
+CLI 参数会覆盖配置文件。使用 `--config <file>` 可指定配置文件，使用 `--unit none` 可在单次构建中关闭配置文件的转换。配置文件支持 `js`、`cjs`、`mjs`、`ts`、`cts` 和 `mts`。
 
 stdin 与 stdout 可以组合使用：
 

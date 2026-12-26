@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-26T00:56:43.997Z",
+  "generatedAt": "2026-12-26T04:06:49.172Z",
   "locale": "zh-CN",
   "contentTier": "primary",
   "siteUrl": "https://tw.weapp.dev/zh-cn",
@@ -4265,6 +4265,7 @@
       ],
       "headings": [
         "构建参数",
+        "单位转换",
         "小程序 CSS 目标",
         "canonicalize",
         "兼容与辅助命令",

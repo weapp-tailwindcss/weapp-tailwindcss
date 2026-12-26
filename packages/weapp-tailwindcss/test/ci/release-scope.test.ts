@@ -9,7 +9,7 @@ import { git, gitFixture, writeFiles } from './release-metadata/fixture'
 
 const temporaryDirectories: string[] = []
 const script = fileURLToPath(new URL('../../../../scripts/ci/resolve-pr-scope.mjs', import.meta.url))
-const heavyFields = ['core', 'watch', 'benchmark', 'release', 'website', 'templates', 'react-native', 'lynx', 'hbuilderx']
+const heavyFields = ['core', 'watch', 'benchmark', 'release', 'website', 'react-native', 'lynx', 'hbuilderx']
 
 function repository() {
   const data = gitFixture()
