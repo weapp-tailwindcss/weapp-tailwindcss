@@ -34,6 +34,31 @@ The CLI reuses the Tailwind v4 generator, design system, and CSS transformation 
 
 `--target weapp` is CSS-only. It does not scan or rewrite WXML, JavaScript, TypeScript, JSX, TSX, or existing WXSS assets. Use the Vite, Webpack, Rspack, or Gulp integrations from `weapp-tailwindcss` for complete mini-program projects.
 
+## Output units
+
+The CLI keeps Tailwind CSS `rem` output by default. Pass `--unit rpx` or `--unit vw` to convert generated CSS for either the `web` or `weapp` target.
+
+```bash
+pnpm exec weapp-tw -i src/input.css -o dist/app.wxss --target weapp --unit rpx
+pnpm exec weapp-tw -i src/input.css -o dist/web.css --unit vw --viewport-width 375
+```
+
+`rpx` uses `1rem = 32rpx` by default. `vw` uses `rootValue=16` and `viewportWidth=375` by default. Explicit unit conversion also handles length values in CSS variable fallbacks, `calc()`, and media queries.
+
+You can create `weapp-tailwindcss.config.ts` in the project root:
+
+```ts
+import { defineConfig } from '@weapp-tailwindcss/cli'
+
+export default defineConfig({
+  unit: 'rpx',
+  rpxRatio: 2,
+  unitPrecision: 5,
+})
+```
+
+Use `--config <file>` to select a configuration file. CLI options take precedence over the configuration file, and `--unit none` disables conversion for one build. Supported configuration files use `js`, `cjs`, `mjs`, `ts`, `cts`, or `mts` extensions.
+
 ## Watch mode
 
 Watch mode uses native file-system events through `@parcel/watcher` by default. Pass `--poll` or `--poll=500` to use polling instead. The CLI also falls back automatically when the native watcher is unavailable.

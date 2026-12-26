@@ -5,6 +5,7 @@ import { resolveFilePath, validateBuildPaths } from './paths'
 
 export interface BuildArgs {
   cwd: string
+  config?: string | undefined
   input?: string | undefined
   output?: string | undefined
   watch: false | true | 'always'
@@ -15,6 +16,16 @@ export interface BuildArgs {
   map: false | true | string
   silent: boolean
   target: 'web' | 'weapp'
+  unit?: 'rpx' | 'vw' | 'none' | undefined
+  rootValue?: number | undefined
+  viewportWidth?: number | undefined
+  viewportHeight?: number | undefined
+  rpxRatio?: number | undefined
+  unitPrecision?: number | undefined
+  minValue?: number | undefined
+  unitMediaQuery?: boolean | undefined
+  unitReplace?: boolean | undefined
+  unitTransformVarFallbacks?: boolean | undefined
 }
 
 function value(argv: string[], index: number, flag: string) {
@@ -23,8 +34,51 @@ function value(argv: string[], index: number, flag: string) {
   return inline ?? argv[index + 1]
 }
 
+function requiredValue(argv: string[], index: number, flag: string) {
+  const next = value(argv, index, flag)
+  if (next === undefined || next.startsWith('-')) {
+    throw new Error(`Option "${flag}" requires a value.`)
+  }
+  return next
+}
+
+function positiveNumber(value: string, flag: string) {
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error(`Option "${flag}" must be a positive number.`)
+  }
+  return parsed
+}
+
+function nonNegativeNumber(value: string, flag: string) {
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    throw new Error(`Option "${flag}" must be a non-negative number.`)
+  }
+  return parsed
+}
+
+function nonNegativeInteger(value: string, flag: string) {
+  const parsed = nonNegativeNumber(value, flag)
+  if (!Number.isInteger(parsed)) {
+    throw new TypeError(`Option "${flag}" must be a non-negative integer.`)
+  }
+  return parsed
+}
+
+function booleanValue(value: string, flag: string) {
+  if (value === 'true') {
+    return true
+  }
+  if (value === 'false') {
+    return false
+  }
+  throw new TypeError(`Option "${flag}" must be "true" or "false".`)
+}
+
 export function parseBuildArgs(argv: string[]): BuildArgs {
   let cwd = process.cwd()
+  let config: string | undefined
   let input: string | undefined
   let output: string | undefined
   let watch: BuildArgs['watch'] = false
@@ -35,11 +89,27 @@ export function parseBuildArgs(argv: string[]): BuildArgs {
   let map: BuildArgs['map'] = false
   let silent = false
   let target: BuildArgs['target'] = 'web'
+  let unit: BuildArgs['unit']
+  let rootValue: number | undefined
+  let viewportWidth: number | undefined
+  let viewportHeight: number | undefined
+  let rpxRatio: number | undefined
+  let unitPrecision: number | undefined
+  let minValue: number | undefined
+  let unitMediaQuery: boolean | undefined
+  let unitReplace: boolean | undefined
+  let unitTransformVarFallbacks: boolean | undefined
   for (let index = 0; index < argv.length; index++) {
     const arg = argv[index]!
     const consumesNext = !arg.includes('=')
     if (arg === '--cwd' || arg.startsWith('--cwd=')) {
       cwd = path.resolve(value(argv, index, '--cwd')!)
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--config' || arg.startsWith('--config=')) {
+      config = requiredValue(argv, index, '--config')
       if (consumesNext) {
         index++
       }
@@ -116,11 +186,76 @@ export function parseBuildArgs(argv: string[]): BuildArgs {
         index++
       }
     }
+    else if (arg === '--unit' || arg.startsWith('--unit=')) {
+      const next = requiredValue(argv, index, '--unit')
+      if (next !== 'rpx' && next !== 'vw' && next !== 'none') {
+        throw new Error('Option "--unit" must be "rpx", "vw", or "none".')
+      }
+      unit = next
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--root-value' || arg.startsWith('--root-value=')) {
+      rootValue = positiveNumber(requiredValue(argv, index, '--root-value'), '--root-value')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--viewport-width' || arg.startsWith('--viewport-width=')) {
+      viewportWidth = positiveNumber(requiredValue(argv, index, '--viewport-width'), '--viewport-width')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--viewport-height' || arg.startsWith('--viewport-height=')) {
+      viewportHeight = positiveNumber(requiredValue(argv, index, '--viewport-height'), '--viewport-height')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--rpx-ratio' || arg.startsWith('--rpx-ratio=')) {
+      rpxRatio = positiveNumber(requiredValue(argv, index, '--rpx-ratio'), '--rpx-ratio')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--unit-precision' || arg.startsWith('--unit-precision=')) {
+      unitPrecision = nonNegativeInteger(requiredValue(argv, index, '--unit-precision'), '--unit-precision')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--min-value' || arg.startsWith('--min-value=')) {
+      minValue = nonNegativeNumber(requiredValue(argv, index, '--min-value'), '--min-value')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--unit-media-query' || arg.startsWith('--unit-media-query=')) {
+      unitMediaQuery = booleanValue(requiredValue(argv, index, '--unit-media-query'), '--unit-media-query')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--unit-replace' || arg.startsWith('--unit-replace=')) {
+      unitReplace = booleanValue(requiredValue(argv, index, '--unit-replace'), '--unit-replace')
+      if (consumesNext) {
+        index++
+      }
+    }
+    else if (arg === '--unit-transform-var-fallbacks' || arg.startsWith('--unit-transform-var-fallbacks=')) {
+      unitTransformVarFallbacks = booleanValue(requiredValue(argv, index, '--unit-transform-var-fallbacks'), '--unit-transform-var-fallbacks')
+      if (consumesNext) {
+        index++
+      }
+    }
     else {
       throw new Error(`Unknown option: ${arg}`)
     }
   }
   const resolvePath = (file: string | undefined) => file && file !== '-' ? resolveFilePath(file, cwd) : file
+  config = resolvePath(config)
   input = resolvePath(input)
   output = resolvePath(output)
   if (typeof map === 'string') {
@@ -136,5 +271,28 @@ export function parseBuildArgs(argv: string[]): BuildArgs {
     throw new Error('Option "--map" is only supported when "--target web" is used.')
   }
   validateBuildPaths({ input, output, map })
-  return { cwd, input, output, watch, watchMode, pollInterval, minify, optimize, map, silent, target }
+  return {
+    cwd,
+    config,
+    input,
+    output,
+    watch,
+    watchMode,
+    pollInterval,
+    minify,
+    optimize,
+    map,
+    silent,
+    target,
+    unit,
+    rootValue,
+    viewportWidth,
+    viewportHeight,
+    rpxRatio,
+    unitPrecision,
+    minValue,
+    unitMediaQuery,
+    unitReplace,
+    unitTransformVarFallbacks,
+  }
 }
