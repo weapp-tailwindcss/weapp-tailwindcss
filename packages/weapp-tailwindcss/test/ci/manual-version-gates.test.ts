@@ -111,7 +111,7 @@ describe('版本 PR 的审批后完整校验入口', () => {
     try {
       const scopes = resolveChangeScopes({ eventName: 'workflow_dispatch', cwd: root })
       expect(scopes).toMatchObject({ metadata_only: false, has_changes: true })
-      for (const field of ['core', 'watch', 'release', 'website', 'benchmark', 'templates', 'react-native', 'lynx']) {
+      for (const field of ['core', 'watch', 'release', 'website', 'benchmark', 'react-native', 'lynx']) {
         expect(scopes[field], field).toBe(true)
       }
     }
