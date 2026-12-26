@@ -8,7 +8,7 @@ import { Launcher } from '../scripts/wechat/automator'
 import { collectEmptyCssBlocks } from '../tools/weapp-tailwindcss-scripts/src/watch-hmr-regression/css-integrity'
 import { ensureProjectBuilt } from './projectBuild'
 import { isE2EProjectSupportedOnPlatform } from './projectEntries'
-import { clearTailwindPatchTaskCache, collectCssSnapshots, formatWxml, getProjectCssSnapshotFiles, logE2EError, projectFilter, removeWxmlId, resolveSnapshotFile, twExtract, twPatch, wait } from './shared'
+import { clearExtractionTaskCache, collectCssSnapshots, formatWxml, getProjectCssSnapshotFiles, logE2EError, projectFilter, removeWxmlId, resolveSnapshotFile, twExtract, wait } from './shared'
 import { collectTracedRootRules } from './snapshot/css-source-trace'
 import { formatRawCssSnapshotText, normalizeCssTextSnapshot } from './snapshotUtils'
 import { collectTokenSourceReports, formatTokenSourceFileReport } from './tokenSourceReports'
@@ -96,25 +96,19 @@ async function clearProjectSnapshotDirOnUpdate(suite: string, projectName: strin
   await safeRm(snapshotDir)
 }
 
-async function clearTailwindPatchCaches(root: string, options: { includeBuildOutputs?: boolean } = {}) {
+async function clearBuildCaches(root: string, options: { includeBuildOutputs?: boolean } = {}) {
   const workspaceRoot = path.resolve(root, '..', '..')
   const candidates = new Set<string>([
     path.resolve(root, '.cache'),
-    path.resolve(root, 'node_modules/.cache/tailwindcss-patch'),
     path.resolve(root, 'node_modules/.cache/weapp-tailwindcss'),
     path.resolve(root, 'node_modules/.cache/@tailwindcss-mangle'),
-    path.resolve(root, 'src/node_modules/.cache/tailwindcss-patch'),
     path.resolve(root, 'src/node_modules/.cache/weapp-tailwindcss'),
     path.resolve(root, 'src/node_modules/.cache/@tailwindcss-mangle'),
-    path.resolve(root, 'config/node_modules/.cache/tailwindcss-patch'),
     path.resolve(root, 'config/node_modules/.cache/weapp-tailwindcss'),
     path.resolve(root, 'config/node_modules/.cache/@tailwindcss-mangle'),
-    path.resolve(root, '.tw-patch/tailwindcss-target.json'),
     path.resolve(root, 'node_modules/.vite'),
-    path.resolve(workspaceRoot, 'node_modules/.cache/tailwindcss-patch'),
     path.resolve(workspaceRoot, 'node_modules/.cache/weapp-tailwindcss'),
     path.resolve(workspaceRoot, 'node_modules/.cache/@tailwindcss-mangle'),
-    path.resolve(workspaceRoot, 'packages/weapp-tailwindcss/node_modules/.cache/tailwindcss-patch'),
     path.resolve(workspaceRoot, 'packages/weapp-tailwindcss/node_modules/.cache/weapp-tailwindcss'),
     path.resolve(workspaceRoot, 'packages/weapp-tailwindcss/node_modules/.cache/@tailwindcss-mangle'),
   ])
@@ -130,8 +124,8 @@ async function clearTailwindPatchCaches(root: string, options: { includeBuildOut
 }
 
 export async function clearProjectBuildState(root: string) {
-  clearTailwindPatchTaskCache(root)
-  await clearTailwindPatchCaches(root, { includeBuildOutputs: true })
+  clearExtractionTaskCache(root)
+  await clearBuildCaches(root, { includeBuildOutputs: true })
 }
 
 function shouldSkipAutomator(entry: ProjectEntry) {
@@ -297,19 +291,11 @@ async function runProjectTest(entry: ProjectEntry, options: ProjectTestOptions) 
   const projectBase = path.resolve(__dirname, options.fixturesDir)
   const projectPath = path.resolve(projectBase, entry.projectPath)
   const root = path.resolve(projectBase, entry.name)
-  const shouldResetPatchCaches = !entry.name.startsWith('taro-')
-
   await clearProjectBuildState(root)
   await clearProjectSnapshotDirOnUpdate(options.suite, entry.name)
 
-  await twPatch(root)
-
   if (process.env.E2E_SKIP_BUILD !== '1') {
     await ensureProjectBuilt(root, { env: entry.buildEnv })
-  }
-
-  if (shouldResetPatchCaches) {
-    await clearTailwindPatchCaches(root)
   }
 
   let extraction
@@ -325,17 +311,20 @@ async function runProjectTest(entry: ProjectEntry, options: ProjectTestOptions) 
     extraction = await twExtract(root)
   }
 
-  const outputFilename = extraction?.output?.filename ?? path.resolve(root, '.tw-patch/tw-class-list.json')
+  const outputFilename = extraction?.output?.filename
   const classListSnapshot = extraction?.classList ? formatClassListSnapshot(extraction.classList) : undefined
 
   let json: string
   let classList: string[]
   if (classListSnapshot) {
     json = classListSnapshot
-    classList = extraction.classList
+    classList = extraction?.classList ?? []
   }
   else {
     try {
+      if (!outputFilename) {
+        throw Object.assign(new Error('No configured extraction output'), { code: 'ENOENT' })
+      }
       json = await fs.readFile(outputFilename, 'utf8')
       const parsed = JSON.parse(json)
       classList = Array.isArray(parsed) ? parsed : []

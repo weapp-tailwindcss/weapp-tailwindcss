@@ -58,7 +58,6 @@
     "@vue/runtime-core": "3.4.21",
     "@vue/tsconfig": "^0.9.1",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "typescript": "catalog:typescript59",
     "vite": "5.2.8",
     "vue-tsc": "catalog:vueTsc318",

@@ -149,7 +149,6 @@
     "postcss": "catalog:postcss85",
     "stylelint": "catalog:stylelint18",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "tsconfig-paths-webpack-plugin": "catalog:webpackTools",
     "typescript": "catalog:typescript59",
     "vite": "catalog:vite4",

@@ -40,7 +40,6 @@
     "@vue/tsconfig": "^0.9.1",
     "sass": "catalog:sass195",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "typescript": "catalog:typescript59",
     "vite": "catalog:uniVite",
     "vue-tsc": "catalog:vueTsc318",

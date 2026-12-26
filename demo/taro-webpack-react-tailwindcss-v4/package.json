@@ -150,7 +150,6 @@
     "react-refresh": "catalog:reactRefresh014",
     "stylelint": "catalog:stylelint18",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "tsconfig-paths-webpack-plugin": "catalog:webpackTools",
     "typescript": "catalog:typescript59",
     "weapp-ide-cli": "catalog:weappIdeCli",

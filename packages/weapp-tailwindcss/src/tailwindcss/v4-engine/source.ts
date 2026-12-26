@@ -360,7 +360,7 @@ function readTailwindV4Options(runtime: TailwindcssRuntimeLike) {
   return tailwindOptions?.v4 ?? (runtime.options as any)?.tailwind?.v4
 }
 
-function isRawTailwindcssPatchOptions(options: TailwindcssRuntimeLike['options']) {
+function hasInlineTailwindcssOptions(options: TailwindcssRuntimeLike['options']) {
   return Boolean(options && 'tailwindcss' in options)
 }
 
@@ -371,7 +371,7 @@ function resolveEngineTailwindV4SourceOptions(runtime: TailwindcssRuntimeLike): 
     const tailwindV4Options = readTailwindV4Options(runtime)
     const cwd = resolveBase(tailwindOptions?.cwd, projectRoot)
     const configuredBase = (tailwindV4Options as { configuredBase?: string } | undefined)?.configuredBase
-      ?? (isRawTailwindcssPatchOptions(runtime.options) ? tailwindV4Options?.base : undefined)
+      ?? (hasInlineTailwindcssOptions(runtime.options) ? tailwindV4Options?.base : undefined)
     const configDir = resolveConfigDir(tailwindOptions?.config, projectRoot)
     const baseFallbacks = uniqueDefined([
       configuredBase,

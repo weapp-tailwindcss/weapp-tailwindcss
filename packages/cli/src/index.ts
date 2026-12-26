@@ -17,7 +17,6 @@ import {
   resolveCliCwd,
   toBoolean,
 } from './helpers'
-import { logObsoletePatchCommand, logPatchCommandObsoleteNotice, obsoletePatchCommands, PATCH_COMMAND_OBSOLETE_NOTICE } from './mount-options'
 import { generateVscodeIntellisenseEntry } from './vscode-entry'
 
 type CliOptions = CommonCommandOptions & Record<string, boolean | string | string[] | undefined>
@@ -85,26 +84,9 @@ Build options:
 
 Additional commands:
   canonicalize  Canonicalize Tailwind candidate lists
-  patch         Deprecated no-op: v5 runtime handles Tailwind CSS automatically
-  status        Deprecated no-op: patch status is no longer required
   vscode-entry  Generate a VS Code helper CSS for Tailwind IntelliSense
   doctor        Check project setup for weapp-tailwindcss
 `)
-}
-
-async function runPatch() {
-  logPatchCommandObsoleteNotice()
-  logger.success('已跳过：当前版本不需要手动执行 Tailwind CSS patch。')
-}
-
-async function runStatus(options: CliOptions) {
-  const payload = { required: false, status: 'unnecessary', message: PATCH_COMMAND_OBSOLETE_NOTICE }
-  if (toBoolean(options['json'], false)) {
-    logger.log(JSON.stringify(payload, null, 2))
-    return
-  }
-  logPatchCommandObsoleteNotice()
-  logger.success('无需检查 Tailwind CSS patch 状态。')
 }
 
 async function runVscodeEntry(options: CliOptions) {
@@ -145,13 +127,6 @@ export async function runCli(argv = process.argv.slice(2)) {
 
   await commandAction(async () => {
     switch (command) {
-      case 'patch':
-      case 'install':
-        await runPatch()
-        return
-      case 'status':
-        await runStatus(options)
-        return
       case 'vscode-entry':
         await runVscodeEntry(options)
         return
@@ -164,11 +139,6 @@ export async function runCli(argv = process.argv.slice(2)) {
       case 'version':
         process.stdout.write(`${WEAPP_TW_VERSION}\n`)
         return
-      default:
-        if ((obsoletePatchCommands as readonly string[]).includes(command ?? '')) {
-          logObsoletePatchCommand(command!)
-          return
-        }
     }
 
     if ((argv.includes('--help') || argv.includes('-h')) && command === undefined) {

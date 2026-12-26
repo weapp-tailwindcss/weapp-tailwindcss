@@ -121,9 +121,7 @@ async function runProbe(hotUpdate?: FrameworkIdeHotUpdateProbe) {
 async function main() {
   if (process.env['E2E_IDE_BUILD'] === '1') {
     const { ensureProjectBuilt } = await import('./projectBuild')
-    await ensureProjectBuilt(root, {
-      patchTailwind: supportEntry.tailwindcss !== 'v4',
-    })
+    await ensureProjectBuilt(root)
   }
 
   if (shouldRunHotUpdateProbe()) {

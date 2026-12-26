@@ -26,7 +26,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "dependencies": {
-    "tailwindcss-patch": "catalog:tailwindcssPatch"
+    "@tailwindcss/postcss": "catalog:tailwindcss4"
   },
   "scripts": {
     "dev": "tsdown --watch --sourcemap",

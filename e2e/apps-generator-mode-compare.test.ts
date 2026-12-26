@@ -18,7 +18,7 @@ import { filterGeneratorProjects, mergeScopedGeneratorReport } from './apps-gene
 import { DEMO_COVERAGE_MATRIX } from './demoCoverageMatrix'
 import { E2E_PROJECTS } from './projectEntries'
 import { clearProjectBuildState } from './projectTest'
-import { collectCssSnapshots, resolveSnapshotFile, twPatch } from './shared'
+import { collectCssSnapshots, resolveSnapshotFile, twExtract } from './shared'
 import { normalizeCssTextSnapshot, normalizeSnapshotName } from './snapshotUtils'
 
 interface CompareProject {
@@ -407,12 +407,8 @@ async function cleanProject(root: string) {
     fs.rm(path.resolve(root, 'dist'), { recursive: true, force: true }),
     fs.rm(path.resolve(root, 'unpackage'), { recursive: true, force: true }),
     fs.rm(path.resolve(root, 'node_modules/.vite'), { recursive: true, force: true }),
-    fs.rm(path.resolve(root, 'node_modules/.cache/tailwindcss-patch'), { recursive: true, force: true }),
     fs.rm(path.resolve(root, 'node_modules/.cache/weapp-tailwindcss'), { recursive: true, force: true }),
-    fs.rm(path.resolve(root, 'src/node_modules/.cache/tailwindcss-patch'), { recursive: true, force: true }),
     fs.rm(path.resolve(root, 'src/node_modules/.cache/weapp-tailwindcss'), { recursive: true, force: true }),
-    fs.rm(path.resolve(root, '.tw-patch/tailwindcss-target.json'), { force: true }),
-    fs.rm(path.resolve(root, '.tw-patch/tw-class-list.json'), { force: true }),
   ])
   await clearProjectBuildState(root)
 }
@@ -422,7 +418,6 @@ async function buildProject(project: CompareProject) {
   const root = path.resolve(projectBase, project.rootDir)
   const projectRoot = path.resolve(projectBase, project.rootDir)
   await cleanProject(root)
-  await twPatch(root)
 
   await execa('pnpm', ['run', project.buildScript], {
     cwd: root,
@@ -440,7 +435,7 @@ async function buildProject(project: CompareProject) {
     },
   })
 
-  const classList = await readBuildClassList(root)
+  const classList = (await twExtract(root))?.classList
   const outputRoot = project.cssSnapshotMode === 'directory'
     ? path.resolve(projectRoot, project.cssPath)
     : path.dirname(path.resolve(projectRoot, project.cssPath))
@@ -454,20 +449,6 @@ async function buildProject(project: CompareProject) {
     cssFiles: snapshots.map(snapshot => snapshot.fileName),
     cssSnapshots: snapshots,
     rawCssFiles,
-  }
-}
-
-async function readBuildClassList(root: string) {
-  try {
-    const source = await fs.readFile(path.resolve(root, '.tw-patch/tw-class-list.json'), 'utf8')
-    const parsed = JSON.parse(source)
-    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : undefined
-  }
-  catch (error: any) {
-    if (error?.code === 'ENOENT' || error?.code === 'EPERM') {
-      return undefined
-    }
-    throw error
   }
 }
 

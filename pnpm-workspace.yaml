@@ -306,8 +306,6 @@ catalogs:
     '@tailwindcss/postcss': ^4.3.5
     '@tailwindcss/vite': ^4.3.5
     tailwindcss: ^4.3.5
-  tailwindcssPatch:
-    tailwindcss-patch: 10.0.2
   tailwindcssRem:
     tailwindcss-rem2px-preset: ^1.0.3
   taro4:

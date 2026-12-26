@@ -11,7 +11,6 @@ const buildTasks = new Map<string, Promise<void>>()
 interface EnsureProjectBuiltOptions {
   env?: Record<string, string | undefined>
   force?: boolean
-  patchTailwind?: boolean
 }
 
 function buildTaskKey(root: string, env: Record<string, string | undefined> | undefined) {
@@ -156,11 +155,6 @@ export async function ensureProjectBuilt(root: string, options: EnsureProjectBui
     const buildScript = pkg?.scripts?.['build']
     if (!buildScript) {
       return
-    }
-
-    if (options.patchTailwind !== false) {
-      const { twPatch } = await import('./shared')
-      await twPatch(root)
     }
 
     const stdio = process.env['E2E_DEBUG_BUILD'] === '1' ? 'inherit' : 'pipe'

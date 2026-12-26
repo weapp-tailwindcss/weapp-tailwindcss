@@ -1,5 +1,5 @@
-import type { TailwindcssPatchOptions } from 'tailwindcss-patch'
 import type { TailwindCssRuntimeOptions } from '../packages/weapp-tailwindcss/src/tailwindcss/runtime-types'
+import type { TailwindV4SourceOptions } from '../packages/weapp-tailwindcss/src/tailwindcss/v4-engine'
 import type { MiniProgramThemeExpectation } from '../scripts/demo-visual-e2e-report/types'
 import { createRequire } from 'node:module'
 import nodePath from 'node:path'
@@ -24,7 +24,7 @@ export {
 }
 
 export function logE2EDebug(message: string, ...args: unknown[]) {
-  if (process.env.E2E_DEBUG_PATCH !== '1') {
+  if (process.env.E2E_DEBUG !== '1') {
     return
   }
   process.stdout.write(`${formatMessage(message, ...args)}\n`)
@@ -34,44 +34,14 @@ export function logE2EError(message: string, ...args: unknown[]) {
   process.stderr.write(`${formatMessage(message, ...args)}\n`)
 }
 
-interface LegacyTailwindV4Source {
-  base?: string
-}
+type TailwindOptions = NonNullable<TailwindCssRuntimeOptions['tailwindcss']>
 
-interface LegacyTailwindV4Options {
-  cssEntries?: string[]
-  css?: string
-  base?: string
-  sources?: LegacyTailwindV4Source[]
-}
-
-interface LegacyTailwindOptions {
-  version?: number
-  packageName?: string
-  config?: string
-  cwd?: string
-  resolve?: {
-    paths?: string[]
-  }
-  v4?: LegacyTailwindV4Options
-}
-
-interface LegacyCacheOptions {
-  cwd?: string
-  dir?: string
-  file?: string
-  driver?: 'file' | 'memory' | 'noop'
-  strategy?: 'merge' | 'overwrite'
-  enabled?: boolean
-}
-
-interface E2EPatchOptions extends TailwindcssPatchOptions {
+interface E2ERuntimeOptions extends Omit<TailwindCssRuntimeOptions, 'tailwindcss'> {
   packageName?: string
   cwd?: string
   basedir?: string
-  tailwindcss?: LegacyTailwindOptions
-  tailwind?: LegacyTailwindOptions
-  cache?: LegacyCacheOptions | boolean
+  tailwindcss?: TailwindOptions
+  tailwind?: TailwindOptions
   resolve?: {
     paths?: string[]
   }
@@ -80,10 +50,10 @@ interface E2EPatchOptions extends TailwindcssPatchOptions {
     loose?: boolean
     removeUniversalSelector?: boolean
   }
-  patch?: E2EPatchOptions
+  patch?: E2ERuntimeOptions
 }
 
-type NormalizedPatchOptions = E2EPatchOptions
+type NormalizedRuntimeOptions = E2ERuntimeOptions
 
 export interface ProjectEntry {
   theme?: MiniProgramThemeExpectation
@@ -144,12 +114,10 @@ interface TailwindInfo {
 }
 
 const extractionTasks = new Map<string, Promise<ExtractionResult | undefined>>()
-const patchTasks = new Map<string, Promise<void>>()
 const TAILWIND_CSS_DIRECTIVE_RE = /(?:@import\s+["']tailwindcss(?:\/[^"']*)?["']|@tailwind\s+(?:base|components|utilities))(?=\s|;|$)/
 
-export function clearTailwindPatchTaskCache(root: string) {
+export function clearExtractionTaskCache(root: string) {
   const normalizedRoot = path.resolve(root)
-  patchTasks.delete(normalizedRoot)
   extractionTasks.delete(normalizedRoot)
 }
 
@@ -187,7 +155,7 @@ export async function discoverTailwindV4CssEntries(root: string) {
   return entries
 }
 
-function resolveTailwindInfo(root: string, options: NormalizedPatchOptions): TailwindInfo | null {
+function resolveTailwindInfo(root: string, options: NormalizedRuntimeOptions): TailwindInfo | null {
   const packageName = typeof options.packageName === 'string' && options.packageName.length > 0 ? options.packageName : 'tailwindcss'
   const requireFromRoot = createRequire(path.join(root, 'package.json'))
   try {
@@ -207,11 +175,11 @@ function resolveTailwindInfo(root: string, options: NormalizedPatchOptions): Tai
   }
 }
 
-function normalizePatchOptions(root: string, patchOptions: unknown): NormalizedPatchOptions {
-  const legacyRoot = (patchOptions as E2EPatchOptions | undefined)?.patch
-  const resolved: NormalizedPatchOptions = {
-    ...((legacyRoot as NormalizedPatchOptions | undefined) ?? {}),
-    ...((patchOptions as NormalizedPatchOptions | undefined) ?? {}),
+function normalizeRuntimeOptions(root: string, rawOptions: unknown): NormalizedRuntimeOptions {
+  const nestedOptions = (rawOptions as E2ERuntimeOptions | undefined)?.patch
+  const resolved: NormalizedRuntimeOptions = {
+    ...((nestedOptions as NormalizedRuntimeOptions | undefined) ?? {}),
+    ...((rawOptions as NormalizedRuntimeOptions | undefined) ?? {}),
   }
 
   resolved.projectRoot = resolved.projectRoot ?? resolved.cwd ?? resolved.basedir ?? root
@@ -254,15 +222,6 @@ function normalizePatchOptions(root: string, patchOptions: unknown): NormalizedP
     resolved.extract = {
       ...resolved.extract,
       file: normalizePath(root, resolved.extract.file),
-    }
-  }
-
-  if (resolved.cache && typeof resolved.cache === 'object') {
-    resolved.cache = {
-      ...resolved.cache,
-      dir: resolved.cache.dir ? normalizePath(root, resolved.cache.dir) : resolved.cache.dir,
-      cwd: resolved.cache.cwd ? normalizePath(root, resolved.cache.cwd) : resolved.cache.cwd,
-      file: resolved.cache.file ? normalizePath(root, resolved.cache.file) : resolved.cache.file,
     }
   }
 
@@ -338,24 +297,23 @@ function normalizePatchOptions(root: string, patchOptions: unknown): NormalizedP
 
 async function extractTailwindV4ClassList(
   root: string,
-  patchOptions: NormalizedPatchOptions,
+  runtimeOptions: NormalizedRuntimeOptions,
 ) {
-  const runtimeOptions = patchOptions as unknown as TailwindCssRuntimeOptions
-  const tailwindcss = runtimeOptions.tailwindcss
+  const tailwindcss = runtimeOptions.tailwindcss as TailwindCssRuntimeOptions['tailwindcss']
   const v4 = tailwindcss?.v4
-  const { cssEntries = [], cssSources = [], ...sharedV4Options } = v4 ?? {}
-  const sourceRoots = [
+  const { cssEntries = [], cssSources = [], sources: _sources, bareArbitraryValues: _bareArbitraryValues, ...sharedV4Options } = v4 ?? {}
+  const sourceRoots: TailwindV4SourceOptions[] = [
     ...cssEntries.map(cssEntry => ({
       ...sharedV4Options,
       cssEntries: [cssEntry],
-    })),
+    }) as TailwindV4SourceOptions),
     ...cssSources.map(cssSource => ({
       ...sharedV4Options,
       cssSources: [cssSource],
-    })),
+    }) as TailwindV4SourceOptions),
   ]
   if (sourceRoots.length === 0) {
-    sourceRoots.push(v4 ?? {})
+    sourceRoots.push(sharedV4Options as TailwindV4SourceOptions)
   }
 
   const rawCandidates = await collectProjectSourceCandidates(root)
@@ -364,53 +322,56 @@ async function extractTailwindV4ClassList(
     const source = await resolveTailwindV4SourceFromRuntimeOptions({
       projectRoot: runtimeOptions.projectRoot ?? root,
       tailwindcss: {
-        ...tailwindcss,
-        version: 4,
+        ...(tailwindcss?.cwd === undefined ? {} : { cwd: tailwindcss.cwd }),
+        ...(tailwindcss?.packageName === undefined ? {} : { packageName: tailwindcss.packageName }),
+        ...(tailwindcss?.config === undefined ? {} : { config: tailwindcss.config }),
         v4: sourceOptions,
       },
     })
     const designSystem = await loadTailwindV4DesignSystem(source)
-    const validated = resolveValidTailwindV4Candidates(designSystem, rawCandidates, {
-      ...(v4?.bareArbitraryValues === undefined ? {} : { bareArbitraryValues: v4.bareArbitraryValues }),
-    })
+    const validated = v4?.bareArbitraryValues === undefined
+      ? resolveValidTailwindV4Candidates(designSystem, rawCandidates, {})
+      : resolveValidTailwindV4Candidates(designSystem, rawCandidates, {
+          bareArbitraryValues: v4.bareArbitraryValues as unknown as boolean | { units?: string[] },
+        } as NonNullable<Parameters<typeof resolveValidTailwindV4Candidates>[2]>)
     for (const candidate of validated) {
-      if (patchOptions.filter?.(candidate) !== false) {
+      if (runtimeOptions.filter?.(candidate) !== false) {
         classSet.add(candidate)
       }
     }
   }
 
-  if (patchOptions.extract?.removeUniversalSelector) {
+  if (runtimeOptions.extract?.removeUniversalSelector) {
     classSet.delete('*')
   }
   return [...classSet].sort()
 }
 
-interface ResolvedPatchRuntime {
-  effectiveOutput: {
+interface ResolvedRuntime {
+  effectiveOutput?: {
     filename?: string
     loose?: boolean
   }
   packageJsonPath: string
   packageName?: string | undefined
-  patchOptions: NormalizedPatchOptions
+  runtimeOptions: NormalizedRuntimeOptions
 }
 
-async function resolvePatchRuntime(root: string): Promise<ResolvedPatchRuntime | undefined> {
+async function resolveRuntime(root: string): Promise<ResolvedRuntime | undefined> {
   const { config } = await getConfig(root)
   if (!config) {
     return undefined
   }
 
-  const legacyConfig = config as { patch?: unknown, registry?: unknown }
-  const rawPatchOptions = legacyConfig.registry ?? legacyConfig.patch ?? config
-  const patchOptions = normalizePatchOptions(root, rawPatchOptions)
-  const tailwindOptions = patchOptions.tailwindcss
+  const configWithRegistry = config as { patch?: unknown, registry?: unknown }
+  const rawOptions = configWithRegistry.registry ?? configWithRegistry.patch ?? config
+  const runtimeOptions = normalizeRuntimeOptions(root, rawOptions)
+  const tailwindOptions = runtimeOptions.tailwindcss
   if (tailwindOptions?.version === 4) {
     const v4 = tailwindOptions.v4 ?? {}
     const hasExplicitCssSource = Boolean(v4.css || v4.cssEntries?.length)
     if (!hasExplicitCssSource) {
-      patchOptions.tailwindcss = {
+      runtimeOptions.tailwindcss = {
         ...tailwindOptions,
         v4: {
           ...v4,
@@ -419,15 +380,12 @@ async function resolvePatchRuntime(root: string): Promise<ResolvedPatchRuntime |
       }
     }
   }
-  const outputOptions = patchOptions.extract
+  const outputOptions = runtimeOptions.extract
     ? {
-        filename: patchOptions.extract.file,
-        loose: patchOptions.extract.pretty !== false,
+        ...(runtimeOptions.extract.file === undefined ? {} : { filename: runtimeOptions.extract.file }),
+        loose: runtimeOptions.extract.pretty !== false,
       }
     : undefined
-
-  const fallbackOutputFilename = path.resolve(root, '.tw-patch/tw-class-list.json')
-  const effectiveOutput = outputOptions ?? { filename: fallbackOutputFilename }
 
   const packageJsonPath = path.resolve(root, 'package.json')
   let packageName: string | undefined
@@ -440,16 +398,16 @@ async function resolvePatchRuntime(root: string): Promise<ResolvedPatchRuntime |
   }
 
   return {
-    effectiveOutput,
+    ...(outputOptions ? { effectiveOutput: outputOptions } : {}),
     packageJsonPath,
-    packageName,
-    patchOptions,
+    ...(packageName ? { packageName } : {}),
+    runtimeOptions,
   }
 }
 
 async function runWithProjectPackageEnv<T>(
   root: string,
-  runtime: Pick<ResolvedPatchRuntime, 'packageJsonPath' | 'packageName'>,
+  runtime: Pick<ResolvedRuntime, 'packageJsonPath' | 'packageName'>,
   callback: () => Promise<T>,
 ): Promise<T> {
   const previousEnv = {
@@ -504,40 +462,24 @@ async function runWithProjectPackageEnv<T>(
   }
 }
 
-async function runTwPatch(_root: string): Promise<void> {
-
-}
-
 async function runTwExtract(root: string): Promise<ExtractionResult | undefined> {
-  const runtime = await resolvePatchRuntime(root)
+  const runtime = await resolveRuntime(root)
   if (!runtime) {
     return undefined
   }
 
-  if (runtime.patchOptions.tailwindcss?.version !== 4) {
+  if (runtime.runtimeOptions.tailwindcss?.version !== 4) {
     throw new Error(`[e2e] ${root} 未配置 Tailwind CSS 4`)
   }
 
-  await twPatch(root)
-
   return runWithProjectPackageEnv(root, runtime, async () => {
-    const classList = await extractTailwindV4ClassList(root, runtime.patchOptions)
+    const classList = await extractTailwindV4ClassList(root, runtime.runtimeOptions)
     logE2EDebug('[e2e] Engine class list for %s (%d): %o', root, classList.length, classList)
     return {
       classList,
-      output: runtime.effectiveOutput,
+      ...(runtime.effectiveOutput ? { output: runtime.effectiveOutput } : {}),
     }
   })
-}
-
-export function twPatch(root: string) {
-  const normalizedRoot = path.resolve(root)
-  let task = patchTasks.get(normalizedRoot)
-  if (!task) {
-    task = runTwPatch(normalizedRoot)
-    patchTasks.set(normalizedRoot, task)
-  }
-  return task
 }
 
 export function twExtract(root: string) {

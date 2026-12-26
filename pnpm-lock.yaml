@@ -591,10 +591,6 @@ catalogs:
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
-  tailwindcssPatch:
-    tailwindcss-patch:
-      specifier: 10.0.2
-      version: 10.0.2
   taro4:
     '@tarojs/cli':
       specifier: ^4.3.3
@@ -1710,9 +1706,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       tsx:
         specifier: catalog:tsx
         version: 4.23.16
@@ -1988,9 +1981,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       terser:
         specifier: catalog:terser
         version: 5.51.4
@@ -2067,9 +2057,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       typescript:
         specifier: catalog:typescript59
         version: 6.0.3
@@ -2194,9 +2181,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       typescript:
         specifier: catalog:typescript59
         version: 6.0.3
@@ -2751,9 +2735,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       tsconfig-paths-webpack-plugin:
         specifier: catalog:webpackTools
         version: 4.2.0
@@ -2827,9 +2808,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       typescript:
         specifier: catalog:typescript59
         version: 6.0.3
@@ -3068,9 +3046,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       terser:
         specifier: catalog:terser
         version: 5.51.4
@@ -3306,9 +3281,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       terser:
         specifier: catalog:terser
         version: 5.51.4
@@ -3529,9 +3501,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       tsconfig-paths-webpack-plugin:
         specifier: catalog:webpackTools
         version: 4.2.0
@@ -3749,9 +3718,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       tsconfig-paths-webpack-plugin:
         specifier: catalog:webpackTools
         version: 4.2.0
@@ -3891,9 +3857,6 @@ importers:
       tailwindcss:
         specifier: catalog:tailwindcss4
         version: 4.3.5
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
       typescript:
         specifier: catalog:typescript59
         version: 6.0.3
@@ -4512,9 +4475,6 @@ importers:
       prettier:
         specifier: catalog:prettier371
         version: 3.10.3
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
 
   e2e/issue-1241/fixture:
     dependencies:
@@ -5303,9 +5263,9 @@ importers:
 
   packages/test-helper:
     dependencies:
-      tailwindcss-patch:
-        specifier: catalog:tailwindcssPatch
-        version: 10.0.2(magicast@0.5.5)(tailwindcss@4.3.5)
+      '@tailwindcss/postcss':
+        specifier: catalog:tailwindcss4
+        version: 4.3.5
 
   packages/weapp-style-injector:
     dependencies:
@@ -14796,15 +14756,6 @@ packages:
   '@tailwindcss-mangle/config@8.0.1':
     resolution: {integrity: sha512-PRKCG6IGFZYaZfkErlHO+Rl7P9Zb6/byM7t+hT462Nl/3/8BaLr4riDzv680ZvbIf7AWyCsXIGNyYfkeV4YsvA==}
     engines: {node: '>=22.18.0'}
-
-  '@tailwindcss-mangle/engine@0.2.0':
-    resolution: {integrity: sha512-EQgEK8OZrACglEw3RRpCnvWX7e0XtZ95Lfh1hHDJnoKGXKSU0x6W9rWf5PzwIZBwew5tNsjU7noOOofuaxuX8Q==}
-    engines: {node: '>=18.20.0'}
-    peerDependencies:
-      tailwindcss: '>=2.0.0'
-    peerDependenciesMeta:
-      tailwindcss:
-        optional: true
 
   '@tailwindcss-mangle/shared@5.0.1':
     resolution: {integrity: sha512-eVqh9UXDIWAZtRwgOOx8H9cWHc7UgDPQZ18rl76rBtIXOvlXXrRBVE/trAIoogYvcKvfwAQIkiAP52mcOnwDTQ==}
@@ -29791,16 +29742,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       tailwindcss: ^3.0.0 || ^4.0.0
-
-  tailwindcss-patch@10.0.2:
-    resolution: {integrity: sha512-3s07WAcPeUoTyyvo7BBbFhsZ+1x4TrsCoHxikAdTd5xPOKv/o6AXhmi46mailr/zTTgKjGGgAH16budENRjjuQ==}
-    engines: {node: '>=22.18.0'}
-    hasBin: true
-    peerDependencies:
-      tailwindcss: '>=2.0.0'
-    peerDependenciesMeta:
-      tailwindcss:
-        optional: true
 
   tailwindcss@4.3.4:
     resolution: {integrity: sha512-PCJZTFFdG+sL3gvnP1Do9o6GbkvH2q0p04xSs3f7cSvmAeK+sttG+/7ncK1fdRwKFfC7n+wDDJaOMBSefkI9ow==}
@@ -45405,16 +45346,6 @@ snapshots:
       pathe: 2.0.3
     transitivePeerDependencies:
       - magicast
-
-  '@tailwindcss-mangle/engine@0.2.0(tailwindcss@4.3.5)':
-    dependencies:
-      '@tailwindcss/node': 4.3.5
-      '@tailwindcss/oxide': 4.3.5
-      micromatch: 4.0.8
-      pathe: 2.0.3
-      postcss: 8.5.35
-    optionalDependencies:
-      tailwindcss: 4.3.5
 
   '@tailwindcss-mangle/shared@5.0.1': {}
 
@@ -67594,27 +67525,6 @@ snapshots:
       jiti: 2.7.0
       lilconfig: 3.1.4
       tailwindcss: 4.3.5
-
-  tailwindcss-patch@10.0.2(magicast@0.5.5)(tailwindcss@4.3.5):
-    dependencies:
-      '@babel/generator': 8.1.9
-      '@babel/parser': 8.1.9
-      '@babel/traverse': 8.1.8
-      '@babel/types': 8.1.8
-      '@tailwindcss-mangle/config': 8.0.1(magicast@0.5.5)
-      '@tailwindcss-mangle/engine': 0.2.0(tailwindcss@4.3.5)
-      cac: 6.7.14
-      consola: 3.4.2
-      fs-extra: 11.4.1
-      local-pkg: 1.2.1
-      pathe: 2.0.3
-      postcss: 8.5.35
-      semver: 7.8.6
-      tailwindcss-config: 2.0.9(tailwindcss@4.3.5)
-    optionalDependencies:
-      tailwindcss: 4.3.5
-    transitivePeerDependencies:
-      - magicast
 
   tailwindcss@4.3.4: {}
 

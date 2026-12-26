@@ -1,12 +1,12 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-11-03T15:52:25.129Z",
+  "generatedAt": "2026-12-26T00:56:43.997Z",
   "locale": "zh-CN",
   "contentTier": "primary",
   "siteUrl": "https://tw.weapp.dev/zh-cn",
   "totals": {
-    "all": 96,
-    "docs": 96,
+    "all": 97,
+    "docs": 97,
     "blog": 0
   },
   "documents": [
@@ -2278,6 +2278,49 @@
       ],
       "headings": [],
       "source": "docs/issues/use-with-wot-design-uni.md"
+    },
+    {
+      "kind": "doc",
+      "id": "doc:migrations/tailwindcss-v3-to-v4",
+      "locale": "zh-CN",
+      "contentTier": "primary",
+      "productArea": "migrations",
+      "title": "从 Tailwind CSS 3 迁移到 4",
+      "description": "Tailwind CSS 3 项目迁移到 Tailwind CSS 4 和 weapp-tailwindcss 当前生成链路的步骤。",
+      "summary": "当前 weapp-tailwindcss 主线只支持 Tailwind CSS 4。Tailwind CSS 3 用户需要继续使用旧版生成链路，并固定下面两项版本。",
+      "url": "/zh-cn/docs/migrations/tailwindcss-v3-to-v4",
+      "canonical": "https://tw.weapp.dev/zh-cn/docs/migrations/tailwindcss-v3-to-v4",
+      "alternates": {
+        "en-US": "https://tw.weapp.dev/docs/migrations/tailwindcss-v3-to-v4",
+        "zh-CN": "https://tw.weapp.dev/zh-cn/docs/migrations/tailwindcss-v3-to-v4",
+        "x-default": "https://tw.weapp.dev/docs/migrations/tailwindcss-v3-to-v4"
+      },
+      "keywords": [
+        "迁移",
+        "Tailwind CSS 3",
+        "Tailwind CSS 4",
+        "weapp-tailwindcss",
+        "CSS-first",
+        "init",
+        "版本迁移",
+        "旧版兼容",
+        "构建链路",
+        "升级",
+        "兼容",
+        "Tailwind",
+        "CSS",
+        "迁移到",
+        "migrations",
+        "tailwindcss v3 to v4"
+      ],
+      "headings": [
+        "迁移到 Tailwind CSS 4",
+        "使用 CSS-first 入口",
+        "初始化器迁移示例",
+        "注册构建插件",
+        "版本关系"
+      ],
+      "source": "docs/migrations/tailwindcss-v3-to-v4.md"
     },
     {
       "kind": "doc",

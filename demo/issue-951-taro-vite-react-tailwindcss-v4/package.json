@@ -157,7 +157,6 @@
     "react-refresh": "catalog:reactRefresh014",
     "stylelint": "16.10.0",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "terser": "catalog:terser",
     "typescript": "catalog:typescript59",
     "vite": "catalog:vite4",

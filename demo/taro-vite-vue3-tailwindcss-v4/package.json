@@ -155,7 +155,6 @@
     "postcss": "catalog:postcss85",
     "stylelint": "catalog:stylelint18",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "terser": "catalog:terser",
     "typescript": "catalog:typescript59",
     "vite": "catalog:vite4",

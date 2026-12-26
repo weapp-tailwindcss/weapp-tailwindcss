@@ -33,7 +33,6 @@ export const TOKEN_SOURCE_REPORT_FILE_PATTERN = '**/*.{vue,tsx,jsx,ts,js,mjs,cjs
 export const TOKEN_SOURCE_IGNORE_PATTERNS = [
   '**/.cache/**',
   '**/.git/**',
-  '**/.tw-patch/**',
   '**/.vite/**',
   '**/config/**',
   '**/dist/**',

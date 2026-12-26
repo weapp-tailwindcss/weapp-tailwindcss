@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { clearTailwindPatchTaskCache, discoverTailwindV4CssEntries, twExtract } from './shared'
+import { clearExtractionTaskCache, discoverTailwindV4CssEntries, twExtract } from './shared'
 
 const tempDirs: string[] = []
 
@@ -10,7 +10,7 @@ afterEach(async () => {
   await Promise.all(tempDirs.splice(0).map(dir => rm(dir, { force: true, recursive: true })))
 })
 
-describe('Tailwind v4 patch extraction', () => {
+describe('Tailwind v4 engine extraction', () => {
   it('discovers explicit Tailwind CSS entries without reading build outputs', async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), 'weapp-tw-v4-css-entry-'))
     tempDirs.push(root)
@@ -31,7 +31,7 @@ describe('Tailwind v4 patch extraction', () => {
 
   it('extracts source-aware candidates through Tailwind v4 design systems', async () => {
     const root = path.resolve(__dirname, '../demo/gulp-tailwindcss-v4')
-    clearTailwindPatchTaskCache(root)
+    clearExtractionTaskCache(root)
 
     const result = await twExtract(root)
 
@@ -42,7 +42,7 @@ describe('Tailwind v4 patch extraction', () => {
 
   it('keeps configured t-class candidates in Vue source entries', async () => {
     const root = path.resolve(__dirname, '../demo/taro-vite-vue3-tailwindcss-v4')
-    clearTailwindPatchTaskCache(root)
+    clearExtractionTaskCache(root)
 
     const result = await twExtract(root)
 

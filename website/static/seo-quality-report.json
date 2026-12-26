@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-09-18T07:05:50.639Z",
+  "generatedAt": "2026-12-26T00:56:44.331Z",
   "totals": {
-    "files": 315,
+    "files": 317,
     "issues": 0
   },
   "coverage": {
@@ -23,12 +23,12 @@
   },
   "geo": {
     "en": {
-      "primary": 96,
-      "full": 156
+      "primary": 97,
+      "full": 157
     },
     "zh-cn": {
-      "primary": 96,
-      "full": 159
+      "primary": 97,
+      "full": 160
     }
   },
   "routeConsistency": {

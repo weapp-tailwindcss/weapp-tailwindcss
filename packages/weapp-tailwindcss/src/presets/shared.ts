@@ -70,7 +70,7 @@ export function createBasePreset(options: BasePresetOptions = {}) {
     tailwindConfig.version = 4
   }
 
-  const patchTailwindConfig: NonNullable<UserDefinedOptions['tailwindcss']> = resolve
+  const resolvedTailwindConfig: NonNullable<UserDefinedOptions['tailwindcss']> = resolve
     ? {
         ...tailwindConfig,
         resolve,
@@ -82,7 +82,7 @@ export function createBasePreset(options: BasePresetOptions = {}) {
     tailwindcss: tailwindConfig,
     tailwindcssRuntimeOptions: {
       projectRoot: baseDir,
-      tailwindcss: patchTailwindConfig,
+      tailwindcss: resolvedTailwindConfig,
     },
   }
 

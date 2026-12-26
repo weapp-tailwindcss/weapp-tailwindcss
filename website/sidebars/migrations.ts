@@ -8,6 +8,10 @@ const migrationsSidebar: SidebarConfig = [
     type: 'doc',
     id: 'migrations/v5',
   },
+  {
+    type: 'doc',
+    id: 'migrations/tailwindcss-v3-to-v4',
+  },
 ]
 
 export default migrationsSidebar

@@ -38,14 +38,14 @@ function shouldInstallDependency(opts: {
     const cleaned = current
       .replace(WORKSPACE_PREFIX_RE, '')
       .replace(VERSION_PREFIX_RE, '')
-    const currentVersion = coerce(cleaned)
+    const currentMajor = Number.parseInt(/^(\d+)/.exec(cleaned)?.[1] ?? '', 10)
     if (!Number.isFinite(desiredMajor) || desiredMajor < 0) {
       return false
     }
-    if (!currentVersion) {
+    if (!Number.isFinite(currentMajor)) {
       return true
     }
-    return currentVersion.major !== desiredMajor
+    return currentMajor !== desiredMajor
   }
   return !current.includes(wanted)
 }
@@ -68,7 +68,6 @@ const version = isAlpha ? 'alpha' : isBeta ? 'beta' : isRc ? 'rc' : ''
         '@weapp-tailwindcss/merge': 'latest', // version,
         'weapp-ide-cli': 'latest',
         'tailwindcss': '4',
-        'tailwindcss-patch': isRc ? 'rc' : '',
       }
 
       if (pkgInfo) {

@@ -1,12 +1,12 @@
 {
   "version": "2.0.0",
-  "generatedAt": "2026-12-01T02:36:23.804Z",
+  "generatedAt": "2026-12-26T00:56:43.997Z",
   "locale": "en-US",
   "contentTier": "full",
   "siteUrl": "https://tw.weapp.dev",
   "totals": {
-    "all": 156,
-    "docs": 155,
+    "all": 157,
+    "docs": 156,
     "blog": 1
   },
   "documents": [
@@ -3162,7 +3162,7 @@
       "productArea": "community",
       "title": "🔥Templates for each framework",
       "description": "Runnable Tailwind CSS 4 templates using the latest weapp-tailwindcss integration for uni-app, Taro, Mpx, and native mini programs.",
-      "summary": "These templates use the Tailwind CSS 4 CSS-first entry and delegate CSS generation to weapp-tailwindcss. Versions are recorded in each template's package.json and lockfile. Templates marked with 🔥 also run through the…",
+      "summary": "These templates use the Tailwind CSS 4 CSS-first entry and delegate CSS generation to weapp-tailwindcss. Their source and independent build gates live in templates. Versions are recorded in each template's package.json…",
       "url": "/docs/community/templates",
       "canonical": "https://tw.weapp.dev/docs/community/templates",
       "alternates": {
@@ -4385,6 +4385,49 @@
       ],
       "headings": [],
       "source": "i18n/en/docs/issues/use-with-wot-design-uni.md"
+    },
+    {
+      "kind": "doc",
+      "id": "doc:migrations/tailwindcss-v3-to-v4",
+      "locale": "en-US",
+      "contentTier": "primary",
+      "productArea": "migrations",
+      "title": "Migrate from Tailwind CSS 3 to 4",
+      "description": "Steps for moving a Tailwind CSS 3 project to Tailwind CSS 4 and the current weapp-tailwindcss generation pipeline.",
+      "summary": "The current weapp-tailwindcss line supports Tailwind CSS 4 only. Tailwind CSS 3 users should keep the legacy generation pipeline and pin both packages.",
+      "url": "/docs/migrations/tailwindcss-v3-to-v4",
+      "canonical": "https://tw.weapp.dev/docs/migrations/tailwindcss-v3-to-v4",
+      "alternates": {
+        "en-US": "https://tw.weapp.dev/docs/migrations/tailwindcss-v3-to-v4",
+        "zh-CN": "https://tw.weapp.dev/zh-cn/docs/migrations/tailwindcss-v3-to-v4",
+        "x-default": "https://tw.weapp.dev/docs/migrations/tailwindcss-v3-to-v4"
+      },
+      "keywords": [
+        "migration",
+        "Tailwind CSS 3",
+        "Tailwind CSS 4",
+        "weapp-tailwindcss",
+        "CSS-first",
+        "init",
+        "legacy compatibility",
+        "build pipeline",
+        "Tailwind migration",
+        "upgrade",
+        "compatibility",
+        "Migrate",
+        "from",
+        "Tailwind",
+        "CSS",
+        "to"
+      ],
+      "headings": [
+        "Move to Tailwind CSS 4",
+        "Use a CSS-first entry",
+        "Migrate with the initializer",
+        "Register the build plugin",
+        "Version relationship"
+      ],
+      "source": "i18n/en/docs/migrations/tailwindcss-v3-to-v4.md"
     },
     {
       "kind": "doc",

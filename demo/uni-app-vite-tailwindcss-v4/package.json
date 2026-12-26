@@ -126,7 +126,6 @@
     "rollup": "4.65.1",
     "sass": "catalog:sass195",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "typescript": "catalog:typescript59",
     "vite": "5.2.8",
     "vue-tsc": "catalog:vueTsc318",

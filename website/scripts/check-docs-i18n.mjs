@@ -12,6 +12,7 @@ const englishBlogRoot = path.join(englishI18nRoot, 'docusaurus-plugin-content-bl
 const markdownExtension = /\.mdx?$/i
 const chineseTextCharacter = /[\u3000-\u303F\u3400-\u9FFF\uF900-\uFAFF\uFE10-\uFE1F\uFF01-\uFF60]/
 const unsupportedTailwindVersion = /Tailwind\s*CSS\s*(?:@|v)?[23]\b/i
+const versionMigrationDocs = new Set(['migrations/tailwindcss-v3-to-v4.md'])
 const retiredDocs = [
   'community/typography.md',
   'issues/v1.md',
@@ -139,7 +140,8 @@ const unsupportedVersionDocs = [
   ...chineseFiles.map(file => ({ file, root: chineseRoot, locale: 'Chinese' })),
   ...englishFiles.map(file => ({ file, root: englishRoot, locale: 'English' })),
 ].filter(({ file, root }) => {
-  return unsupportedTailwindVersion.test(visibleContent(fs.readFileSync(path.join(root, file), 'utf8')))
+  return !versionMigrationDocs.has(file)
+    && unsupportedTailwindVersion.test(visibleContent(fs.readFileSync(path.join(root, file), 'utf8')))
 })
 const retiredDocsPresent = [
   ...retiredDocs.map(file => ({ file, root: chineseRoot, locale: 'Chinese' })),

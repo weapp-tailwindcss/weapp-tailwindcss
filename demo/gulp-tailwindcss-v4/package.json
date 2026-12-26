@@ -92,7 +92,6 @@
     "prettier": "catalog:prettier371",
     "sass": "catalog:sass195",
     "tailwindcss": "catalog:tailwindcss4",
-    "tailwindcss-patch": "catalog:tailwindcssPatch",
     "tsx": "catalog:tsx",
     "typescript": "catalog:typescript59",
     "weapp-ide-cli": "catalog:weappIdeCli",

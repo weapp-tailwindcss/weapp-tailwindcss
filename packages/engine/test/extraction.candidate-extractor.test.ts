@@ -806,7 +806,7 @@ describe('candidate extractor', () => {
     expect(path.normalize(relativeWithAbsoluteFiles['button.tsx']?.[0]?.file ?? '')).toContain(path.normalize(tokenFixturesRoot))
   })
 
-  it('generates the CLI token command output', async () => {
+  it('generates the source candidate report output', async () => {
     const report = await extractProjectCandidatesWithPositions({
       cwd: tokenFixturesRoot,
       sources: [
@@ -824,10 +824,9 @@ describe('candidate extractor', () => {
 
     expect(lines.length).toBeGreaterThan(0)
 
-    const cliCommand = 'pnpm dlx tw-patch tokens --format lines --no-write'
-    const preview = `${cliCommand}\n${lines.join('\n')}`
+    const preview = lines.join('\n')
 
-    expect(preview.startsWith(cliCommand)).toBe(true)
-    expect(preview.split('\n').length).toBe(lines.length + 1)
+    expect(preview).toBe(lines.join('\n'))
+    expect(preview.split('\n').length).toBe(lines.length)
   })
 })
