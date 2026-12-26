@@ -4925,7 +4925,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 241416,
+      "bytes": 241356,
       "selectors": [
         "._ebg-_bgray_B",
         ".after_c_econtent-_b_agood_work_e_a_B:after",
@@ -23585,7 +23585,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 333891,
+      "bytes": 333848,
       "selectors": [
         "*",
         ".before\\:content-\\[\\'independent_subpackage_taro-vite-vue3-tailwindcss-v4\\'\\]:before",
