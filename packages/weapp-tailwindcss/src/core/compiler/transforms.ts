@@ -23,14 +23,15 @@ function resolveStyleOptions(options?: Parameters<StyleHandler>[1]): NonNullable
     : options
 }
 
-function resolveCssTransformOptions(options: CompilerCssTransformOptions | undefined, baseProperties: readonly string[] | undefined, baseSkyline: boolean | undefined, target: CompilerSnapshot['target'], styleHandler: StyleHandler, basePlatform?: string, baseColorMixDynamicAlpha?: CompilerTransformServices['colorMixDynamicAlpha']) {
+function resolveCssTransformOptions(options: CompilerCssTransformOptions | undefined, baseProperties: readonly string[] | undefined, baseSkyline: boolean | undefined, target: CompilerSnapshot['target'], styleHandler: StyleHandler, basePlatform?: string, baseColorMixDynamicAlpha?: CompilerTransformServices['colorMixDynamicAlpha'], baseAuthorCssPolicy?: CompilerTransformServices['authorCssPolicy']) {
   const { finalize: _finalize, ...styleOptions } = options ?? {}
   const properties = target === 'web' ? [] : styleOptions.cssOptions?.preserveWebkitProperties ?? baseProperties
   let skyline = target === 'weapp' ? styleOptions.cssOptions?.skyline ?? baseSkyline : false
   // 样式处理和最终清理共享本次调用的配置快照，避免异步阶段读取不同配置。
   const preserveWebkitProperties = properties === undefined ? undefined : [...properties]
   let colorMixDynamicAlpha = target === 'weapp' ? styleOptions.cssOptions?.colorMixDynamicAlpha ?? baseColorMixDynamicAlpha : 'strict'
-  const resolved = resolveStyleOptions({ ...styleOptions, cssOptions: { ...styleOptions.cssOptions, colorMixDynamicAlpha } })
+  const authorCssPolicy = styleOptions.cssOptions?.authorCssPolicy ?? baseAuthorCssPolicy
+  const resolved = resolveStyleOptions({ ...styleOptions, cssOptions: { ...styleOptions.cssOptions, authorCssPolicy, colorMixDynamicAlpha } })
   let resolvedStyleOptions = preserveWebkitProperties === undefined && skyline === undefined
     ? resolved
     : {
@@ -60,18 +61,19 @@ function resolveCssTransformOptions(options: CompilerCssTransformOptions | undef
     preserveWebkitProperties,
     skyline,
     colorMixDynamicAlpha,
+    authorCssPolicy,
     styleOptions: resolvedStyleOptions,
   }
 }
 
-function finalizeResultRoot(result: Awaited<ReturnType<StyleHandler>>, snapshot: CompilerSnapshot, shouldFinalize: boolean, preserveWebkitProperties: string[] | undefined, skyline: boolean | undefined, colorMixDynamicAlpha: CompilerTransformServices['colorMixDynamicAlpha']) {
+function finalizeResultRoot(result: Awaited<ReturnType<StyleHandler>>, snapshot: CompilerSnapshot, shouldFinalize: boolean, preserveWebkitProperties: string[] | undefined, skyline: boolean | undefined, colorMixDynamicAlpha: CompilerTransformServices['colorMixDynamicAlpha'], authorCssPolicy: CompilerTransformServices['authorCssPolicy']) {
   if (!shouldFinalize) {
     return
   }
   if (result.root.type === 'root') {
     finalizeMiniProgramCssRoot(result.root, {
       isTailwindcssV4: snapshot.target === 'weapp',
-      cssOptions: { skyline, colorMixDynamicAlpha },
+      cssOptions: { authorCssPolicy, skyline, colorMixDynamicAlpha },
       preserveWebkitProperties,
     })
   }
@@ -87,14 +89,28 @@ interface CreateCompilerTransformsOptions {
   services: CompilerTransformServices
 }
 
-export function createCompilerTransforms({ ensureActive, track, services }: CreateCompilerTransformsOptions) {
-  let styleHandler: CompilerTransformServices['styleHandler'] | undefined = services.styleHandler
-  let jsHandler: CompilerTransformServices['jsHandler'] | undefined = services.jsHandler
-  let templateHandler: CompilerTransformServices['templateHandler'] | undefined = services.templateHandler
-  let preserveWebkitProperties = services.preserveWebkitProperties
-  let skyline = services.skyline
-  let colorMixDynamicAlpha = services.colorMixDynamicAlpha
-  let stylePlatform = services.stylePlatform
+export function createCompilerTransforms({
+  ensureActive,
+  track,
+  services: {
+    styleHandler: initialStyleHandler,
+    jsHandler: initialJsHandler,
+    templateHandler: initialTemplateHandler,
+    preserveWebkitProperties: initialPreserveWebkitProperties,
+    skyline: initialSkyline,
+    colorMixDynamicAlpha: initialColorMixDynamicAlpha,
+    authorCssPolicy: initialAuthorCssPolicy,
+    stylePlatform: initialStylePlatform,
+  },
+}: CreateCompilerTransformsOptions) {
+  let styleHandler: CompilerTransformServices['styleHandler'] | undefined = initialStyleHandler
+  let jsHandler: CompilerTransformServices['jsHandler'] | undefined = initialJsHandler
+  let templateHandler: CompilerTransformServices['templateHandler'] | undefined = initialTemplateHandler
+  let preserveWebkitProperties = initialPreserveWebkitProperties
+  let skyline = initialSkyline
+  let colorMixDynamicAlpha = initialColorMixDynamicAlpha
+  let authorCssPolicy = initialAuthorCssPolicy
+  let stylePlatform = initialStylePlatform
   let cachedTemplateClassSet: Set<string> | undefined
   let cachedTemplateOptions: Parameters<CompilerTransformServices['templateHandler']>[1]
 
@@ -112,6 +128,7 @@ export function createCompilerTransforms({ ensureActive, track, services }: Crea
     preserveWebkitProperties = undefined
     skyline = undefined
     colorMixDynamicAlpha = undefined
+    authorCssPolicy = undefined
     stylePlatform = undefined
   }
 
@@ -143,11 +160,11 @@ export function createCompilerTransforms({ ensureActive, track, services }: Crea
   function transformCss(css: string, snapshot: CompilerSnapshot, options?: Parameters<Compiler['transformCss']>[2]) {
     ensureActive()
     getInternalCompilerSnapshot(snapshot)
-    const resolved = resolveCssTransformOptions(options, preserveWebkitProperties, skyline, snapshot.target, styleHandler!, stylePlatform, colorMixDynamicAlpha)
+    const resolved = resolveCssTransformOptions(options, preserveWebkitProperties, skyline, snapshot.target, styleHandler!, stylePlatform, colorMixDynamicAlpha, authorCssPolicy)
     const shouldFinalize = resolved.finalize ?? snapshot.target === 'weapp'
     return track(styleHandler!(css, resolved.styleOptions).then((result) => {
       const cloned = clonePostcssResult(result)
-      finalizeResultRoot(cloned, snapshot, shouldFinalize, resolved.preserveWebkitProperties, resolved.skyline, resolved.colorMixDynamicAlpha)
+      finalizeResultRoot(cloned, snapshot, shouldFinalize, resolved.preserveWebkitProperties, resolved.skyline, resolved.colorMixDynamicAlpha, resolved.authorCssPolicy)
       return cloned
     }))
   }
@@ -155,10 +172,10 @@ export function createCompilerTransforms({ ensureActive, track, services }: Crea
   function transformCssRoot(root: Parameters<Compiler['transformCssRoot']>[0], snapshot: CompilerSnapshot, options?: Parameters<Compiler['transformCssRoot']>[2]) {
     ensureActive()
     getInternalCompilerSnapshot(snapshot)
-    const resolved = resolveCssTransformOptions(options, preserveWebkitProperties, skyline, snapshot.target, styleHandler!, stylePlatform, colorMixDynamicAlpha)
+    const resolved = resolveCssTransformOptions(options, preserveWebkitProperties, skyline, snapshot.target, styleHandler!, stylePlatform, colorMixDynamicAlpha, authorCssPolicy)
     const shouldFinalize = resolved.finalize ?? snapshot.target === 'weapp'
     return track(styleHandler!.transformRoot(root, resolved.styleOptions).then((result) => {
-      finalizeResultRoot(result, snapshot, shouldFinalize, resolved.preserveWebkitProperties, resolved.skyline, resolved.colorMixDynamicAlpha)
+      finalizeResultRoot(result, snapshot, shouldFinalize, resolved.preserveWebkitProperties, resolved.skyline, resolved.colorMixDynamicAlpha, resolved.authorCssPolicy)
       return result
     }))
   }

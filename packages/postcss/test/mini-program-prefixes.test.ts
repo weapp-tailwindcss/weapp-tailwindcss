@@ -151,6 +151,52 @@ describe('小程序 WebKit 属性保留与 Issue 1286', () => {
     expect(result).toContain('@-webkit-keyframes spin')
   })
 
+  it('authorCssPolicy=compat 对作者 CSS 使用严格兼容清理', async () => {
+    const handler = createStyleHandler({
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      autoprefixer: false,
+      cssOrigin: 'author',
+      cssOptions: { authorCssPolicy: 'compat' },
+    })
+    const css = '.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;display:-webkit-flex;transition:transform .2s,-webkit-transform .2s}@-webkit-keyframes spin{to{-webkit-transform:rotate(1turn)}}'
+    const result = (await handler(css)).css
+    expect(result).not.toContain('-webkit-tap-highlight-color')
+    expect(result).not.toContain('-webkit-appearance')
+    expect(result).not.toContain('display:-webkit-flex')
+    expect(result).toContain('transition:transform .2s')
+    expect(result).not.toContain(',-webkit-transform')
+    expect(result).not.toContain('@-webkit-keyframes')
+  })
+
+  it('authorCssPolicy=compat 同样作用于独立 finalizer', () => {
+    const css = '.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;display:-webkit-flex}@-webkit-keyframes spin{to{-webkit-transform:rotate(1turn)}}'
+    const result = finalizeMiniProgramCss(css, {
+      cssPreflight: false,
+      cssOrigin: 'author',
+      cssOptions: { authorCssPolicy: 'compat' },
+    })
+    expect(result).not.toContain('-webkit-tap-highlight-color')
+    expect(result).not.toContain('-webkit-appearance')
+    expect(result).not.toContain('display:-webkit-flex')
+    expect(result).not.toContain('@-webkit-keyframes')
+  })
+
+  it('authorCssPolicy 可通过单次样式处理调用覆盖默认策略', async () => {
+    const handler = createStyleHandler({
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      autoprefixer: false,
+      cssOrigin: 'author',
+    })
+    const result = await handler('.icon{-webkit-tap-highlight-color:transparent}', {
+      cssOptions: { authorCssPolicy: 'compat' },
+    })
+    expect(result.css).not.toContain('-webkit-tap-highlight-color')
+  })
+
   it('生成 CSS 清理后与作者 CSS 混合时保留作者声明', () => {
     const generated = finalizeMiniProgramCss(
       '.tw{-webkit-appearance:none;-webkit-transform:translateX(1px);transform:translateX(1px)}',

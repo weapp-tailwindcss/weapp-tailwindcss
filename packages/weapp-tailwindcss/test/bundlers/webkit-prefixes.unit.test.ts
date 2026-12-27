@@ -48,6 +48,15 @@ describe('Issue 1286 final CSS boundaries', () => {
     expect(finalized).toContain('-webkit-appearance:none')
   })
 
+  it('applies authorCssPolicy=compat to author assets', () => {
+    const context = createCompilerContext({
+      cssOptions: { cssPreflight: false, authorCssPolicy: 'compat' },
+    })
+    const finalized = finalizeMiniProgramUserCssAssetSource(source, context, false, { cssPreflight: false })
+    expect(finalized).not.toContain('-webkit-tap-highlight-color')
+    expect(finalized).not.toContain('-webkit-appearance')
+  })
+
   it('restores author WebKit declarations inside their original at-rule context', () => {
     const result = restoreMissingWebkitDeclarations(
       '.base{color:red}',

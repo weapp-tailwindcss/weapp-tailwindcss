@@ -255,6 +255,9 @@ export interface UserDefinedOptionsGeneralPart {
    *
    * 小程序兼容处理默认保留 `-webkit-font-smoothing`，因此不会因本项目的属性删除策略丢失
    * `antialiased` 或 `subpixel-antialiased` 的字体平滑声明。
+   * `cssOptions.authorCssPolicy` 可选 `preserve` 或 `compat`。默认 `preserve` 会保留作者 CSS 的
+   * WebKit/vendor 声明、旧 Flex 回退、transition 前缀项和前缀 at-rule；`compat` 会对作者 CSS
+   * 使用生成 CSS 的严格清理规则。选择器、单位和伪类等平台必需转换在两种模式下都会继续执行。
    * `cssOptions.preserveWebkitProperties`（`string[]`）可追加要保留的 `-webkit-` 属性名；传入 `[]` 仍保留默认项。
    * 属性名去除首尾空白后忽略大小写做精确匹配，非法名称会被忽略，不支持通配符。
    * 该选项只影响本项目的小程序属性删除策略，不控制额外注册的 Autoprefixer 等外部插件。

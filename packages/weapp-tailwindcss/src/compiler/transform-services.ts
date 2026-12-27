@@ -9,6 +9,7 @@ export interface CompilerTransformServices {
   readonly templateHandler: (source: string, options?: ITemplateHandlerOptions) => Promise<string>
   readonly skyline?: boolean | undefined
   readonly colorMixDynamicAlpha?: CssOptions['colorMixDynamicAlpha']
+  readonly authorCssPolicy?: CssOptions['authorCssPolicy']
   readonly stylePlatform?: string | undefined
   readonly preserveWebkitProperties?: readonly string[] | undefined
 }

@@ -1,5 +1,6 @@
 import type { FinalizeMiniProgramCssOptions } from './finalize-options'
 import postcss from 'postcss'
+import { resolveCssCompatibilityOrigin } from '../author-css-policy'
 import { normalizeMiniProgramPrefixedDeclaration, removeUnsupportedMiniProgramPrefixedAtRule, resolveMiniProgramPrefixPolicy } from '../mini-program-prefixes'
 import { appendTailwindcssV4MiniProgramGradientRules, collectUsedTailwindcssV4Variables, createMissingCssVarsV4Nodes, mergeTailwindcssV4GradientDirectionRules, normalizeTailwindcssV4Declaration } from '../tailwindcss-v4'
 import { assertSkylineTypographyInput, isSkylineTypographyError, normalizeSkylineTypographyReset, removeSkylineTypographyRegistrations, resolveSkylineTypographyCompatibility } from '../tailwindcss-v4/skyline-typography'
@@ -42,7 +43,10 @@ export function finalizeMiniProgramCssRoot(root: postcss.Root, options: Finalize
   unwrapTailwindSourceMedia(root)
   const stableColors = removeUnsupportedModernColorDeclarations(root, options.isTailwindcssV4 === true && options.tailwindcssV4GradientFallback === true, options.cssOptions)
   const preservedWebkitProperties = resolveMiniProgramPrefixPolicy('mini-program', options.preserveWebkitProperties).preserveProperties
-  const cssOrigin = options.cssOrigin ?? 'generated'
+  const cssOrigin = resolveCssCompatibilityOrigin({
+    cssOrigin: options.cssOrigin,
+    cssOptions: options.cssOptions,
+  })
   const tailwindcssV4DefaultNodes = shouldInjectTailwindcssV4Defaults
     ? createMissingCssVarsV4Nodes(root, collectUsedTailwindcssV4Variables(root), skyline)
     : []

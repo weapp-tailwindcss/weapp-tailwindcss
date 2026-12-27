@@ -18,6 +18,7 @@ export function createCompilerTransformServices(context: InternalUserDefinedOpti
     preserveWebkitProperties: context.cssOptions?.preserveWebkitProperties,
     skyline: styleOptions.cssOptions?.skyline,
     colorMixDynamicAlpha: context.cssOptions?.colorMixDynamicAlpha,
+    authorCssPolicy: context.cssOptions?.authorCssPolicy,
     stylePlatform: styleOptions.cssOptions?.platform ?? styleOptions.platform,
   }
 }

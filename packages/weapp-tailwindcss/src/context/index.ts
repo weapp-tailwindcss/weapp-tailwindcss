@@ -74,6 +74,7 @@ function syncLegacyFieldsToCssOptions(ctx: InternalUserDefinedOptions) {
   }
   ctx.cssOptions = {
     ...(ctx.cssOptions ?? {}),
+    authorCssPolicy: ctx.cssOptions.authorCssPolicy,
     cssPreflight: ctx.cssPreflight,
     cssPreflightRange: ctx.cssPreflightRange,
     cssChildCombinatorReplaceValue: ctx.cssChildCombinatorReplaceValue,
