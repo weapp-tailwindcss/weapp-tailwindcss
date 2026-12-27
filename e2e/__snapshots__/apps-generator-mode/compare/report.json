@@ -21792,7 +21792,7 @@
       "selectors": [
         "*",
         ".before\\:content-\\[\\'independent_subpackage_taro-vite-vue3-tailwindcss-v4\\'\\]:before",
-        ".before\\:content-\\[\\'normal_subpackage_taro-vue3-tailwindcss-v4\\'\\]:before",
+        ".before\\:content-\\[\\'normal_subpackage_taro-vite-vue3-tailwindcss-v4\\'\\]:before",
         ".before\\:content-\\[\\'现在，让我们开始神奇的_tailwindcss_开发之旅吧！\\'\\]:before",
         ".before\\:content-\\[\\'现在，让我们继续神奇的_tailwindcss_HMR_回归之旅吧！\\'\\]:before",
         ".bg-\\[\\#0977ee\\]",
