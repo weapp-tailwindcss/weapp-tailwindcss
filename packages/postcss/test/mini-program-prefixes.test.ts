@@ -125,7 +125,7 @@ describe('小程序 WebKit 属性保留与 Issue 1286', () => {
     expect(result).not.toContain('display:-webkit-flex')
   })
 
-  it('作者 CSS 跳过外部 autoprefixer 新增的 WebKit 回退声明', async () => {
+  it('作者 CSS 保留外部 autoprefixer 生成的兼容声明', async () => {
     const handler = createStyleHandler({
       appType: 'taro',
       majorVersion: 4,
@@ -139,7 +139,7 @@ describe('小程序 WebKit 属性保留与 Issue 1286', () => {
     const result = (await handler('.icon{display:flex;-webkit-tap-highlight-color:transparent}')).css
     expect(result).toContain('display:flex')
     expect(result).toContain('-webkit-tap-highlight-color:transparent')
-    expect(result).not.toContain('display:-webkit-flex')
+    expect(result).toContain('display:-webkit-flex')
   })
 
   it('作者 CSS finalizer 保留未列入生成白名单的 WebKit 声明', () => {

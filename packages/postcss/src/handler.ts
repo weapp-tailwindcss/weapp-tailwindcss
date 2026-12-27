@@ -158,17 +158,9 @@ export function createStyleHandler(options?: Partial<IStyleHandlerOptions>): Sty
       return result
     }
     if (hasExternalPlugins) {
-      // 作者 CSS 在小程序目标中只保留源码声明。框架通常会把 autoprefixer
-      // 作为外部插件注入，它会在用户 CSS 阶段新增 display:-webkit-flex 等
-      // 回退声明，后续阶段无法再区分这些声明是否由用户手写。
-      const skipMiniProgramAutoprefixer = target === 'mini-program'
-        && (resolvedOptions.cssOrigin === 'author' || resolvedOptions.cssOrigin === 'generated')
-      const userStagePlugins = skipMiniProgramAutoprefixer
-        ? configured.filter(plugin => !isAutoprefixerPlugin(plugin))
-        : configured
-      const userAutoprefixer = !skipMiniProgramAutoprefixer && (configured.some(isAutoprefixerPlugin)
+      const userStagePlugins = configured
+      const userAutoprefixer = configured.some(isAutoprefixerPlugin)
         || (!Array.isArray(plugins) && Boolean(plugins?.['autoprefixer']))
-      )
       // 用户阶段每次执行；只有它完成后的 AST 才能作为确定性平台阶段的缓存输入。
       const platformOptions = {
         ...resolvedOptions,

@@ -121,8 +121,8 @@ export function createPreparedNodes(options: IStyleHandlerOptions, signal?: Feat
   const userPlugins = normalizeUserPlugins(options.postcssOptions?.plugins)
   const presetEnvAutoprefixer = options.cssOrigin === 'author' && options.cssPresetEnv?.autoprefixer !== false
     ? typeof options.cssPresetEnv?.autoprefixer === 'object'
-      ? { add: false, ...options.cssPresetEnv.autoprefixer, remove: false }
-      : { add: false, remove: false }
+      ? { ...options.cssPresetEnv.autoprefixer, remove: false }
+      : { remove: false }
     : options.cssPresetEnv?.autoprefixer
   const presetEnvOptions = {
     ...options.cssPresetEnv,
@@ -192,8 +192,8 @@ export function createPreparedNodes(options: IStyleHandlerOptions, signal?: Feat
   if (shouldUseDefaultAutoprefixer(options, userPlugins)) {
     const autoprefixerOptions = options.cssOrigin === 'author' && options.autoprefixer !== false
       ? typeof options.autoprefixer === 'object'
-        ? { add: false, ...options.autoprefixer, remove: false }
-        : { add: false, remove: false }
+        ? { ...options.autoprefixer, remove: false }
+        : { remove: false }
       : options.autoprefixer
     const plugin = resolveAutoprefixerPlugin(autoprefixerOptions)
     if (plugin) {
