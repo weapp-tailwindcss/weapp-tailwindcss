@@ -1,5 +1,6 @@
 import type { IStyleHandlerOptions } from '@/types'
 import type { WeappTailwindcssPostcssPluginAdapters } from '@/generator-plugin'
+import autoprefixer from 'autoprefixer'
 import postcss from 'postcss'
 import { describe, expect, it, vi } from 'vitest'
 import { finalizeMiniProgramCss, finalizeMiniProgramCssRoot, normalizeMiniProgramGeneratedCssForPostcss, pruneMiniProgramGeneratedCss } from '@/compat/mini-program-css'
@@ -109,6 +110,36 @@ describe('小程序 WebKit 属性保留与 Issue 1286', () => {
     expect(result).toContain('transition:transform .2s, -webkit-transform .2s')
     expect(result).toContain('@-webkit-keyframes spin')
     expect(result).toContain('-webkit-transform:rotate(1turn)')
+  })
+
+  it('作者 CSS 默认不新增 WebKit flex 回退声明', async () => {
+    const handler = createStyleHandler({
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      cssOrigin: 'author',
+    })
+    const result = (await handler('.icon{-webkit-tap-highlight-color:transparent;display:flex}')).css
+    expect(result).toContain('-webkit-tap-highlight-color:transparent')
+    expect(result).toContain('display:flex')
+    expect(result).not.toContain('display:-webkit-flex')
+  })
+
+  it('作者 CSS 跳过外部 autoprefixer 新增的 WebKit 回退声明', async () => {
+    const handler = createStyleHandler({
+      appType: 'taro',
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      cssOrigin: 'author',
+      postcssOptions: {
+        plugins: [autoprefixer({ overrideBrowserslist: ['iOS >= 8', 'Android >= 4.1'] })],
+      },
+    })
+    const result = (await handler('.icon{display:flex;-webkit-tap-highlight-color:transparent}')).css
+    expect(result).toContain('display:flex')
+    expect(result).toContain('-webkit-tap-highlight-color:transparent')
+    expect(result).not.toContain('display:-webkit-flex')
   })
 
   it('作者 CSS finalizer 保留未列入生成白名单的 WebKit 声明', () => {

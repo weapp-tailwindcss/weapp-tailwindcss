@@ -51,7 +51,7 @@ describe('vite css transform task', () => {
       vitePipelineCssAsset: true,
     }))
     expect(generateCss).not.toHaveBeenCalled()
-    expect(styleHandler).toHaveBeenCalledWith(rawSource, {})
+    expect(styleHandler).toHaveBeenCalledWith(rawSource, { cssOrigin: 'author' })
     expect(result.css).toBe(rawSource)
     expect(result.kind).toBe('compiled')
     expect(result.shouldRecordCssAsset).toBe(true)

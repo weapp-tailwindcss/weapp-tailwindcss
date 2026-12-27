@@ -1,5 +1,18 @@
-import { filterExistingCssRules, postcss } from '@weapp-tailwindcss/postcss/transform'
+import { filterExistingCssRules, normalizeCompatSelectors, postcss } from '@weapp-tailwindcss/postcss/transform'
 import { collectWebpackBareSelectorUserCss, createWebpackGeneratorUserCssSourceAppend, removeWebpackTailwindGeneratedAssetCss } from './pipeline-helpers'
+
+const authorCssHandlerOptionsCache = new WeakMap<object, object>()
+
+/** 复用同一 CSS 资产的作者样式处理配置，避免重复构建覆盖对象。 */
+function getAuthorCssHandlerOptions(options: Record<string, unknown>) {
+  const cached = authorCssHandlerOptionsCache.get(options)
+  if (cached) {
+    return cached
+  }
+  const created = { ...options, cssOrigin: 'author' as const }
+  authorCssHandlerOptionsCache.set(options, created)
+  return created
+}
 
 /** 恢复作者 CSS 在生成资产清理阶段丢失的 WebKit 声明，并保持条件规则上下文。 */
 export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: string) {
@@ -74,8 +87,87 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
   }
 }
 
+/** 从框架已处理的资产中移除生成规则，保留同一规则里的作者 WebKit 声明。 */
+export function removeGeneratedCssDeclarationsPreservingAuthorWebkit(sourceCss: string, generatedCss: string) {
+  try {
+    const generatedRoot = postcss.parse(generatedCss)
+    const generatedDeclarations = new Map<string, Map<string, Set<string>>>()
+    const getContextKey = (rule: postcss.Rule) => {
+      const context: string[] = []
+      let parent = rule.parent
+      while (parent && parent.type !== 'root') {
+        if (parent.type === 'atrule') {
+          context.unshift(`@${parent.name} ${parent.params}`)
+        }
+        parent = parent.parent
+      }
+      return context.join('|')
+    }
+    const getRuleKeys = (rule: postcss.Rule) => {
+      const context = getContextKey(rule)
+      return (rule.selectors ?? [rule.selector]).flatMap(selector =>
+        normalizeCompatSelectors(selector).map(normalized => `${context}|${normalized}`),
+      )
+    }
+    generatedRoot.walkRules((rule) => {
+      for (const selector of getRuleKeys(rule)) {
+        const declarations = generatedDeclarations.get(selector) ?? new Map<string, Set<string>>()
+        for (const node of rule.nodes ?? []) {
+          if (node.type !== 'decl') {
+            continue
+          }
+          const values = declarations.get(node.prop) ?? new Set<string>()
+          values.add(node.value)
+          declarations.set(node.prop, values)
+        }
+        generatedDeclarations.set(selector, declarations)
+      }
+    })
+    if (generatedDeclarations.size === 0) {
+      return sourceCss
+    }
+    const root = postcss.parse(sourceCss)
+    root.walkRules((rule) => {
+      const selectors = getRuleKeys(rule).filter(selector => generatedDeclarations.has(selector))
+      if (selectors.length === 0) {
+        return
+      }
+      const covered = selectors
+        .map(selector => generatedDeclarations.get(selector))
+        .filter((value): value is Map<string, Set<string>> => value !== undefined)
+      if (covered.length === 0) {
+        return
+      }
+      rule.walkDecls((decl) => {
+        const isWebkit = decl.prop.toLowerCase().startsWith('-webkit-') || decl.value.toLowerCase().includes('-webkit-')
+        const baseProp = decl.prop.toLowerCase().startsWith('-webkit-') ? decl.prop.slice(8) : decl.prop
+        const isCovered = covered.some(declarations =>
+          declarations.get(decl.prop)?.has(decl.value)
+          || (isWebkit && declarations.get(baseProp)?.has(decl.value.replace(/-webkit-/gi, ''))),
+        )
+        if (isCovered) {
+          decl.remove()
+        }
+      })
+      if (!rule.nodes?.length) {
+        rule.remove()
+      }
+    })
+    root.walkAtRules((atRule) => {
+      if (atRule.nodes && atRule.nodes.length === 0) {
+        atRule.remove()
+      }
+    })
+    return root.toString()
+  }
+  catch {
+    return sourceCss
+  }
+}
+
 export async function finalizeWebpackGeneratedCssResult(context: any) {
   const { ConcatSource, compilerOptions, cssHandlerOptions, currentRawSource, debug, file, finalizeCssAssetSource, finalizeTracedCss, generated, generatorRawSource, generatorRuntimeSet, isWebGeneratorTarget, runtimeState, shouldPreserveExistingPreflight, sourceCss, sourceCssProcessed, userRawSource } = context
+  const authorCssHandlerOptions = getAuthorCssHandlerOptions(cssHandlerOptions)
   const finalizedGeneratedCss = generated
     ? finalizeCssAssetSource(
         isWebGeneratorTarget && currentRawSource.includes('tailwindcss v4.')
@@ -96,7 +188,7 @@ export async function finalizeWebpackGeneratedCssResult(context: any) {
     : isWebGeneratorTarget
       ? finalizeCssAssetSource(generatorRawSource, { generatedCss: false })
       : finalizeCssAssetSource(
-          (await compilerOptions.styleHandler(generatorRawSource, { ...cssHandlerOptions, cssOrigin: 'author' })).css,
+          (await compilerOptions.styleHandler(generatorRawSource, authorCssHandlerOptions)).css,
           { generatedCss: false },
         )
   const sourceBareUserCss = isWebGeneratorTarget
@@ -128,7 +220,7 @@ export async function finalizeWebpackGeneratedCssResult(context: any) {
     ? ''
     : sourceBareUserCss.processed
       ? sourceBareUserCss.css
-      : (await compilerOptions.styleHandler(sourceBareUserCss.css, { ...cssHandlerOptions, cssOrigin: 'author' })).css
+      : (await compilerOptions.styleHandler(sourceBareUserCss.css, authorCssHandlerOptions)).css
   const finalizedSourceBareUserCss = handledSourceBareUserCss.trim().length === 0
     ? ''
     : finalizeCssAssetSource(handledSourceBareUserCss, {

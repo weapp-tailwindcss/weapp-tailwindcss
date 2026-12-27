@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { finalizeTracedWebpackCssAsset, finalizeWebpackCssAssetOutputSource, finalizeWebpackCssAssetSource } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/pipeline-helpers/finalize'
-import { restoreMissingWebkitDeclarations } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/generated-css-result'
+import { removeGeneratedCssDeclarationsPreservingAuthorWebkit, restoreMissingWebkitDeclarations } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/generated-css-result'
 import { finalizeMiniProgramUserCssAssetSource } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/pipeline-helpers/memory-trace'
 import { createCompilerContext } from '@/context'
 import { finalizeMiniProgramGeneratorCss } from '@/generation/generation-helpers/preflight'
@@ -54,6 +54,22 @@ describe('Issue 1286 final CSS boundaries', () => {
       '@media (min-width:1px){.icon{-webkit-appearance:none}}',
     )
     expect(result).toContain('@media (min-width:1px){.icon{-webkit-appearance:none}}')
+  })
+
+  it('removes framework generated WebKit fallback while keeping author declarations', () => {
+    const result = removeGeneratedCssDeclarationsPreservingAuthorWebkit(
+      '.flex{display:-webkit-flex;display:flex}.icon{-webkit-tap-highlight-color:transparent;display:flex}',
+      '.flex{display:flex}.icon{display:flex}',
+    )
+    expect(result).toBe('.icon{-webkit-tap-highlight-color:transparent}')
+  })
+
+  it('matches escaped selectors and keeps declarations from another at-rule context', () => {
+    const result = removeGeneratedCssDeclarationsPreservingAuthorWebkit(
+      '@media screen{.w-\\[100px\\]{-webkit-tap-highlight-color:transparent;display:flex}}.w-\\[100px\\]{display:-webkit-flex;display:flex}',
+      '.w-_b100px_B{display:flex}',
+    )
+    expect(result).toBe('@media screen{.w-\\[100px\\]{-webkit-tap-highlight-color:transparent;display:flex}}')
   })
 
   it.each([undefined, 'component.vue?vue&type=style&scoped=abc'])('passes preservation through generator finalization (%s)', (from) => {

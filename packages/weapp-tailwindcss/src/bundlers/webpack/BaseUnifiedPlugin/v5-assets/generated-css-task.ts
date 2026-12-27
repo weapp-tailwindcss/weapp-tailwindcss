@@ -11,7 +11,7 @@ import { hasBundlerGeneratedCssMarker, stripBundlerGeneratedCssMarkers } from '.
 import { createScopedGeneratorRuntime } from '../../../vite/generate-bundle/scoped-generator'
 import { isWebpackCssLoaderRuntimeSource } from '../../shared/css-loader-runtime'
 import { createRuntimeAwareCssHash } from '../shared'
-import { finalizeWebpackGeneratedCssResult, restoreMissingWebkitDeclarations } from './generated-css-result'
+import { finalizeWebpackGeneratedCssResult, removeGeneratedCssDeclarationsPreservingAuthorWebkit, restoreMissingWebkitDeclarations } from './generated-css-result'
 import { createWebpackGeneratorRequestOptions } from './generator-request'
 import { resolveWebpackLoaderGeneratedCss } from './loader-css-metadata'
 import { preserveLoaderProcessedWebCssAsset } from './loader-css-source'
@@ -127,7 +127,7 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
           const currentAssetHasProcessedUrl = hasProcessedCssAssetUrl(currentRawSourceWithoutBundlerMarkers)
             && currentRawSourceWithoutBundlerMarkers !== loaderGeneratedCss.css
           const currentAssetUserCss = currentAssetHasProcessedUrl
-            ? currentRawSourceWithoutBundlerMarkers
+            ? removeGeneratedCssDeclarationsPreservingAuthorWebkit(currentRawSourceWithoutBundlerMarkers, loaderGeneratedCss.css)
             : shouldUseWebpackAssetAsGeneratorUserCss(currentRawSourceWithoutBundlerMarkers, loaderGeneratedCss.css, {
               processed: true,
             })
