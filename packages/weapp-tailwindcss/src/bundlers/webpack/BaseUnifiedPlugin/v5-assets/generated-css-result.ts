@@ -16,6 +16,9 @@ function getAuthorCssHandlerOptions(options: Record<string, unknown>) {
 
 /** 恢复作者 CSS 在生成资产清理阶段丢失的 WebKit 声明，并保持条件规则上下文。 */
 export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: string) {
+  if (!/-webkit-/i.test(authorCss)) {
+    return baseCss
+  }
   try {
     const baseRoot = postcss.parse(baseCss)
     const authorRoot = postcss.parse(authorCss)
@@ -89,6 +92,9 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
 
 /** 从框架已处理的资产中移除生成规则，保留同一规则里的作者 WebKit 声明。 */
 export function removeGeneratedCssDeclarationsPreservingAuthorWebkit(sourceCss: string, generatedCss: string) {
+  if (!/-webkit-/i.test(sourceCss)) {
+    return sourceCss
+  }
   try {
     const generatedRoot = postcss.parse(generatedCss)
     const generatedDeclarations = new Map<string, Map<string, Set<string>>>()
