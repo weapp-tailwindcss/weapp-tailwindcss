@@ -179,6 +179,11 @@ function hasClassSelector(selector: string) {
   return /(?:^|[^\w-])\.[_a-z\u00A0-\uFFFF\\-]/i.test(selector)
 }
 
+function hasWebkitSyntax(rule: postcss.Rule) {
+  return rule.nodes?.some(node => node.type === 'decl'
+    && /-webkit-/i.test(`${node.prop}:${node.value}`)) === true
+}
+
 export function collectBareSelectorUserCss(source: string, transformedCss?: string) {
   try {
     const root = postcss.parse(source)
@@ -209,8 +214,9 @@ export function collectBareSelectorUserCss(source: string, transformedCss?: stri
     })
     root.walkRules((rule) => {
       const selectors = rule.selectors?.length ? rule.selectors : [rule.selector]
-      if (selectors.some(selector => hasClassSelector(selector))
-        || selectors.every(selector => representedSelectors.has(selectorKey(rule, selector)))) {
+      if (!hasWebkitSyntax(rule)
+        && (selectors.some(selector => hasClassSelector(selector))
+          || selectors.every(selector => representedSelectors.has(selectorKey(rule, selector))))) {
         rule.remove()
         changed = true
       }

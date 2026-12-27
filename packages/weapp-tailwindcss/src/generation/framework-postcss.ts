@@ -146,6 +146,7 @@ function createGeneratedCssHandlerOptions(
   const merged = mergeFrameworkPostcssOptions(options.postcssOptions, frameworkOptions)
   return {
     ...options,
+    cssOrigin: 'generated',
     postcssOptions: {
       ...(merged ?? {}),
       options: {

@@ -158,6 +158,7 @@ export function createStyleHandler(options?: Partial<IStyleHandlerOptions>): Sty
       return result
     }
     if (hasExternalPlugins) {
+      const userStagePlugins = configured
       const userAutoprefixer = configured.some(isAutoprefixerPlugin)
         || (!Array.isArray(plugins) && Boolean(plugins?.['autoprefixer']))
       // 用户阶段每次执行；只有它完成后的 AST 才能作为确定性平台阶段的缓存输入。
@@ -171,7 +172,11 @@ export function createStyleHandler(options?: Partial<IStyleHandlerOptions>): Sty
       const userRoot = typeof userInput === 'string' ? postcss.parse(userInput, resolvedOptions.postcssOptions?.options) : userInput
       const firstUserNode = userRoot.first
       const firstUserBefore = firstUserNode?.raws.before
-      return processUserCss(userRoot, { ...resolvedOptions.postcssOptions, options: { ...resolvedOptions.postcssOptions?.options, map: false } })
+      return processUserCss(userRoot, {
+        ...resolvedOptions.postcssOptions,
+        plugins: userStagePlugins,
+        options: { ...resolvedOptions.postcssOptions?.options, map: false },
+      })
         .then(async (prepared) => {
           const preparedSource = prepared.root.toString()
           // 用户阶段串行化时推导的缩进缓存不能带入改变层级的后续平台转换。

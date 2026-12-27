@@ -119,8 +119,14 @@ export function createPreparedNodes(options: IStyleHandlerOptions, signal?: Feat
     return { nodes: preparedNodes, author }
   }
   const userPlugins = normalizeUserPlugins(options.postcssOptions?.plugins)
+  const presetEnvAutoprefixer = options.cssOrigin === 'author' && options.cssPresetEnv?.autoprefixer !== false
+    ? typeof options.cssPresetEnv?.autoprefixer === 'object'
+      ? { ...options.cssPresetEnv.autoprefixer, remove: false }
+      : { remove: false }
+    : options.cssPresetEnv?.autoprefixer
   const presetEnvOptions = {
     ...options.cssPresetEnv,
+    ...(presetEnvAutoprefixer === undefined ? {} : { autoprefixer: presetEnvAutoprefixer }),
     features: {
       ...options.cssPresetEnv?.features,
       'cascade-layers': false,
@@ -184,7 +190,12 @@ export function createPreparedNodes(options: IStyleHandlerOptions, signal?: Feat
   }
 
   if (shouldUseDefaultAutoprefixer(options, userPlugins)) {
-    const plugin = resolveAutoprefixerPlugin(options.autoprefixer)
+    const autoprefixerOptions = options.cssOrigin === 'author' && options.autoprefixer !== false
+      ? typeof options.autoprefixer === 'object'
+        ? { ...options.autoprefixer, remove: false }
+        : { remove: false }
+      : options.autoprefixer
+    const plugin = resolveAutoprefixerPlugin(autoprefixerOptions)
     if (plugin) {
       preparedNodes.push(createPreparedNode('normal:autoprefixer', 'normal', () => plugin))
     }

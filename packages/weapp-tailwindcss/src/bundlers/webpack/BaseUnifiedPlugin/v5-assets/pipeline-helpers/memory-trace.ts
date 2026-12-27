@@ -117,6 +117,7 @@ export function finalizeMiniProgramUserCssAssetSource(
     active: styleOptions.cssRemoveActivePseudoClass ?? true,
     hover: styleOptions.cssRemoveHoverPseudoClass ?? true,
   }), {
+    cssOrigin: 'author',
     cssPreflight: options.cssPreflight === false
       ? false
       : !hasMiniProgramTailwindV4PreflightReset(source)

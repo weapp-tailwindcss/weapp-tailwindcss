@@ -83,7 +83,7 @@ describe('taro plugin-html style output snapshots', () => {
     const project = (await readReport()).find(item => item.project === 'taro-webpack-react-tailwindcss-v4')!
     const mode = project.modes.find(item => item.mode === name)!
     const expected = new Map<string, Array<[string, string]>>([
-      ['.issue-1286-icon', [['-webkit-font-smoothing', 'antialiased'], ['-moz-osx-font-smoothing', 'grayscale'], ['-webkit-tap-highlight-color', 'transparent']]],
+      ['.issue-1286-icon', [['-webkit-font-smoothing', 'antialiased'], ['-moz-osx-font-smoothing', 'grayscale'], ['-webkit-tap-highlight-color', 'transparent'], ['-webkit-appearance', 'none']]],
       ['.issue-1286-highlight', [['-webkit-tap-highlight-color', 'transparent']]],
       ['.antialiased', [['-webkit-font-smoothing', 'antialiased'], ['-moz-osx-font-smoothing', 'grayscale']]],
       ['.subpixel-antialiased', [['-webkit-font-smoothing', 'auto'], ['-moz-osx-font-smoothing', 'auto']]],
@@ -103,9 +103,6 @@ describe('taro plugin-html style output snapshots', () => {
           })
           for (const [property, value] of declarations) {
             expect(properties.get(property), `${file} ${selector}`).toContain(value)
-          }
-          if (selector === '.issue-1286-icon') {
-            expect(properties.has('-webkit-appearance'), file).toBe(false)
           }
         }
       })

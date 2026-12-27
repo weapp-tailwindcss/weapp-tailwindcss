@@ -136,7 +136,15 @@ function hasUnsupportedWebkitKeywordValue(decl: Declaration) {
 /**
  * 收敛小程序 CSS 中的 WebKit 前缀，只保留 WXSS 里有实际价值的兼容写法。
  */
-export function normalizeMiniProgramPrefixedDeclaration(decl: Declaration, preservedProperties?: ReadonlySet<string>) {
+export function normalizeMiniProgramPrefixedDeclaration(
+  decl: Declaration,
+  preservedProperties?: ReadonlySet<string>,
+  cssOrigin: 'author' | 'generated' = 'generated',
+) {
+  if (cssOrigin === 'author') {
+    return
+  }
+
   const prop = decl.prop.toLowerCase()
   if (TRANSITION_PROPS.has(prop) && decl.value.toLowerCase().includes('-webkit-')) {
     const value = normalizeTransitionValue(decl.value)

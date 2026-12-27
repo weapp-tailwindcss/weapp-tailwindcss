@@ -171,9 +171,19 @@ async function generateCssByGeneratorWithOwner(
     ? undefined
     : localImportParts?.imports
   const finalizeGeneratorCss = (css: string, target: string, finalizeOptions: Parameters<typeof finalizeMiniProgramGeneratorCss>[4] = {}) => {
+    const mixedCssFinalizeOptions = target === 'web'
+      ? finalizeOptions
+      : {
+          ...finalizeOptions,
+          // 生成 CSS 已在生成阶段完成清理，最终拼接包含作者 CSS，需保留作者声明。
+          styleOptions: {
+            ...finalizeOptions.styleOptions,
+            cssOrigin: 'author' as const,
+          },
+        }
     return finalizeWebGeneratorCss(
       restoreLocalCssImports(
-        finalizeMiniProgramGeneratorCss(css, target, majorVersion, profile.cssPreflight, finalizeOptions),
+        finalizeMiniProgramGeneratorCss(css, target, majorVersion, profile.cssPreflight, mixedCssFinalizeOptions),
         localImports,
         { outputFile: file },
       ),

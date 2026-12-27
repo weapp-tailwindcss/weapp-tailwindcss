@@ -1,5 +1,6 @@
 import type { IStyleHandlerOptions } from '@/types'
 import type { WeappTailwindcssPostcssPluginAdapters } from '@/generator-plugin'
+import autoprefixer from 'autoprefixer'
 import postcss from 'postcss'
 import { describe, expect, it, vi } from 'vitest'
 import { finalizeMiniProgramCss, finalizeMiniProgramCssRoot, normalizeMiniProgramGeneratedCssForPostcss, pruneMiniProgramGeneratedCss } from '@/compat/mini-program-css'
@@ -91,6 +92,81 @@ describe('小程序 WebKit 属性保留与 Issue 1286', () => {
     const handler = createStyleHandler({ majorVersion: 4, isMainChunk: true, cssPreflight: false })
     const css = '.icon{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}'
     expect((await handler(css)).css).toBe(css)
+  })
+
+  it('作者 CSS 保留 WebKit 声明和值以及前缀 keyframes', async () => {
+    const handler = createStyleHandler({
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      autoprefixer: false,
+      cssOrigin: 'author',
+    })
+    const css = '.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;display:-webkit-flex;transition:transform .2s,-webkit-transform .2s}@-webkit-keyframes spin{to{-webkit-transform:rotate(1turn)}}'
+    const result = (await handler(css)).css
+    expect(result).toContain('-webkit-tap-highlight-color:transparent')
+    expect(result).toContain('-webkit-appearance:none')
+    expect(result).toContain('display:-webkit-flex')
+    expect(result).toContain('transition:transform .2s, -webkit-transform .2s')
+    expect(result).toContain('@-webkit-keyframes spin')
+    expect(result).toContain('-webkit-transform:rotate(1turn)')
+  })
+
+  it('作者 CSS 默认不新增 WebKit flex 回退声明', async () => {
+    const handler = createStyleHandler({
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      cssOrigin: 'author',
+    })
+    const result = (await handler('.icon{-webkit-tap-highlight-color:transparent;display:flex}')).css
+    expect(result).toContain('-webkit-tap-highlight-color:transparent')
+    expect(result).toContain('display:flex')
+    expect(result).not.toContain('display:-webkit-flex')
+  })
+
+  it('作者 CSS 保留外部 autoprefixer 生成的兼容声明', async () => {
+    const handler = createStyleHandler({
+      appType: 'taro',
+      majorVersion: 4,
+      isMainChunk: true,
+      cssPreflight: false,
+      cssOrigin: 'author',
+      postcssOptions: {
+        plugins: [autoprefixer({ overrideBrowserslist: ['iOS >= 8', 'Android >= 4.1'] })],
+      },
+    })
+    const result = (await handler('.icon{display:flex;-webkit-tap-highlight-color:transparent}')).css
+    expect(result).toContain('display:flex')
+    expect(result).toContain('-webkit-tap-highlight-color:transparent')
+    expect(result).toContain('display:-webkit-flex')
+  })
+
+  it('作者 CSS finalizer 保留未列入生成白名单的 WebKit 声明', () => {
+    const css = '.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;display:-webkit-flex}@-webkit-keyframes spin{to{-webkit-transform:rotate(1turn)}}'
+    const result = finalizeMiniProgramCss(css, { cssPreflight: false, cssOrigin: 'author' })
+    expect(result).toContain('-webkit-tap-highlight-color:transparent')
+    expect(result).toContain('-webkit-appearance:none')
+    expect(result).toContain('display:-webkit-flex')
+    expect(result).toContain('@-webkit-keyframes spin')
+  })
+
+  it('生成 CSS 清理后与作者 CSS 混合时保留作者声明', () => {
+    const generated = finalizeMiniProgramCss(
+      '.tw{-webkit-appearance:none;-webkit-transform:translateX(1px);transform:translateX(1px)}',
+      { cssPreflight: false, cssOrigin: 'generated' },
+    )
+    const author = finalizeMiniProgramCss(
+      '.author{-webkit-tap-highlight-color:transparent;-webkit-appearance:none}',
+      { cssPreflight: false, cssOrigin: 'author' },
+    )
+    const mixed = finalizeMiniProgramCss(`${generated}\n${author}`, {
+      cssPreflight: false,
+      cssOrigin: 'author',
+    })
+    expect(mixed).not.toContain('.tw{-webkit-appearance:none')
+    expect(mixed).toContain('.tw{transform:translateX(1px)}')
+    expect(mixed).toContain('.author{-webkit-tap-highlight-color:transparent;-webkit-appearance:none}')
   })
 
   it.each([true, false])('Web 分支不受小程序扩展名单影响，isMainChunk=%s', async (isMainChunk) => {

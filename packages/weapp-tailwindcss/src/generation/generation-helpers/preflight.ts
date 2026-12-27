@@ -38,6 +38,7 @@ export function finalizeMiniProgramGeneratorCss(
   }
   if (options.styleOptions && isVueScopedStyleRequest(resolvePostcssRequestOption(options.styleOptions))) {
     return finalizeMiniProgramCss(css, {
+      cssOrigin: styleOptions?.cssOrigin ?? 'generated',
       cssOptions,
       cssRemoveProperty: options.styleOptions?.cssRemoveProperty,
       platform: options.styleOptions?.platform,
@@ -57,6 +58,7 @@ export function finalizeMiniProgramGeneratorCss(
     && !hasPreflightReset
   const preservePreflight = options.preservePreflight !== false
   return finalizeMiniProgramCss(css, {
+    cssOrigin: styleOptions?.cssOrigin ?? 'generated',
     cssOptions,
     cssRemoveProperty: options.styleOptions?.cssRemoveProperty,
     platform: options.styleOptions?.platform,
