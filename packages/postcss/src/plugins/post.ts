@@ -70,7 +70,15 @@ function createHostSelectorAppender(options: IStyleHandlerOptions) {
   }
 }
 
-function removeLegacyFlexboxPrefix(decl: Declaration, preservedProperties?: ReadonlySet<string>) {
+function removeLegacyFlexboxPrefix(
+  decl: Declaration,
+  preservedProperties?: ReadonlySet<string>,
+  cssOrigin: 'author' | 'generated' = 'generated',
+) {
+  if (cssOrigin === 'author') {
+    return
+  }
+
   if (decl.prop === 'display' && LEGACY_FLEXBOX_DISPLAY_VALUES.has(decl.value)) {
     decl.remove()
     return
@@ -161,6 +169,7 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
     p.Once = root => assertSkylineTypographyInput(root)
   }
   const miniProgramPrefixPolicy = resolveMiniProgramPrefixPolicy(target, opts.cssOptions?.preserveWebkitProperties)
+  const cssOrigin = opts.cssOrigin ?? 'generated'
   let shouldInjectTailwindcssV4Defaults = false
 
   const enableMainChunkTransforms = opts.isMainChunk !== false
@@ -183,7 +192,7 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
           })
         }
 
-        dedupeDeclarations(rule)
+        dedupeDeclarations(rule, { removeTransitionPropertyFallbacks: cssOrigin !== 'author' })
 
         if (rule.selector.trim() === '' || (rule.selector.includes(',') && rule.selectors.length === 0)) {
           rule.remove()
@@ -209,9 +218,9 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
     if (enableMainChunkTransforms) {
       normalizeTailwindcssV4Declaration(decl)
     }
-    removeLegacyFlexboxPrefix(decl, miniProgramPrefixPolicy.preserveProperties)
+    removeLegacyFlexboxPrefix(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
     if (enableMainChunkTransforms) {
-      normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties)
+      normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
     }
   }
 
@@ -221,10 +230,12 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
         normalizeTailwindcssV4Declaration(decl)
       })
       root.walkDecls((decl) => {
-        normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties)
+        normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
       })
       root.walkRules((rule) => {
-        removeRedundantTransitionPropertyFallbacks(rule)
+        if (cssOrigin !== 'author') {
+          removeRedundantTransitionPropertyFallbacks(rule)
+        }
       })
       if (opts.majorVersion === 4 || hasTailwindcssV4GradientRuntime(root)) {
         mergeTailwindcssV4GradientDirectionRules(root)
@@ -233,7 +244,9 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
         }
       }
       root.walkAtRules((atRule) => {
-        removeUnsupportedMiniProgramPrefixedAtRule(atRule)
+        if (cssOrigin !== 'author') {
+          removeUnsupportedMiniProgramPrefixedAtRule(atRule)
+        }
       })
     }
 
@@ -251,7 +264,9 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
 
   if (enableMainChunkTransforms) {
     p.AtRuleExit = (atRule) => {
-      removeUnsupportedMiniProgramPrefixedAtRule(atRule)
+      if (cssOrigin !== 'author') {
+        removeUnsupportedMiniProgramPrefixedAtRule(atRule)
+      }
       /**
        * @description 移除 property
        */

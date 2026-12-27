@@ -195,7 +195,7 @@ export function reorderVariableDeclarations(rule: Rule) {
 }
 
 // dedupeDeclarations 去除逻辑属性与变量重复定义，保留最优组合
-export function dedupeDeclarations(rule: Rule) {
+export function dedupeDeclarations(rule: Rule, options: { removeTransitionPropertyFallbacks?: boolean } = {}) {
   const entries: DedupeEntry[] = []
 
   for (const node of [...rule.nodes]) {
@@ -309,7 +309,9 @@ export function dedupeDeclarations(rule: Rule) {
     }
   }
 
-  removeRedundantTransitionPropertyFallbacks(rule)
+  if (options.removeTransitionPropertyFallbacks !== false) {
+    removeRedundantTransitionPropertyFallbacks(rule)
+  }
 
   // reorderVariableDeclarations(rule)
 }

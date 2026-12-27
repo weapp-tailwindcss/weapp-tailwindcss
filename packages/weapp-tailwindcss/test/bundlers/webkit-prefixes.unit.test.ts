@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { finalizeTracedWebpackCssAsset, finalizeWebpackCssAssetOutputSource, finalizeWebpackCssAssetSource } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/pipeline-helpers/finalize'
+import { restoreMissingWebkitDeclarations } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/generated-css-result'
 import { finalizeMiniProgramUserCssAssetSource } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/pipeline-helpers/memory-trace'
 import { createCompilerContext } from '@/context'
 import { finalizeMiniProgramGeneratorCss } from '@/generation/generation-helpers/preflight'
@@ -14,7 +15,12 @@ describe('Issue 1286 final CSS boundaries', () => {
     const finalized = finalizeWebpackCssAssetSource(source, context, false, { generatedCss, cssPreflight: false })
     expect(finalized).toContain('-webkit-font-smoothing:antialiased')
     expect(finalized).toContain('-webkit-tap-highlight-color:transparent')
-    expect(finalized).not.toContain('-webkit-appearance')
+    if (generatedCss) {
+      expect(finalized).not.toContain('-webkit-appearance')
+    }
+    else {
+      expect(finalized).toContain('-webkit-appearance:none')
+    }
     expect(finalizeWebpackCssAssetOutputSource(finalized, context, false)).toContain('-webkit-tap-highlight-color:transparent')
   })
 
@@ -31,6 +37,23 @@ describe('Issue 1286 final CSS boundaries', () => {
     })
     expect(traced).toContain('-webkit-font-smoothing:antialiased')
     expect(traced).toContain('-webkit-tap-highlight-color:transparent')
+  })
+
+  it('preserves handwritten WebKit declarations without an allowlist', () => {
+    const context = createCompilerContext({
+      cssOptions: { cssPreflight: false },
+    })
+    const finalized = finalizeMiniProgramUserCssAssetSource(source, context, false, { cssPreflight: false })
+    expect(finalized).toContain('-webkit-tap-highlight-color:transparent')
+    expect(finalized).toContain('-webkit-appearance:none')
+  })
+
+  it('restores author WebKit declarations inside their original at-rule context', () => {
+    const result = restoreMissingWebkitDeclarations(
+      '.base{color:red}',
+      '@media (min-width:1px){.icon{-webkit-appearance:none}}',
+    )
+    expect(result).toContain('@media (min-width:1px){.icon{-webkit-appearance:none}}')
   })
 
   it.each([undefined, 'component.vue?vue&type=style&scoped=abc'])('passes preservation through generator finalization (%s)', (from) => {

@@ -49,6 +49,7 @@ export interface GetRuntimeSetOptions {
 
 const DEFAULT_MAIN_CHUNK_STYLE_OPTIONS = Object.freeze({
   isMainChunk: true,
+  cssOrigin: 'author' as const,
 }) satisfies Readonly<Partial<IStyleHandlerOptions>>
 
 function resolveTransformWxssOptions(options?: Partial<IStyleHandlerOptions>) {
@@ -57,7 +58,10 @@ function resolveTransformWxssOptions(options?: Partial<IStyleHandlerOptions>) {
   }
 
   if (options.isMainChunk === true) {
-    return options
+    return {
+      ...options,
+      cssOrigin: options.cssOrigin ?? 'author',
+    }
   }
 
   return defuOverrideArray(options, DEFAULT_MAIN_CHUNK_STYLE_OPTIONS)

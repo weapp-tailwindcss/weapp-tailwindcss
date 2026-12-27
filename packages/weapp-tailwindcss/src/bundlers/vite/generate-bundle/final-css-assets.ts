@@ -128,6 +128,7 @@ export async function finalizeMiniProgramCssAssets(
     const cssHandlerOptions = options.getCssHandlerOptions(file)
     const { css } = await options.styleHandler(rawSource, {
       ...cssHandlerOptions,
+      cssOrigin: 'author',
       autoprefixer: false,
       cssOptions: {
         ...(cssHandlerOptions.cssOptions ?? {}),

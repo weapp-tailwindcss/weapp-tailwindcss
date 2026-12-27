@@ -37,7 +37,11 @@ export async function restoreFrameworkProcessedUserCss(
       generated.target,
       options.runtimeState.tailwindRuntime.majorVersion,
       options.profile.cssPreflight,
-      { injectPreflight: false, preservePreflight: generated.metadata?.preflightMode?.preserve, styleOptions: options.cssHandlerOptions },
+      {
+        injectPreflight: false,
+        preservePreflight: generated.metadata?.preflightMode?.preserve,
+        styleOptions: { ...options.cssHandlerOptions, cssOrigin: 'author' },
+      },
     ), generatedSource)
   }
   const userSource = normalizeFrameworkProcessedUserCss(source)

@@ -42,6 +42,7 @@ export function finalizeMiniProgramCssRoot(root: postcss.Root, options: Finalize
   unwrapTailwindSourceMedia(root)
   const stableColors = removeUnsupportedModernColorDeclarations(root, options.isTailwindcssV4 === true && options.tailwindcssV4GradientFallback === true, options.cssOptions)
   const preservedWebkitProperties = resolveMiniProgramPrefixPolicy('mini-program', options.preserveWebkitProperties).preserveProperties
+  const cssOrigin = options.cssOrigin ?? 'generated'
   const tailwindcssV4DefaultNodes = shouldInjectTailwindcssV4Defaults
     ? createMissingCssVarsV4Nodes(root, collectUsedTailwindcssV4Variables(root), skyline)
     : []
@@ -66,11 +67,13 @@ export function finalizeMiniProgramCssRoot(root: postcss.Root, options: Finalize
     if (shouldInjectTailwindcssV4Defaults) {
       normalizeTailwindcssV4Declaration(decl)
     }
-    normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties)
+    normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties, cssOrigin)
   })
-  root.walkAtRules((atRule) => {
-    removeUnsupportedMiniProgramPrefixedAtRule(atRule)
-  })
+  if (cssOrigin !== 'author') {
+    root.walkAtRules((atRule) => {
+      removeUnsupportedMiniProgramPrefixedAtRule(atRule)
+    })
+  }
   if (shouldInjectTailwindcssV4Defaults) {
     mergeTailwindcssV4GradientDirectionRules(root)
     if (options.tailwindcssV4GradientFallback === true) {

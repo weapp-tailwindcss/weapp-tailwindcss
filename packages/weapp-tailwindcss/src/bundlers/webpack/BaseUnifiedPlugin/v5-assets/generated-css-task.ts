@@ -11,7 +11,7 @@ import { hasBundlerGeneratedCssMarker, stripBundlerGeneratedCssMarkers } from '.
 import { createScopedGeneratorRuntime } from '../../../vite/generate-bundle/scoped-generator'
 import { isWebpackCssLoaderRuntimeSource } from '../../shared/css-loader-runtime'
 import { createRuntimeAwareCssHash } from '../shared'
-import { finalizeWebpackGeneratedCssResult } from './generated-css-result'
+import { finalizeWebpackGeneratedCssResult, restoreMissingWebkitDeclarations } from './generated-css-result'
 import { createWebpackGeneratorRequestOptions } from './generator-request'
 import { resolveWebpackLoaderGeneratedCss } from './loader-css-metadata'
 import { preserveLoaderProcessedWebCssAsset } from './loader-css-source'
@@ -202,6 +202,10 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
                         css: sourceCss,
                         processed: false,
                       },
+                  {
+                    css: generatorRawSource,
+                    processed: false,
+                  },
                 ].map((source) => {
                   if (source === undefined) {
                     return undefined
@@ -216,7 +220,7 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
             ? ''
             : loaderSourceBareUserCss.processed
               ? loaderSourceBareUserCss.css
-              : (await compilerOptions.styleHandler(loaderSourceBareUserCss.css, cssHandlerOptions)).css
+              : (await compilerOptions.styleHandler(loaderSourceBareUserCss.css, { ...cssHandlerOptions, cssOrigin: 'author' })).css
           const finalizedLoaderSourceBareUserCss = handledLoaderSourceBareUserCss.trim().length === 0
             ? ''
             : finalizeCssAssetSource(handledLoaderSourceBareUserCss, {
@@ -227,18 +231,21 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
             ? ''
             : filterExistingCssRules(finalizedLoaderCss, finalizedLoaderSourceBareUserCss)
           const css = finalizeTracedCss(
-            missingLoaderSourceBareUserCss.trim().length === 0
-              ? finalizedLoaderCss
-              : createWebpackGeneratorUserCssSourceAppend(
-                {
-                  css: finalizedLoaderCss,
-                  processed: true,
-                },
-                {
-                  css: missingLoaderSourceBareUserCss,
-                  processed: true,
-                },
-              )!.css,
+            restoreMissingWebkitDeclarations(
+              missingLoaderSourceBareUserCss.trim().length === 0
+                ? finalizedLoaderCss
+                : createWebpackGeneratorUserCssSourceAppend(
+                  {
+                    css: finalizedLoaderCss,
+                    processed: true,
+                  },
+                  {
+                    css: missingLoaderSourceBareUserCss,
+                    processed: true,
+                  },
+                )!.css,
+              finalizedLoaderSourceBareUserCss,
+            ),
             cssHandlerOptions,
             { finalized: true },
           )

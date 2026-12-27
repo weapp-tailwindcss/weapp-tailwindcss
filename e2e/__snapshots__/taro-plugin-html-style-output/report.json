@@ -12,20 +12,20 @@
         "mode": "with-plugin-html",
         "status": "passed",
         "command": "pnpm run build:weapp",
-        "durationMs": 8645,
+        "durationMs": 12726,
         "artifacts": [
           {
             "fileName": "app.wxss",
             "artifact": "artifacts/app.wxss",
-            "bytes": 294060,
-            "lines": 9958,
-            "selectors": 1894,
+            "bytes": 334774,
+            "lines": 11121,
+            "selectors": 1908,
             "hasTaroSelector": true,
             "hasWeappEscapedArbitrarySelector": true,
             "h5AliasSelectors": 68,
             "rawHtmlTagSelectors": 0,
             "cursorDeclarations": 0,
-            "sha256": "f67a2f5220130f8aa9fb98f2f549d0478e3738e9e605f7b78036a0b6c22559a6"
+            "sha256": "dc03f5da7c7b5da337291aa2efca49511fa785bab0c5d48d91594040085a616f"
           },
           {
             "fileName": "sub-normal/pages/index.wxss",
@@ -64,7 +64,7 @@
             "h5AliasSelectors": 0,
             "rawHtmlTagSelectors": 0,
             "cursorDeclarations": 0,
-            "sha256": "1be2e80da6724ba67550064a06180e64d885f9250b0bd3b33b22a12914682d51"
+            "sha256": "61c7590e72a3d57a76daf4a94c4ac99105992062dd17debf4c206f6a820c1c46"
           }
         ]
       },
@@ -72,20 +72,20 @@
         "mode": "without-plugin-html",
         "status": "passed",
         "command": "pnpm run build:weapp",
-        "durationMs": 8437,
+        "durationMs": 11628,
         "artifacts": [
           {
             "fileName": "app.wxss",
             "artifact": "artifacts/app.wxss",
-            "bytes": 295084,
-            "lines": 10019,
-            "selectors": 1902,
+            "bytes": 335798,
+            "lines": 11182,
+            "selectors": 1916,
             "hasTaroSelector": true,
             "hasWeappEscapedArbitrarySelector": true,
             "h5AliasSelectors": 2,
             "rawHtmlTagSelectors": 33,
             "cursorDeclarations": 45,
-            "sha256": "3434af61ad7ded301bf69f0871d88830c1fd5df80321c34212e90279cc5758aa"
+            "sha256": "7b40d535f2a214c13913b05a922bae9a691402e3f000bddca9cf2583548ec9b2"
           },
           {
             "fileName": "sub-normal/pages/index.wxss",
@@ -124,7 +124,7 @@
             "h5AliasSelectors": 0,
             "rawHtmlTagSelectors": 0,
             "cursorDeclarations": 0,
-            "sha256": "1be2e80da6724ba67550064a06180e64d885f9250b0bd3b33b22a12914682d51"
+            "sha256": "61c7590e72a3d57a76daf4a94c4ac99105992062dd17debf4c206f6a820c1c46"
           }
         ]
       }

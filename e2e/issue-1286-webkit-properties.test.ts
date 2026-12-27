@@ -65,13 +65,11 @@ describe(`issue #1286 WebKit 属性 ${platform} 产物`, () => {
     console.info(`[issue-1286] ${platform} ${styleExtension} fixture 产物：${[...fixtureFiles].join(', ')}`)
   }, 180_000)
 
-  it('作者样式保留字体平滑和自定义白名单，继续移除未配置前缀', () => {
+  it('作者样式保留所有手写 WebKit 声明', () => {
     expectDeclaration('.issue-1286-icon', '-webkit-font-smoothing', 'antialiased')
     expectDeclaration('.issue-1286-icon', '-moz-osx-font-smoothing', 'grayscale')
     expectDeclaration('.issue-1286-icon', '-webkit-tap-highlight-color', 'transparent')
-    for (const rule of declarations.get('.issue-1286-icon') ?? []) {
-      expect(rule.properties.has('-webkit-appearance'), rule.file).toBe(false)
-    }
+    expectDeclaration('.issue-1286-icon', '-webkit-appearance', 'none')
   })
 
   it('生成的 Tailwind 工具类在最终清理后仍保留默认和自定义前缀', () => {

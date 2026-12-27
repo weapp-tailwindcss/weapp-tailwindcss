@@ -287,6 +287,8 @@ export interface CssOptions {
 }
 
 export type IStyleHandlerOptions = {
+  /** 内部标记样式来源，作者 CSS 不应被 WebKit 前缀清理策略删除。 */
+  cssOrigin?: 'author' | 'generated' | undefined
   /** 编译诊断回调；由上层 bundler 注入，保持 PostCSS 包与 compiler 解耦。 */
   onDiagnostic?: (event: {
     phase: 'postcss'

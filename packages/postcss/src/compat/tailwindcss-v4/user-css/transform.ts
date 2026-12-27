@@ -44,6 +44,7 @@ export async function transformGeneratorUserCss(
   }
   const styleOptions = {
     ...mergedStyleOptions,
+    cssOrigin: 'author' as const,
     cssOptions: { ...mergedStyleOptions.cssOptions, ...resolveColorMixOptions(mergedStyleOptions) },
   }
   if (options.processed) {

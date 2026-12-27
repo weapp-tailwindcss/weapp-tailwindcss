@@ -1,5 +1,78 @@
-import { filterExistingCssRules } from '@weapp-tailwindcss/postcss/transform'
+import { filterExistingCssRules, postcss } from '@weapp-tailwindcss/postcss/transform'
 import { collectWebpackBareSelectorUserCss, createWebpackGeneratorUserCssSourceAppend, removeWebpackTailwindGeneratedAssetCss } from './pipeline-helpers'
+
+/** 恢复作者 CSS 在生成资产清理阶段丢失的 WebKit 声明，并保持条件规则上下文。 */
+export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: string) {
+  try {
+    const baseRoot = postcss.parse(baseCss)
+    const authorRoot = postcss.parse(authorCss)
+    const contextPath = (rule: postcss.Rule) => {
+      const context: Array<{ name: string, params: string }> = []
+      let parent = rule.parent
+      while (parent && parent.type !== 'root') {
+        if (parent.type === 'atrule') {
+          context.unshift({ name: parent.name, params: parent.params })
+        }
+        parent = parent.parent
+      }
+      return context
+    }
+    const ruleKey = (rule: postcss.Rule) => {
+      const context: string[] = []
+      let parent = rule.parent
+      while (parent && parent.type !== 'root') {
+        if (parent.type === 'atrule') {
+          context.unshift(`@${parent.name} ${parent.params}`)
+        }
+        parent = parent.parent
+      }
+      return `${context.join('|')}|${rule.selector}`
+    }
+    const baseRules = new Map<string, postcss.Rule>()
+    baseRoot.walkRules(rule => baseRules.set(ruleKey(rule), rule))
+    authorRoot.walkRules((rule) => {
+      const declarations = rule.nodes?.filter((node): node is postcss.Declaration =>
+        node.type === 'decl' && /-webkit-/i.test(`${node.prop}:${node.value}`),
+      ) ?? []
+      if (declarations.length === 0) {
+        return
+      }
+      const target = baseRules.get(ruleKey(rule))
+      if (!target) {
+        let container: postcss.Container = baseRoot
+        for (const context of contextPath(rule)) {
+          let nested = container.nodes?.find((node): node is postcss.AtRule =>
+            node.type === 'atrule' && node.name === context.name && node.params === context.params,
+          )
+          if (!nested) {
+            nested = postcss.atRule({ name: context.name, params: context.params })
+            container.append(nested)
+          }
+          container = nested
+        }
+        const clone = rule.clone({ nodes: declarations.map(decl => decl.clone()) })
+        container.append(clone)
+        baseRules.set(ruleKey(clone), clone)
+        return
+      }
+      for (const declaration of declarations) {
+        const exists = target.nodes?.some(node =>
+          node.type === 'decl'
+          && node.prop === declaration.prop
+          && node.value === declaration.value
+          && node.important === declaration.important,
+        )
+        if (!exists) {
+          target.append(declaration.clone())
+        }
+      }
+    })
+    return baseRoot.toString()
+  }
+  catch {
+    return baseCss
+  }
+}
 
 export async function finalizeWebpackGeneratedCssResult(context: any) {
   const { ConcatSource, compilerOptions, cssHandlerOptions, currentRawSource, debug, file, finalizeCssAssetSource, finalizeTracedCss, generated, generatorRawSource, generatorRuntimeSet, isWebGeneratorTarget, runtimeState, shouldPreserveExistingPreflight, sourceCss, sourceCssProcessed, userRawSource } = context
@@ -23,7 +96,7 @@ export async function finalizeWebpackGeneratedCssResult(context: any) {
     : isWebGeneratorTarget
       ? finalizeCssAssetSource(generatorRawSource, { generatedCss: false })
       : finalizeCssAssetSource(
-          (await compilerOptions.styleHandler(generatorRawSource, cssHandlerOptions)).css,
+          (await compilerOptions.styleHandler(generatorRawSource, { ...cssHandlerOptions, cssOrigin: 'author' })).css,
           { generatedCss: false },
         )
   const sourceBareUserCss = isWebGeneratorTarget
@@ -55,7 +128,7 @@ export async function finalizeWebpackGeneratedCssResult(context: any) {
     ? ''
     : sourceBareUserCss.processed
       ? sourceBareUserCss.css
-      : (await compilerOptions.styleHandler(sourceBareUserCss.css, cssHandlerOptions)).css
+      : (await compilerOptions.styleHandler(sourceBareUserCss.css, { ...cssHandlerOptions, cssOrigin: 'author' })).css
   const finalizedSourceBareUserCss = handledSourceBareUserCss.trim().length === 0
     ? ''
     : finalizeCssAssetSource(handledSourceBareUserCss, {
@@ -65,19 +138,20 @@ export async function finalizeWebpackGeneratedCssResult(context: any) {
   const missingSourceBareUserCss = finalizedSourceBareUserCss.trim().length === 0
     ? ''
     : filterExistingCssRules(finalizedGeneratedCss, finalizedSourceBareUserCss)
+  const composedCss = missingSourceBareUserCss.trim().length === 0
+    ? finalizedGeneratedCss
+    : createWebpackGeneratorUserCssSourceAppend(
+      {
+        css: finalizedGeneratedCss,
+        processed: true,
+      },
+      {
+        css: missingSourceBareUserCss,
+        processed: true,
+      },
+    )!.css
   const css = finalizeTracedCss(
-    missingSourceBareUserCss.trim().length === 0
-      ? finalizedGeneratedCss
-      : createWebpackGeneratorUserCssSourceAppend(
-        {
-          css: finalizedGeneratedCss,
-          processed: true,
-        },
-        {
-          css: missingSourceBareUserCss,
-          processed: true,
-        },
-      )!.css,
+    restoreMissingWebkitDeclarations(composedCss, finalizedSourceBareUserCss),
     cssHandlerOptions,
     { finalized: true },
   )

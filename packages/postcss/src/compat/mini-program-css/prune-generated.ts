@@ -223,7 +223,7 @@ export function pruneMiniProgramGeneratedCssRoot(
     removeUnsupportedMiniProgramPrefixedAtRule(atRule)
   })
   root.walkDecls((decl) => {
-    normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties)
+    normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties, 'generated')
   })
 
   root.walkRules((rule) => {

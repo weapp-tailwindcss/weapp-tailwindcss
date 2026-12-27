@@ -246,6 +246,21 @@ describe('generator user css helpers', () => {
       cssRemoveHoverPseudoClass: true,
     }))
 
+    const generatedStyleHandler = vi.fn(async () => ({
+      css: '.issue-1286-icon{-webkit-tap-highlight-color:transparent}',
+    }))
+    const preservedWebkitCss = await transformGeneratorUserCss(
+      '.issue-1286-icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none}',
+      {
+        generatorTarget: 'weapp',
+        generatorStyleOptions: {},
+        cssUserHandlerOptions: {} as any,
+        styleHandler: generatedStyleHandler,
+        importFallback: true,
+      },
+    )
+    expect(preservedWebkitCss).toContain('-webkit-appearance:none')
+
     const droppingBareSelectorStyleHandler = vi.fn(async () => ({
       css: '.card{color:red}',
     }))

@@ -52,6 +52,7 @@ function finalizeGeneratedCss(
     return css
   }
   return finalizeMiniProgramCss(css, {
+    cssOrigin: 'generated',
     cssOptions: { ...styleOptions?.cssOptions, ...resolveColorMixOptions(styleOptions) },
     cssRemoveProperty: styleOptions?.cssRemoveProperty,
     platform: styleOptions?.platform,

@@ -1,6 +1,7 @@
 import postcss from 'postcss'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { composeProcessedCssSources } from '../src/compat/processed-css/composition'
+import { collectWebpackBareSelectorUserCss } from '../src/compat/webpack-css/bare-selectors'
 import { normalizeTailwindV4RuntimeCss, removeUnsupportedThemeVendorKeyframes } from '../src/compat/tailwindcss-v4/theme-source'
 import { collectGeneratedCssClassCandidates } from '../src/compat/webpack-css/identity'
 import { dedupeMiniProgramPreflightSelectorRules, ensureWebpackMiniProgramTwContentInit, hasMiniProgramPreflightSelector } from '../src/compat/webpack-css/preflight'
@@ -45,5 +46,10 @@ describe('webpack CSS compatibility without webpack state', () => {
     expect(composeProcessedCssSources({ css: '.a{color:red}', processed: true }, { css: '.b{color:blue}', processed: false }))
       .toEqual({ css: '.a{color:red}\n.b{color:blue}', processed: false })
     expect(normalizeWebpackUserCssFallbackSource('@import "./a.css";@layer components{.a{color:red}}')).toBe('.a{color:red}')
+  })
+
+  it('keeps author class rules that contain WebKit declarations for the final asset replay', () => {
+    expect(collectWebpackBareSelectorUserCss('.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;color:red}')).toBe('.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;color:red}')
+    expect(collectWebpackBareSelectorUserCss('.icon{color:red}')).toBe('')
   })
 })

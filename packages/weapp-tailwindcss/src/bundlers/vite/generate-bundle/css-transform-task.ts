@@ -100,7 +100,10 @@ export async function executeViteCssTransformTask(
     && options.hasCompiledGeneratorSource
     && hasOnlyLocalApplyGeneration(options.generatorRawSource)
     && !hasTailwindGenerationSource(options.rawSource)) {
-    const { css } = await options.styleHandler(stripBundlerGeneratedCssMarkers(options.rawSource), options.styleHandlerOptions)
+    const { css } = await options.styleHandler(stripBundlerGeneratedCssMarkers(options.rawSource), {
+      ...options.styleHandlerOptions,
+      cssOrigin: 'author',
+    })
     return {
       css: stripDeferredCssSourceMarkers(options.removeRootCoveredCssFromScopedAsset(options.annotateCss(css))),
       dependencies: [],
@@ -184,7 +187,10 @@ export async function executeViteCssTransformTask(
 
   const { css } = await options.styleHandler(
     options.generatorRawSource,
-    options.styleHandlerOptions,
+    {
+      ...options.styleHandlerOptions,
+      cssOrigin: 'author',
+    },
   )
   return {
     css: options.annotateCss(css),
