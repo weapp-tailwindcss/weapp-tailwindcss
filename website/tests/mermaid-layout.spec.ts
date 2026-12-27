@@ -3,6 +3,18 @@ import { navigateWebsite } from './helpers/navigation'
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'https://tw.weapp.dev/'
 
+for (const locale of ['en', 'zh-cn']) {
+  const route = locale === 'en' ? '/docs/ai/ai-coding-deployment-guide' : '/zh-cn/docs/ai/ai-coding-deployment-guide'
+
+  test(`AI coding deployment flowchart renders all eight nodes in ${locale}`, async ({ page }) => {
+    await navigateWebsite(page, new URL(route, baseURL).href)
+    const diagram = page.locator('.docusaurus-mermaid-container')
+    await expect(diagram).toHaveCount(1)
+    await expect(diagram.locator('svg[viewBox]')).toBeVisible()
+    await expect(diagram.locator('g.node')).toHaveCount(8)
+  })
+}
+
 test('Mermaid sizes and centers an asynchronously inserted SVG before its first painted frame', async ({ page }) => {
   await page.addInitScript(() => {
     const original = window.setInterval.bind(window)

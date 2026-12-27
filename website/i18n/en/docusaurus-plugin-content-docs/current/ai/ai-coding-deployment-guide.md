@@ -63,9 +63,9 @@ B -- No/Uncertain --> C["Main force: Domestic (GLM/Qoder) <br/> first run throug
 B -- Yes --> D{Can overseas networks and procurement be closed-looped??}
 D -- No --> C
 D -- Yes --> E{Whether to unify IDE as a workbench?}
-E -- Yes --> F ["Main force: Cursor (Business/Pro) <br/> domestically produced as a cover and downgrade"]
+E -- Yes --> F["Main force: Cursor (Business/Pro) <br/> domestically produced as a cover and downgrade"]
 E -- No --> G["Main force: Claude Code / Codex / Gemini (CLI/plug-in) <br/> domestically produced as a cover and downgrade"]
-C --> H [by warehouse classification + agent stratification + budget limit + rollback]
+C --> H[by warehouse classification + agent stratification + budget limit + rollback]
   F --> H
   G --> H
 ```
