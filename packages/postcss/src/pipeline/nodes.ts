@@ -7,6 +7,7 @@ import type { AuthorStage } from './author'
 import type { PreparedPipelineNode } from './execution'
 import type { PipelineStage } from './types'
 import { isAutoprefixerPlugin, resolveAutoprefixerPlugin } from '../autoprefixer'
+import { resolveCssCompatibilityOrigin } from '../compat/author-css-policy'
 import { createColorFunctionalFallback } from '../plugins/colorFunctionalFallback'
 import { getCalcDuplicateCleaner } from '../plugins/getCalcDuplicateCleaner'
 import { getCalcPlugin } from '../plugins/getCalcPlugin'
@@ -119,7 +120,8 @@ export function createPreparedNodes(options: IStyleHandlerOptions, signal?: Feat
     return { nodes: preparedNodes, author }
   }
   const userPlugins = normalizeUserPlugins(options.postcssOptions?.plugins)
-  const presetEnvAutoprefixer = options.cssOrigin === 'author' && options.cssPresetEnv?.autoprefixer !== false
+  const cssOrigin = resolveCssCompatibilityOrigin(options)
+  const presetEnvAutoprefixer = cssOrigin === 'author' && options.cssPresetEnv?.autoprefixer !== false
     ? typeof options.cssPresetEnv?.autoprefixer === 'object'
       ? { ...options.cssPresetEnv.autoprefixer, remove: false }
       : { remove: false }
@@ -190,7 +192,7 @@ export function createPreparedNodes(options: IStyleHandlerOptions, signal?: Feat
   }
 
   if (shouldUseDefaultAutoprefixer(options, userPlugins)) {
-    const autoprefixerOptions = options.cssOrigin === 'author' && options.autoprefixer !== false
+    const autoprefixerOptions = cssOrigin === 'author' && options.autoprefixer !== false
       ? typeof options.autoprefixer === 'object'
         ? { ...options.autoprefixer, remove: false }
         : { remove: false }

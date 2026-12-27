@@ -245,6 +245,11 @@ export type WebCssCompatUserOptions = boolean | WebCssCompatOptions
 
 export interface CssOptions {
   /**
+   * 作者 CSS 的兼容清理策略。默认 `preserve`，保留作者声明并继续执行平台必需转换；
+   * `compat` 对作者 CSS 使用生成 CSS 的严格清理规则。
+   */
+  authorCssPolicy?: 'preserve' | 'compat' | undefined
+  /**
    * 启用微信 Skyline 的 Tailwind CSS v4 字体变量初始化兼容，默认关闭。
    * 保留运行时变量与主题 fallback；仅用于小程序，不能与 cssRemoveProperty: false 同时启用。
    */

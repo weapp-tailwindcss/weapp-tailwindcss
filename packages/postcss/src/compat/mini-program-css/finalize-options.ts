@@ -4,7 +4,7 @@ export interface FinalizeMiniProgramCssOptions {
   /** 内部标记样式来源，作者 CSS 不应被 WebKit 前缀清理策略删除。 */
   cssOrigin?: 'author' | 'generated' | undefined
   /** Skyline 兼容只读取嵌套开关及注册清理配置。 */
-  cssOptions?: Pick<CssOptions, 'skyline' | 'colorMixDynamicAlpha' | 'cssRemoveProperty' | 'atRules' | 'platform'> | undefined
+  cssOptions?: Pick<CssOptions, 'authorCssPolicy' | 'skyline' | 'colorMixDynamicAlpha' | 'cssRemoveProperty' | 'atRules' | 'platform'> | undefined
   cssRemoveProperty?: boolean | undefined
   platform?: string | undefined
   atRules?: CssOptions['atRules'] | undefined

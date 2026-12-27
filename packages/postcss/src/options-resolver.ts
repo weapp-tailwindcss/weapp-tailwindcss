@@ -7,6 +7,7 @@ import { hasOpaqueProcessOptions } from './process-options-cache-policy'
 
 const SIMPLE_OVERRIDE_UNSET = '__unset__'
 const CSS_OPTION_KEYS = [
+  'authorCssPolicy',
   'cssPreflight',
   'cssPreflightRange',
   'cssChildCombinatorReplaceValue',
@@ -47,6 +48,7 @@ function getSimpleOverrideCacheKey(options: Partial<IStyleHandlerOptions>) {
   let cssChildCombinatorReplaceValue = SIMPLE_OVERRIDE_UNSET
   let cssPreflight = SIMPLE_OVERRIDE_UNSET
   let autoprefixer = SIMPLE_OVERRIDE_UNSET
+  let authorCssPolicy = SIMPLE_OVERRIDE_UNSET
 
   for (const key of Object.keys(options) as Array<keyof IStyleHandlerOptions>) {
     const value = options[key]
@@ -159,6 +161,12 @@ function getSimpleOverrideCacheKey(options: Partial<IStyleHandlerOptions>) {
         }
         autoprefixer = value ? '1' : '0'
         break
+      case 'authorCssPolicy':
+        if (value !== 'preserve' && value !== 'compat') {
+          return undefined
+        }
+        authorCssPolicy = value
+        break
       default:
         return undefined
     }
@@ -184,6 +192,7 @@ function getSimpleOverrideCacheKey(options: Partial<IStyleHandlerOptions>) {
     cssChildCombinatorReplaceValue,
     cssPreflight,
     autoprefixer,
+    authorCssPolicy,
   ].join(':')
 }
 

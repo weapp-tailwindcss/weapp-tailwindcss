@@ -2,6 +2,7 @@
 import type { Declaration, Plugin, PluginCreator, Root, Rule } from 'postcss'
 import type { IStyleHandlerOptions } from '../types'
 import { defu } from '@weapp-tailwindcss/shared'
+import { resolveCssCompatibilityOrigin } from '../compat/author-css-policy'
 import { getRuleSelectors, isMiniProgramThemeScopeSelector, MINI_PROGRAM_ELEMENT_SCOPE_SELECTOR } from '../compat/mini-program-css/selectors'
 import { normalizeMiniProgramPrefixedDeclaration, removeUnsupportedMiniProgramPrefixedAtRule, resolveMiniProgramPrefixPolicy } from '../compat/mini-program-prefixes'
 import { normalizeTailwindcssRpxDeclaration } from '../compat/tailwindcss-rpx'
@@ -169,7 +170,7 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
     p.Once = root => assertSkylineTypographyInput(root)
   }
   const miniProgramPrefixPolicy = resolveMiniProgramPrefixPolicy(target, opts.cssOptions?.preserveWebkitProperties)
-  const cssOrigin = opts.cssOrigin ?? 'generated'
+  const cssOrigin = resolveCssCompatibilityOrigin(opts)
   let shouldInjectTailwindcssV4Defaults = false
 
   const enableMainChunkTransforms = opts.isMainChunk !== false

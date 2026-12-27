@@ -34,3 +34,11 @@ it('保留嵌套 WebKit 扩展名单并反映下一次调用的原位修改', ()
   properties.push('-webkit-touch-callout')
   expect(resolveStyleOptionsFromContext(context).cssOptions?.preserveWebkitProperties).toEqual(properties)
 })
+
+it('保留作者 CSS 兼容策略到样式处理快照', () => {
+  const context = {
+    generator: { target: 'weapp' },
+    cssOptions: { authorCssPolicy: 'compat' as const },
+  } as unknown as InternalUserDefinedOptions
+  expect(resolveStyleOptionsFromContext(context).cssOptions?.authorCssPolicy).toBe('compat')
+})

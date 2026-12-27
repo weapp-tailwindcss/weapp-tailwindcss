@@ -35,6 +35,19 @@ describe('Issue 1286 compiler WebKit preservation', () => {
     expect(root.toString()).toBe(source)
   })
 
+  it.each(['string', 'root'] as const)('applies authorCssPolicy=compat to author transforms through %s finalization', async (kind) => {
+    const compiler = createCompiler({
+      cssOptions: { cssPreflight: false, authorCssPolicy: 'compat' },
+    })
+    compilers.push(compiler)
+    const snapshot = compiler.createSnapshot({ id: 'issue-1286-author-compat', target: 'weapp', classSet: [] })
+    const result = kind === 'string'
+      ? await compiler.transformCss(source, snapshot, { cssOrigin: 'author' })
+      : await compiler.transformCssRoot(postcss.parse(source), snapshot, { cssOrigin: 'author' })
+    expect(result.css).not.toContain(`${property}:transparent`)
+    expect(result.css).not.toContain('-webkit-appearance:none')
+  })
+
   it.each(['string', 'root'] as const)('uses call overrides and restores instance extensions for %s', async (kind) => {
     const { compiler, snapshot } = createCase([property])
     const transform = (options?: CompilerCssTransformOptions) => kind === 'string'
