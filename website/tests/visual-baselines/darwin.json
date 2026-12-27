@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "capturedAt": "2026-12-18T08:59:57.450Z",
+  "capturedAt": "2026-12-27T06:41:39.212Z",
   "source": {
-    "head": "293cd16e90be21abf3b8dbffcd1853e9f731cc47",
-    "lock": "41fe27d34656c383724dd52f80f7629d665291b936f9f2ad97060431f7a6bc53",
+    "head": "7acb4d178c7ba9fc2f52f81ab6a8da88b3c75bbf",
+    "lock": "5bb9261437238e08672c275bfa0dcaec57e2f8d4b6bc8cc9b09a816334793712",
     "contract": "d9bb811c8d92fbb81692112a43b04a471324713c75f4af3186fc87a4c5fe94f7",
-    "node": "v24.22.3",
-    "build": "f0131e88b7a9631079501d15faa8773874d71149b23ca42c3b0e20ced981136b"
+    "node": "v24.24.0",
+    "build": "04dba3d6b57f101f91eea296482a3a609d2449e263a23a4232203298356384c4"
   },
   "environment": {
     "platform": "darwin",
     "arch": "arm64",
     "release": "27.2.0",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "browsers": {
-      "chromium": "160.0.8195.19",
-      "firefox": "162.0",
+      "chromium": "161.0.8219.4",
+      "firefox": "162.0.1",
       "webkit": "27.2"
     },
     "imageDecoder": {
@@ -23,8 +23,8 @@
       "vips": "8.18.8"
     }
   },
-  "reportSha256": "82c93727c1cbee213a2bc9907d057e29e0379f41bcf6743631c01257d3ceb981",
-  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/full-platform-cd5fe1a1c/website-visual-candidate-final/snapshots",
+  "reportSha256": "ba740ccba3c1e67d6df47a15ed3d8b57d4779ceb8f8d25a33cff6566b2749bb8",
+  "snapshotRoot": "/Users/icebreaker/.codex/private-validation/weapp-tailwindcss/full-validation-20261227/website-candidate-2/snapshots",
   "skipped": [
     "firefox:mobile / screenshot",
     "firefox:mobile /blog screenshot",
@@ -817,10 +817,10 @@
       "title": "desktop /docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-ai-ai-coding-deployment-guide-screenshot-1-chromium-darwin.png",
-      "bytes": 10376366,
-      "sha256": "31c80dbda0dce9f38761170e20194f21414231ff650454fa0a55828067c83f90",
+      "bytes": 10328351,
+      "sha256": "b82712bac7be182c10e4cf82d7cd50f45becab82b7383e0758346045d7dbf5b4",
       "width": 1280,
-      "height": 44482
+      "height": 45401
     },
     {
       "project": "firefox",
@@ -829,10 +829,10 @@
       "title": "desktop /docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-ai-ai-coding-deployment-guide-screenshot-1-firefox-darwin.png",
-      "bytes": 10192728,
-      "sha256": "b526078e925688212a9aaa5b0968ba594cedf45908bc3502fe7d4af096d89559",
+      "bytes": 10290145,
+      "sha256": "eaa52177e2782077b2e2d986a4fd6692850b1246401b396cbd6be48c2cc4065f",
       "width": 1280,
-      "height": 44511
+      "height": 45430
     },
     {
       "project": "webkit",
@@ -841,10 +841,10 @@
       "title": "desktop /docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-ai-ai-coding-deployment-guide-screenshot-1-webkit-darwin.png",
-      "bytes": 10213959,
-      "sha256": "846a9a2a41f4c22a9b59dd91826c6613cea9bbaffb49576d89ab1ab3f0f60362",
+      "bytes": 10303170,
+      "sha256": "17a7064e0029c2a2f0bdc736027dca3a30ef0d51d243073a4e42dce648762bfc",
       "width": 1280,
-      "height": 44496
+      "height": 45415
     },
     {
       "project": "chromium",
@@ -2041,10 +2041,10 @@
       "title": "desktop /docs/api/options/general screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-api-options-general-screenshot-1-chromium-darwin.png",
-      "bytes": 681257,
-      "sha256": "f13615b9fb0a89cc9021fcf78a68927257274db1f46d86dfe2a7daff70718389",
+      "bytes": 733232,
+      "sha256": "8f2a846898c95f1c15700e23bdd6076c62e856727610a446f04afaa8437ae40d",
       "width": 1280,
-      "height": 3315
+      "height": 3432
     },
     {
       "project": "firefox",
@@ -2053,10 +2053,10 @@
       "title": "desktop /docs/api/options/general screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-api-options-general-screenshot-1-firefox-darwin.png",
-      "bytes": 671744,
-      "sha256": "f2f5bcce52e4e3068c97340a2003d7dec4d09c07d1f8c182f715754e6a46141b",
+      "bytes": 724215,
+      "sha256": "871555f978b092ce920b1be6ce2c5cb643c03296e2efba9d88850f09b770581c",
       "width": 1280,
-      "height": 3322
+      "height": 3439
     },
     {
       "project": "webkit",
@@ -2065,10 +2065,10 @@
       "title": "desktop /docs/api/options/general screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-api-options-general-screenshot-1-webkit-darwin.png",
-      "bytes": 680664,
-      "sha256": "ecb2164c95c15da4dc892248f28493ba19706fc9f9f91302472cd881944fdcb6",
+      "bytes": 732676,
+      "sha256": "6041303af8e03b8e780782520c5c4b5959ffdb0b76a10d0444b028f13d6b3371",
       "width": 1280,
-      "height": 3323
+      "height": 3439
     },
     {
       "project": "chromium",
@@ -2833,10 +2833,10 @@
       "title": "desktop /docs/community/templates screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-community-templates-screenshot-1-chromium-darwin.png",
-      "bytes": 653556,
-      "sha256": "c2017675c44f1acc34703a9bbe47775184ccfa0fc07109bfeb39c56ff0a51614",
+      "bytes": 636656,
+      "sha256": "8f83ba4bf1d262601abf537e4b0073c02a6b50fcf04819d658f0ecfe9d5af391",
       "width": 1280,
-      "height": 2246
+      "height": 2216
     },
     {
       "project": "firefox",
@@ -2845,10 +2845,10 @@
       "title": "desktop /docs/community/templates screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-community-templates-screenshot-1-firefox-darwin.png",
-      "bytes": 501732,
-      "sha256": "8d105f9b2187f9b8d0380d8ce6db19f487d5a2d8dcb0fddd1ed5707d1a3258ad",
+      "bytes": 483969,
+      "sha256": "cf1fc0be3753c8172f58066bab38f8f82dc9024a5ebeb92b830bc35a0b55868e",
       "width": 1280,
-      "height": 2247
+      "height": 2218
     },
     {
       "project": "webkit",
@@ -2857,10 +2857,10 @@
       "title": "desktop /docs/community/templates screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-community-templates-screenshot-1-webkit-darwin.png",
-      "bytes": 638179,
-      "sha256": "dc6201242cd67f28a0b699d2f48691236d1df49cd38eb397650523a2e92ea857",
+      "bytes": 620475,
+      "sha256": "d41b1c45eea586c45a3f9033e32eeaa12e12884a7d1d0fbe9256355f008a5b8f",
       "width": 1280,
-      "height": 2247
+      "height": 2218
     },
     {
       "project": "chromium",
@@ -3733,10 +3733,10 @@
       "title": "desktop /docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-migrations-v5-screenshot-1-chromium-darwin.png",
-      "bytes": 2204339,
-      "sha256": "5488dce564c92c887bb32e99c946fb7f837897bde238d13f7a3b202a70e0f1b3",
+      "bytes": 2295148,
+      "sha256": "176f74ad77921b9414f8f08902d1925ef803a7afabbe8bde2313cfd3c257d548",
       "width": 1280,
-      "height": 12797
+      "height": 13061
     },
     {
       "project": "firefox",
@@ -3745,10 +3745,10 @@
       "title": "desktop /docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-migrations-v5-screenshot-1-firefox-darwin.png",
-      "bytes": 2196196,
-      "sha256": "4d33bb577e599841a85dd6ed55044985976f4bf343a3fc89a09e377a2c601507",
+      "bytes": 2285941,
+      "sha256": "316aef7a6ef0a237042d3ff9a39c6a04675f86f6d4811209afcea2431dad9130",
       "width": 1280,
-      "height": 12784
+      "height": 13051
     },
     {
       "project": "webkit",
@@ -3757,10 +3757,10 @@
       "title": "desktop /docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-migrations-v5-screenshot-1-webkit-darwin.png",
-      "bytes": 2202660,
-      "sha256": "e517cb59ca9e3b9c2c6c8880fd67b767819118b0d340efc4c042233de62da5f7",
+      "bytes": 2291600,
+      "sha256": "283f83e157080195eb9d88909b9513ae01ebd08fe4219dd0521bac24ccc84fc3",
       "width": 1280,
-      "height": 12810
+      "height": 13076
     },
     {
       "project": "chromium",
@@ -4165,8 +4165,8 @@
       "title": "desktop /docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-quick-start-frameworks-lynx-screenshot-1-chromium-darwin.png",
-      "bytes": 1500655,
-      "sha256": "6c67e0c91b6e675335c517308deefcfdf5bc2372586a48c560d0f3fc617548d6",
+      "bytes": 1500266,
+      "sha256": "46c8f8d5742f687c053e6a64ff729dda8813454b117112f60a146c5e6ae82d38",
       "width": 1280,
       "height": 5360
     },
@@ -4177,8 +4177,8 @@
       "title": "desktop /docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-quick-start-frameworks-lynx-screenshot-1-firefox-darwin.png",
-      "bytes": 1495441,
-      "sha256": "2de0844f1a55e844af70fdfc198dd454921470749c54ff291ac350940661af82",
+      "bytes": 1494894,
+      "sha256": "b51ff09ea31da6482bf04922d984c22a51ed2e5a197ab998d3402e5770538f9d",
       "width": 1280,
       "height": 5373
     },
@@ -4189,8 +4189,8 @@
       "title": "desktop /docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-quick-start-frameworks-lynx-screenshot-1-webkit-darwin.png",
-      "bytes": 1504464,
-      "sha256": "680e5dfcfb97a726790eee91aecf2962a5b334e359ca3574202ce067bb6035ec",
+      "bytes": 1503886,
+      "sha256": "82a9677e3277ecbb65203574cb69e38d2a2620a76d4414fae9230dba63a82031",
       "width": 1280,
       "height": 5374
     },
@@ -4345,10 +4345,10 @@
       "title": "desktop /docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-quick-start-frameworks-uni-app-x-screenshot-1-chromium-darwin.png",
-      "bytes": 1261622,
-      "sha256": "54bf3cd660a17ff7eea5169fb676e06e065723e3580cc6b314f0d2f00cde9dc7",
+      "bytes": 1355833,
+      "sha256": "11d466dc651e68372d2b322ce88181846db7b7e8e5916f75432cadc8afb340fb",
       "width": 1280,
-      "height": 6000
+      "height": 6207
     },
     {
       "project": "firefox",
@@ -4357,10 +4357,10 @@
       "title": "desktop /docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-quick-start-frameworks-uni-app-x-screenshot-1-firefox-darwin.png",
-      "bytes": 1253029,
-      "sha256": "7c277f1e647a0868dd4dda018024ab6967e48ab665cb0126278b0b855520e763",
+      "bytes": 1348628,
+      "sha256": "efc5832fa75cbc58978708c6c8af89a8485ee41609249a3a928fd2f6cd9b1831",
       "width": 1280,
-      "height": 6000
+      "height": 6207
     },
     {
       "project": "webkit",
@@ -4369,10 +4369,10 @@
       "title": "desktop /docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-quick-start-frameworks-uni-app-x-screenshot-1-webkit-darwin.png",
-      "bytes": 1260565,
-      "sha256": "7370e29ec0203cda22d614f4d7c31b9d16a19113349560117885725a65207fab",
+      "bytes": 1356775,
+      "sha256": "4ca04371ba44451f7fdca27787b90a3bd270fc66baede3533d857f8bd28ad9f2",
       "width": 1280,
-      "height": 5999
+      "height": 6206
     },
     {
       "project": "chromium",
@@ -4813,8 +4813,8 @@
       "title": "desktop /docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 3513028,
-      "sha256": "79ed5a4efd60ded53641a68f03e71e073c120e4452663c64ad0f99bfcef6f316",
+      "bytes": 3512919,
+      "sha256": "2ab4ea6784a0347ce61334f8784d81bbe206282766b025a63490675f0e18ecb5",
       "width": 1280,
       "height": 7306
     },
@@ -4837,8 +4837,8 @@
       "title": "desktop /docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-showcase-screenshot-1-webkit-darwin.png",
-      "bytes": 2414577,
-      "sha256": "ae6ffcfe0f4600b4e64e7d51f877d675fc7cfcc441e9e2a563a30724a70a4e24",
+      "bytes": 2414535,
+      "sha256": "0fdf0e3ae0c4399244d6d4bd620b5bfbd100d179e6d7dd68a47140eb2b84fb56",
       "width": 1280,
       "height": 7305
     },
@@ -4885,10 +4885,10 @@
       "title": "desktop /docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-chromium-darwin.png",
-      "bytes": 2315363,
-      "sha256": "e02545d8c30d47a99ee7bb51d39fc0aba9ad173897db6c77f6bc6c1cd75d7b95",
+      "bytes": 2295460,
+      "sha256": "8a1a121e1f70af1a0732885be8214d319a37db21ccf19bdec807554a0139f454",
       "width": 1280,
-      "height": 8925
+      "height": 8983
     },
     {
       "project": "firefox",
@@ -4897,10 +4897,10 @@
       "title": "desktop /docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-firefox-darwin.png",
-      "bytes": 1943631,
-      "sha256": "f123effcfc99e0dae68c1d0e023e24ce688b195dd1228352cb063497c3e24df3",
+      "bytes": 1922736,
+      "sha256": "f6e216783d183ffcfaaf63bbd9b32b2eea26b3c32235f2a0183a9ba2dc6bfd22",
       "width": 1280,
-      "height": 8960
+      "height": 9018
     },
     {
       "project": "webkit",
@@ -4909,10 +4909,10 @@
       "title": "desktop /docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-webkit-darwin.png",
-      "bytes": 2222024,
-      "sha256": "6b3da8f4139e2f282127d9a20d77aa76e1414db16bb20b4c0de92fd49221b466",
+      "bytes": 2208591,
+      "sha256": "c1485a20d21c06abbe23fe7e08e7d9be32d71fe0bcbc50171b493229a72cde39",
       "width": 1280,
-      "height": 8928
+      "height": 8986
     },
     {
       "project": "chromium",
@@ -4993,10 +4993,10 @@
       "title": "desktop /docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-css-origin-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1336749,
-      "sha256": "23724dd1fb2f150ceffbdd4a161e20cb2c2deefd3d5973a7cbce0ec4e84d282a",
+      "bytes": 1326232,
+      "sha256": "29a720dd16215c196549c8f24704d4b2ae4d101763c1ed2a35a616832df12f64",
       "width": 1280,
-      "height": 3939
+      "height": 3933
     },
     {
       "project": "firefox",
@@ -5005,10 +5005,10 @@
       "title": "desktop /docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-css-origin-evolution-screenshot-1-firefox-darwin.png",
-      "bytes": 995299,
-      "sha256": "50d73fbee01ce36bad8c4bee8f745e85551b4a124acfa8a1b547b66b762846d4",
+      "bytes": 985152,
+      "sha256": "cc8ae7fe2df4eabf2428dc47ad28adb6f8ddd82db03b2c693008473991af776d",
       "width": 1280,
-      "height": 3941
+      "height": 3935
     },
     {
       "project": "webkit",
@@ -5017,10 +5017,10 @@
       "title": "desktop /docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-css-origin-evolution-screenshot-1-webkit-darwin.png",
-      "bytes": 1261602,
-      "sha256": "66bef914ab65975900f52e41a05667ab18c52801cc2a40f545e8dcc52c802e59",
+      "bytes": 1255450,
+      "sha256": "1e56fd8f1366b75b6c4badc4074f93c02e36f92e55db695891fc0fa88e2cf0b4",
       "width": 1280,
-      "height": 3940
+      "height": 3934
     },
     {
       "project": "chromium",
@@ -5065,10 +5065,10 @@
       "title": "desktop /docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1344949,
-      "sha256": "d719b515bae8b93238116e7a2c74d567f730f9ff00d5dd97d18a6cf5edb63afd",
+      "bytes": 1327860,
+      "sha256": "2b9c40337982c3914b814a45cc50713c530c915c573a99ddd7a83db3c8e3ccfe",
       "width": 1280,
-      "height": 4404
+      "height": 4142
     },
     {
       "project": "firefox",
@@ -5077,10 +5077,10 @@
       "title": "desktop /docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-component-evolution-screenshot-1-firefox-darwin.png",
-      "bytes": 971792,
-      "sha256": "f97f5d28c9cace9fa9205792347d9f1fbb6c2ff742706d91c85c9365b94c6432",
+      "bytes": 956693,
+      "sha256": "98970c9630d8289c67257d8f6156d27349d33e159bd93ea6efe27a85d089e2de",
       "width": 1280,
-      "height": 4462
+      "height": 4200
     },
     {
       "project": "webkit",
@@ -5089,10 +5089,10 @@
       "title": "desktop /docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-component-evolution-screenshot-1-webkit-darwin.png",
-      "bytes": 1251924,
-      "sha256": "8d72cd14440f569fb8835cfadea5df1b6c38dcc02fd270eac611c1824b1872bc",
+      "bytes": 1240938,
+      "sha256": "93335951c25f731e28df068e65a7cb771a78fd769ba6685bb1b2d8a28dc844dc",
       "width": 1280,
-      "height": 4404
+      "height": 4142
     },
     {
       "project": "chromium",
@@ -5101,10 +5101,10 @@
       "title": "desktop /docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-css-in-js-screenshot-1-chromium-darwin.png",
-      "bytes": 2284379,
-      "sha256": "74a103263769cf05e03db4deb9e365745b6753ca12bc70a2101bced4c02c050f",
+      "bytes": 2270117,
+      "sha256": "a278dff5aa2250b6fc36165c59b1062556dd7a0711be3838b9c53e4605653bef",
       "width": 1280,
-      "height": 10820
+      "height": 10709
     },
     {
       "project": "firefox",
@@ -5113,10 +5113,10 @@
       "title": "desktop /docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-css-in-js-screenshot-1-firefox-darwin.png",
-      "bytes": 1915649,
-      "sha256": "22f42dede556a11629c0dea6fdd14ad8464e1f7ff39d10c81763bbb9225443c8",
+      "bytes": 1902758,
+      "sha256": "990e0b99b145558c08e66f97b530497d293fe3729f85144ea45b8d763223364f",
       "width": 1280,
-      "height": 10826
+      "height": 10715
     },
     {
       "project": "webkit",
@@ -5125,10 +5125,10 @@
       "title": "desktop /docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-css-in-js-screenshot-1-webkit-darwin.png",
-      "bytes": 2192150,
-      "sha256": "caa3d1fec0910f0e1426aac99fd1b545c207dcd0f2f216757e1d45db9a603742",
+      "bytes": 2187298,
+      "sha256": "8dbe76a5f4aa054585ba0385e2bed5c6b87535667c0464b4ee5aa993b45152ec",
       "width": 1280,
-      "height": 10821
+      "height": 10710
     },
     {
       "project": "chromium",
@@ -5209,10 +5209,10 @@
       "title": "desktop /docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1826047,
-      "sha256": "e531d4ce349877283e24511c9a5d2e2b1c8d6c16aa3a9f3591e81587c71d04ca",
+      "bytes": 1810707,
+      "sha256": "20097935fe0f8bfb2221c5d2f99e115c2ca4837a6ec8390b5fabe1e45d5d2e52",
       "width": 1280,
-      "height": 6667
+      "height": 6563
     },
     {
       "project": "firefox",
@@ -5221,10 +5221,10 @@
       "title": "desktop /docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-headless-tokens-screenshot-1-firefox-darwin.png",
-      "bytes": 1453424,
-      "sha256": "5b750dd55a98d39705c0e77306b1352574377305cb5397d1a2b6804224f7b0da",
+      "bytes": 1439834,
+      "sha256": "6ed4d9aa43fdcd11f807035b5a9631def1860173b9c6b96d3476709a94985a5e",
       "width": 1280,
-      "height": 6671
+      "height": 6567
     },
     {
       "project": "webkit",
@@ -5233,10 +5233,10 @@
       "title": "desktop /docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-headless-tokens-screenshot-1-webkit-darwin.png",
-      "bytes": 1734828,
-      "sha256": "5ebc34e86a73ce19c0c28b35688cc5b1d55c979e483a73683d4d9ba0a0f39667",
+      "bytes": 1726832,
+      "sha256": "b06ecc27d6b64fa09e8c11e61708070988b8b914628745d5d179476f7aa09699",
       "width": 1280,
-      "height": 6668
+      "height": 6564
     },
     {
       "project": "chromium",
@@ -5269,8 +5269,8 @@
       "title": "desktop /docs/tailwindcss/history/preprocessors screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-preprocessors-screenshot-1-webkit-darwin.png",
-      "bytes": 1227299,
-      "sha256": "e346adac3026d0ff009fcbe9cdb87625ebc505744a8c15fa52ef2db5daecf96d",
+      "bytes": 1227304,
+      "sha256": "d5d4f0b397e1e52e903e86ef8b9747f1b4d3b8ffc57a014f9ed09c5b20398814",
       "width": 1280,
       "height": 4540
     },
@@ -5317,10 +5317,10 @@
       "title": "desktop /docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 3578334,
-      "sha256": "a423493cae25a64b6b4a6312f218cf41477f8cf5947d589c8bffd9f158bb4533",
+      "bytes": 3512699,
+      "sha256": "d68907a29078127bb2a51cd7aa779fa273f38ec97d62c2565aeac7e974eb037a",
       "width": 1280,
-      "height": 14052
+      "height": 13527
     },
     {
       "project": "firefox",
@@ -5329,10 +5329,10 @@
       "title": "desktop /docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-screenshot-1-firefox-darwin.png",
-      "bytes": 3138974,
-      "sha256": "1f264781653ddd31fa075abb15169f08ec5bf427eda23cd54a842e5615350448",
+      "bytes": 3088682,
+      "sha256": "96d67c006f194526e3fe7020aff592b765e8ef71942fb80b3e3a19a39609c200",
       "width": 1280,
-      "height": 14170
+      "height": 13536
     },
     {
       "project": "webkit",
@@ -5341,10 +5341,10 @@
       "title": "desktop /docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-screenshot-1-webkit-darwin.png",
-      "bytes": 3432751,
-      "sha256": "143dadf63a2fc73d53cf487e94a62b5c3496532045072dc65a20b5094eda94fb",
+      "bytes": 3401340,
+      "sha256": "8240c82ef23a1f04490a3d0748277226e88d3ef88f29568c4ce3c859d3753454",
       "width": 1280,
-      "height": 14059
+      "height": 13534
     },
     {
       "project": "chromium",
@@ -5353,8 +5353,8 @@
       "title": "desktop /docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-utility-first-screenshot-1-chromium-darwin.png",
-      "bytes": 1607107,
-      "sha256": "d92cd174cad903510000d89c0036f563ee9e0f894b4c7ae4ab94193df774fe3a",
+      "bytes": 1609326,
+      "sha256": "dcf8091610840207c9b5bbda6cab17e49941f588376d5b26ab1326e1c2aacccd",
       "width": 1280,
       "height": 5822
     },
@@ -5365,8 +5365,8 @@
       "title": "desktop /docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-utility-first-screenshot-1-firefox-darwin.png",
-      "bytes": 1242639,
-      "sha256": "14ad4220dbc08cfc7f4daf81f0fa8d194dd7520054853ada1efeda434b6edb09",
+      "bytes": 1244006,
+      "sha256": "6b7622332c176e1f99a222572930486e6c64dd0e5d84e1c7b595c075aa6b43f5",
       "width": 1280,
       "height": 5823
     },
@@ -5377,8 +5377,8 @@
       "title": "desktop /docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-history-utility-first-screenshot-1-webkit-darwin.png",
-      "bytes": 1526089,
-      "sha256": "4020a2c85a3abd24384c6373bce43a39557f9e99e1b617860a49fa8c2a383cf8",
+      "bytes": 1528764,
+      "sha256": "8de0ac5b74b10567c81d00ad875aac8d32065593b9e382186872ed371666dd68",
       "width": 1280,
       "height": 5822
     },
@@ -5389,10 +5389,10 @@
       "title": "desktop /docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-merge-and-variants-screenshot-1-chromium-darwin.png",
-      "bytes": 2419329,
-      "sha256": "a0148dd90bec4a0cd3aaec2c4059ba093fe4a372b33e15cc36222b70081e914c",
+      "bytes": 2408895,
+      "sha256": "71116dec4f4acd45dec22ac22a678b9f160bee2feb3ee27c3f113c302f5fbb09",
       "width": 1280,
-      "height": 8507
+      "height": 8501
     },
     {
       "project": "firefox",
@@ -5401,10 +5401,10 @@
       "title": "desktop /docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-merge-and-variants-screenshot-1-firefox-darwin.png",
-      "bytes": 1989109,
-      "sha256": "3536333969dd0cf4d7b7888c0dc7309eda5351affe0a808e9b995201618ace6e",
+      "bytes": 1980752,
+      "sha256": "6e4cf6f144924ec124b12b7d74be2f0096caa21a40648109cdf0c455a83fd934",
       "width": 1280,
-      "height": 8545
+      "height": 8539
     },
     {
       "project": "webkit",
@@ -5413,10 +5413,10 @@
       "title": "desktop /docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-docs-tailwindcss-merge-and-variants-screenshot-1-webkit-darwin.png",
-      "bytes": 2316866,
-      "sha256": "ddf7b6bf72ed92aea56783e49ce8a443bea9987eaa45b9b53e8b78feb3480dfb",
+      "bytes": 2310979,
+      "sha256": "a6c7a1b3f650d81de0e778e2c5843b9fbe7e9a006423ecea4fc55e8e557255b1",
       "width": 1280,
-      "height": 8515
+      "height": 8509
     },
     {
       "project": "chromium",
@@ -6361,10 +6361,10 @@
       "title": "desktop /zh-cn/docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-ai-ai-coding-deployment-guide-screenshot-1-chromium-darwin.png",
-      "bytes": 7578982,
-      "sha256": "b86009bae1dbc7cc5557197f8b9d03ece30a6fa3c6bd7faf2333cd1abc0d4551",
+      "bytes": 7551341,
+      "sha256": "925aaea02a5cf4bbba9f4404224d2bced40d84b825e26c08d6b00da359efb58a",
       "width": 1280,
-      "height": 34881
+      "height": 34713
     },
     {
       "project": "firefox",
@@ -6373,10 +6373,10 @@
       "title": "desktop /zh-cn/docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-ai-ai-coding-deployment-guide-screenshot-1-firefox-darwin.png",
-      "bytes": 7551214,
-      "sha256": "6e160e433d9a4073f305f7c145159b14df53f0c03011ee8f07afe581fa15827e",
+      "bytes": 7529883,
+      "sha256": "718838eedb133e2aad8b13cdaa0ffb3ddb47645f58f624a1bcf15fc459da6031",
       "width": 1280,
-      "height": 34968
+      "height": 34800
     },
     {
       "project": "webkit",
@@ -6385,10 +6385,10 @@
       "title": "desktop /zh-cn/docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-ai-ai-coding-deployment-guide-screenshot-1-webkit-darwin.png",
-      "bytes": 7528863,
-      "sha256": "e64748fcd3efe5b05067a6f7c1ac24430a4cac564d64925709cacd5f33465b25",
+      "bytes": 7518994,
+      "sha256": "98595e7d2f2b01efb385ec6efb136bb48456569f287f4a64501c460122886847",
       "width": 1280,
-      "height": 34956
+      "height": 34788
     },
     {
       "project": "chromium",
@@ -7585,10 +7585,10 @@
       "title": "desktop /zh-cn/docs/api/options/general screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-api-options-general-screenshot-1-chromium-darwin.png",
-      "bytes": 625703,
-      "sha256": "6805048ed176027d5f91d1db4fbf75cb161e5250e0b9bc4381868f0e133e9745",
+      "bytes": 666569,
+      "sha256": "c67cb491a1ff5727a62b27cae4efb572a70c1ce1e4241d01b9c196e8ee515039",
       "width": 1280,
-      "height": 3216
+      "height": 3275
     },
     {
       "project": "firefox",
@@ -7597,10 +7597,10 @@
       "title": "desktop /zh-cn/docs/api/options/general screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-api-options-general-screenshot-1-firefox-darwin.png",
-      "bytes": 617448,
-      "sha256": "d557f82701b9f3a9b5f13eace1f4e937bf3cf8673be3f2254ba3ee41543ca5d9",
+      "bytes": 658052,
+      "sha256": "5982f4e5c40f98ff94dd03b7515eb5970730658347c9c2fcb336b4bdb9d160db",
       "width": 1280,
-      "height": 3253
+      "height": 3312
     },
     {
       "project": "webkit",
@@ -7609,10 +7609,10 @@
       "title": "desktop /zh-cn/docs/api/options/general screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-api-options-general-screenshot-1-webkit-darwin.png",
-      "bytes": 621829,
-      "sha256": "cc9550ee47bb7ce869646d0452cc16990f9abeaf98c58760ddc6a79de974c203",
+      "bytes": 662299,
+      "sha256": "8b49243d8faa802edec9d40fedf1444139c96f10bafc2069916c7e00621c294b",
       "width": 1280,
-      "height": 3224
+      "height": 3283
     },
     {
       "project": "chromium",
@@ -8377,10 +8377,10 @@
       "title": "desktop /zh-cn/docs/community/templates screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-community-templates-screenshot-1-chromium-darwin.png",
-      "bytes": 627486,
-      "sha256": "d3aaa99fb5f7655bc83ee8a5c176cf3897f9500b10bb652c7e3fd3dd7fffabe6",
+      "bytes": 610116,
+      "sha256": "e8c97738cf35fa4bc000b68f5eef7d3513020d002668b8df7170e8c3211a5f6a",
       "width": 1280,
-      "height": 2135
+      "height": 2106
     },
     {
       "project": "firefox",
@@ -8389,10 +8389,10 @@
       "title": "desktop /zh-cn/docs/community/templates screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-community-templates-screenshot-1-firefox-darwin.png",
-      "bytes": 467627,
-      "sha256": "f1f93ba01db23e8f14d8315ac93b02f668d945e5ef040598576722a0164be462",
+      "bytes": 454874,
+      "sha256": "d9dc62aa431e466e946e647f802779802c68b16bf4d0c4e0e6568cde33a702c0",
       "width": 1280,
-      "height": 2137
+      "height": 2107
     },
     {
       "project": "webkit",
@@ -8401,10 +8401,10 @@
       "title": "desktop /zh-cn/docs/community/templates screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-community-templates-screenshot-1-webkit-darwin.png",
-      "bytes": 606604,
-      "sha256": "34de3dee4fef5e689670f84d357fbc626b2851274ff2ebba457a1e0ba219f794",
+      "bytes": 592845,
+      "sha256": "0404f7d62708b4b97605524df91d90dbe85d06ae4870903a8ffb09ec95fe456f",
       "width": 1280,
-      "height": 2136
+      "height": 2107
     },
     {
       "project": "chromium",
@@ -9277,10 +9277,10 @@
       "title": "desktop /zh-cn/docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-migrations-v5-screenshot-1-chromium-darwin.png",
-      "bytes": 2002898,
-      "sha256": "4af5b28a857cc18bce472ade9bf08d2858c59d9f077528ef64d5ba4f9aad0e3e",
+      "bytes": 2079418,
+      "sha256": "62f78717e68c9f3289c827fb3c23ed07cf487f0ad1b4b65a4d11ebc9eae582ae",
       "width": 1280,
-      "height": 12217
+      "height": 12453
     },
     {
       "project": "firefox",
@@ -9289,10 +9289,10 @@
       "title": "desktop /zh-cn/docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-migrations-v5-screenshot-1-firefox-darwin.png",
-      "bytes": 1992168,
-      "sha256": "3e26e3b3d5f34b4b07aa8a1735f9d2330b7d8eb5920d89a437bba1c9263ad941",
+      "bytes": 2067955,
+      "sha256": "65addd7421276054331c706df2154377912a977036f1f6dbccdbb63a9fac17f5",
       "width": 1280,
-      "height": 12236
+      "height": 12473
     },
     {
       "project": "webkit",
@@ -9301,10 +9301,10 @@
       "title": "desktop /zh-cn/docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-migrations-v5-screenshot-1-webkit-darwin.png",
-      "bytes": 1996713,
-      "sha256": "253e9a43cdff8db357be383d378238be38418213827113cb409fca013047d9fe",
+      "bytes": 2072788,
+      "sha256": "41ec7524659ee71242e57a85e85867ec24a6b5297b7726161f1cff1103e89405",
       "width": 1280,
-      "height": 12231
+      "height": 12469
     },
     {
       "project": "chromium",
@@ -9709,8 +9709,8 @@
       "title": "desktop /zh-cn/docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-quick-start-frameworks-lynx-screenshot-1-chromium-darwin.png",
-      "bytes": 1308205,
-      "sha256": "f183e9e11b53f4ea876da56b18f6f5b5362ba9f2268350b41729477f88547e32",
+      "bytes": 1307805,
+      "sha256": "ccd47047a70af32f5353785891577cbe6c7355f4ba551ac644bd9650c63b72c9",
       "width": 1280,
       "height": 4868
     },
@@ -9721,8 +9721,8 @@
       "title": "desktop /zh-cn/docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-quick-start-frameworks-lynx-screenshot-1-firefox-darwin.png",
-      "bytes": 1301822,
-      "sha256": "1b6576f476bfd9cfb76a128d2eacce9850a542c5b98c51879818cdc21ddc5c1c",
+      "bytes": 1301508,
+      "sha256": "c50461162934aa604e8c75637df0f40bcd512eacc144b2c03bc35f3db6b41609",
       "width": 1280,
       "height": 4881
     },
@@ -9733,8 +9733,8 @@
       "title": "desktop /zh-cn/docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-quick-start-frameworks-lynx-screenshot-1-webkit-darwin.png",
-      "bytes": 1303668,
-      "sha256": "f0e5cd33376d86d84100bab3c492abbc4bc37b898b16d1ab1596976373f13315",
+      "bytes": 1303288,
+      "sha256": "835970ea3e28211ebcd2ec5611a1993352bd66cbe6035f3f456a3d71f6e4012b",
       "width": 1280,
       "height": 4851
     },
@@ -9889,10 +9889,10 @@
       "title": "desktop /zh-cn/docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-quick-start-frameworks-uni-app-x-screenshot-1-chromium-darwin.png",
-      "bytes": 1551128,
-      "sha256": "6c3f47040bab7610eab891e20a725705de8f7d6c619827d3ae51b33c05acd285",
+      "bytes": 1647622,
+      "sha256": "fbd9f3f79c708c8ee83d7a84b495527bf365a9bad2e136af78e546b023630adb",
       "width": 1280,
-      "height": 6828
+      "height": 7040
     },
     {
       "project": "firefox",
@@ -9901,10 +9901,10 @@
       "title": "desktop /zh-cn/docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-quick-start-frameworks-uni-app-x-screenshot-1-firefox-darwin.png",
-      "bytes": 1487624,
-      "sha256": "6837831601ac827c977f41afb57db3e9e2fbd93a0c4968d9627a42367533987a",
+      "bytes": 1585266,
+      "sha256": "df430f7281a6064406c949b434074b4ee7c2c7c8c9dd84c151ad5a846842c212",
       "width": 1280,
-      "height": 6829
+      "height": 7041
     },
     {
       "project": "webkit",
@@ -9913,10 +9913,10 @@
       "title": "desktop /zh-cn/docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-quick-start-frameworks-uni-app-x-screenshot-1-webkit-darwin.png",
-      "bytes": 1556237,
-      "sha256": "7103dc1469e71b68b6790fa0edf2d7a1fa302fee582a113991c123c3e7751fe1",
+      "bytes": 1653810,
+      "sha256": "a612a8ea7445b2e26a94dec2520a0ec7ed55c7e760bf7e9a73d43759fad98d10",
       "width": 1280,
-      "height": 6827
+      "height": 7039
     },
     {
       "project": "chromium",
@@ -10357,8 +10357,8 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 3304339,
-      "sha256": "d614d8410c1949081f00126dad4972cefc57e782ed6cdad1e3a21dde0656ed1e",
+      "bytes": 3303220,
+      "sha256": "b15f67c4e23c3d097df057e39569bece7e9f035096f854532f84c6ffb73b3303",
       "width": 1280,
       "height": 6991
     },
@@ -10381,8 +10381,8 @@
       "title": "desktop /zh-cn/docs/showcase screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-showcase-screenshot-1-webkit-darwin.png",
-      "bytes": 2203571,
-      "sha256": "3919f25c4362208ead4c737f53a70b1eedd169db43828ef4ed21201893fec079",
+      "bytes": 2203472,
+      "sha256": "a8c28ff6642f65e4b22c14470d07fb1a2b24e250e7b50adba91234a7b76f9a3e",
       "width": 1280,
       "height": 6990
     },
@@ -10429,10 +10429,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-chromium-darwin.png",
-      "bytes": 2016409,
-      "sha256": "3d9820fd24dd2967722398c780022097863ea65253a65d69ffc0b11e99cce03f",
+      "bytes": 1996831,
+      "sha256": "98b32f2c49b156d1fef77871d57ed6c77b476f2e822a57894750a871480cd2cc",
       "width": 1280,
-      "height": 8108
+      "height": 8238
     },
     {
       "project": "firefox",
@@ -10441,10 +10441,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-firefox-darwin.png",
-      "bytes": 1663208,
-      "sha256": "b9c36b985a7153b30a2a9ba284ff7cdad8867a92deac55f38f136803666f945d",
+      "bytes": 1643662,
+      "sha256": "b1f942057d5b2cbccbbc1e8162c26648cffcad8bc38f4b69779b818300944bd2",
       "width": 1280,
-      "height": 8113
+      "height": 8243
     },
     {
       "project": "webkit",
@@ -10453,10 +10453,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-webkit-darwin.png",
-      "bytes": 1915856,
-      "sha256": "666805fa3eb99ac5535e86543db111a7cd3a516ff38b756e9dd0882b021a6c63",
+      "bytes": 1904770,
+      "sha256": "383ba2fc15b26caeacc5bd06fcf0b1fa1eb1b716141cb2df67d364be0b3093ee",
       "width": 1280,
-      "height": 8110
+      "height": 8240
     },
     {
       "project": "chromium",
@@ -10537,10 +10537,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-css-origin-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1149811,
-      "sha256": "fb9b42c0be7b76b3a770a88db8e7885ca7d79e9fc2c5978861c9ccd5db80a5d0",
+      "bytes": 1138469,
+      "sha256": "e710a2f8bda722621e372a4aff467ca08f9b8622d3cd81ca3afbfcea3fbbe2e8",
       "width": 1280,
-      "height": 3575
+      "height": 3569
     },
     {
       "project": "firefox",
@@ -10549,10 +10549,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-css-origin-evolution-screenshot-1-firefox-darwin.png",
-      "bytes": 831066,
-      "sha256": "75547a77155ae55dfc1fc5d4eb1b0543faf1209a3a4248ffc3b57a5e72f89fac",
+      "bytes": 821634,
+      "sha256": "b6e17819af85c6c546dc91e34e5e3f6c7f937a0d8a9d031a986a50b02d0ab0ab",
       "width": 1280,
-      "height": 3577
+      "height": 3571
     },
     {
       "project": "webkit",
@@ -10561,10 +10561,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-css-origin-evolution-screenshot-1-webkit-darwin.png",
-      "bytes": 1067648,
-      "sha256": "e054c8d3ee3d788c1f2d0ad1c89ebd0f0482152b2c339aa87288a79a0dcae501",
+      "bytes": 1060884,
+      "sha256": "fd6f3106f323a8c023116a83c4b388ebd502e54cf04744f82231d9f43ff20172",
       "width": 1280,
-      "height": 3577
+      "height": 3571
     },
     {
       "project": "chromium",
@@ -10609,10 +10609,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1068710,
-      "sha256": "8df9e78e2908af36b8993ffab733312f20e09aede8c50cda70cbff88d260a1f8",
+      "bytes": 1053472,
+      "sha256": "b2aa4e1cb2acce70f868b76fcffd101458f974ec92ca27c0a669f8aaab5e4ace",
       "width": 1280,
-      "height": 3720
+      "height": 3522
     },
     {
       "project": "firefox",
@@ -10621,10 +10621,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-component-evolution-screenshot-1-firefox-darwin.png",
-      "bytes": 754416,
-      "sha256": "fa9b99a88249a7922a13ebe0bbd86237473df4fd83c102def4f0bbe02eea4ffc",
+      "bytes": 740566,
+      "sha256": "7e2bec5807242d50fcdb1b334f1a6fd8bf362591824ea7edd8c5427b7bbd88a4",
       "width": 1280,
-      "height": 3720
+      "height": 3522
     },
     {
       "project": "webkit",
@@ -10633,10 +10633,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-component-evolution-screenshot-1-webkit-darwin.png",
-      "bytes": 992283,
-      "sha256": "75effd5fe44fc67bc75035f7c796e41517e81a2d44c57dcd7c5759304e28c7b9",
+      "bytes": 982383,
+      "sha256": "648c75e1dfd62af42c464fcbf9937b7493cf465a360bbeee3f11e667f35ed4dd",
       "width": 1280,
-      "height": 3720
+      "height": 3522
     },
     {
       "project": "chromium",
@@ -10645,10 +10645,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-css-in-js-screenshot-1-chromium-darwin.png",
-      "bytes": 2206824,
-      "sha256": "38066ab4ec3fbb36e0f892593c3f2e8b400dfc9704180ca7ccf096ead56bdfb5",
+      "bytes": 2195858,
+      "sha256": "2da341218115a03d009cd43337919de45837ad9b93ed31f570a9fbd1a38de4d0",
       "width": 1280,
-      "height": 10147
+      "height": 10131
     },
     {
       "project": "firefox",
@@ -10657,10 +10657,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-css-in-js-screenshot-1-firefox-darwin.png",
-      "bytes": 1848352,
-      "sha256": "5a26ae30108ec104eb066a91b32c5401a8a3d38b50f5916bfc28e61c676e9e34",
+      "bytes": 1839279,
+      "sha256": "9679d980fbb70d4ff604aaf5154db7579a82711fcac5b377b47bffd3aa19fd71",
       "width": 1280,
-      "height": 10184
+      "height": 10170
     },
     {
       "project": "webkit",
@@ -10669,10 +10669,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-css-in-js-screenshot-1-webkit-darwin.png",
-      "bytes": 2098569,
-      "sha256": "e1847fdd0a107dc21ee242c3f1029ce2438ed1470a1f7891923ff8e8c6ec998f",
+      "bytes": 2096303,
+      "sha256": "979b5593ffc341f4a8b57487b5472ebd04c766834c9201a8c8f5d1d991347a81",
       "width": 1280,
-      "height": 10127
+      "height": 10113
     },
     {
       "project": "chromium",
@@ -10753,10 +10753,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1609971,
-      "sha256": "45c67ce2a60f6229fa8c6b1331bda945498532a23936ea934a8de3eaa3eb9243",
+      "bytes": 1597003,
+      "sha256": "1eb28b77b197e72161cf082638df7f5e20a5a86c7154f5e6e1229ae5987e6329",
       "width": 1280,
-      "height": 6059
+      "height": 5971
     },
     {
       "project": "firefox",
@@ -10765,10 +10765,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-headless-tokens-screenshot-1-firefox-darwin.png",
-      "bytes": 1257428,
-      "sha256": "46f9ef80822b538116457a2421229f6a6b25e84a2451116466544132cbd4d9ba",
+      "bytes": 1245317,
+      "sha256": "0198b3f324e0087dda811d46dba2d4929d379164aec3f3095c8f6e747ad9e840",
       "width": 1280,
-      "height": 6092
+      "height": 6004
     },
     {
       "project": "webkit",
@@ -10777,10 +10777,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-headless-tokens-screenshot-1-webkit-darwin.png",
-      "bytes": 1512074,
-      "sha256": "3a264f02628ae03c33b7f1bcb90bd8a282002ece6e9d395fc33bd8784c03f912",
+      "bytes": 1505521,
+      "sha256": "9ba2302dd5f846fe5c620617bf90f95237cdb659ecc8da5c31e1c13eb4d1dc94",
       "width": 1280,
-      "height": 6061
+      "height": 5973
     },
     {
       "project": "chromium",
@@ -10813,8 +10813,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/preprocessors screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-preprocessors-screenshot-1-webkit-darwin.png",
-      "bytes": 1057609,
-      "sha256": "c80c798ac0b3ef45fe3c59348dbc6143ad4c5e64b18d262b438d6b11ba2babe5",
+      "bytes": 1057605,
+      "sha256": "637b1ef6eb625f367027d5d4848c045eb24ddfbef4b42532ca4f02966fd5ac44",
       "width": 1280,
       "height": 4240
     },
@@ -10861,10 +10861,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 2877800,
-      "sha256": "b116c2c995e4b5ff77a1120fe50481423fad6e399c73e1b73d8cf23688813779",
+      "bytes": 2821964,
+      "sha256": "382792b4bd9cb1edab6a2a5c095d74bd02422453ff7f705f3e5db9aadd0f782f",
       "width": 1280,
-      "height": 11796
+      "height": 11386
     },
     {
       "project": "firefox",
@@ -10873,10 +10873,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-screenshot-1-firefox-darwin.png",
-      "bytes": 2485694,
-      "sha256": "fefd54e820b59a49b1581ffb305985c735ba170a564b629d25cf93661a2b4b9e",
+      "bytes": 2439049,
+      "sha256": "50b625f95fd8d84bbcbfd5e29ec8030f55413d61c34025d5447c650b4ae09cce",
       "width": 1280,
-      "height": 11877
+      "height": 11395
     },
     {
       "project": "webkit",
@@ -10885,10 +10885,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-screenshot-1-webkit-darwin.png",
-      "bytes": 2732953,
-      "sha256": "d230a9c944f399da288649497b0f78e65aa821ab7006cbf8f1fed89144a20f03",
+      "bytes": 2705145,
+      "sha256": "a0a46b49f515e1a72999de5a9e524064a71b755f675f0f483600b1cc857dd417",
       "width": 1280,
-      "height": 11778
+      "height": 11392
     },
     {
       "project": "chromium",
@@ -10897,8 +10897,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-utility-first-screenshot-1-chromium-darwin.png",
-      "bytes": 1389005,
-      "sha256": "1cf945519ffe94bead40695f31f1508c3b2e72268f3b1f3fb7014e05e8b01510",
+      "bytes": 1389326,
+      "sha256": "218eb8187ab653ae83271d4118f1fc38c11fcc71758b6ecdc809acd34068d3bc",
       "width": 1280,
       "height": 5271
     },
@@ -10909,8 +10909,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-utility-first-screenshot-1-firefox-darwin.png",
-      "bytes": 1049803,
-      "sha256": "8982ca0c19511c2477f444f2f38c6cc8e7abae402c0172c61830c76e61f126ee",
+      "bytes": 1048569,
+      "sha256": "4cf010001eba3a1af39f4efa1ca7c11c1592eadbda8550c9a4f035c3e5a9ecb6",
       "width": 1280,
       "height": 5302
     },
@@ -10921,8 +10921,8 @@
       "title": "desktop /zh-cn/docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-history-utility-first-screenshot-1-webkit-darwin.png",
-      "bytes": 1305991,
-      "sha256": "3fb2ec28bd912e85eb2166b67f7e90a598bf7e7c21d6f2b543631dbd65f0a715",
+      "bytes": 1306934,
+      "sha256": "f0820cc56261b891c468fedc774b7551a189f251f0e215d387fcf6e903a10eb9",
       "width": 1280,
       "height": 5271
     },
@@ -10933,10 +10933,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-merge-and-variants-screenshot-1-chromium-darwin.png",
-      "bytes": 2028697,
-      "sha256": "15bb864aa17ea9c36736f7c080630cef6962775e1d741cc77aa7089d80ee40b1",
+      "bytes": 2019369,
+      "sha256": "a6e64bb7f733c54cf6484e826ab2993064176030b7790100a9aecb733a87f9ca",
       "width": 1280,
-      "height": 7583
+      "height": 7577
     },
     {
       "project": "firefox",
@@ -10945,10 +10945,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-merge-and-variants-screenshot-1-firefox-darwin.png",
-      "bytes": 1680278,
-      "sha256": "ee70bf0fcb66b758e02a0bc7d73bbf25ca622d2ec6d972eea455aabc1ae2b7c9",
+      "bytes": 1671640,
+      "sha256": "a40d8e5d96e8e4e5b0f4e174e4ad2de7497f38293d9ba1c77154468acf88c379",
       "width": 1280,
-      "height": 7621
+      "height": 7615
     },
     {
       "project": "webkit",
@@ -10957,10 +10957,10 @@
       "title": "desktop /zh-cn/docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tailwindcss-merge-and-variants-screenshot-1-webkit-darwin.png",
-      "bytes": 1936541,
-      "sha256": "5c834a5c8135c5025ff21b0c7a13890f93378940933146830abb3763e02e795f",
+      "bytes": 1931440,
+      "sha256": "fead1ccf2e83f495a1619c61d315fdfbfd134049a92dcea4621207ef01222fcf",
       "width": 1280,
-      "height": 7591
+      "height": 7585
     },
     {
       "project": "chromium",
@@ -11293,10 +11293,10 @@
       "title": "desktop /zh-cn/docs/tools/weapp-tw-cli screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tools-weapp-tw-cli-screenshot-1-chromium-darwin.png",
-      "bytes": 765937,
-      "sha256": "0cb28df9a8651cf22c338a43d1da2b40242f986603e617dbe7c23c1ab84e67ac",
+      "bytes": 1019017,
+      "sha256": "3e2b7304de86d2eb73784a9409d5246609c2efd06b701743ddfb10c70a36968b",
       "width": 1280,
-      "height": 4021
+      "height": 5601
     },
     {
       "project": "firefox",
@@ -11305,10 +11305,10 @@
       "title": "desktop /zh-cn/docs/tools/weapp-tw-cli screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tools-weapp-tw-cli-screenshot-1-firefox-darwin.png",
-      "bytes": 762954,
-      "sha256": "a7dcc0fca6533cc5b0ed3b4f30b69d74b7a3fb76c738a2c57c84dc53893d3353",
+      "bytes": 1015698,
+      "sha256": "e4e8c04cfab3b118416b83150b7c1479d9589ab3b4ac80305f41a09ec03bc241",
       "width": 1280,
-      "height": 4031
+      "height": 5620
     },
     {
       "project": "webkit",
@@ -11317,10 +11317,10 @@
       "title": "desktop /zh-cn/docs/tools/weapp-tw-cli screenshot",
       "skipped": false,
       "file": "desktop-viewport-desktop-zh-cn-docs-tools-weapp-tw-cli-screenshot-1-webkit-darwin.png",
-      "bytes": 762654,
-      "sha256": "c480e5272a6652aa9d73094be1c6812c3ace3c03f3f4dd73ba3a535254b689a5",
+      "bytes": 1015120,
+      "sha256": "47c9660f92ae9069575a25c22de029d6dcd80f42e2472d456cf52c7a8cae008e",
       "width": 1280,
-      "height": 4032
+      "height": 5591
     },
     {
       "project": "chromium",
@@ -11533,10 +11533,10 @@
       "title": "mobile /docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-ai-ai-coding-deployment-guide-screenshot-1-chromium-darwin.png",
-      "bytes": 9616899,
-      "sha256": "0407e99ea8fe633c024b9a2ccc23c1b04b45f31059127d2d3b13017ace869dd3",
+      "bytes": 9666609,
+      "sha256": "3283bec17e896fc89c92cab5416ccc87c039035b7b7cba713c06670b2fd2d2f8",
       "width": 390,
-      "height": 73705
+      "height": 74624
     },
     {
       "project": "chromium",
@@ -11941,10 +11941,10 @@
       "title": "mobile /docs/api/options/general screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-api-options-general-screenshot-1-chromium-darwin.png",
-      "bytes": 540964,
-      "sha256": "f3752187f3f60558b06d20f0015796d016ff85322866655756439eba52b4969a",
+      "bytes": 593467,
+      "sha256": "fecb33e75128fbbe68ff5edb7eb51491f94397040caf8b39a7b8958f5303d87c",
       "width": 390,
-      "height": 4989
+      "height": 5222
     },
     {
       "project": "chromium",
@@ -12205,10 +12205,10 @@
       "title": "mobile /docs/community/templates screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-community-templates-screenshot-1-chromium-darwin.png",
-      "bytes": 431346,
-      "sha256": "c971c5a831f9d0d370733c4f01968c9d17db6fa1b87bfb806615eca5dc8a701a",
+      "bytes": 415485,
+      "sha256": "03544b6050bef32abed29dd6817ed3eb84f17be0df5eece0b5be0cb8e10094ca",
       "width": 390,
-      "height": 2871
+      "height": 2783
     },
     {
       "project": "chromium",
@@ -12505,10 +12505,10 @@
       "title": "mobile /docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-migrations-v5-screenshot-1-chromium-darwin.png",
-      "bytes": 1950686,
-      "sha256": "917eb4a89e2c23895225f11e66f5e3170ea5e2e3527e51bd02813763ea312c7c",
+      "bytes": 2033583,
+      "sha256": "1a10a94ef5cd5a6b7d1c8bdd08c5bc5c491148120fbd7c5eed2ca17d1870124c",
       "width": 390,
-      "height": 15886
+      "height": 16326
     },
     {
       "project": "chromium",
@@ -12649,8 +12649,8 @@
       "title": "mobile /docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-quick-start-frameworks-lynx-screenshot-1-chromium-darwin.png",
-      "bytes": 1311270,
-      "sha256": "3d64eeb132fc33db4e58da869ad59a7a0532ce3a8e19fbda42cc76196e619c22",
+      "bytes": 1310850,
+      "sha256": "11a8433179f324547492ae5af1fcb2165cde81893d9f8e965cf4487ccca3a691",
       "width": 390,
       "height": 7999
     },
@@ -12709,10 +12709,10 @@
       "title": "mobile /docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-quick-start-frameworks-uni-app-x-screenshot-1-chromium-darwin.png",
-      "bytes": 1066839,
-      "sha256": "2641fe5a1ddc30bc8a36bbddc3b1dc4d4dfb7f3f7af77160ec3a4d762fbb3305",
+      "bytes": 1160287,
+      "sha256": "49b7ae78581d6754804b837fe97bad442f621215252f80e06fdc7132ba5d0ee9",
       "width": 390,
-      "height": 8114
+      "height": 8545
     },
     {
       "project": "chromium",
@@ -12865,8 +12865,8 @@
       "title": "mobile /docs/showcase screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-showcase-screenshot-1-chromium-darwin.png",
-      "bytes": 3889587,
-      "sha256": "5b9c807f64f68e131cd25e7d878121cb747998530c42dc061ab4d588b639e209",
+      "bytes": 3891693,
+      "sha256": "8b6249471ff308e3488f35cde48b576927a385917de2b1c0145c851809db4722",
       "width": 390,
       "height": 18475
     },
@@ -12889,10 +12889,10 @@
       "title": "mobile /docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-chromium-darwin.png",
-      "bytes": 1854394,
-      "sha256": "bb93ed5b830664314899fe53fc8da83042d7eb1f4ce724680451b0496a5f4117",
+      "bytes": 1836236,
+      "sha256": "c6ebe97255ae6ec766bb18fa658a2d1a4f75bc75a23a5a46fe669fa65f1c9467",
       "width": 390,
-      "height": 11876
+      "height": 11934
     },
     {
       "project": "chromium",
@@ -12925,10 +12925,10 @@
       "title": "mobile /docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-css-origin-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1085694,
-      "sha256": "c5d429d11ecd29722da847d43a8f421984f8e860ab3c2378475224267a4c7b0e",
+      "bytes": 1082381,
+      "sha256": "ffd75225b2064858ddb99fb144dec1819f0bdd00c0ad7766cff4751fa16a3028",
       "width": 390,
-      "height": 6158
+      "height": 6152
     },
     {
       "project": "chromium",
@@ -12949,10 +12949,10 @@
       "title": "mobile /docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 1122898,
-      "sha256": "2e2123a7cafce9836e18892493f4885ce520f85144f348b36496e4a03cf5f5ae",
+      "bytes": 1107475,
+      "sha256": "63b3126b53ceb9bced95f90c9e18b4840f89dd891d5f9e43068c88ae933a6e39",
       "width": 390,
-      "height": 6854
+      "height": 6592
     },
     {
       "project": "chromium",
@@ -12961,10 +12961,10 @@
       "title": "mobile /docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-css-in-js-screenshot-1-chromium-darwin.png",
-      "bytes": 1854651,
-      "sha256": "31bd44d3581969184072260161902d7642e0976be3fa6f7a0337ecbe2c2109dc",
+      "bytes": 1848038,
+      "sha256": "e3c1871056338f3816f0f60015f2e22ede8dad2ebb81e68745cbb525247cae7f",
       "width": 390,
-      "height": 15121
+      "height": 15010
     },
     {
       "project": "chromium",
@@ -12997,10 +12997,10 @@
       "title": "mobile /docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1436490,
-      "sha256": "b7006601711b3e576d33225b2ef213608b1f50442c90e9b9c1b1f861f2c6d5d4",
+      "bytes": 1422713,
+      "sha256": "93ff6279c8f454db777811ae75e8d0561c69fbbdbec7450bbf815bd60e694f9c",
       "width": 390,
-      "height": 9186
+      "height": 9082
     },
     {
       "project": "chromium",
@@ -13033,10 +13033,10 @@
       "title": "mobile /docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 3042000,
-      "sha256": "0f7419f0f71b29ec5bc918be32d7c7af5899879518530172a0babdc8a918e8dd",
+      "bytes": 3003293,
+      "sha256": "0e75f3b7436a76bec303a1fc59a648308e2bf00a4edc9a1973ff2309915311bd",
       "width": 390,
-      "height": 19394
+      "height": 18869
     },
     {
       "project": "chromium",
@@ -13045,8 +13045,8 @@
       "title": "mobile /docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-history-utility-first-screenshot-1-chromium-darwin.png",
-      "bytes": 1258377,
-      "sha256": "d7c65a8be0ddc57f2fb8eb818a518d4976c9b4479763e6d68311142a6462547c",
+      "bytes": 1258450,
+      "sha256": "59e161832a2719c1510c2d07db50230af2d0035daece68648c06a030a59a105e",
       "width": 390,
       "height": 8124
     },
@@ -13057,10 +13057,10 @@
       "title": "mobile /docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-docs-tailwindcss-merge-and-variants-screenshot-1-chromium-darwin.png",
-      "bytes": 1894695,
-      "sha256": "7dc8d48438d59909ff0a9defb8cbd8dee4f54b49e42dd8c31a687dde0f36d65b",
+      "bytes": 1890366,
+      "sha256": "90a02aeda594d1fa4431ef5e7b04e40e85015a4201ec460948f797f07ecabe94",
       "width": 390,
-      "height": 11631
+      "height": 11625
     },
     {
       "project": "chromium",
@@ -13381,10 +13381,10 @@
       "title": "mobile /zh-cn/docs/ai/ai-coding-deployment-guide screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-ai-ai-coding-deployment-guide-screenshot-1-chromium-darwin.png",
-      "bytes": 7081229,
-      "sha256": "c33d3bc693f9934bcdab585241876fdd630c867529ae60675c53ec2a9b09f7b8",
+      "bytes": 7145487,
+      "sha256": "838b1bf5eaf6ec3559d5f011d0387215a16c5db052ca056e8c4837358eed1394",
       "width": 390,
-      "height": 52978
+      "height": 52810
     },
     {
       "project": "chromium",
@@ -13789,10 +13789,10 @@
       "title": "mobile /zh-cn/docs/api/options/general screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-api-options-general-screenshot-1-chromium-darwin.png",
-      "bytes": 490079,
-      "sha256": "02492e62e7a9e61cf8c1d12b0df8bb9f5c3b458befa91f691d3f381348131ac1",
+      "bytes": 530686,
+      "sha256": "9517b99a77d13d018bed917e51570bd4599220cd9a12bda6a8f9ab9bb1393bf7",
       "width": 390,
-      "height": 4704
+      "height": 4849
     },
     {
       "project": "chromium",
@@ -14053,10 +14053,10 @@
       "title": "mobile /zh-cn/docs/community/templates screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-community-templates-screenshot-1-chromium-darwin.png",
-      "bytes": 407437,
-      "sha256": "1d1bbb7db1c3b66ed7081563b7776a3334e789839ef404f833f2b89903c412e0",
+      "bytes": 392722,
+      "sha256": "e6c02e24f628a9bb08421861098eafca23e6e25ecdfce832d4e24dd38654a5c1",
       "width": 390,
-      "height": 2727
+      "height": 2669
     },
     {
       "project": "chromium",
@@ -14353,10 +14353,10 @@
       "title": "mobile /zh-cn/docs/migrations/v5 screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-migrations-v5-screenshot-1-chromium-darwin.png",
-      "bytes": 1743635,
-      "sha256": "fee89d72e63d1366a391063b95fcb2a3b133b094c3ffa1389392c0b3d6c9d7ab",
+      "bytes": 1814354,
+      "sha256": "2ff64ec2dbe93d1fa638d4cb266133e42f319bfdc01a71d38093366664efa7e0",
       "width": 390,
-      "height": 14437
+      "height": 14818
     },
     {
       "project": "chromium",
@@ -14497,8 +14497,8 @@
       "title": "mobile /zh-cn/docs/quick-start/frameworks/lynx screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-quick-start-frameworks-lynx-screenshot-1-chromium-darwin.png",
-      "bytes": 1119954,
-      "sha256": "7b8718403b65e53d3cde86251a53ec818803862a9c03dcec79d794cf286da2fa",
+      "bytes": 1119539,
+      "sha256": "b9929b21a1f10844f669d345c1158e1d500f9074a2689b49e0502677c816269f",
       "width": 390,
       "height": 6869
     },
@@ -14557,10 +14557,10 @@
       "title": "mobile /zh-cn/docs/quick-start/frameworks/uni-app-x screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-quick-start-frameworks-uni-app-x-screenshot-1-chromium-darwin.png",
-      "bytes": 1294977,
-      "sha256": "87411ccf54f6a7ea74cd1dc7ab198ca416ee28e11e2288796967f814cf6350a0",
+      "bytes": 1390704,
+      "sha256": "d1b899a125ac7fdea94d2958738cb221486fff8fc22dce211639b163aacf0701",
       "width": 390,
-      "height": 8913
+      "height": 9266
     },
     {
       "project": "chromium",
@@ -14737,10 +14737,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/ai-friendly-and-demos screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-ai-friendly-and-demos-screenshot-1-chromium-darwin.png",
-      "bytes": 1530429,
-      "sha256": "43a00409ff50f409b0c2eb00a2ff83c8671d68dcbcfdf5bca3dc07022b07e445",
+      "bytes": 1513099,
+      "sha256": "a4f7cf1dd4875d4ecea49d361f2650c5995b53f33c86c129c9fb2b7b6baa9b3a",
       "width": 390,
-      "height": 9799
+      "height": 9929
     },
     {
       "project": "chromium",
@@ -14773,10 +14773,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/css-origin-evolution screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-css-origin-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 896017,
-      "sha256": "8dca9445ca782b21941e04ce27f0fb125e8d6de10d2e776f532f0b8de134763a",
+      "bytes": 890620,
+      "sha256": "99a5cdbdd14ae50ea37b79c6c6480fe0e2ffd7ee8aabadb43f7ffe1aee2f99b3",
       "width": 390,
-      "height": 5169
+      "height": 5163
     },
     {
       "project": "chromium",
@@ -14797,10 +14797,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/component-evolution screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-component-evolution-screenshot-1-chromium-darwin.png",
-      "bytes": 847564,
-      "sha256": "fc376a475628ecea5cdae6353a1d2ad5c2f7104ef3ce53911e6ea965dd355ae8",
+      "bytes": 832756,
+      "sha256": "8b1cb59267e1623568181b9c2821ee8b2fbe28ae733512136167ebd886c3f1c9",
       "width": 390,
-      "height": 5288
+      "height": 5090
     },
     {
       "project": "chromium",
@@ -14809,10 +14809,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/css-in-js screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-css-in-js-screenshot-1-chromium-darwin.png",
-      "bytes": 1758856,
-      "sha256": "a8c48af3de564f8e9a747e2d932cec94e6ae02e0ca29559031f22e6af1c9f720",
+      "bytes": 1753263,
+      "sha256": "4522744dfdb3ea9c93822d663c52f7ed1ab51061f468797d34504f0d0323344b",
       "width": 390,
-      "height": 14264
+      "height": 14249
     },
     {
       "project": "chromium",
@@ -14845,10 +14845,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/headless-tokens screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-headless-tokens-screenshot-1-chromium-darwin.png",
-      "bytes": 1229091,
-      "sha256": "185994797c274a79e49c64c5ae9ccfb46707c7f27842d70c874ec104899c76d5",
+      "bytes": 1217123,
+      "sha256": "b190c3f0078bbfd262923d8dff5c0e58eaddf386696a3c3e3f23dde4df66d3ec",
       "width": 390,
-      "height": 8002
+      "height": 7914
     },
     {
       "project": "chromium",
@@ -14881,10 +14881,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-screenshot-1-chromium-darwin.png",
-      "bytes": 2367518,
-      "sha256": "5b4e570b41160c9850e6815d3fd0b71b663231f2f9b90a9d6f54afb78ed51543",
+      "bytes": 2332573,
+      "sha256": "d255da5108a07e29238397bc3aa97e3d2ea4e116b70bea240516c2e804d7243f",
       "width": 390,
-      "height": 15386
+      "height": 14976
     },
     {
       "project": "chromium",
@@ -14893,8 +14893,8 @@
       "title": "mobile /zh-cn/docs/tailwindcss/history/utility-first screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-history-utility-first-screenshot-1-chromium-darwin.png",
-      "bytes": 1040409,
-      "sha256": "c3739915ed72716fd6ee8db6e66f83dbafb2acfb42c9def2f3af73a35506adf2",
+      "bytes": 1039777,
+      "sha256": "49a964facefe0409df15178c5baa22e6538de352a3deb6ae938643206f743f84",
       "width": 390,
       "height": 6864
     },
@@ -14905,10 +14905,10 @@
       "title": "mobile /zh-cn/docs/tailwindcss/merge-and-variants screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tailwindcss-merge-and-variants-screenshot-1-chromium-darwin.png",
-      "bytes": 1581312,
-      "sha256": "58cf66752c3aa4897fdfd3e9c829abe56c66ef334a9daf6ff7e35a58d03f6679",
+      "bytes": 1577022,
+      "sha256": "4e06f1b1ae9ed75b7ca91eae78f8d870efe338c48042a7c580c66339f6213e0d",
       "width": 390,
-      "height": 9725
+      "height": 9719
     },
     {
       "project": "chromium",
@@ -15025,10 +15025,10 @@
       "title": "mobile /zh-cn/docs/tools/weapp-tw-cli screenshot",
       "skipped": false,
       "file": "mobile-viewport-mobile-zh-cn-docs-tools-weapp-tw-cli-screenshot-1-chromium-darwin.png",
-      "bytes": 609034,
-      "sha256": "3779c7c7be139e08e35e23f60d1d32154f7c2083c50ac70da462779bd66622f9",
+      "bytes": 851123,
+      "sha256": "6098a146687209e4422ff0860e29f6f29fb620f643e6807fd45e4c0291455f90",
       "width": 390,
-      "height": 5769
+      "height": 8303
     },
     {
       "project": "chromium",
