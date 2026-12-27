@@ -383,7 +383,7 @@ export async function processRememberedCssReplay(options: ProcessRememberedCssRe
         debug,
         previousCss: undefined,
       })
-      const generatedCss = generated?.css ?? (await styleHandler(generatorRawSource, { ...cssHandlerOptions, cssOrigin: 'author' })).css
+      const generatedCss = generated?.css ?? (await styleHandler(generatorRawSource, cssHandlerOptions)).css
       if (!isReplayCurrent()) {
         return
       }

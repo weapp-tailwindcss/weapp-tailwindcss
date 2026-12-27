@@ -170,7 +170,7 @@ export function createGulpFileTransforms(context: GulpFileTransformContext) {
             : undefined
           const transformedCss = generated?.css ?? (stage === 'generate'
             ? rawSource
-            : (await styleHandler(rawSource, { ...cssHandlerOptions, cssOrigin: 'author' })).css)
+            : (await styleHandler(rawSource, cssHandlerOptions)).css)
           if (stage === 'generate') {
             const preflightMode = generated?.metadata?.preflightMode
             if (preflightMode) {
@@ -222,10 +222,7 @@ export function createGulpFileTransforms(context: GulpFileTransformContext) {
       const styleOutputExtension = resolveGulpStyleOutputExtension(file)
       const cssHandlerOptions = resolveWxssFileHandlerOptions(file, source, options)
       assertSkylineTypographyAsset(source, opts, runtimeState.tailwindRuntime.majorVersion)
-      const handled = await styleHandler(source, {
-        ...cssHandlerOptions,
-        cssOrigin: generatedCss ? 'generated' : 'author',
-      })
+      const handled = await styleHandler(source, cssHandlerOptions)
       const preflightMode = generatedCssPreflightModeByFile.get(file.path)
       const finalized = generatedCss
         ? finalizeMiniProgramGeneratorCss(

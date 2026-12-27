@@ -36,10 +36,7 @@ export function createFrameworkWatchCssCacheAdapter(options: FrameworkWatchCssAd
       const styleRequest = isSfc
         ? resolveSfcStyleRequestFromBlocks(file, sfcSnapshot?.styles ?? [], css, id)
         : id
-      const transformed = (await options.styleHandler(css, {
-        ...options.getCssHandlerOptions(styleRequest),
-        cssOrigin: 'author',
-      })).css
+      const transformed = (await options.styleHandler(css, options.getCssHandlerOptions(styleRequest))).css
       options.debug('adapt css before uni-app watch cache: %s', id)
       return transformed
     })

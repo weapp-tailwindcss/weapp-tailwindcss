@@ -307,7 +307,7 @@ export function createViteCssFinalizerOutputPlugin(context: CssFinalizerContext)
             )
             const nextCss = annotateCss(generatorBranch.isWeb
               ? finalizeWebCssAsset(cleanRawSource, file)
-              : (await opts.styleHandler(cleanRawSource, { ...cssHandlerOptions, cssOrigin: 'author' })).css)
+              : (await opts.styleHandler(cleanRawSource, cssHandlerOptions)).css)
             writeCssAsset(file, output, nextCss)
             markCssAssetProcessed(output, file)
             recordCssAssetResult?.(file, nextCss)
@@ -395,7 +395,7 @@ export function createViteCssFinalizerOutputPlugin(context: CssFinalizerContext)
           const nextCss = annotateCss(generated?.css ?? (
             generatorBranch.isWeb
               ? finalizeWebCssAsset(cleanRawSource, file)
-              : (await opts.styleHandler(generatorTransformRawSource, { ...cssHandlerOptions, cssOrigin: 'author' })).css
+              : (await opts.styleHandler(generatorTransformRawSource, cssHandlerOptions)).css
           ))
           if (generated) {
             registerGeneratorDependencies(this, generated.dependencies)

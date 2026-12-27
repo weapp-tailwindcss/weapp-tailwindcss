@@ -217,11 +217,7 @@ export function createUniAppXPlugins(options: CreateUniAppXPluginsOptions): Plug
         ? await postcss(
             shouldFinalizeWebRpx ? [createWebRpxFinalizerPlugin()] : [],
           ).process(styleCode, styleHandlerOptions.postcssOptions.options)
-        : await styleHandler(styleCode, {
-            ...styleHandlerOptions,
-            // 生成结果可能与作者的 @apply 样式混合，最终阶段需要保留作者声明。
-            cssOrigin: 'author',
-          })
+        : await styleHandler(styleCode, styleHandlerOptions)
       harmonyApply.rememberSource(sourceCode, id)
       return createUniAppXStyleResult(id, postcssResult)
     }
