@@ -249,6 +249,24 @@ describe('vite css transform task', () => {
     })
   })
 
+  it('marks ordinary global css as author css for WebKit declarations', async () => {
+    const styleHandler = vi.fn(async (...args: Parameters<ExecuteViteCssTransformTaskOptions['styleHandler']>) => ({
+      css: args[1].cssOrigin === 'author' ? args[0] : '',
+    }))
+    const rawSource = `view, navigator, text, button, image {
+  -webkit-tap-highlight-color: transparent !important;
+}`
+    const result = await executeViteCssTransformTask(createOptions({
+      generatorRawSource: rawSource,
+      rawSource,
+      styleHandler,
+    }))
+
+    expect(styleHandler).toHaveBeenCalledWith(rawSource, expect.objectContaining({ cssOrigin: 'author' }))
+    expect(result.css).toContain('-webkit-tap-highlight-color: transparent !important;')
+    expect(result.kind).toBe('style')
+  })
+
   it('passes normalized user css and configured import policy to generation', async () => {
     const generateCss = vi.fn(async () => undefined)
     await executeViteCssTransformTask(createOptions({

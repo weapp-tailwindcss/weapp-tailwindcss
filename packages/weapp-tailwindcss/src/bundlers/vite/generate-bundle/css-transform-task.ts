@@ -184,7 +184,10 @@ export async function executeViteCssTransformTask(
 
   const { css } = await options.styleHandler(
     options.generatorRawSource,
-    options.styleHandlerOptions,
+    {
+      ...options.styleHandlerOptions,
+      cssOrigin: 'author',
+    },
   )
   return {
     css: options.annotateCss(css),
