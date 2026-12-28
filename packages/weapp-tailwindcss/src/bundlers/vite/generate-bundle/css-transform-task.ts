@@ -56,6 +56,23 @@ export interface ExecuteViteCssTransformTaskOptions {
   vitePipelineCssAsset: boolean
 }
 
+const authorCssHandlerOptionsCache = new WeakMap<object, TailwindV4GenerationCoreInput['cssHandlerOptions']>()
+
+function resolveAuthorCssHandlerOptions(
+  options: TailwindV4GenerationCoreInput['cssHandlerOptions'],
+) {
+  const cached = authorCssHandlerOptionsCache.get(options)
+  if (cached) {
+    return cached
+  }
+  const resolved = {
+    ...options,
+    cssOrigin: 'author' as const,
+  }
+  authorCssHandlerOptionsCache.set(options, resolved)
+  return resolved
+}
+
 function resolveBundleUserRawSource(options: ExecuteViteCssTransformTaskOptions) {
   return options.vitePipelineCssAsset
     && !hasBundlerGeneratedCssMarker(options.rawSource)
@@ -184,10 +201,7 @@ export async function executeViteCssTransformTask(
 
   const { css } = await options.styleHandler(
     options.generatorRawSource,
-    {
-      ...options.styleHandlerOptions,
-      cssOrigin: 'author',
-    },
+    resolveAuthorCssHandlerOptions(options.styleHandlerOptions),
   )
   return {
     css: options.annotateCss(css),
