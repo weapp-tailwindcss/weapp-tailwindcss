@@ -184,7 +184,11 @@ function hasWebkitSyntax(rule: postcss.Rule) {
     && /-webkit-/i.test(`${node.prop}:${node.value}`)) === true
 }
 
-export function collectBareSelectorUserCss(source: string, transformedCss?: string) {
+export function collectBareSelectorUserCss(
+  source: string,
+  transformedCss?: string,
+  options: { includeWebkit?: boolean } = {},
+) {
   try {
     const root = postcss.parse(source)
     const representedSelectors = new Set<string>()
@@ -214,7 +218,7 @@ export function collectBareSelectorUserCss(source: string, transformedCss?: stri
     })
     root.walkRules((rule) => {
       const selectors = rule.selectors?.length ? rule.selectors : [rule.selector]
-      if (!hasWebkitSyntax(rule)
+      if ((options.includeWebkit === false || !hasWebkitSyntax(rule))
         && (selectors.some(selector => hasClassSelector(selector))
           || selectors.every(selector => representedSelectors.has(selectorKey(rule, selector))))) {
         rule.remove()

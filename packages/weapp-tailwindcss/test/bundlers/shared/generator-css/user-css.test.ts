@@ -246,6 +246,23 @@ describe('generator user css helpers', () => {
       cssRemoveHoverPseudoClass: true,
     }))
 
+    const frameworkCss = await transformGeneratorUserCss(
+      '.row,.icon{display:-webkit-flex;display:flex;opacity:1}.icon{opacity:0}view{color:red}',
+      {
+        cssOrigin: 'generated',
+        generatorTarget: 'weapp',
+        generatorStyleOptions: {},
+        styleHandler: async (_, options) => {
+          expect(options.cssOrigin).toBe('generated')
+          return { css: '.row,.icon{display:flex;opacity:1}.icon{opacity:0}' }
+        },
+        importFallback: true,
+      },
+    )
+    expect(frameworkCss).toContain('view{color:red}')
+    expect(frameworkCss).not.toContain('-webkit-flex')
+    expect(frameworkCss.match(/opacity:1/g)).toHaveLength(1)
+
     const generatedStyleHandler = vi.fn(async () => ({
       css: '.issue-1286-icon{-webkit-tap-highlight-color:transparent}',
     }))

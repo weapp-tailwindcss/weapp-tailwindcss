@@ -22,7 +22,7 @@ function hasWebkitSyntax(rule: postcss.Rule) {
     && /-webkit-/i.test(`${node.prop}:${node.value}`)) === true
 }
 
-export function collectWebpackBareSelectorUserCss(source: string) {
+export function collectWebpackBareSelectorUserCss(source: string, options: { includeWebkit?: boolean } = {}) {
   try {
     const normalizedSource = removeTailwindSourceDirectives(
       stripTailwindSourceMediaFragments(
@@ -41,7 +41,8 @@ export function collectWebpackBareSelectorUserCss(source: string) {
     root.walkRules((rule) => {
       if (
         isWebpackKeyframesRule(rule)
-        || (!hasWebkitSyntax(rule) && rule.selectors.some(selector => hasWebpackClassSelector(selector)))
+        || (rule.selectors.some(selector => hasWebpackClassSelector(selector))
+          && (options.includeWebkit === false || !hasWebkitSyntax(rule)))
       ) {
         rule.remove()
         changed = true

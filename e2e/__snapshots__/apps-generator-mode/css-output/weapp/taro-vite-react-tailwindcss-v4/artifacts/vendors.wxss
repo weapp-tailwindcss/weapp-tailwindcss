@@ -29,6 +29,7 @@ page {
 .nut-icon-img {
   width: var(--nut-icon-width);
   height: var(--nut-icon-height);
+  -o-object-fit: contain;
   object-fit: contain;
 }
 .nut-icon-loading,

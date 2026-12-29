@@ -20,6 +20,8 @@ export async function restoreFrameworkProcessedUserCss(
   const generatedSource = createGeneratedThemeDeclarationResolver([generated.metadata?.rawCss, css].filter(Boolean).join('\n'))
   const userCssOptions = {
     compileAuthorCssFunctions: generated.compileAuthorCssFunctions,
+    // 框架已编译的副本包含自动前缀，须与生成产物按同一策略清理后再比较层叠顺序。
+    cssOrigin: 'generated' as const,
     generatorTarget: generated.target,
     generatedSource,
     generatorStyleOptions: resolveGeneratorStyleOptions(options.profile, options.cssHandlerOptions, generatorOptions.styleOptions),

@@ -48,6 +48,11 @@ describe('webpack CSS compatibility without webpack state', () => {
     expect(normalizeWebpackUserCssFallbackSource('@import "./a.css";@layer components{.a{color:red}}')).toBe('.a{color:red}')
   })
 
+  it('does not replay prefixed framework classes after their overrides', () => {
+    const css = '.row,.icon{display:-webkit-flex;display:flex;opacity:1}.icon{opacity:0}view{color:red}'
+    expect(collectWebpackBareSelectorUserCss(css, { includeWebkit: false })).toBe('view{color:red}')
+  })
+
   it('keeps author class rules that contain WebKit declarations for the final asset replay', () => {
     expect(collectWebpackBareSelectorUserCss('.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;color:red}')).toBe('.icon{-webkit-tap-highlight-color:transparent;-webkit-appearance:none;color:red}')
     expect(collectWebpackBareSelectorUserCss('.icon{color:red}')).toBe('')
