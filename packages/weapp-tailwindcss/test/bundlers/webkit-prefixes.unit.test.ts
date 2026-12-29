@@ -92,4 +92,17 @@ describe('Issue 1286 final CSS boundaries', () => {
     expect(finalized).toContain('-webkit-tap-highlight-color:transparent')
     expect(finalized).not.toContain('-webkit-appearance')
   })
+
+  it('keeps generator finalization on the generated CSS cleanup path', () => {
+    const finalized = finalizeMiniProgramGeneratorCss(
+      '.flex{display:-webkit-flex;display:flex}',
+      'weapp',
+      4,
+      false,
+      { styleOptions: { isMainChunk: true, majorVersion: 4 } },
+    )
+
+    expect(finalized).toContain('.flex{display:flex}')
+    expect(finalized).not.toContain('display:-webkit-flex')
+  })
 })
