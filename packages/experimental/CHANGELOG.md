@@ -1,5 +1,12 @@
 # @weapp-tailwindcss/experimental
 
+## 0.0.66
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/postcss@4.1.4
+
 ## 0.0.65
 
 ### Patch Changes
