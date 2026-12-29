@@ -8,7 +8,13 @@ import { normalizeMiniProgramColorMix, normalizeMiniProgramColorMixRoot } from '
 import { removeTailwindSourceMediaBlocks, terminateTailwindSourceAtRulesBeforeNextDirective } from './at-rules'
 import { removeTailwindV4GeneratorAtRulesFallback, TAILWIND_V4_GENERATOR_AT_RULES } from './generated-cleanup'
 
+const GENERATOR_DIRECTIVE_PREFIXES = [...TAILWIND_V4_GENERATOR_AT_RULES].map(name => `@${name}`)
+
 export function removeTailwindV4GeneratorAtRules(source: string) {
+  const mayHaveSourceMedia = source.includes('@media') && source.includes('source')
+  if (!mayHaveSourceMedia && !GENERATOR_DIRECTIVE_PREFIXES.some(prefix => source.includes(prefix))) {
+    return source
+  }
   try {
     const root = postcss.parse(source)
     let changed = false
@@ -32,6 +38,9 @@ export function removeTailwindV4GeneratorAtRules(source: string) {
 }
 
 export function isCommentOnlyCss(source: string) {
+  if (!source.includes('/*')) {
+    return false
+  }
   try {
     const root = postcss.parse(source)
     return root.nodes.length > 0 && root.nodes.every(node => node.type === 'comment')

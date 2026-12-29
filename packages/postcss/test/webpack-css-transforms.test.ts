@@ -49,11 +49,15 @@ describe('webpack CSS compatibility without webpack state', () => {
   })
 
   it('parses a compiled stylesheet once and keeps conditional bare selectors', () => {
-    const css = '@media screen{view{color:red}.card{display:flex}}@keyframes spin{to{opacity:0}}'
+    const css = [
+      '@media screen{view{color:red}.card{display:flex}}@keyframes spin{to{opacity:0}}',
+      '.icon{background:url("data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\'/>")}',
+      '@property --tw-test{syntax:"*";inherits:false;initial-value:0}',
+    ].join('')
     const parse = vi.spyOn(postcss, 'parse')
     try {
       const result = collectWebpackBareSelectorUserCss(css, { includeWebkit: false })
-      expect(result).toBe('@media screen{view{color:red}}')
+      expect(result).toBe('@media screen{view{color:red}}@property --tw-test{syntax:"*";inherits:false;initial-value:0}')
       expect(parse).toHaveBeenCalledTimes(1)
     }
     finally {

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { postcss } from '@weapp-tailwindcss/postcss/transform'
+import { describe, expect, it, vi } from 'vitest'
 import { finalizeTracedWebpackCssAsset, finalizeWebpackCssAssetOutputSource, finalizeWebpackCssAssetSource } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/pipeline-helpers/finalize'
 import { finalizeWebpackGeneratedCssResult, restoreMissingWebkitDeclarations } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/generated-css-result'
 import { finalizeMiniProgramUserCssAssetSource } from '@/bundlers/webpack/BaseUnifiedPlugin/v5-assets/pipeline-helpers/memory-trace'
@@ -55,6 +56,26 @@ describe('Issue 1286 final CSS boundaries', () => {
     const finalized = finalizeMiniProgramUserCssAssetSource(source, context, false, { cssPreflight: false })
     expect(finalized).not.toContain('-webkit-tap-highlight-color')
     expect(finalized).not.toContain('-webkit-appearance')
+  })
+
+  it('skips the generated stylesheet for comments mentioning WebKit', () => {
+    const parse = vi.spyOn(postcss, 'parse')
+    try {
+      const base = '.utility{display:flex}'
+      expect(restoreMissingWebkitDeclarations(base, '/* -webkit-appearance */view{color:red}')).toBe(base)
+      expect(parse.mock.calls.some(([css]) => css === base)).toBe(false)
+    }
+    finally {
+      parse.mockRestore()
+    }
+  })
+
+  it('merges repeated author rules once inside each matching condition', () => {
+    const author = '@media print{view{-webkit-appearance:none}view{-webkit-appearance:none}text{display:-webkit-box}}'
+    const base = 'view{color:red}@media print{view{padding:0}view{color:blue}}'
+    const restored = restoreMissingWebkitDeclarations(base, author)
+    expect(restored).toBe('view{color:red}@media print{view{padding:0}view{color:blue;-webkit-appearance:none}text{display:-webkit-box}}')
+    expect(restoreMissingWebkitDeclarations(restored, author)).toBe(restored)
   })
 
   it('restores author WebKit declarations inside their original at-rule context', () => {

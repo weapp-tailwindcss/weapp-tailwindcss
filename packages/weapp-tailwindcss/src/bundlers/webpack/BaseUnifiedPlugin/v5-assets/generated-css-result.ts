@@ -20,7 +20,6 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
     return baseCss
   }
   try {
-    const baseRoot = postcss.parse(baseCss)
     const authorRoot = postcss.parse(authorCss)
     const contextPath = (rule: postcss.Rule) => {
       const context: Array<{ name: string, params: string }> = []
@@ -44,8 +43,8 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
       }
       return `${context.join('|')}|${rule.selector}`
     }
-    const baseRules = new Map<string, postcss.Rule>()
-    baseRoot.walkRules(rule => baseRules.set(ruleKey(rule), rule))
+    const selectors = new Set<string>()
+    const pending: Array<{ rule: postcss.Rule, declarations: postcss.Declaration[] }> = []
     authorRoot.walkRules((rule) => {
       const declarations = rule.nodes?.filter((node): node is postcss.Declaration =>
         node.type === 'decl' && /-webkit-/i.test(`${node.prop}:${node.value}`),
@@ -53,6 +52,22 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
       if (declarations.length === 0) {
         return
       }
+      selectors.add(rule.selector)
+      pending.push({ rule, declarations })
+    })
+    if (!pending.length) {
+      return baseCss
+    }
+    // 只为缺失声明可能命中的选择器建立索引，同一条件下仍以最后一条规则为准。
+    const baseRoot = postcss.parse(baseCss)
+    const baseRules = new Map<string, postcss.Rule>()
+    baseRoot.walkRules((rule) => {
+      if (selectors.has(rule.selector)) {
+        baseRules.set(ruleKey(rule), rule)
+      }
+    })
+    let changed = false
+    for (const { rule, declarations } of pending) {
       const target = baseRules.get(ruleKey(rule))
       if (!target) {
         let container: postcss.Container = baseRoot
@@ -69,7 +84,8 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
         const clone = rule.clone({ nodes: declarations.map(decl => decl.clone()) })
         container.append(clone)
         baseRules.set(ruleKey(clone), clone)
-        return
+        changed = true
+        continue
       }
       for (const declaration of declarations) {
         const exists = target.nodes?.some(node =>
@@ -80,10 +96,11 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
         )
         if (!exists) {
           target.append(declaration.clone())
+          changed = true
         }
       }
-    })
-    return baseRoot.toString()
+    }
+    return changed ? baseRoot.toString() : baseCss
   }
   catch {
     return baseCss
