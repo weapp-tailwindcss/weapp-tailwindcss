@@ -151,6 +151,9 @@ export function removeUnsupportedMiniProgramCssImportsRoot(root: Root) {
 }
 
 export function isPureLocalCssImportWrapper(css: string) {
+  if (!css.includes('@import')) {
+    return false
+  }
   try {
     return isPureLocalCssImportWrapperRoot(postcss.parse(css))
   }

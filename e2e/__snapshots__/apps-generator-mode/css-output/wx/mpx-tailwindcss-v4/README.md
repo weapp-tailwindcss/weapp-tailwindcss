@@ -7,7 +7,7 @@ Entry: mpx-tailwindcss-v4/dist/wx/app.wxss
 
 | Bytes | Selectors | @supports | :hover | Tailwind banner | System dark media | Manual dark selector | Raw arbitrary selector | Weapp escaped arbitrary selector |
 | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
-| 31841 | 183 | false | false | false | true | true | false | true |
+| 32310 | 183 | false | false | false | true | true | false | true |
 
 ## Generator CSS Files
 
@@ -30,7 +30,7 @@ Entry: mpx-tailwindcss-v4/dist/wx/app.wxss
 | --- | --- | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
 | `app.wxss` | [artifacts/app.wxss](artifacts/app.wxss) | 69 | 0 | false | false | false | false | false | false | false |
 | `styles/app.wxss` | [artifacts/styles__app.wxss](artifacts/styles__app.wxss) | 26890 | 174 | false | false | false | true | true | false | true |
-| `styles/third-party-ui.wxss` | [artifacts/styles__third-party-ui.wxss](artifacts/styles__third-party-ui.wxss) | 513 | 4 | false | false | false | false | false | false | false |
+| `styles/third-party-ui.wxss` | [artifacts/styles__third-party-ui.wxss](artifacts/styles__third-party-ui.wxss) | 982 | 4 | false | false | false | false | false | false | false |
 | `pages/component/index.wxss` | [artifacts/pages__component__index.wxss](artifacts/pages__component__index.wxss) | 35 | 1 | false | false | false | false | false | false | false |
 | `sub-independent/pages/index.wxss` | [artifacts/sub-independent__pages__index.wxss](artifacts/sub-independent__pages__index.wxss) | 32 | 0 | false | false | false | false | false | false | false |
 | `sub-independent/styles/index.1.wxss` | [artifacts/sub-independent__styles__index.1.wxss](artifacts/sub-independent__styles__index.1.wxss) | 1085 | 6 | false | false | false | false | false | false | true |

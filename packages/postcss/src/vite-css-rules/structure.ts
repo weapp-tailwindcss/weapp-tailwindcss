@@ -78,11 +78,14 @@ export function getCssRuleContentKey(rule: postcss.Rule, content = normalizeCssF
   ].join('|')
 }
 
-export function collectCssRuleContentKeys(css: string | postcss.Root, requiredBaseContent?: string) {
+export function collectCssRuleContentKeys(css: string | postcss.Root, requiredBaseContent?: string, candidates?: ReadonlySet<string>) {
   const keys = new Set<string>()
   try {
     const root = typeof css === 'string' ? postcss.parse(css) : css
     root.walkRules((rule) => {
+      if (candidates && !candidates.has(getCssRuleStructuralKey(rule) ?? '')) {
+        return
+      }
       const content = normalizeCssForContainment(rule.toString())
       const key = getCssRuleContentKey(rule, content)
       if (key) {
@@ -196,13 +199,13 @@ export function collectCssRuleDeclarations(rule: postcss.Rule) {
   return (rule.nodes ?? []).filter((node): node is postcss.Declaration => node.type === 'decl')
 }
 
-export function collectCssRuleDeclarationKeyMap(css: string | postcss.Root) {
+export function collectCssRuleDeclarationKeyMap(css: string | postcss.Root, candidates?: ReadonlySet<string>) {
   const map = new Map<string, Set<string>>()
   try {
     const root = typeof css === 'string' ? postcss.parse(css) : css
     root.walkRules((rule) => {
       const key = getCssRuleStructuralKey(rule)
-      if (!key) {
+      if (!key || (candidates && !candidates.has(key))) {
         return
       }
       const declarations = collectCssRuleDeclarationKeys(rule)

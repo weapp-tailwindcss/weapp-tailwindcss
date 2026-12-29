@@ -1,4 +1,4 @@
-import { filterExistingCssRules, normalizeCompatSelectors, postcss } from '@weapp-tailwindcss/postcss/transform'
+import { filterExistingCssRules, postcss } from '@weapp-tailwindcss/postcss/transform'
 import { collectWebpackBareSelectorUserCss, createWebpackGeneratorUserCssSourceAppend, removeWebpackTailwindGeneratedAssetCss } from './pipeline-helpers'
 
 const authorCssHandlerOptionsCache = new WeakMap<object, object>()
@@ -20,7 +20,6 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
     return baseCss
   }
   try {
-    const baseRoot = postcss.parse(baseCss)
     const authorRoot = postcss.parse(authorCss)
     const contextPath = (rule: postcss.Rule) => {
       const context: Array<{ name: string, params: string }> = []
@@ -44,8 +43,8 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
       }
       return `${context.join('|')}|${rule.selector}`
     }
-    const baseRules = new Map<string, postcss.Rule>()
-    baseRoot.walkRules(rule => baseRules.set(ruleKey(rule), rule))
+    const selectors = new Set<string>()
+    const pending: Array<{ rule: postcss.Rule, declarations: postcss.Declaration[] }> = []
     authorRoot.walkRules((rule) => {
       const declarations = rule.nodes?.filter((node): node is postcss.Declaration =>
         node.type === 'decl' && /-webkit-/i.test(`${node.prop}:${node.value}`),
@@ -53,6 +52,22 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
       if (declarations.length === 0) {
         return
       }
+      selectors.add(rule.selector)
+      pending.push({ rule, declarations })
+    })
+    if (!pending.length) {
+      return baseCss
+    }
+    // 只为缺失声明可能命中的选择器建立索引，同一条件下仍以最后一条规则为准。
+    const baseRoot = postcss.parse(baseCss)
+    const baseRules = new Map<string, postcss.Rule>()
+    baseRoot.walkRules((rule) => {
+      if (selectors.has(rule.selector)) {
+        baseRules.set(ruleKey(rule), rule)
+      }
+    })
+    let changed = false
+    for (const { rule, declarations } of pending) {
       const target = baseRules.get(ruleKey(rule))
       if (!target) {
         let container: postcss.Container = baseRoot
@@ -69,7 +84,8 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
         const clone = rule.clone({ nodes: declarations.map(decl => decl.clone()) })
         container.append(clone)
         baseRules.set(ruleKey(clone), clone)
-        return
+        changed = true
+        continue
       }
       for (const declaration of declarations) {
         const exists = target.nodes?.some(node =>
@@ -80,94 +96,14 @@ export function restoreMissingWebkitDeclarations(baseCss: string, authorCss: str
         )
         if (!exists) {
           target.append(declaration.clone())
+          changed = true
         }
       }
-    })
-    return baseRoot.toString()
+    }
+    return changed ? baseRoot.toString() : baseCss
   }
   catch {
     return baseCss
-  }
-}
-
-/** 从框架已处理的资产中移除生成规则，保留同一规则里的作者 WebKit 声明。 */
-export function removeGeneratedCssDeclarationsPreservingAuthorWebkit(sourceCss: string, generatedCss: string) {
-  if (!/-webkit-/i.test(sourceCss)) {
-    return sourceCss
-  }
-  try {
-    const generatedRoot = postcss.parse(generatedCss)
-    const generatedDeclarations = new Map<string, Map<string, Set<string>>>()
-    const getContextKey = (rule: postcss.Rule) => {
-      const context: string[] = []
-      let parent = rule.parent
-      while (parent && parent.type !== 'root') {
-        if (parent.type === 'atrule') {
-          context.unshift(`@${parent.name} ${parent.params}`)
-        }
-        parent = parent.parent
-      }
-      return context.join('|')
-    }
-    const getRuleKeys = (rule: postcss.Rule) => {
-      const context = getContextKey(rule)
-      return (rule.selectors ?? [rule.selector]).flatMap(selector =>
-        normalizeCompatSelectors(selector).map(normalized => `${context}|${normalized}`),
-      )
-    }
-    generatedRoot.walkRules((rule) => {
-      for (const selector of getRuleKeys(rule)) {
-        const declarations = generatedDeclarations.get(selector) ?? new Map<string, Set<string>>()
-        for (const node of rule.nodes ?? []) {
-          if (node.type !== 'decl') {
-            continue
-          }
-          const values = declarations.get(node.prop) ?? new Set<string>()
-          values.add(node.value)
-          declarations.set(node.prop, values)
-        }
-        generatedDeclarations.set(selector, declarations)
-      }
-    })
-    if (generatedDeclarations.size === 0) {
-      return sourceCss
-    }
-    const root = postcss.parse(sourceCss)
-    root.walkRules((rule) => {
-      const selectors = getRuleKeys(rule).filter(selector => generatedDeclarations.has(selector))
-      if (selectors.length === 0) {
-        return
-      }
-      const covered = selectors
-        .map(selector => generatedDeclarations.get(selector))
-        .filter((value): value is Map<string, Set<string>> => value !== undefined)
-      if (covered.length === 0) {
-        return
-      }
-      rule.walkDecls((decl) => {
-        const isWebkit = decl.prop.toLowerCase().startsWith('-webkit-') || decl.value.toLowerCase().includes('-webkit-')
-        const baseProp = decl.prop.toLowerCase().startsWith('-webkit-') ? decl.prop.slice(8) : decl.prop
-        const isCovered = covered.some(declarations =>
-          declarations.get(decl.prop)?.has(decl.value)
-          || (isWebkit && declarations.get(baseProp)?.has(decl.value.replace(/-webkit-/gi, ''))),
-        )
-        if (isCovered) {
-          decl.remove()
-        }
-      })
-      if (!rule.nodes?.length) {
-        rule.remove()
-      }
-    })
-    root.walkAtRules((atRule) => {
-      if (atRule.nodes && atRule.nodes.length === 0) {
-        atRule.remove()
-      }
-    })
-    return root.toString()
-  }
-  catch {
-    return sourceCss
   }
 }
 
@@ -211,13 +147,14 @@ export async function finalizeWebpackGeneratedCssResult(context: any) {
           {
             css: generatorRawSource,
             processed: false,
+            includeWebkit: !generated,
           },
         ].map((source) => {
           if (source === undefined) {
             return undefined
           }
           return {
-            css: collectWebpackBareSelectorUserCss(source.css),
+            css: collectWebpackBareSelectorUserCss(source.css, { includeWebkit: source.includeWebkit ?? !source.processed }),
             processed: source.processed,
           }
         }),

@@ -194,6 +194,24 @@ describe('已处理 Web CSS 的来源映射', () => {
     }
   })
 
+  it.each([false, true])('仅在可复用的主资产上比较注册来源（可复用 %s）', async (reusable) => {
+    const css = '/*! tailwindcss v4.3.3 */.utility{display:flex}'
+    const cssSources = new Map([['entry.css', { css: '.extra{color:red}' }]])
+    const entries = vi.spyOn(cssSources, 'entries')
+    const handled = await processWebpackProcessedCssAsset(['bundle.acss', new sources.RawSource(css)], {
+      assetHashByChunk: new Map(),
+      compilerOptions: { cache: createCache() },
+      createRuntimeSetHash: () => 'stable',
+      cssSources,
+      getCssHandlerOptions: () => ({ isMainChunk: true }),
+      getGeneratorRuntimeSet: () => new Set(),
+      hasConfiguredTailwindV4SourceRoots: () => false,
+      isWebpackProcessedCssAsset: () => reusable,
+    })
+    expect(handled).toBe(false)
+    expect(entries).toHaveBeenCalledTimes(reusable ? 1 : 0)
+  })
+
   it.each([
     ['生成注册表消费', processWebpackGeneratedCssAsset],
     ['已处理资产', processWebpackProcessedCssAsset],

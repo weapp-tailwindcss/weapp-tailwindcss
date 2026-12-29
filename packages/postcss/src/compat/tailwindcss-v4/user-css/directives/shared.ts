@@ -33,6 +33,10 @@ const TAILWIND_REMOVABLE_SOURCE_DIRECTIVE_NAMES = new Set([
   'variant',
 ])
 
+// 只用指令名排除无关资产；是否移除仍由 AST 和导入请求共同判定。
+const SOURCE_DIRECTIVE_PREFIXES = [...TAILWIND_REMOVABLE_SOURCE_DIRECTIVE_NAMES, 'import', 'use', 'forward']
+  .map(name => `@${name}`)
+
 const TAILWIND_APPLY_CONTEXT_DIRECTIVE_NAMES = new Set([
   'config',
   'custom-variant',
@@ -212,6 +216,9 @@ export function removeTailwindSourceDirectives(rawSource: string, options: Tailw
       : stripGeneratorPlaceholderMarkers(rawSource)
     if (!source) {
       return ''
+    }
+    if (!SOURCE_DIRECTIVE_PREFIXES.some(prefix => source.includes(prefix))) {
+      return source
     }
     const root = postcss.parse(source)
     let removed = false

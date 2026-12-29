@@ -1,6 +1,7 @@
 import type { IStyleHandlerOptions } from '../../../types'
 import type { GeneratedThemeDeclarationResolver } from './generated-cleanup'
 import { filterExistingCssRules } from '../../../vite-css-rules'
+import { resolveCssCompatibilityOrigin } from '../../author-css-policy'
 import { resolveColorMixOptions } from '../../color-mix-options'
 import { removeUnsupportedMiniProgramAtRules } from '../../mini-program-css'
 import { normalizeMiniProgramColorMix } from '../../mini-program-css/modern-colors'
@@ -16,6 +17,7 @@ export async function transformGeneratorUserCss(
   source: string,
   options: {
     compileAuthorCssFunctions?: ((css: string) => Promise<string>) | undefined
+    cssOrigin?: IStyleHandlerOptions['cssOrigin']
     generatorTarget: string
     generatorStyleOptions: Partial<IStyleHandlerOptions> & {
       webRpxCompatibility?: boolean | undefined
@@ -44,7 +46,7 @@ export async function transformGeneratorUserCss(
   }
   const styleOptions = {
     ...mergedStyleOptions,
-    cssOrigin: 'author' as const,
+    cssOrigin: options.cssOrigin ?? 'author' as const,
     cssOptions: { ...mergedStyleOptions.cssOptions, ...resolveColorMixOptions(mergedStyleOptions) },
   }
   if (options.processed) {
@@ -116,7 +118,9 @@ export async function transformGeneratorUserCss(
   }
   const { css } = await options.styleHandler(userSource, styleOptions)
   const transformedCss = removeTailwindV4GeneratedUserCssArtifacts(removeUnsupportedMiniProgramAtRules(stripTailwindBanners(css)), options.generatedSource)
-  const bareSelectorUserCss = collectBareSelectorUserCss(userSource, transformedCss)
+  const bareSelectorUserCss = collectBareSelectorUserCss(userSource, transformedCss, {
+    includeWebkit: resolveCssCompatibilityOrigin(styleOptions) === 'author',
+  })
   const missingBareSelectorUserCss = bareSelectorUserCss.trim().length > 0
     ? filterExistingCssRules(transformedCss, bareSelectorUserCss)
     : ''

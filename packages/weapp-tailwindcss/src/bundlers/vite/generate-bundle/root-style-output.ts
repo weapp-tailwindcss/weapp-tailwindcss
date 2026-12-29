@@ -28,6 +28,9 @@ export function createCssImportShell(targetFile: string, importedFile: string) {
 }
 
 export function resolveSingleCssImportOutputFile(targetFile: string, css: string) {
+  if (!css.includes('@import')) {
+    return undefined
+  }
   let importedFile: string | undefined
   try {
     const root = postcss.parse(css)

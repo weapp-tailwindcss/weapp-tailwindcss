@@ -31,81 +31,153 @@ wx-root-portal-content {
 .nut-icon-Loading1,
 .nut-icon-loading,
 .nut-icon-loading1 {
+  -webkit-animation: rotation 1s linear infinite;
   animation: rotation 1s linear infinite;
   display: inline-block;
 }
 .nut-icon-am-infinite {
+  -webkit-animation-direction: alternate;
   animation-direction: alternate;
+  -webkit-animation-iteration-count: infinite;
   animation-iteration-count: infinite;
 }
 .nut-icon-am-jump {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: nutJumpOne;
   animation-name: nutJumpOne;
+  -webkit-animation-timing-function: ease;
   animation-timing-function: ease;
 }
 .nut-icon-am-jump.nut-icon-am-infinite {
+  -webkit-animation-name: nutJump;
   animation-name: nutJump;
 }
 .nut-icon-am-rotate {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: rotation;
   animation-name: rotation;
+  -webkit-animation-timing-function: linear;
   animation-timing-function: linear;
 }
 .nut-icon-am-rotate.nut-icon-am-infinite {
+  -webkit-animation-direction: normal;
   animation-direction: normal;
 }
 .nut-icon-am-blink {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: nutBlink;
   animation-name: nutBlink;
+  -webkit-animation-timing-function: ease-in-out;
+  -webkit-animation-timing-function: linear;
   animation-timing-function: linear;
 }
 .nut-icon-am-breathe {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: nutBreathe;
   animation-name: nutBreathe;
+  -webkit-animation-timing-function: ease-in-out;
   animation-timing-function: ease-in-out;
 }
 .nut-icon-am-flash {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: nutFlash;
   animation-name: nutFlash;
+  -webkit-animation-timing-function: ease-in-out;
   animation-timing-function: ease-in-out;
 }
 .nut-icon-am-bounce {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: nutBounce;
   animation-name: nutBounce;
+  -webkit-animation-timing-function: ease-in-out;
   animation-timing-function: ease-in-out;
 }
 .nut-icon-am-bounce.nut-icon-am-infinite {
+  -webkit-animation-direction: normal;
   animation-direction: normal;
 }
 .nut-icon-am-shake {
+  -webkit-animation-delay: var(--animate-delay);
   animation-delay: var(--animate-delay);
+  -webkit-animation-duration: var(--animate-duration);
   animation-duration: var(--animate-duration);
+  -webkit-animation-name: nutShake;
   animation-name: nutShake;
+  -webkit-animation-timing-function: ease-in-out;
   animation-timing-function: ease-in-out;
+}
+@-webkit-keyframes rotation {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(1turn);
+  }
 }
 @keyframes rotation {
   0% {
+    -webkit-transform: rotate(0deg);
   }
   to {
+    -webkit-transform: rotate(1turn);
+  }
+}
+@-webkit-keyframes nutJump {
+  to {
+    -webkit-transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
+    transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
   }
 }
 @keyframes nutJump {
   to {
+    -webkit-transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
     transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
+  }
+}
+@-webkit-keyframes nutJumpOne {
+  50% {
+    -webkit-transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
+    transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
+  }
+  to {
+    -webkit-transform: scaleZ(1) translateY(0);
+    transform: scaleZ(1) translateY(0);
   }
 }
 @keyframes nutJumpOne {
   50% {
+    -webkit-transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
     transform: scale3d(0.8, 1, 0.9) translateY(-20rpx);
   }
   to {
+    -webkit-transform: scaleZ(1) translateY(0);
     transform: scaleZ(1) translateY(0);
+  }
+}
+@-webkit-keyframes nutBlink {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 @keyframes nutBlink {
@@ -116,13 +188,37 @@ wx-root-portal-content {
     opacity: 1;
   }
 }
-@keyframes nutBreathe {
+@-webkit-keyframes nutBreathe {
   0%,
   to {
+    -webkit-transform: scale(1);
     transform: scale(1);
   }
   50% {
+    -webkit-transform: scale(1.2);
     transform: scale(1.2);
+  }
+}
+@keyframes nutBreathe {
+  0%,
+  to {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+  }
+  50% {
+    -webkit-transform: scale(1.2);
+    transform: scale(1.2);
+  }
+}
+@-webkit-keyframes nutFlash {
+  0%,
+  50%,
+  to {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
   }
 }
 @keyframes nutFlash {
@@ -136,48 +232,123 @@ wx-root-portal-content {
     opacity: 0;
   }
 }
+@-webkit-keyframes nutBounce {
+  0%,
+  20%,
+  53%,
+  to {
+    -webkit-animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  40%,
+  43% {
+    -webkit-animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    -webkit-transform: translate3d(0, -60rpx, 0) scaleY(1.1);
+    transform: translate3d(0, -60rpx, 0) scaleY(1.1);
+  }
+  70% {
+    -webkit-animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    -webkit-transform: translate3d(0, -30rpx, 0) scaleY(1.05);
+    transform: translate3d(0, -30rpx, 0) scaleY(1.05);
+  }
+  80% {
+    -webkit-transform: translateZ(0) scaleY(0.95);
+    transform: translateZ(0) scaleY(0.95);
+    -webkit-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  90% {
+    -webkit-transform: translate3d(0, -8rpx, 0) scaleY(1.02);
+    transform: translate3d(0, -8rpx, 0) scaleY(1.02);
+  }
+}
 @keyframes nutBounce {
   0%,
   20%,
   53%,
   to {
+    -webkit-animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
     animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
   40%,
   43% {
+    -webkit-animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
     animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    -webkit-transform: translate3d(0, -60rpx, 0) scaleY(1.1);
     transform: translate3d(0, -60rpx, 0) scaleY(1.1);
   }
   70% {
+    -webkit-animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
     animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    -webkit-transform: translate3d(0, -30rpx, 0) scaleY(1.05);
     transform: translate3d(0, -30rpx, 0) scaleY(1.05);
   }
   80% {
+    -webkit-transform: translateZ(0) scaleY(0.95);
     transform: translateZ(0) scaleY(0.95);
+    -webkit-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
     transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
   }
   90% {
+    -webkit-transform: translate3d(0, -8rpx, 0) scaleY(1.02);
     transform: translate3d(0, -8rpx, 0) scaleY(1.02);
+  }
+}
+@-webkit-keyframes nutShake {
+  0% {
+    -webkit-transform: translateX(0);
+    transform: translate(0);
+  }
+  6.5% {
+    -webkit-transform: translateX(-12rpx) rotateY(-9deg);
+    transform: translate(-12rpx) rotateY(-9deg);
+  }
+  18.5% {
+    -webkit-transform: translateX(10rpx) rotateY(7deg);
+    transform: translate(10rpx) rotateY(7deg);
+  }
+  31.5% {
+    -webkit-transform: translateX(-6rpx) rotateY(-5deg);
+    transform: translate(-6rpx) rotateY(-5deg);
+  }
+  43.5% {
+    -webkit-transform: translateX(4rpx) rotateY(3deg);
+    transform: translate(4rpx) rotateY(3deg);
+  }
+  50% {
+    -webkit-transform: translateX(0);
+    transform: translate(0);
   }
 }
 @keyframes nutShake {
   0% {
+    -webkit-transform: translateX(0);
     transform: translate(0);
   }
   6.5% {
+    -webkit-transform: translateX(-12rpx) rotateY(-9deg);
     transform: translate(-12rpx) rotateY(-9deg);
   }
   18.5% {
+    -webkit-transform: translateX(10rpx) rotateY(7deg);
     transform: translate(10rpx) rotateY(7deg);
   }
   31.5% {
+    -webkit-transform: translateX(-6rpx) rotateY(-5deg);
     transform: translate(-6rpx) rotateY(-5deg);
   }
   43.5% {
+    -webkit-transform: translateX(4rpx) rotateY(3deg);
     transform: translate(4rpx) rotateY(3deg);
   }
   50% {
+    -webkit-transform: translateX(0);
     transform: translate(0);
   }
 }
