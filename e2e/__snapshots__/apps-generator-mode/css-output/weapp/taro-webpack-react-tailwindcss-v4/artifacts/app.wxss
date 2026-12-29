@@ -9905,6 +9905,7 @@ view {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
 }
 .weapp-tw-user-ui-card {
   align-items: center;

@@ -99,3 +99,28 @@ it('rejects missing rule content without parsing the entire base stylesheet', ()
     parse.mockRestore()
   }
 })
+
+it('limits one-off matching to candidate selectors and preserves nested conditions', () => {
+  const base = [
+    '.unrelated{color:red}'.repeat(100),
+    '@media print{.item{display:flex}.item{color:var(--accent,blue)!important}}',
+    '@supports (display:grid){.item{padding:0}}',
+  ].join('')
+  const css = '@media print{.item{display:flex;color:blue!important}.item{padding:0}}.item{display:flex}'
+  expect(filterExistingCssRules(base, css)).toBe('@media print{.item{padding:0}}.item{display:flex}')
+  expect(filterExistingCssRules(base, css)).toBe(createCssRuleMatcher(base).filter(css))
+})
+
+it('avoids indexing the base for fragments without rules', () => {
+  const base = '.unrelated{color:red}'
+  const parse = vi.spyOn(postcss, 'parse')
+  try {
+    for (const css of ['', '/* a */', '@font-face{}', '.broken{']) {
+      expect(filterExistingCssRules(base, css)).toBe(css)
+    }
+    expect(parse.mock.calls.some(([css]) => css === base)).toBe(false)
+  }
+  finally {
+    parse.mockRestore()
+  }
+})

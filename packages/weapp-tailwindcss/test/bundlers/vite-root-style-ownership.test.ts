@@ -1,8 +1,22 @@
-import { describe, expect, it } from 'vitest'
+import { isPureLocalCssImportWrapper, postcss } from '@weapp-tailwindcss/postcss/transform'
+import { describe, expect, it, vi } from 'vitest'
 import { createFrameworkRootStyleOwnership } from '@/bundlers/vite/generate-bundle/framework-root-style'
 import { resolveFrameworkRootImportShellPlan, resolveSingleCssImportOutputFile } from '@/bundlers/vite/generate-bundle/root-style-output'
 
 describe('framework root output identities', () => {
+  it('skips import analysis for compiled CSS without import directives', () => {
+    const parse = vi.spyOn(postcss, 'parse')
+    try {
+      const css = '@charset "UTF-8";@media screen{.icon{color:red}}'
+      expect(resolveSingleCssImportOutputFile('entry.acss', css)).toBeUndefined()
+      expect(isPureLocalCssImportWrapper(css)).toBe(false)
+      expect(parse).not.toHaveBeenCalled()
+    }
+    finally {
+      parse.mockRestore()
+    }
+  })
+
   it.each([
     ['bootstrap.wxss', './theme.wxss', 'theme.wxss'],
     ['.\\bootstrap.acss', '.\\theme.acss', 'theme.acss'],

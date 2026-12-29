@@ -1,15 +1,34 @@
 import { postcss } from '../postcss-runtime'
 import { removeCssRuleWithSourceTrace } from '../utils/css-source-trace'
 import { isCssRuleCoveredByDeclarations, removeEmptyAtRules } from './coverage'
-import { collectCssRuleContentKeys, collectCssRuleDeclarationKeyMap, collectNormalizedCssNodes, getCssRuleContentKey, normalizeCssForContainment } from './structure'
+import { collectCssRuleContentKeys, collectCssRuleDeclarationKeyMap, collectNormalizedCssNodes, getCssRuleContentKey, getCssRuleStructuralKey, normalizeCssForContainment } from './structure'
 
-function filterCssRules(base: ReturnType<typeof prepareCssBase>, css: string) {
-  const baseRuleKeys = base.ruleKeys()
-  if (baseRuleKeys.size === 0) {
+function filterCssRules(input: ReturnType<typeof prepareCssBase> | string, css: string) {
+  if (!css.includes('{')) {
     return css
   }
   try {
     const root = postcss.parse(css)
+    // 一次性比对小片段时只索引可能命中的规则；复用的 matcher 仍保留完整索引。
+    let candidates: Set<string> | undefined
+    if (typeof input === 'string' && input.length > css.length) {
+      const keys = new Set<string>()
+      root.walkRules((rule) => {
+        const key = getCssRuleStructuralKey(rule)
+        if (key) {
+          keys.add(key)
+        }
+      })
+      if (keys.size === 0) {
+        return css
+      }
+      candidates = keys
+    }
+    const base = typeof input === 'string' ? prepareCssBase(input, candidates) : input
+    const baseRuleKeys = base.ruleKeys()
+    if (baseRuleKeys.size === 0) {
+      return css
+    }
     const baseRuleDeclarationKeys = base.declarations()
     let changed = false
     root.walkRules((rule) => {
@@ -51,7 +70,7 @@ function containsCss(base: ReturnType<typeof prepareCssBase>, css: string) {
     && [...ruleKeys].every(key => base.ruleKeys().has(key))
 }
 
-function prepareCssBase(css: string) {
+function prepareCssBase(css: string, candidates?: ReadonlySet<string>) {
   let normalized: string | undefined
   let ruleKeys: Set<string> | undefined
   let declarations: Map<string, Set<string>> | undefined
@@ -73,7 +92,7 @@ function prepareCssBase(css: string) {
     ruleKeys: () => {
       if (!ruleKeys) {
         const parsed = parsedRoot()
-        ruleKeys = parsed ? collectCssRuleContentKeys(parsed) : new Set()
+        ruleKeys = parsed ? collectCssRuleContentKeys(parsed, undefined, candidates) : new Set()
         if (declarations) {
           root = null
         }
@@ -83,7 +102,7 @@ function prepareCssBase(css: string) {
     declarations: () => {
       if (!declarations) {
         const parsed = parsedRoot()
-        declarations = parsed ? collectCssRuleDeclarationKeyMap(parsed) : new Map()
+        declarations = parsed ? collectCssRuleDeclarationKeyMap(parsed, candidates) : new Map()
         // 两个索引就绪后释放 AST，避免 matcher 长期保留整棵语法树。
         if (ruleKeys) {
           root = null
@@ -104,7 +123,7 @@ export function createCssRuleMatcher(baseCss: string) {
 }
 
 export function filterExistingCssRules(baseCss: string, css: string) {
-  return filterCssRules(prepareCssBase(baseCss), css)
+  return filterCssRules(baseCss, css)
 }
 
 export function containsCssAfterMinify(baseCss: string, css: string) {

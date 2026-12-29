@@ -7,7 +7,7 @@ Entry: taro-vite-react-tailwindcss-v4/dist/app.wxss
 
 | Bytes | Selectors | @supports | :hover | Tailwind banner | System dark media | Manual dark selector | Raw arbitrary selector | Weapp escaped arbitrary selector |
 | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
-| 429882 | 2257 | false | false | false | true | true | false | true |
+| 429908 | 2257 | false | false | false | true | true | false | true |
 
 ## Generator CSS Files
 
@@ -31,4 +31,4 @@ Entry: taro-vite-react-tailwindcss-v4/dist/app.wxss
 | `pages/issue-998/index.wxss` | [artifacts/pages__issue-998__index.wxss](artifacts/pages__issue-998__index.wxss) | 2713 | 11 | false | false | false | false | false | false | true |
 | `sub-independent/pages/index.wxss` | [artifacts/sub-independent__pages__index.wxss](artifacts/sub-independent__pages__index.wxss) | 2036 | 9 | false | false | false | false | false | false | true |
 | `sub-normal/pages/index.wxss` | [artifacts/sub-normal__pages__index.wxss](artifacts/sub-normal__pages__index.wxss) | 6085 | 31 | false | false | false | false | false | false | true |
-| `vendors.wxss` | [artifacts/vendors.wxss](artifacts/vendors.wxss) | 9525 | 36 | false | false | false | false | false | false | false |
+| `vendors.wxss` | [artifacts/vendors.wxss](artifacts/vendors.wxss) | 9551 | 36 | false | false | false | false | false | false | false |

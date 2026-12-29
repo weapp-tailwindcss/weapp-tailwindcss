@@ -83,7 +83,7 @@ export function finalizeWebpackCssAssetSource(
   )
   if (options.generatedCss !== true) {
     finalized = finalizeMiniProgramCss(finalized, {
-      cssOrigin: options.generatedCss === true ? 'generated' : 'author',
+      cssOrigin: 'author',
       cssPreflight: false,
       isTailwindcssV4: true,
       cssOptions: styleOptions.cssOptions,
@@ -117,7 +117,7 @@ export function finalizeWebpackCssAssetSource(
   const hasExistingMiniProgramPreflight = options.preserveExistingPreflight !== false
     && hasMiniProgramPreflightSelector(source)
   finalized = finalizeMiniProgramCss(finalized, {
-    cssOrigin: options.generatedCss === true ? 'generated' : 'author',
+    cssOrigin: 'generated',
     cssPreflight: options.cssPreflight === false && !hasExistingMiniProgramPreflight
       ? false
       : !hasMiniProgramTailwindV4PreflightReset(finalized)

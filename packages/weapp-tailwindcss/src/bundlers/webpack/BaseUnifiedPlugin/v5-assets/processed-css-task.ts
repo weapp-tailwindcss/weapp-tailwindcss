@@ -105,7 +105,8 @@ export async function processWebpackProcessedCssAsset(element: [string, Pick<sou
       || shouldRegenerateProcessedTailwindV4SourceCss
       || hasProcessedAssetTailwindDirectives()
     )
-  const hasProcessedMainAssetUserCss = cachedSkipProcessedCssAsset === undefined
+  // 只有可复用的资产才需要核对来源；重新生成时无需逐个比较整份产物。
+  const hasProcessedMainAssetUserCss = () => cachedSkipProcessedCssAsset === undefined
     && cssHandlerOptionsForProcessedAsset.isMainChunk
     && (hasGeneratedCssMarker || hasTailwindGeneratedAssetCss)
     && createWebpackUserCssSourceAppend(
@@ -115,7 +116,7 @@ export async function processWebpackProcessedCssAsset(element: [string, Pick<sou
       })),
       readCurrentProcessedRawSource(),
     ) !== undefined
-  const hasProcessedLoaderGeneratedUserCss = cachedSkipProcessedCssAsset === undefined
+  const hasProcessedLoaderGeneratedUserCss = () => cachedSkipProcessedCssAsset === undefined
     && processedLoaderGeneratedCss !== undefined
     && hasAdditionalWebpackAssetUserCssMarkers(
       processedLoaderGeneratedCss.css,
@@ -136,9 +137,9 @@ export async function processWebpackProcessedCssAsset(element: [string, Pick<sou
       processedCssAssetKnown
       || isWebpackProcessedCssAsset?.(file, readCurrentProcessedRawSource(), processedCssAssetMetadata)
     )
-    && !hasProcessedMainAssetUserCss
-    && !hasProcessedLoaderGeneratedUserCss
     && (!cssHandlerOptionsForProcessedAsset.isMainChunk || hasGeneratedCssMarker || hasTailwindGeneratedAssetCss)
+    && !hasProcessedMainAssetUserCss()
+    && !hasProcessedLoaderGeneratedUserCss()
   const shouldSkipProcessedCssAsset = (
     cachedSkipProcessedCssAsset
     ?? (shouldFinalizeProcessedWebCssAsset || shouldPreserveFinalWebCssAsset || shouldSkipKnownProcessedCssAsset)

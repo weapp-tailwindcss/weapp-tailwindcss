@@ -141,7 +141,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 31841,
+      "bytes": 32310,
       "selectors": [
         ".-mt-2",
         "._2xl_ctext-base",
@@ -363,7 +363,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 318789,
+      "bytes": 324458,
       "selectors": [
         ".-bg-conic-180",
         ".-bg-linear-65",
@@ -2630,7 +2630,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 429882,
+      "bytes": 429908,
       "selectors": [
         ".-translate-y-1",
         "._b--watch-hmr-offset_c000089px_B",
@@ -6687,7 +6687,7 @@
     ],
     "status": "passed",
     "generator": {
-      "bytes": 339547,
+      "bytes": 339573,
       "selectors": [
         ".before_ccontent-_b_aindependent_subpackage_taro-vite-vue3-tailwindcss-v4_a_B:before",
         ".before_ccontent-_b_anormal_subpackage_taro-vite-vue3-tailwindcss-v4_a_B:before",
