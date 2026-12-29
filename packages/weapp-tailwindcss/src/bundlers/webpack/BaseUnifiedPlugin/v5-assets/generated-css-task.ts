@@ -138,20 +138,21 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
                   loaderGeneratedCss.css,
                 )
               : undefined
-          const loaderGeneratedCssWithoutMarkers = stripBundlerGeneratedCssMarkers(loaderGeneratedCss.css)
-          const currentAssetUserCssWithoutMarkers = currentAssetUserCss === undefined
-            ? ''
-            : stripBundlerGeneratedCssMarkers(currentAssetUserCss)
-          const currentAssetUserCssHasRules = currentAssetUserCssWithoutMarkers.trim().length > 0
-            && !isCommentOnlyCss(currentAssetUserCssWithoutMarkers)
-          const currentAssetMissingUserCss = !currentAssetUserCssHasRules
-            ? ''
-            : filterExistingCssRules(currentAssetUserCssWithoutMarkers, loaderGeneratedCssWithoutMarkers)
           if (
             isConfiguredMainCssSource
             && !cssHandlerOptions.isMainChunk
           ) {
             debug('css skip duplicate webpack loader main generation: %s <- %s', file, sourceFile)
+            // 只在重复入口上比较缺失规则，普通资产不需要构造第二份完整样式索引。
+            const loaderGeneratedCssWithoutMarkers = stripBundlerGeneratedCssMarkers(loaderGeneratedCss.css)
+            const currentAssetUserCssWithoutMarkers = currentAssetUserCss === undefined
+              ? ''
+              : stripBundlerGeneratedCssMarkers(currentAssetUserCss)
+            const currentAssetUserCssHasRules = currentAssetUserCssWithoutMarkers.trim().length > 0
+              && !isCommentOnlyCss(currentAssetUserCssWithoutMarkers)
+            const currentAssetMissingUserCss = !currentAssetUserCssHasRules
+              ? ''
+              : filterExistingCssRules(currentAssetUserCssWithoutMarkers, loaderGeneratedCssWithoutMarkers)
             const userCss = currentAssetMissingUserCss.trim().length === 0 || isCommentOnlyCss(currentAssetMissingUserCss)
               ? ''
               : finalizeCssAssetSource(currentAssetMissingUserCss, {
@@ -166,19 +167,12 @@ export async function processWebpackGeneratedCssAsset(element: any, context: Web
             ? loaderGeneratedCss.css
             : (createWebpackGeneratorUserCssSourceAppend(
                 {
-                  css: currentAssetUserCss === undefined
-                    ? loaderGeneratedCss.css
-                    : currentAssetHasProcessedUrl
-                      ? removeGeneratedSelectorCompatCss(loaderGeneratedCss.css, currentAssetUserCss)
-                      : filterExistingCssRules(currentAssetUserCss, loaderGeneratedCss.css),
+                  css: currentAssetHasProcessedUrl
+                    ? removeGeneratedSelectorCompatCss(loaderGeneratedCss.css, currentAssetUserCss)
+                    : filterExistingCssRules(currentAssetUserCss, loaderGeneratedCss.css),
                   processed: true,
                 },
-                currentAssetUserCss === undefined
-                  ? undefined
-                  : {
-                      css: currentAssetUserCss,
-                      processed: true,
-                    },
+                { css: currentAssetUserCss, processed: true },
               )!.css)
           const handledLoaderCss = isWebGeneratorTarget
             ? mergedLoaderCss

@@ -24,12 +24,17 @@ function hasWebkitSyntax(rule: postcss.Rule) {
 
 export function collectWebpackBareSelectorUserCss(source: string, options: { includeWebkit?: boolean } = {}) {
   try {
-    const normalizedSource = removeTailwindSourceDirectives(
-      stripTailwindSourceMediaFragments(
-        removeTailwindV4GeneratorAtRules(source),
-      ),
-      { importFallback: true },
-    )
+    // 框架产物只有常规条件规则、字体或动画时，直接复用下方解析，避免为清理指令重复建树。
+    const plainAsset = options.includeWebkit === false
+      && !/@(?!(?:media|supports|font-face|(?:-\w+-)?keyframes|charset)[\s{(])|source\s*\(|generator-placeholder|\$|#\{|\/\//i.test(source)
+    const normalizedSource = plainAsset
+      ? source
+      : removeTailwindSourceDirectives(
+          stripTailwindSourceMediaFragments(
+            removeTailwindV4GeneratorAtRules(source),
+          ),
+          { importFallback: true },
+        )
     const root = postcss.parse(normalizedSource)
     let changed = false
     root.walkAtRules((rule) => {

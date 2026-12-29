@@ -48,6 +48,24 @@ describe('webpack CSS compatibility without webpack state', () => {
     expect(normalizeWebpackUserCssFallbackSource('@import "./a.css";@layer components{.a{color:red}}')).toBe('.a{color:red}')
   })
 
+  it('parses a compiled stylesheet once and keeps conditional bare selectors', () => {
+    const css = '@media screen{view{color:red}.card{display:flex}}@keyframes spin{to{opacity:0}}'
+    const parse = vi.spyOn(postcss, 'parse')
+    try {
+      const result = collectWebpackBareSelectorUserCss(css, { includeWebkit: false })
+      expect(result).toBe('@media screen{view{color:red}}')
+      expect(parse).toHaveBeenCalledTimes(1)
+    }
+    finally {
+      parse.mockRestore()
+    }
+  })
+
+  it('still removes source directives from processed assets', () => {
+    const css = '@import "tailwindcss";@source "./components";@media source(none){view{color:red}}button{color:blue}'
+    expect(collectWebpackBareSelectorUserCss(css, { includeWebkit: false })).toBe('button{color:blue}')
+  })
+
   it('does not replay prefixed framework classes after their overrides', () => {
     const css = '.row,.icon{display:-webkit-flex;display:flex;opacity:1}.icon{opacity:0}view{color:red}'
     expect(collectWebpackBareSelectorUserCss(css, { includeWebkit: false })).toBe('view{color:red}')
