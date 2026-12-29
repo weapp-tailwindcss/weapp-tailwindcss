@@ -1,5 +1,24 @@
 # weapp-tailwindcss
 
+## 5.9.0
+
+### Patch Changes
+
+- 保留作者 CSS 中手写的 WebKit 声明，同时继续清理生成 CSS 中不需要的前缀，并修复多构建器产物阶段的样式保留。
+
+- Updated dependencies:
+  - @weapp-tailwindcss/native-darwin-arm64@5.9.0
+  - @weapp-tailwindcss/native-darwin-x64@5.9.0
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.9.0
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.9.0
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.9.0
+  - @weapp-tailwindcss/native-linux-x64-musl@5.9.0
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.9.0
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.9.0
+  - @weapp-tailwindcss/postcss@4.1.4
+  - @weapp-tailwindcss/reset@1.0.0
+  - tailwindcss-config@3.0.0
+
 ## 5.8.3
 
 ### Patch Changes

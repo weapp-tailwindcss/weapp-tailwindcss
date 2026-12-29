@@ -1,5 +1,7 @@
 # @weapp-tailwindcss/native-darwin-arm64
 
+## 5.9.0
+
 ## 5.8.3
 
 ## 5.8.2
