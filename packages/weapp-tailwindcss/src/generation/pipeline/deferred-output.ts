@@ -1,6 +1,6 @@
 import type { GenerateCssByGeneratorResult } from '../types'
 import type { GeneratorPipelineOutputContext } from './context'
-import { filterExistingCssRules, normalizeMiniProgramGeneratedCssForPostcss } from '@weapp-tailwindcss/postcss/transform'
+import { filterExistingCssRules, normalizeMiniProgramGeneratedCssForPostcss, resolveWebkitReplayOptions } from '@weapp-tailwindcss/postcss/transform'
 import { hasCssMacroStyleOptions, hasCssMacroTailwindV4InternalAtRules, transformCssMacroCss } from '@/css-macro/auto'
 import { createCssSourceOrderAppend, splitRawSourceByGeneratedCssOrder } from '../generation-helpers'
 import { restoreLocalCssImports } from '../local-imports'
@@ -97,7 +97,7 @@ export async function finalizeDeferredGeneratorCss(
     )
     return {
       css,
-      replayCssOptions: generatorStyleOptions.cssOptions,
+      replayCssOptions: resolveWebkitReplayOptions(generatorStyleOptions.cssOptions),
       classSet: resolveGeneratedCssClassSet(
         generated.target,
         generated.classSet,

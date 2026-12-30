@@ -101,7 +101,7 @@ export async function prepareGeneratorInputs(context: GeneratorPipelineExecution
     ...resolveGeneratorStyleOptions(profile, cssHandlerOptions, generatorOptions.styleOptions),
     ...(options.deferWebRpxConversion ? { deferWebRpxConversion: true } : {}),
   }
-  if (useMiniProgramCssBranch) {
+  if (useMiniProgramCssBranch && generatorSourceRecords.some(({ source, metadata }) => /-webkit-/i.test(metadata.sourceCss ?? source.css))) {
     // 只读取生成器确认的源文件，框架处理过的 bundle 可能已包含自动前缀。
     generatorStyleOptions.cssOptions = withAuthorWebkitDeclarations(
       generatorStyleOptions.cssOptions,

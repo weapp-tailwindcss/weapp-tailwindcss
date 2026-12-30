@@ -31,7 +31,7 @@ regressions:
 ## 验证
 
 基于上述提交加本次改动。最初框架回归 8 项中 6 项失败，局部 apply 回归也在修改前失败。
-补充空名单、条件规则、连续请求和自动前缀对照后，以下 16 个测试文件共 600 项通过。
+补充空名单、条件规则、连续请求和自动前缀对照后，以下 16 个测试文件共 601 项通过。
 
 ```sh
 CI=1 pnpm --filter @weapp-tailwindcss/postcss exec vitest run test/author-webkit.test.ts test/mini-program-prefixes.test.ts test/webpack-css-transforms.test.ts --update=none --coverage.enabled=false
@@ -55,6 +55,13 @@ CI=1 E2E_SKIP_OPEN_AUTOMATOR=1 E2E_PROJECT_FILTER='^uni-app-vite-tailwindcss-v4$
 
 主包强制类型检查通过。PostCSS 包使用 `pnpm exec tsc -p tsconfig.build.json --noCheck false --noEmit --emitDeclarationOnly false`
 仍报 16 项诊断，使用同一 TypeScript 编译器与基线源码对照，文件、位置、错误码及消息均一致。
+
+## 性能复查
+
+[首轮性能分片](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/52783477760/job/163378776887)
+在 weapp-vite 微信项目上报告 HMR 峰值与稳态 RSS 超过 5% 门限，反向复测分别增加 6.38% 和 10.16%。
+该样例没有手写 WebKit 属性。后续限定框架重放只接收必要前缀信息，普通请求不追加配置，不创建来源集合。
+以独立回归验证没有名单或来源的请求不携带额外选项。首轮数据不足以证明具体分配来源，保留门禁和复测条件。
 
 ## 适用边界
 

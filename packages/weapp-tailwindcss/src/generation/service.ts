@@ -171,7 +171,7 @@ async function generateTailwindV4CssWithImplementation(
         ? adaptGeneratedCssWithFrameworkRootPipeline
         : adaptGeneratedCssWithFrameworkPipeline)(frameworkPostcssOwner, generated, {
         cssHandlerOptions: generated.replayCssOptions
-          ? { ...options.cssHandlerOptions, cssOptions: generated.replayCssOptions }
+          ? { ...options.cssHandlerOptions, cssOptions: { ...options.cssHandlerOptions.cssOptions, ...generated.replayCssOptions } }
           : options.cssHandlerOptions,
         file: options.file,
         majorVersion,

@@ -28,7 +28,7 @@ export function withAuthorWebkitDeclarations(options: CssOptions | undefined, so
     return options
   }
   let declarations: Map<string, true> | undefined
-  for (const source of new Set(sources)) {
+  for (const source of sources) {
     if (!/-webkit-/i.test(source)) {
       continue
     }
@@ -51,6 +51,20 @@ export function withAuthorWebkitDeclarations(options: CssOptions | undefined, so
   // Map 的内容参与现有样式指纹，避免不同入口复用上次的声明来源。
   const resolved: CssOptions & AuthorEvidence = { ...options, authorWebkitDeclarations: declarations }
   return resolved
+}
+
+/** 只携带重放需要的前缀策略，避免把完整生成配置引入普通资产缓存。 */
+export function resolveWebkitReplayOptions(options: CssOptions | undefined): CssOptions | undefined {
+  const evidence = (options as AuthorEvidence | undefined)?.authorWebkitDeclarations
+  if (!evidence && options?.preserveWebkitProperties === undefined) {
+    return undefined
+  }
+  const replay: CssOptions & AuthorEvidence = {
+    authorCssPolicy: options?.authorCssPolicy,
+    preserveWebkitProperties: options?.preserveWebkitProperties,
+    ...(evidence ? { authorWebkitDeclarations: evidence } : {}),
+  }
+  return replay
 }
 
 export function isAuthorWebkitDeclaration(decl: Declaration, options: Pick<CssOptions, 'authorCssPolicy'> | undefined) {

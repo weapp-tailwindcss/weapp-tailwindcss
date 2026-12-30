@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { withAuthorWebkitDeclarations } from '@/compat/author-webkit'
+import { resolveWebkitReplayOptions, withAuthorWebkitDeclarations } from '@/compat/author-webkit'
 import { finalizeMiniProgramCss, normalizeMiniProgramGeneratedCssForPostcss } from '@/compat/mini-program-css'
 import { createStyleHandler } from '@/handler'
 
@@ -23,6 +23,16 @@ describe('混合样式中的 WebKit 声明来源', () => {
     expect(await apply('.a')).toBe('.a{-webkit-appearance:none;color:red}.b{color:blue}')
     expect(await apply('.b')).toBe('.a{color:red}.b{-webkit-appearance:none;color:blue}')
     expect(await apply('.a')).toBe('.a{-webkit-appearance:none;color:red}.b{color:blue}')
+  })
+
+  it('没有来源和名单的重放不携带额外选项，名单覆盖也不复制无关配置', () => {
+    const options = { rem2rpx: false as const, cssPreflight: false as const }
+    expect(resolveWebkitReplayOptions(withAuthorWebkitDeclarations(options, ['view{display:flex}']))).toBeUndefined()
+    const list = ['-webkit-appearance']
+    const replay = resolveWebkitReplayOptions({ ...options, preserveWebkitProperties: list })
+    expect(replay?.preserveWebkitProperties).toEqual(list)
+    expect(replay).not.toHaveProperty('rem2rpx')
+    expect(replay).not.toHaveProperty('cssPreflight')
   })
 
   it('忽略注释、无效来源和严格模式，不改变原配置', () => {
