@@ -170,7 +170,9 @@ async function generateTailwindV4CssWithImplementation(
     ? await (implementation.frameworkAdapter === 'graph'
         ? adaptGeneratedCssWithFrameworkRootPipeline
         : adaptGeneratedCssWithFrameworkPipeline)(frameworkPostcssOwner, generated, {
-        cssHandlerOptions: options.cssHandlerOptions,
+        cssHandlerOptions: generated.replayCssOptions
+          ? { ...options.cssHandlerOptions, cssOptions: { ...options.cssHandlerOptions.cssOptions, ...generated.replayCssOptions } }
+          : options.cssHandlerOptions,
         file: options.file,
         majorVersion,
         rawCandidates: options.runtime,
@@ -214,6 +216,7 @@ async function generateTailwindV4CssWithImplementation(
     : undefined
   const {
     compileAuthorCssFunctions: _compileAuthorCssFunctions,
+    replayCssOptions: _replayCssOptions,
     ...generatedRest
   } = generated
   return {

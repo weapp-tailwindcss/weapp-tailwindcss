@@ -1,4 +1,5 @@
 export { createAuthorSelectorMatcher } from './author-selector'
+export { resolveWebkitReplayOptions, withAuthorWebkitDeclarations } from './author-webkit'
 export { type DynamicColorMixAlphaProtection, type DynamicColorMixAlphaProtectionOptions, type ModernColorValueNormalization, normalizeModernColorValue, protectDynamicColorMixAlpha, protectDynamicVarFallbacks } from './color-mix'
 export { collectDedupedPostTransformCompatCss, collectGeneratedSelectors, inheritLegacyUnitConvertedDeclarations, normalizeCompatSelectors, removeGeneratedSelectorCompatCss, removeTailwindApplyRules } from './legacy-css'
 export { normalizeLegacyCompatCssSource, removeMiniProgramContainerCompatCss } from './legacy-css/source-cleanup'

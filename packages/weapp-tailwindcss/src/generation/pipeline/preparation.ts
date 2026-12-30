@@ -2,6 +2,7 @@ import type { GeneratorSourceRecord } from '../source-resolver'
 import type { GeneratorPipelineExecutionContext } from './context'
 import type { CompilationScopeDependency } from '@/compiler/index'
 import type { ResolvedGenerationStyleOptions } from '@/compiler/style-capabilities'
+import { withAuthorWebkitDeclarations } from '@weapp-tailwindcss/postcss/transform'
 import { shouldUseMiniProgramCssBranch } from '@/compiler/target'
 import { filterUnsupportedMiniProgramTailwindV4Candidates } from '@/tailwindcss/v4-engine/candidates'
 import { runWithConcurrency } from '../../utils/run-tasks'
@@ -99,6 +100,13 @@ export async function prepareGeneratorInputs(context: GeneratorPipelineExecution
   const generatorStyleOptions: ResolvedGenerationStyleOptions = {
     ...resolveGeneratorStyleOptions(profile, cssHandlerOptions, generatorOptions.styleOptions),
     ...(options.deferWebRpxConversion ? { deferWebRpxConversion: true } : {}),
+  }
+  if (useMiniProgramCssBranch && generatorSourceRecords.some(({ source, metadata }) => /-webkit-/i.test(metadata.sourceCss ?? source.css))) {
+    // 只读取生成器确认的源文件，框架处理过的 bundle 可能已包含自动前缀。
+    generatorStyleOptions.cssOptions = withAuthorWebkitDeclarations(
+      generatorStyleOptions.cssOptions,
+      generatorSourceRecords.map(({ source, metadata }) => metadata.sourceCss ?? source.css),
+    )
   }
   const configuredContainerCompat = hasConfiguredContainerCompatSources(
     generatorSourceRecords.map(record => record.source),

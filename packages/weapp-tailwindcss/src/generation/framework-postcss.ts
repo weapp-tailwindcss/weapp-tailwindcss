@@ -214,7 +214,7 @@ export async function adaptGeneratedCssWithFrameworkPipeline(
     {
       ...(injectPreflight === undefined ? {} : { injectPreflight }),
       ...(preservePreflight === undefined ? {} : { preservePreflight }),
-      styleOptions: options.cssHandlerOptions,
+      styleOptions: handlerOptions,
     },
   )
 }
@@ -264,7 +264,7 @@ export async function adaptGeneratedCssWithFrameworkRootPipeline(
     {
       ...(injectPreflight === undefined ? {} : { injectPreflight }),
       ...(preservePreflight === undefined ? {} : { preservePreflight }),
-      styleOptions: options.cssHandlerOptions,
+      styleOptions: handlerOptions,
     },
   )
 }

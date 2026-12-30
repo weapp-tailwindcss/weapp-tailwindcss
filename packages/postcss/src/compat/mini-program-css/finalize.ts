@@ -1,6 +1,7 @@
 import type { FinalizeMiniProgramCssOptions } from './finalize-options'
 import postcss from 'postcss'
 import { resolveCssCompatibilityOrigin } from '../author-css-policy'
+import { isAuthorWebkitDeclaration } from '../author-webkit'
 import { normalizeMiniProgramPrefixedDeclaration, removeUnsupportedMiniProgramPrefixedAtRule, resolveMiniProgramPrefixPolicy } from '../mini-program-prefixes'
 import { appendTailwindcssV4MiniProgramGradientRules, collectUsedTailwindcssV4Variables, createMissingCssVarsV4Nodes, mergeTailwindcssV4GradientDirectionRules, normalizeTailwindcssV4Declaration } from '../tailwindcss-v4'
 import { assertSkylineTypographyInput, isSkylineTypographyError, normalizeSkylineTypographyReset, removeSkylineTypographyRegistrations, resolveSkylineTypographyCompatibility } from '../tailwindcss-v4/skyline-typography'
@@ -71,7 +72,9 @@ export function finalizeMiniProgramCssRoot(root: postcss.Root, options: Finalize
     if (shouldInjectTailwindcssV4Defaults) {
       normalizeTailwindcssV4Declaration(decl)
     }
-    normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties, cssOrigin)
+    if (!isAuthorWebkitDeclaration(decl, options.cssOptions)) {
+      normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties, cssOrigin)
+    }
   })
   if (cssOrigin !== 'author') {
     root.walkAtRules((atRule) => {
