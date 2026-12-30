@@ -1,6 +1,6 @@
 import type { TailwindV4GenerationCoreInput } from '@/context/generation'
 import type { TailwindV4GenerationCoreResult } from '@/generation/service'
-import { analyzeTailwindCssDirectives, parseScssSource, stripDeferredCssSourceMarkers } from '@weapp-tailwindcss/postcss/transform'
+import { analyzeTailwindCssDirectives, parseScssSource, stripDeferredCssSourceMarkers, withAuthorWebkitDeclarations } from '@weapp-tailwindcss/postcss/transform'
 import { generateTailwindV4Css } from '@/context/generation'
 import { hasTailwindRootImportDirectives } from '../../../generation/directives'
 import { isPureLocalCssImportWrapper } from '../../../generation/local-imports'
@@ -117,7 +117,12 @@ export async function executeViteCssTransformTask(
     && options.hasCompiledGeneratorSource
     && hasOnlyLocalApplyGeneration(options.generatorRawSource)
     && !hasTailwindGenerationSource(options.rawSource)) {
-    const { css } = await options.styleHandler(stripBundlerGeneratedCssMarkers(options.rawSource), options.styleHandlerOptions)
+    const styleOptions = options.styleHandlerOptions
+    const cssOptions = withAuthorWebkitDeclarations(styleOptions.cssOptions, [options.generatorRawSource])
+    const { css } = await options.styleHandler(
+      stripBundlerGeneratedCssMarkers(options.rawSource),
+      cssOptions === styleOptions.cssOptions ? styleOptions : { ...styleOptions, cssOptions },
+    )
     return {
       css: stripDeferredCssSourceMarkers(options.removeRootCoveredCssFromScopedAsset(options.annotateCss(css))),
       dependencies: [],

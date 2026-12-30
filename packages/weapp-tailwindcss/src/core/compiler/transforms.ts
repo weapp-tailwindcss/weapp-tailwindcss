@@ -59,22 +59,19 @@ function resolveCssTransformOptions(options: CompilerCssTransformOptions | undef
   return {
     finalize: _finalize,
     preserveWebkitProperties,
-    skyline,
-    colorMixDynamicAlpha,
-    authorCssPolicy,
     styleOptions: resolvedStyleOptions,
   }
 }
 
-function finalizeResultRoot(result: Awaited<ReturnType<StyleHandler>>, snapshot: CompilerSnapshot, shouldFinalize: boolean, preserveWebkitProperties: string[] | undefined, skyline: boolean | undefined, colorMixDynamicAlpha: CompilerTransformServices['colorMixDynamicAlpha'], authorCssPolicy: CompilerTransformServices['authorCssPolicy']) {
+function finalizeResultRoot(result: Awaited<ReturnType<StyleHandler>>, snapshot: CompilerSnapshot, shouldFinalize: boolean, resolved: ReturnType<typeof resolveCssTransformOptions>) {
   if (!shouldFinalize) {
     return
   }
   if (result.root.type === 'root') {
     finalizeMiniProgramCssRoot(result.root, {
       isTailwindcssV4: snapshot.target === 'weapp',
-      cssOptions: { authorCssPolicy, skyline, colorMixDynamicAlpha },
-      preserveWebkitProperties,
+      cssOptions: resolved.styleOptions.cssOptions,
+      preserveWebkitProperties: resolved.preserveWebkitProperties,
     })
   }
   if (snapshot.target === 'weapp') {
@@ -164,7 +161,7 @@ export function createCompilerTransforms({
     const shouldFinalize = resolved.finalize ?? snapshot.target === 'weapp'
     return track(styleHandler!(css, resolved.styleOptions).then((result) => {
       const cloned = clonePostcssResult(result)
-      finalizeResultRoot(cloned, snapshot, shouldFinalize, resolved.preserveWebkitProperties, resolved.skyline, resolved.colorMixDynamicAlpha, resolved.authorCssPolicy)
+      finalizeResultRoot(cloned, snapshot, shouldFinalize, resolved)
       return cloned
     }))
   }
@@ -175,7 +172,7 @@ export function createCompilerTransforms({
     const resolved = resolveCssTransformOptions(options, preserveWebkitProperties, skyline, snapshot.target, styleHandler!, stylePlatform, colorMixDynamicAlpha, authorCssPolicy)
     const shouldFinalize = resolved.finalize ?? snapshot.target === 'weapp'
     return track(styleHandler!.transformRoot(root, resolved.styleOptions).then((result) => {
-      finalizeResultRoot(result, snapshot, shouldFinalize, resolved.preserveWebkitProperties, resolved.skyline, resolved.colorMixDynamicAlpha, resolved.authorCssPolicy)
+      finalizeResultRoot(result, snapshot, shouldFinalize, resolved)
       return result
     }))
   }

@@ -1,6 +1,7 @@
 import type { ApplyConfiguredCssCalcOptions } from '../../plugins/applyConfiguredCssCalc'
 import type { IStyleHandlerOptions } from '../../types'
 import postcss from 'postcss'
+import { isAuthorWebkitDeclaration } from '../author-webkit'
 import { normalizeMiniProgramPrefixedDeclaration, removeUnsupportedMiniProgramPrefixedAtRule, resolveMiniProgramPrefixPolicy } from '../mini-program-prefixes'
 import { assertSkylineTypographyInput, isSkylineTypographyResetRule, resolveSkylineTypographyCompatibility } from '../tailwindcss-v4/skyline-typography'
 import { removeUnsupportedCascadeLayers } from './at-rules'
@@ -223,7 +224,9 @@ export function pruneMiniProgramGeneratedCssRoot(
     removeUnsupportedMiniProgramPrefixedAtRule(atRule)
   })
   root.walkDecls((decl) => {
-    normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties, 'generated')
+    if (!isAuthorWebkitDeclaration(decl, options.cssOptions)) {
+      normalizeMiniProgramPrefixedDeclaration(decl, preservedWebkitProperties, 'generated')
+    }
   })
 
   root.walkRules((rule) => {

@@ -97,6 +97,7 @@ export async function finalizeDeferredGeneratorCss(
     )
     return {
       css,
+      replayCssOptions: generatorStyleOptions.cssOptions,
       classSet: resolveGeneratedCssClassSet(
         generated.target,
         generated.classSet,

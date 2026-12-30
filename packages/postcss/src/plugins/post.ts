@@ -3,6 +3,7 @@ import type { Declaration, Plugin, PluginCreator, Root, Rule } from 'postcss'
 import type { IStyleHandlerOptions } from '../types'
 import { defu } from '@weapp-tailwindcss/shared'
 import { resolveCssCompatibilityOrigin } from '../compat/author-css-policy'
+import { isAuthorWebkitDeclaration } from '../compat/author-webkit'
 import { getRuleSelectors, isMiniProgramThemeScopeSelector, MINI_PROGRAM_ELEMENT_SCOPE_SELECTOR } from '../compat/mini-program-css/selectors'
 import { normalizeMiniProgramPrefixedDeclaration, removeUnsupportedMiniProgramPrefixedAtRule, resolveMiniProgramPrefixPolicy } from '../compat/mini-program-prefixes'
 import { normalizeTailwindcssRpxDeclaration } from '../compat/tailwindcss-rpx'
@@ -219,6 +220,9 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
     if (enableMainChunkTransforms) {
       normalizeTailwindcssV4Declaration(decl)
     }
+    if (isAuthorWebkitDeclaration(decl, opts.cssOptions)) {
+      return
+    }
     removeLegacyFlexboxPrefix(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
     if (enableMainChunkTransforms) {
       normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
@@ -231,7 +235,9 @@ const postcssWeappTailwindcssPostPlugin: PostcssWeappTailwindcssRenamePlugin = (
         normalizeTailwindcssV4Declaration(decl)
       })
       root.walkDecls((decl) => {
-        normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
+        if (!isAuthorWebkitDeclaration(decl, opts.cssOptions)) {
+          normalizeMiniProgramPrefixedDeclaration(decl, miniProgramPrefixPolicy.preserveProperties, cssOrigin)
+        }
       })
       root.walkRules((rule) => {
         if (cssOrigin !== 'author') {

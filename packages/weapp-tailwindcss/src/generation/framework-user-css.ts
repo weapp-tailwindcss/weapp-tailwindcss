@@ -18,13 +18,21 @@ export async function restoreFrameworkProcessedUserCss(
   generatorOptions: NormalizedWeappTailwindcssGeneratorOptions,
 ) {
   const generatedSource = createGeneratedThemeDeclarationResolver([generated.metadata?.rawCss, css].filter(Boolean).join('\n'))
+  const generatorStyleOptions = resolveGeneratorStyleOptions(options.profile, options.cssHandlerOptions, generatorOptions.styleOptions)
+  const replayOptions = {
+    ...options.cssHandlerOptions,
+    cssOptions: {
+      ...(generated.replayCssOptions ?? generatorStyleOptions.cssOptions),
+      ...options.cssUserHandlerOptions.cssOptions,
+    },
+  }
   const userCssOptions = {
     compileAuthorCssFunctions: generated.compileAuthorCssFunctions,
     // 框架已编译的副本包含自动前缀，须与生成产物按同一策略清理后再比较层叠顺序。
     cssOrigin: 'generated' as const,
     generatorTarget: generated.target,
     generatedSource,
-    generatorStyleOptions: resolveGeneratorStyleOptions(options.profile, options.cssHandlerOptions, generatorOptions.styleOptions),
+    generatorStyleOptions: { ...generatorStyleOptions, cssOptions: replayOptions.cssOptions },
     cssUserHandlerOptions: options.cssUserHandlerOptions,
     styleHandler: options.styleHandler,
     importFallback: generatorOptions.importFallback,
@@ -39,7 +47,7 @@ export async function restoreFrameworkProcessedUserCss(
       generated.target,
       options.runtimeState.tailwindRuntime.majorVersion,
       options.profile.cssPreflight,
-      { injectPreflight: false, preservePreflight: generated.metadata?.preflightMode?.preserve, styleOptions: options.cssHandlerOptions },
+      { injectPreflight: false, preservePreflight: generated.metadata?.preflightMode?.preserve, styleOptions: replayOptions },
     ), generatedSource)
   }
   const userSource = normalizeFrameworkProcessedUserCss(source)

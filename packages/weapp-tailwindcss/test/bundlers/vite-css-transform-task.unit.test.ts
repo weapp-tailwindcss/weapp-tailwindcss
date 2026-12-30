@@ -1,4 +1,5 @@
 import type { ExecuteViteCssTransformTaskOptions } from '../../src/bundlers/vite/generate-bundle/css-transform-task'
+import { createStyleHandler } from '@weapp-tailwindcss/postcss/transform'
 import { describe, expect, it, vi } from 'vitest'
 import { executeViteCssTransformTask } from '../../src/bundlers/vite/generate-bundle/css-transform-task'
 
@@ -36,6 +37,21 @@ function createOptions(
 }
 
 describe('vite css transform task', () => {
+  it('在已编译的局部 apply 资产中只保留手写前缀', async () => {
+    const rawSource = 'button{display:flex;-webkit-appearance:none;appearance:none}.auto{-webkit-appearance:none;appearance:none}'
+    const result = await executeViteCssTransformTask(createOptions({
+      annotateCss: css => css,
+      generatorRawSource: 'button{@apply flex;-webkit-appearance:none;appearance:none}.auto{appearance:none}',
+      hasCompiledGeneratorSource: true,
+      rawSource,
+      removeRootCoveredCssFromScopedAsset: css => css,
+      styleHandler: createStyleHandler({ isMainChunk: true, autoprefixer: false }),
+      vitePipelineCssAsset: true,
+    }))
+    expect(result.kind).toBe('compiled')
+    expect(result.css).toBe('button{display:flex;-webkit-appearance:none;appearance:none}.auto{appearance:none}')
+  })
+
   it.each(['', '.author{color:red; // 作者 SCSS 注释\n}'])('只适配本轮已编译的 apply 资产，保留独立 reset、条件和 scoped 声明顺序：%s', async (comment) => {
     const rawSource = 'view,text{--tw-leading:var(--weapp-tw-invalid-reset)}@media(min-width:1px){.label[data-v-a]{display:flex}}.label[data-v-a]{color:blue!important}'
     const generateCss = vi.fn()

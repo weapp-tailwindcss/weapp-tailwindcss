@@ -55,6 +55,8 @@ export interface GenerateCssByGeneratorOptions {
 
 export interface GenerateCssByGeneratorResult {
   css: string
+  /** 框架重放沿用本轮已解析的声明来源和兼容选项。 */
+  replayCssOptions?: GenerationStyleHandlerOptions['cssOptions']
   /** 当前生成入口中的 rpx 主题变量，交由最终适配阶段诊断。 */
   rpxThemeVariables?: string[] | undefined
   /** 已使用本轮 Tailwind 配置展开函数的框架作者样式。 */
