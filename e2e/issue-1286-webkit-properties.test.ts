@@ -14,6 +14,8 @@ if (platform !== 'weapp' && platform !== 'alipay') {
 const projectRoot = path.resolve(__dirname, '../demo/taro-webpack-react-tailwindcss-v4')
 const outputRoot = path.join(projectRoot, 'dist')
 const styleExtension = platform === 'weapp' ? '.wxss' : '.acss'
+const authorSelectors = ['.issue-1286-icon', '.issue-940-app-class', '.issue-941-bg-image']
+const authorOrder = new Map<string, string[]>()
 const fixtureSelectors = ['.issue-1286-icon', '.issue-1286-highlight', '.antialiased', '.subpixel-antialiased']
 const declarations = new Map<string, Array<{ file: string, properties: Map<string, string[]> }>>()
 
@@ -43,7 +45,11 @@ describe(`issue #1286 WebKit 属性 ${platform} 产物`, () => {
     const fixtureFiles = new Set<string>()
     for (const file of files) {
       const root = postcss.parse(await readFile(file, 'utf8'), { from: file })
+      const ordered: string[] = []
       root.walkRules((rule) => {
+        if (authorSelectors.includes(rule.selector)) {
+          ordered.push(rule.selector)
+        }
         for (const selector of fixtureSelectors) {
           if (!rule.selectors.includes(selector)) {
             continue
@@ -60,10 +66,20 @@ describe(`issue #1286 WebKit 属性 ${platform} 产物`, () => {
           })
         }
       })
+      if (ordered.length) {
+        authorOrder.set(path.relative(outputRoot, file), ordered)
+      }
     }
     expect([...declarations.keys()].sort()).toEqual([...fixtureSelectors].sort())
     console.info(`[issue-1286] ${platform} ${styleExtension} fixture 产物：${[...fixtureFiles].join(', ')}`)
   }, 180_000)
+
+  it('框架合并后手写 WebKit 规则与相邻作者规则保持源码相对顺序且不重复', () => {
+    expect(authorOrder.size).toBeGreaterThan(0)
+    for (const [file, selectors] of authorOrder) {
+      expect(selectors, `${platform} ${file}`).toEqual(authorSelectors)
+    }
+  })
 
   it('作者样式保留所有手写 WebKit 声明', () => {
     expectDeclaration('.issue-1286-icon', '-webkit-font-smoothing', 'antialiased')
