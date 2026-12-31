@@ -8,6 +8,7 @@ regressions:
   - packages/weapp-tailwindcss/test/bundlers/vite-css-transform-task.unit.test.ts
   - e2e/uni-app-vite-tailwindcss-v4.test.ts
   - e2e/apps-generator-mode-compare.test.ts
+  - e2e/issue-1286-webkit-properties.test.ts
 ---
 
 # uni-app 全局 @apply 规则的 WebKit 声明保留
@@ -71,3 +72,50 @@ CI=1 E2E_SKIP_OPEN_AUTOMATOR=1 E2E_PROJECT_FILTER='^uni-app-vite-tailwindcss-v4$
 ## 规则评估
 
 现有生成来源、PostCSS 归属和静态基线规则已覆盖本次问题。保留自动化反例，不增加文件名或属性特例。
+
+## 版本 PR #1417 的 Taro 快照复查
+
+### 症状
+
+合并 #1416 后，main 提交 `85b4aa47590c2fd6ec811baa40ce236ff5821e95` 的
+[静态分片 3/6](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/52794777287/job/163417351267)
+和[生成模式对照](https://github.com/weapp-tailwindcss/weapp-tailwindcss/actions/runs/52794777287/job/163417351715)
+各有一项微信快照失败。此前只重建了 uni-app 夹具，遗漏了使用同一前缀处理逻辑的 Taro Webpack React 夹具。
+
+### 根因与纠正
+
+框架合并时会按选择器与完整声明匹配重复规则。保留手写 WebKit 声明后，
+`.issue-1286-icon` 在产物中恢复到 `.issue-940-app-class` 和 `.issue-941-bg-image` 之前，
+与 `demo/taro-webpack-react-tailwindcss-v4/src/app.css` 中三者的相对顺序一致。
+两份快照只移动规则，属性、值和资源 URL 均不变。补充跨产物的顺序和唯一性断言，防止后续更新快照掩盖回退。
+
+### 验证
+
+在上述 main 提交用 Node 24.22.1、pnpm 12.30.1 独立安装和构建，禁写快照时复现两处失败。
+另在 `13ca635ac30b9e8a49d62ef7782c8ba7fba5b026` 单独构建，新增顺序断言失败，原有两项属性断言通过。
+以下仅更新 taro-webpack-react-tailwindcss-v4，随后禁写复验。
+
+```sh
+export CI=1 E2E_SKIP_OPEN_AUTOMATOR=1
+export E2E_PROJECT_FILTER='^taro-webpack-react-tailwindcss-v4$' E2E_GENERATOR_PLATFORM_FILTER='^(weapp|web|web-compact)$'
+pnpm exec vitest run -c e2e/vitest.e2e.config.ts --coverage.enabled=false e2e/taro-webpack-react-tailwindcss-v4.test.ts -u
+pnpm exec vitest run -c e2e/vitest.e2e.config.ts --coverage.enabled=false e2e/apps-generator-mode-compare.test.ts -u
+pnpm exec vitest run -c e2e/vitest.e2e.config.ts --coverage.enabled=false e2e/taro-webpack-react-tailwindcss-v4.test.ts e2e/issue-1286-webkit-properties.test.ts e2e/taro-plugin-html-style-output.test.ts --update=none
+pnpm exec vitest run -c e2e/vitest.e2e.config.ts --coverage.enabled=false e2e/apps-generator-mode-compare.test.ts --update=none
+pnpm --filter @weapp-tailwindcss-demo/taro-webpack-react-tailwindcss-v4 run build:alipay
+E2E_ISSUE_1286_PLATFORM=alipay E2E_SKIP_BUILD=1 pnpm exec vitest run -c e2e/vitest.e2e.config.ts --coverage.enabled=false e2e/issue-1286-webkit-properties.test.ts --update=none
+```
+
+微信及存档检查 19 项、生成对照 12 项、支付宝 3 项通过。另在两次提交分别执行
+`WEAPP_TW_TARO_PLUGIN_HTML_PROJECTS=taro-webpack-react-tailwindcss-v4 pnpm exec tsx scripts/taro-plugin-html-style-snapshots.ts`。
+启用和禁用插件时，前后实构产物均只发生同一段规则移动。
+两次实构与仓库 plugin-html 历史存档另有大面积差异，故未将存档重写混入这两项 CI 基线更新。
+存档测试验证已记录的内容及摘要，不能证明现存档与重新构建逐字一致。
+
+### 适用边界
+
+本轮只验证目标项目的构建产物，未做设备验收。版本 PR 的完整远端结果须按重建后的提交另行确认。
+
+### 规则评估
+
+沿用定向更新和只读复验要求。共享 CSS 转换的影响范围应从已有同类声明夹具核对，不能只按反馈所用框架筛选。
