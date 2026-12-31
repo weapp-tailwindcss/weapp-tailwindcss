@@ -1,5 +1,12 @@
 # @weapp-tailwindcss/cli
 
+## 5.9.1
+
+### Patch Changes
+
+- Updated dependencies:
+  - weapp-tailwindcss@5.9.1
+
 ## 5.9.0
 
 ### Minor Changes

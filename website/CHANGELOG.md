@@ -1,5 +1,12 @@
 # website
 
+## 1.0.85
+
+### Patch Changes
+
+- Updated dependencies:
+  - weapp-tailwindcss@5.9.1
+
 ## 1.0.84
 
 ### Patch Changes

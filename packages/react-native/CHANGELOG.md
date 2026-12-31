@@ -1,5 +1,13 @@
 # @weapp-tailwindcss/react-native
 
+## 0.3.19
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/postcss@4.1.5
+  - weapp-tailwindcss@5.9.1
+
 ## 0.3.18
 
 ### Patch Changes
