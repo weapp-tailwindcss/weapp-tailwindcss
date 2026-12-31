@@ -1,5 +1,15 @@
 # @weapp-tailwindcss/build-all
 
+## 0.0.92
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/experimental@0.0.67
+  - @weapp-tailwindcss/postcss@4.1.5
+  - tailwindcss-injector@1.0.42
+  - weapp-tailwindcss@5.9.1
+
 ## 0.0.91
 
 ### Patch Changes

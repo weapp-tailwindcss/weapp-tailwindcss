@@ -717,6 +717,10 @@
   dir: packages/postcss
   intents:
     - preserve-author-webkit-css
+"@weapp-tailwindcss/postcss@4.1.5":
+  dir: packages/postcss
+  intents:
+    - uni-global-webkit
 "@weapp-tailwindcss/react-native@0.2.19":
   dir: packages/react-native
   intents:
@@ -1364,6 +1368,10 @@ weapp-tailwindcss@5.9.0:
   dir: packages/weapp-tailwindcss
   intents:
     - preserve-author-webkit-css
+weapp-tailwindcss@5.9.1:
+  dir: packages/weapp-tailwindcss
+  intents:
+    - uni-global-webkit
 weapp-tw@0.0.3:
   dir: packages/weapp-tw
   intents:

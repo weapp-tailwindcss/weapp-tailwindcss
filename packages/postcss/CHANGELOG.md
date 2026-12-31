@@ -1,5 +1,21 @@
 # @weapp-tailwindcss/postcss
 
+## 4.1.5
+
+### Patch Changes
+
+- 修复 uni-app Vite 小程序全局样式混用 `@apply` 时手写 WebKit 声明被移除的问题，确保框架处理后的清理阶段继续使用 `cssOptions.preserveWebkitProperties`，并按默认策略保留来源明确的手写声明。Refs #1415
+
+- Updated dependencies:
+  - @weapp-tailwindcss/native-darwin-arm64@5.9.1
+  - @weapp-tailwindcss/native-darwin-x64@5.9.1
+  - @weapp-tailwindcss/native-linux-arm64-gnu@5.9.1
+  - @weapp-tailwindcss/native-linux-arm64-musl@5.9.1
+  - @weapp-tailwindcss/native-linux-x64-gnu@5.9.1
+  - @weapp-tailwindcss/native-linux-x64-musl@5.9.1
+  - @weapp-tailwindcss/native-win32-arm64-msvc@5.9.1
+  - @weapp-tailwindcss/native-win32-x64-msvc@5.9.1
+
 ## 4.1.4
 
 ### Patch Changes

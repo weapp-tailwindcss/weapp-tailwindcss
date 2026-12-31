@@ -1,5 +1,7 @@
 # @weapp-tailwindcss/native-linux-arm64-musl
 
+## 5.9.1
+
 ## 5.9.0
 
 ## 5.8.3

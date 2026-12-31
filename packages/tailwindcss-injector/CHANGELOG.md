@@ -1,5 +1,12 @@
 # tailwindcss-injector
 
+## 1.0.42
+
+### Patch Changes
+
+- Updated dependencies:
+  - @weapp-tailwindcss/postcss@4.1.5
+
 ## 1.0.41
 
 ### Patch Changes
