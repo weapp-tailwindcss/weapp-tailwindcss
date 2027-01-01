@@ -33,7 +33,7 @@ allowBuilds:
   vue-demi: false
   workerd: true
 
-pmOnFail: warn
+pmOnFail: download
 minimumReleaseAge: 0
 minimumReleaseAgeExclude:
   - prettier@3.9.3
